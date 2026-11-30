@@ -15,7 +15,7 @@
   "date": "2026-11-12",
   "title": "Para mim o melhor concerto dos Metallica - Seattle 1989",
   "title_en": "For me the best Metallica concert - Seattle 1989",
-  "text": "Para mim, um dos melhores concertos dos Metallica\r\nComo o meu álbum favorito é Ride the Lightning este concerto é qualquer coisa\r\nA voz do James está para mim no pico e consegue demonstrar bem a intenção das músicas, a própria energia de todo o concerto e muita intensidade.\r\nA própria voz de back do Jason ta on point muito heavy mesmo, e deu o seu cunho dominante nas músicas\r\nMelhores músicas para mim For whom the bell tolls e Creeping Death\r\nHouve o concerto de Moscow mas para mim, gostei mais deste\r\nrip Cliff mas o Jason esteve mesmo top",
+  "text": "Para mim, um dos melhores concertos dos Metallica\nComo o meu álbum favorito é Ride the Lightning este concerto é qualquer coisa\nA voz do James está para mim no pico e consegue demonstrar bem a intenção das músicas, a própria energia de todo o concerto e muita intensidade.\nA própria voz de back do Jason ta on point muito heavy mesmo, e deu o seu cunho dominante nas músicas\nMelhores músicas para mim For whom the bell tolls e Creeping Death\nHouve o concerto de Moscow mas para mim, gostei mais deste\nrip Cliff mas o Jason esteve mesmo top",
   "text_en": "",
   "media_type": "link",
   "cover": "2c561b9a9f554dc8a10ef469306e2a52.jpg",
@@ -23,6 +23,7 @@
   "embed": {
    "kind": "video",
    "src": "https://www.youtube-nocookie.com/embed/caznxOmRByU"
-  }
+  },
+  "music": "a81c0aba27fe47e4a42bcb874a0dc3dc.mp3"
  }
 ]
