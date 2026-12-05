@@ -272,6 +272,18 @@ const INSTR=[
    [{pt:'Voz',en:'Voice'},{pt:'cordas vocais',en:'vocal cords'},{pt:'soprano, contralto, tenor, barítono, baixo; coro',en:'soprano, alto, tenor, baritone, bass; choir'},{pt:'melodia principal e letra; os coros fazem harmonia',en:'lead melody and lyrics; backing vocals add harmony'},{pt:'todos (rap no hip-hop, cante no flamenco, fadista no fado)',en:'all (rap in hip-hop, cante in flamenco, the fadista in fado)'}],
    [{pt:'Eletrónicos',en:'Electronic'},{pt:'osciladores e samples',en:'oscillators and samples'},{pt:'sintetizador, caixa de ritmos (808, 909), sampler, computador (DAW)',en:'synthesizer, drum machine (808, 909), sampler, computer (DAW)'},{pt:'batidas, baixos sintetizados, texturas',en:'beats, synth bass, textures'},{pt:'eletrónica, hip-hop, pop',en:'electronic, hip-hop, pop'}]].map(([n,how,ins,role,where],k)=>({n,how,ins,role,where,img:['cordas-dedilhadas','cordas-friccionadas','madeiras','metais','teclas','percussao','voz','eletronicos'][k]}));
 
+// instrumentos de cada família, com foto: [imagem, PT, EN]
+const ILIST=[
+ [['guitarra','guitarra acústica / clássica','acoustic / classical guitar'],['guitarra-eletrica','guitarra elétrica','electric guitar'],['baixo','baixo','bass guitar'],['guitarra-portuguesa','guitarra portuguesa','Portuguese guitar'],['cavaquinho','cavaquinho','cavaquinho'],['ukulele','ukulele','ukulele'],['banjo','banjo','banjo'],['bandolim','bandolim','mandolin'],['harpa','harpa','harp']],
+ [['violino','violino','violin'],['viola','viola d’arco','viola'],['violoncelo','violoncelo','cello'],['contrabaixo','contrabaixo','double bass']],
+ [['flauta','flauta','flute'],['clarinete','clarinete','clarinet'],['oboe','oboé','oboe'],['fagote','fagote','bassoon'],['saxofone','saxofone','saxophone']],
+ [['trompete','trompete','trumpet'],['trombone','trombone','trombone'],['trompa','trompa','French horn'],['tuba','tuba','tuba']],
+ [['piano','piano','piano'],['orgao','órgão (Hammond)','organ (Hammond)'],['rhodes','Rhodes','Rhodes'],['sintetizador','sintetizador','synthesizer'],['acordeao','acordeão','accordion']],
+ [['bateria','bateria','drum kit'],['cajon','cajón','cajón'],['congas','congas','congas'],['pandeireta','pandeireta','tambourine'],['timpanos','tímpanos','timpani'],['xilofone','xilofone','xylophone']],
+ null,
+ [['sintetizador','sintetizador','synthesizer'],['caixa-de-ritmos','caixa de ritmos (808, 909)','drum machine (808, 909)'],['sampler','sampler','sampler'],['daw','computador (DAW)','computer (DAW)']]];
+const gallery=list=>`<div class="igal">${list.map(([sl,pt,en])=>`<figure><div class="ith"><img loading="lazy" src="/s/teoria/i-${sl}.jpg" alt="" onload="this.classList.add('ok')" onerror="this.parentNode.classList.add('noimg');this.remove()"></div><figcaption>${L==='en'?en:pt}</figcaption></figure>`).join('')}</div>`;
+
 /* ---------- imagens e etiquetas ---------- */
 const img=slug=>`<img loading="lazy" src="/s/teoria/${slug}.jpg" alt="" onload="this.classList.add('ok')" onerror="this.parentNode.classList.add('noimg');this.remove()">`;
 const chips=s=>`<div class="chips">${s.split(/,\s*(?![^()]*\))/).filter(Boolean).map(x=>`<span>${x.trim()}</span>`).join('')}</div>`;
@@ -465,11 +477,11 @@ const SECTIONS={
   return `<h2 class="disp">${tx(TOPICS[9][1])}</h2>`
    +P('Os instrumentos agrupam-se em <b>famílias</b> pela forma como produzem som. Numa banda ou orquestra cada um ocupa um <b>lugar</b>: uns seguram o grave e o ritmo, outros a harmonia, outros a melodia.',
       'Instruments are grouped into <b>families</b> by how they make sound. In a band or orchestra each one has a <b>place</b>: some hold the low end and the rhythm, others the harmony, others the melody.')
-   +`<div class="gcards">${F.map(f=>`<article class="gcard icard">`
+   +`<div class="gcards">${F.map((f,fi)=>`<article class="gcard icard">`
      +`<div class="gimg">${img(f.img)}</div>`
      +`<div class="gbody"><h3 class="disp">${tx(f.n)}</h3><small class="gorig">${tx(f.how)}</small>`
      +(f.img==='cordas-dedilhadas'?`<div class="gplay">${pbtn(`data-strum="40,47,52,56,59,64"`,L==='en'?'hear a guitar':'ouvir a guitarra')}</div>`:'')
-     +chips(tx(f.ins))
+     +(ILIST[fi]?gallery(ILIST[fi]):chips(tx(f.ins)))
      +`<dl><dt class="mono">${h[0]}</dt><dd>${tx(f.role)}</dd><dt class="mono">${h[1]}</dt><dd>${tx(f.where)}</dd></dl></div></article>`).join('')}</div>`
    +`<h3 class="mono">${L==='en'?'Where each one sits in the music':'Onde cada um se enquadra na música'}</h3>`
    +`<div class="layers">${lay.map(([a,b,c])=>`<div class="ly ${c}"><b>${tx(a)}</b>${chips(tx(b))}</div>`).join('')}</div>`
@@ -595,6 +607,16 @@ const CSS=`
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
 .chips span{font-size:13.5px;line-height:1.3;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:rgba(255,250,238,.5);color:var(--ink);transition:background .25s,border-color .25s}
 .chips span:hover{border-color:var(--gold);background:#f8f1e1}
+/* galeria de instrumentos dentro de cada família */
+.igal{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:12px 8px;margin:6px 0 2px}
+.igal figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.ith{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--bg3);box-shadow:0 0 0 1px var(--line),0 0 0 4px #f3ead8,0 0 0 5px var(--line),0 4px 10px rgba(60,40,15,.2);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ith.noimg{display:none}
+.ith img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) sepia(.45) contrast(1.05);opacity:0;transition:opacity .7s,filter .5s}
+.ith img.ok{opacity:1}
+.igal figure:hover .ith{transform:scale(1.08)}.igal figure:hover .ith img{filter:none}
+.igal figcaption{font-size:13.5px;line-height:1.2;color:var(--ink)}
+.icard .gcard,.gcards:has(.icard){grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 /* linha do tempo dos géneros */
 .gtl{overflow-x:auto;margin:6px 0 10px;padding:4px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .gtl-in{position:relative;display:flex;gap:0;min-width:max-content;padding-top:4px}
