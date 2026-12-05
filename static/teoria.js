@@ -29,14 +29,15 @@ const freq=m=>440*Math.pow(2,(m-69)/12);
 const SMIN=38,SMAX=74,samples={},loading={};
 function loadSample(m){
   if(samples[m]||loading[m])return loading[m];
-  return loading[m]=fetch('/s/guitar/'+m+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>ac().decodeAudioData(b,ok,ko)))
+  return loading[m]=fetch('/s/guitar/'+m+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,ko)=>{const p=ac().decodeAudioData(b,ok,ko);if(p&&p.catch)p.catch(()=>{})}))
     .then(buf=>samples[m]=buf).catch(()=>{delete loading[m]})}
 function preload(){for(let m=SMIN;m<=SMAX;m++)loadSample(m)}
-let ctx=null,out=null;const bufs={};
+let ctx=null,out=null,dbus=null;const bufs={};
 function ac(){
   if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=.55;
     const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;
-    const comp=ctx.createDynamicsCompressor();out.connect(lp);lp.connect(comp);comp.connect(ctx.destination)}
+    const comp=ctx.createDynamicsCompressor();out.connect(lp);lp.connect(comp);comp.connect(ctx.destination);
+    dbus=ctx.createGain();dbus.gain.value=.55;dbus.connect(comp)}  // bateria dos grooves (sem o filtro dos agudos)
   if(ctx.state==='suspended')ctx.resume();return ctx}
 function pluck(m){
   if(bufs[m])return bufs[m];
@@ -205,10 +206,133 @@ const TOPICS=[
  ['ritmo',{pt:'Ritmo & compasso',en:'Rhythm & time'}],
  ['generos',{pt:'Géneros musicais',en:'Music genres'}],
  ['instrumentos',{pt:'Instrumentos',en:'Instruments'}]];
+// [imagem, descrição curta] de cada tema (mosaico da página inicial da teoria e faixa no topo de cada tema)
+const TOPIC_INFO={
+ notas:['banner-notas',{pt:'As 12 notas e onde estão no braço.',en:'The 12 notes and where they sit on the neck.'}],
+ acordes:['banner-acordes',{pt:'Todos os acordes, com desenho e som.',en:'Every chord, with diagram and sound.'}],
+ intervalos:['banner-intervalos',{pt:'A distância entre duas notas.',en:'The distance between two notes.'}],
+ escalas:['banner-escalas',{pt:'Escalas e modos no braço, para ouvir.',en:'Scales and modes on the neck, to hear.'}],
+ campo:['banner-campo',{pt:'Os acordes que nascem de cada tom.',en:'The chords that grow out of each key.'}],
+ progressoes:['banner-progressoes',{pt:'As sequências de mil canções.',en:'The sequences behind a thousand songs.'}],
+ quintas:['banner-quintas',{pt:'O mapa de todas as tonalidades.',en:'The map of every key.'}],
+ ritmo:['banner-ritmo',{pt:'Compassos, figuras e metrónomo.',en:'Time signatures, note values, metronome.'}],
+ generos:['jazz',{pt:'Do blues ao hip-hop — ouve cada groove.',en:'From blues to hip-hop — hear each groove.'}],
+ instrumentos:['teclas',{pt:'As famílias e o lugar de cada um.',en:'The families and where each one sits.'}]};
 const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 const pbtn=(attr,label='')=>`<button class="pl" ${attr} aria-label="play">${PLAY}${label?`<span>${label}</span>`:''}</button>`;
 const rootPicker=(cur,act,flatAware)=>`<div class="roots">${SH.map((_,i)=>`<button class="${i===cur?'on':''}" data-act="${act}" data-v="${i}">${both(i)}</button>`).join('')}</div>`;
 const P=(pt,en)=>`<p>${L==='en'?en:pt}</p>`;
+
+/* ---------- géneros e instrumentos: dados ---------- */
+// [nome, origem, ritmo, harmonia & escala, instrumentos típicos, na guitarra]
+const G_RAW=[
+   ['Blues',{pt:'EUA (Delta do Mississippi), fim do séc. XIX',en:'USA (Mississippi Delta), late 19th c.'},{pt:'4/4 com swing (shuffle), 12/8',en:'4/4 swung (shuffle), 12/8'},{pt:'12 compassos I7–IV7–V7; pentatónica menor + blue note',en:'12-bar I7–IV7–V7; minor pentatonic + blue note'},{pt:'guitarra, voz, harmónica, baixo, bateria, piano',en:'guitar, vocals, harmonica, bass, drums, piano'},{pt:'acordes de 7.ª, bends, slide; shuffle nas cordas Mi/Lá',en:'7th chords, bends, slide; shuffle riffs on E/A'}],
+   ['Jazz',{pt:'Nova Orleães, anos 1910',en:'New Orleans, 1910s'},{pt:'4/4 com swing; improvisação',en:'4/4 swing; improvisation'},{pt:'ii–V–I, acordes 7/9/13, modos e escalas alteradas',en:'ii–V–I, 7/9/13 chords, modes and altered scales'},{pt:'saxofone, trompete, contrabaixo, piano, bateria (vassouras), guitarra',en:'sax, trumpet, double bass, piano, drums (brushes), guitar'},{pt:'acordes maj7/m7 sem cordas soltas, acompanhamento (comping)',en:'closed maj7/m7 voicings, comping'}],
+   ['Soul / R&B',{pt:'EUA, anos 1950–60 (gospel + blues)',en:'USA, 1950s–60s (gospel + blues)'},{pt:'4/4, groove no 2 e 4',en:'4/4, groove on 2 and 4'},{pt:'m7, maj7, 9; pentatónica; voz muito ornamentada',en:'m7, maj7, 9 chords; pentatonic; ornamented vocals'},{pt:'voz, órgão/piano, baixo, bateria, metais, guitarra rítmica',en:'vocals, organ/piano, bass, drums, horns, rhythm guitar'},{pt:'acordes pequenos nas cordas agudas, double stops',en:'small chords on the top strings, double stops'}],
+   ['Rock',{pt:'EUA / Reino Unido, anos 1950–60',en:'USA / UK, 1950s–60s'},{pt:'4/4, caixa no 2 e 4',en:'4/4, snare on 2 and 4'},{pt:'I–IV–V, power chords (5), pentatónica',en:'I–IV–V, power chords (5), pentatonic'},{pt:'guitarra elétrica, baixo, bateria, voz',en:'electric guitar, bass, drums, vocals'},{pt:'power chords com palm mute, riffs, distorção',en:'palm-muted power chords, riffs, distortion'}],
+   ['Pop',{pt:'Global, desde os anos 1950',en:'Global, since the 1950s'},{pt:'4/4, refrão forte, 90–130 BPM',en:'4/4, strong chorus, 90–130 BPM'},{pt:'I–V–vi–IV, escala maior',en:'I–V–vi–IV, major scale'},{pt:'voz, teclados/sintetizadores, bateria eletrónica, guitarra, baixo',en:'vocals, keys/synths, drum machines, guitar, bass'},{pt:'acordes abertos, capotraste, rasgado simples',en:'open chords, capo, simple strumming'}],
+   ['Funk',{pt:'EUA, anos 1960 (James Brown)',en:'USA, 1960s (James Brown)'},{pt:'4/4 em semicolcheias, acento no "1"',en:'4/4 sixteenth-note groove, accent on the "one"'},{pt:'1 ou 2 acordes (m7, 9), dórico',en:'one or two chords (m7, 9), Dorian'},{pt:'baixo (slap), bateria, guitarra rítmica, metais, teclas',en:'bass (slap), drums, rhythm guitar, horns, keys'},{pt:'"chicken scratch": rasgado abafado, acordes de 9.ª',en:'"chicken scratch": muted strums, 9th chords'}],
+   ['Reggae',{pt:'Jamaica, fim dos anos 1960',en:'Jamaica, late 1960s'},{pt:'4/4 lento, acento no contratempo (skank)',en:'slow 4/4, offbeat accent (skank)'},{pt:'I–IV–V, tons menores, poucos acordes',en:'I–IV–V, minor keys, few chords'},{pt:'baixo em destaque, bateria (one drop), guitarra, órgão',en:'prominent bass, drums (one drop), guitar, organ'},{pt:'acordes curtos e abafados no 2 e 4',en:'short muted chords on 2 and 4'}],
+   ['Bossa nova',{pt:'Brasil, fim dos anos 1950',en:'Brazil, late 1950s'},{pt:'2/4 ou 4/4, samba suave e sincopado',en:'2/4 or 4/4, soft syncopated samba'},{pt:'acordes de jazz (maj7, m7, 7(9)), ii–V',en:'jazz chords (maj7, m7, 7(9)), ii–V'},{pt:'violão, voz, piano, contrabaixo, percussão leve',en:'nylon guitar, vocals, piano, double bass, light percussion'},{pt:'polegar no baixo + acordes sincopados',en:'thumb on the bass + syncopated chords'}],
+   ['Fado',{pt:'Portugal (Lisboa), séc. XIX',en:'Portugal (Lisbon), 19th c.'},{pt:'2/4 ou 4/4, rubato',en:'2/4 or 4/4, rubato'},{pt:'menor/maior alternados, I–V7, harmonia simples',en:'minor/major alternation, I–V7, simple harmony'},{pt:'guitarra portuguesa, viola, viola baixo, voz',en:'Portuguese guitar, classical guitar, bass guitar, vocals'},{pt:'viola: baixo alternado + acorde; melodia na guitarra portuguesa',en:'guitar: alternating bass + chord; melody on the Portuguese guitar'}],
+   ['Flamenco',{pt:'Andaluzia (Espanha)',en:'Andalusia (Spain)'},{pt:'ciclos de 12 tempos (compás), palmas',en:'12-beat cycles (compás), handclaps'},{pt:'cadência andaluza (Am–G–F–E), modo frígio',en:'Andalusian cadence (Am–G–F–E), Phrygian mode'},{pt:'guitarra flamenca, voz (cante), palmas, cajón',en:'flamenco guitar, vocals (cante), handclaps, cajón'},{pt:'rasgueado, picado, acorde de Mi frígio',en:'rasgueado, picado, E Phrygian chord'}],
+   ['Country / Folk',{pt:'EUA rural / tradições populares',en:'Rural USA / folk traditions'},{pt:'4/4 ou 3/4, baixo alternado',en:'4/4 or 3/4, alternating bass'},{pt:'I–IV–V, escala maior',en:'I–IV–V, major scale'},{pt:'guitarra acústica, banjo, violino, contrabaixo, harmónica',en:'acoustic guitar, banjo, fiddle, double bass, harmonica'},{pt:'acordes abertos, fingerpicking, Travis picking',en:'open chords, fingerpicking, Travis picking'}],
+   ['Metal',{pt:'Reino Unido, fim dos anos 1960',en:'UK, late 1960s'},{pt:'4/4 rápido, bombo duplo',en:'fast 4/4, double kick'},{pt:'power chords, eólio, frígio, afinações graves',en:'power chords, Aeolian, Phrygian, low tunings'},{pt:'guitarras distorcidas, baixo, bateria, voz',en:'distorted guitars, bass, drums, vocals'},{pt:'palm mute, palhetada alternada, Drop D',en:'palm mute, alternate picking, Drop D'}],
+   ['Hip-hop',{pt:'Nova Iorque, anos 1970',en:'New York, 1970s'},{pt:'4/4, 80–100 BPM, batida em loop',en:'4/4, 80–100 BPM, looped beat'},{pt:'samples, loops de 2–4 acordes (muitas vezes menores)',en:'samples, 2–4 chord loops (often minor)'},{pt:'voz (rap), caixa de ritmos, sampler, baixo sintetizado',en:'vocals (rap), drum machine, sampler, synth bass'},{pt:'loops curtos de acordes m7/maj7',en:'short loops of m7/maj7 chords'}],
+   ['Eletrónica',{pt:'Europa / EUA, anos 1970–80',en:'Europe / USA, 1970s–80s'},{pt:'4/4 "four on the floor", 120–140 BPM',en:'4/4 "four on the floor", 120–140 BPM'},{pt:'poucos acordes repetidos, tons menores',en:'few repeated chords, minor keys'},{pt:'sintetizadores, caixas de ritmos, computador',en:'synths, drum machines, computer'},{pt:'arpejos e efeitos (delay, reverb)',en:'arpeggios and effects (delay, reverb)'}],
+   ['Clássica',{pt:'Europa, séc. XVII–XIX (Barroco, Clássico, Romântico)',en:'Europe, 17th–19th c. (Baroque, Classical, Romantic)'},{pt:'variado, sem bateria',en:'varied, no drum kit'},{pt:'harmonia funcional, modulações, contraponto',en:'functional harmony, modulation, counterpoint'},{pt:'orquestra (cordas, madeiras, metais, percussão), piano',en:'orchestra (strings, woodwinds, brass, percussion), piano'},{pt:'guitarra clássica (nylon), leitura de pauta',en:'classical (nylon) guitar, reading notation'}]];
+// ano aproximado em que nasce, imagem e "groove" (ver groove() mais abaixo)
+// groove: bpm; n = passos por compasso; ch = acordes [tónica, tipo] (cada um dura cl passos, por defeito um compasso);
+// g = guitarra (uma ou mais linhas de padrão); d = bateria {k bombo, s caixa, h chimbal, o chimbal aberto, y prato de condução, c palmas, r aro, z shaker}
+const GX=[
+ {y:1890,img:'blues',g:{bpm:92,n:12,ch:[[9,'7'],[2,'7'],[9,'7'],[4,'7']],g:'5.56.65.56.6',d:{k:'x.....x.....',s:'...x.....x..',h:'x.xx.xx.xx.x'}}},
+ {y:1910,img:'jazz',g:{bpm:138,n:12,ch:[[2,'m7'],[7,'7'],[0,'maj7'],[9,'7']],g:['d..d..d..d..','B.....F.....'],d:{y:'y..y.yy..y.y',h:'...x.....x..'}}},
+ {y:1955,img:'soul',g:{bpm:76,n:16,ch:[[0,'maj7'],[9,'m7'],[2,'m7'],[7,'7']],g:['....C.......C...','B.........B.....'],d:{k:'x......x.x......',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.'}}},
+ {y:1954,img:'rock',g:{bpm:132,n:8,ch:[[4,'5'],[4,'5'],[7,'5'],[9,'5']],g:'QPPPQPPP',d:{k:'x...xx..',s:'..x...x.',h:'xxxxxxxx'}}},
+ {y:1950,img:'pop',g:{bpm:100,n:8,ch:[[7,''],[2,''],[4,'m'],[0,'']],g:'D.DU.UDU',d:{k:'x...x...',s:'..x...x.',h:'xxxxxxxx'}}},
+ {y:1965,img:'funk',g:{bpm:100,n:16,ch:[[4,'9'],[4,'9'],[9,'9'],[4,'9']],g:'d.xu.xdx.xuxd.ux',d:{k:'x..x..x...x.....',s:'....X..g.g..X...',h:'xxxxxxxxxxxxxxxx'}}},
+ {y:1968,img:'reggae',g:{bpm:76,n:8,ch:[[9,'m'],[2,''],[9,'m'],[2,'']],g:['..d...d.','B..b.b..'],d:{k:'....x...',r:'....x...',h:'x.x.x.x.'}}},
+ {y:1958,img:'bossa-nova',g:{bpm:120,n:16,ch:[[9,'m7'],[2,'m7'],[7,'7'],[0,'maj7']],g:['c..c..c...c..c....c...c...c..c..','B.......F.......'],d:{r:'x..x..x...x..x....x...x...x..x..',z:'zzzzzzzzzzzzzzzz'}}},
+ {y:1820,img:'fado',g:{bpm:100,n:8,ch:[[9,'m'],[4,'7'],[4,'7'],[9,'m']],g:'B.c.F.c.',d:{}}},
+ {y:1780,img:'flamenco',g:{bpm:104,n:8,ch:[[9,'m'],[7,''],[5,''],[4,'']],g:'R.d.R.dd',d:{c:'..x...x.'}}},
+ {y:1920,img:'country',g:{bpm:112,n:8,ch:[[7,''],[0,''],[7,''],[2,'']],g:'B.d.F.dU',d:{k:'x...x...',s:'..g...g.'}}},
+ {y:1969,img:'metal',g:{bpm:150,n:16,ch:[[4,'5'],[4,'5'],[5,'5'],[7,'5']],g:'P.PPP.PPP.PPP.PP',d:{k:'x.xxx.xxx.xxx.xx',s:'....x.......x...',h:'x...x...x...x...'}}},
+ {y:1973,img:'hip-hop',g:{bpm:88,n:16,sw:.2,cl:32,ch:[[9,'m7'],[5,'maj7']],g:['C...............','......A...A..A..'],d:{k:'x......x..x.....',s:'....x.......x...',h:'x.x.x.x.x.x.x.x.'}}},
+ {y:1975,img:'eletronica',g:{bpm:124,n:16,ch:[[9,'m'],[5,''],[0,''],[7,'']],g:'a.aaa.aaa.aaa.aa',d:{k:'x...x...x...x...',c:'....x.......x...',o:'..x...x...x...x.'}}},
+ {y:1600,img:'classica',g:{bpm:80,n:8,cl:4,ch:[[2,''],[9,''],[11,'m'],[6,'m'],[7,''],[2,''],[7,''],[9,'']],g:['B...','.AAA'],d:{}}}];
+const GENRES=G_RAW.map(([n,o,r,h,i,gt],k)=>({n,o,r,h,i,gt,...GX[k]}));
+// [família, como produz som, instrumentos, papel, onde se ouve]
+const INSTR=[
+   [{pt:'Cordas dedilhadas',en:'Plucked strings'},{pt:'cordas beliscadas com os dedos ou palheta',en:'strings plucked with fingers or a pick'},{pt:'guitarra (acústica, clássica, elétrica), baixo, guitarra portuguesa, cavaquinho, ukulele, banjo, bandolim, harpa',en:'guitar (acoustic, classical, electric), bass, Portuguese guitar, cavaquinho, ukulele, banjo, mandolin, harp'},{pt:'harmonia, ritmo e melodia; o baixo segura a base com a bateria',en:'harmony, rhythm and melody; the bass locks the groove with the drums'},{pt:'rock, pop, blues, folk, fado, bossa nova, flamenco, metal',en:'rock, pop, blues, folk, fado, bossa nova, flamenco, metal'}],
+   [{pt:'Cordas friccionadas',en:'Bowed strings'},{pt:'arco a friccionar as cordas',en:'a bow rubbing the strings'},{pt:'violino, viola d’arco, violoncelo, contrabaixo',en:'violin, viola, cello, double bass'},{pt:'melodia e fundo harmónico; contrabaixo no grave',en:'melody and harmonic pads; double bass at the bottom'},{pt:'clássica, bandas sonoras, country (fiddle), jazz (contrabaixo)',en:'classical, film scores, country (fiddle), jazz (double bass)'}],
+   [{pt:'Madeiras (sopro)',en:'Woodwinds'},{pt:'ar a vibrar numa palheta ou numa aresta',en:'air vibrating on a reed or an edge'},{pt:'flauta, clarinete, oboé, fagote, saxofone',en:'flute, clarinet, oboe, bassoon, saxophone'},{pt:'melodia, solos e contracantos',en:'melody, solos and countermelodies'},{pt:'clássica, jazz (saxofone), soul, funk',en:'classical, jazz (sax), soul, funk'}],
+   [{pt:'Metais (sopro)',en:'Brass'},{pt:'lábios a vibrar num bocal',en:'lips buzzing into a mouthpiece'},{pt:'trompete, trombone, trompa, tuba',en:'trumpet, trombone, French horn, tuba'},{pt:'frases curtas e fortes, fanfarras, baixo (tuba)',en:'short punchy phrases, fanfares, bass (tuba)'},{pt:'jazz, soul, funk, ska, clássica, filarmónicas',en:'jazz, soul, funk, ska, classical, brass bands'}],
+   [{pt:'Teclas',en:'Keyboards'},{pt:'martelos em cordas (piano), ar em tubos (órgão) ou eletrónica',en:'hammers on strings (piano), air in pipes (organ) or electronics'},{pt:'piano, órgão (Hammond), Rhodes, sintetizador, acordeão',en:'piano, organ (Hammond), Rhodes, synthesizer, accordion'},{pt:'harmonia e melodia ao mesmo tempo; baixo na mão esquerda',en:'harmony and melody at once; bass in the left hand'},{pt:'quase todos: clássica, jazz, soul, pop, eletrónica',en:'almost all: classical, jazz, soul, pop, electronic'}],
+   [{pt:'Percussão',en:'Percussion'},{pt:'bater, abanar ou raspar',en:'hitting, shaking or scraping'},{pt:'bateria (bombo, caixa, pratos), cajón, congas, pandeireta, tímpanos, xilofone',en:'drum kit (kick, snare, cymbals), cajón, congas, tambourine, timpani, xylophone'},{pt:'tempo e groove; acentos e dinâmica',en:'time and groove; accents and dynamics'},{pt:'todos — com mais peso no rock, funk, reggae, hip-hop, latino',en:'all — most prominent in rock, funk, reggae, hip-hop, Latin'}],
+   [{pt:'Voz',en:'Voice'},{pt:'cordas vocais',en:'vocal cords'},{pt:'soprano, contralto, tenor, barítono, baixo; coro',en:'soprano, alto, tenor, baritone, bass; choir'},{pt:'melodia principal e letra; os coros fazem harmonia',en:'lead melody and lyrics; backing vocals add harmony'},{pt:'todos (rap no hip-hop, cante no flamenco, fadista no fado)',en:'all (rap in hip-hop, cante in flamenco, the fadista in fado)'}],
+   [{pt:'Eletrónicos',en:'Electronic'},{pt:'osciladores e samples',en:'oscillators and samples'},{pt:'sintetizador, caixa de ritmos (808, 909), sampler, computador (DAW)',en:'synthesizer, drum machine (808, 909), sampler, computer (DAW)'},{pt:'batidas, baixos sintetizados, texturas',en:'beats, synth bass, textures'},{pt:'eletrónica, hip-hop, pop',en:'electronic, hip-hop, pop'}]].map(([n,how,ins,role,where],k)=>({n,how,ins,role,where,img:['cordas-dedilhadas','cordas-friccionadas','madeiras','metais','teclas','percussao','voz','eletronicos'][k]}));
+
+/* ---------- imagens e etiquetas ---------- */
+const img=slug=>`<img loading="lazy" src="/s/teoria/${slug}.jpg" alt="" onload="this.classList.add('ok')" onerror="this.parentNode.classList.add('noimg');this.remove()">`;
+const chips=s=>`<div class="chips">${s.split(/,\s*(?![^()]*\))/).filter(Boolean).map(x=>`<span>${x.trim()}</span>`).join('')}</div>`;
+
+/* ---------- grooves: guitarra (gravações reais) + bateria sintetizada, tudo agendado no relógio do áudio ---------- */
+let live=[],uiT=[],nowG=-1,noiseB=null;
+function stopAll(){
+  if(ctx){const t=ctx.currentTime;live.forEach(([s,g])=>{try{g.gain.cancelScheduledValues(t);g.gain.setTargetAtTime(0,t,.03);s.stop(t+.25)}catch(e){}})}
+  live=[];uiT.forEach(clearTimeout);uiT=[];nowG=-1;
+  document.querySelectorAll('.gcard.playing').forEach(x=>{x.classList.remove('playing');const n=x.querySelector('.gnow');if(n)n.textContent=''})}
+function note(m,t,vol,dur){  // uma nota da guitarra no instante t; dur = abafada ao fim de dur segundos
+  const[buf,rate,real]=voice(m),s=ctx.createBufferSource(),g=ctx.createGain();
+  s.buffer=buf;s.playbackRate.value=rate;g.gain.setValueAtTime(vol*(real?.75:.55),t);
+  g.gain.setTargetAtTime(0,dur?t+dur:t+2.2,dur?.025:.4);s.connect(g);g.connect(out);s.start(t);s.stop(t+(dur?dur+.3:4));live.push([s,g])}
+function noise(){if(!noiseB){const b=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;noiseB=b}return noiseB}
+function drum(kind,t,v){
+  const c=ctx,g=c.createGain();g.connect(dbus);
+  const env=(a,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a*v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d)};
+  if(kind==='k'){const o=c.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);env(1,.38);o.connect(g);o.start(t);o.stop(t+.42);live.push([o,g]);return}
+  const n=c.createBufferSource(),f=c.createBiquadFilter();n.buffer=noise();n.connect(f);f.connect(g);
+  if(kind==='s'){f.type='bandpass';f.frequency.value=1900;f.Q.value=.7;env(.8,.17);
+    const o=c.createOscillator(),og=c.createGain();o.type='triangle';o.frequency.value=185;og.gain.setValueAtTime(.45*v,t);og.gain.exponentialRampToValueAtTime(.0001,t+.08);o.connect(og);og.connect(dbus);o.start(t);o.stop(t+.1);live.push([o,og])}
+  else if(kind==='h'){f.type='highpass';f.frequency.value=7500;env(.3,.045)}
+  else if(kind==='o'){f.type='highpass';f.frequency.value=6500;env(.26,.26)}
+  else if(kind==='y'){f.type='highpass';f.frequency.value=5200;env(.16,.38)}
+  else if(kind==='z'){f.type='highpass';f.frequency.value=4800;env(.13,.07)}
+  else if(kind==='r'){f.type='bandpass';f.frequency.value=3000;f.Q.value=5;env(.7,.035)}
+  else if(kind==='c'){f.type='bandpass';f.frequency.value=1250;f.Q.value=1.1;g.gain.setValueAtTime(.0001,t);
+    [0,.011,.022].forEach(d=>{g.gain.exponentialRampToValueAtTime(.9*v,t+d+.002);g.gain.exponentialRampToValueAtTime(.06,t+d+.009)});g.gain.exponentialRampToValueAtTime(.0001,t+.17)}
+  n.start(t);n.stop(t+.45);live.push([n,g])}
+const lowRoot=r=>40+pc(r-4);  // tónica mais grave possível (E2 a D#3)
+async function groove(i,card){
+  stopAll();const G=GENRES[i].g,c=ac();nowG=i;
+  const n=G.n,cl=G.cl||n,st=60/G.bpm*4/n,lines=[].concat(G.g),chs=G.ch.map(([r,k])=>({r,k,v:chordMidis(r,k).slice().sort((a,b)=>a-b),lr:lowRoot(r)}));
+  const len=chs.length*cl,rep=Math.max(1,Math.round(9/(len*st)));
+  if(card){card.classList.add('playing');card.style.setProperty('--beat',(60/G.bpm)+'s')}
+  const need=new Set();chs.forEach(x=>{x.v.forEach(m=>need.add(m));[0,7,9,10,12,-5].forEach(d=>need.add(x.lr+d))});
+  await Promise.race([Promise.all([...need].map(m=>loadSample(Math.min(SMAX,Math.max(SMIN,m))))),new Promise(r=>setTimeout(r,1500))]);
+  if(nowG!==i)return;  // entretanto carregou-se noutro
+  const t0=c.currentTime+.08;let arpI=0;
+  for(let s=0;s<len*rep;s++){
+    const ch=chs[Math.floor(s/cl)%chs.length],sw=G.sw&&s%2?G.sw*st:0,t=t0+s*st+sw,v=ch.v,lr=ch.lr,fifth=lr+7>52?lr-5:lr+7;
+    if(s%cl===0){arpI=0;uiT.push(setTimeout(()=>{if(nowG!==i||!card)return;const nw=card.querySelector('.gnow');if(nw)nw.textContent=chordName(ch.r,ch.k,FLAT_ROOTS.has(ch.r))},(t-c.currentTime)*1000))}
+    for(const ln of lines){const p=ln[s%ln.length];
+      if(p==='D')v.forEach((m,j)=>note(m,t+j*.012,.5));
+      else if(p==='U')v.slice(-4).reverse().forEach((m,j)=>note(m,t+j*.01,.34));
+      else if(p==='d')v.forEach((m,j)=>note(m,t+j*.008,.5,.15));
+      else if(p==='u')v.slice(-3).reverse().forEach((m,j)=>note(m,t+j*.008,.3,.12));
+      else if(p==='x')v.slice(-4).forEach((m,j)=>note(m,t+j*.006,.2,.03));
+      else if(p==='c')v.slice(-3).forEach((m,j)=>note(m,t+j*.01,.42,.22));
+      else if(p==='C')v.slice(-4).forEach((m,j)=>note(m,t+j*.03,.42));
+      else if(p==='B')note(lr,t,.9,st*4);
+      else if(p==='F')note(fifth,t,.8,st*4);
+      else if(p==='b')note(lr,t,.85,.14);
+      else if(p==='P'||p==='Q')[lr,lr+7,lr+12].forEach(m=>note(m,t,.5,p==='P'?.13:st*3.6));
+      else if(p==='R')for(let k=0;k<4;k++)(k%2?v.slice().reverse():v).forEach((m,j)=>note(m,t+k*st/4+j*.006,.36,k<3?.1:0));
+      else if(p==='A'||p==='a'){const tn=v.slice(1);note(tn[arpI++%tn.length],t,p==='A'?.6:.42,p==='A'?st*3:.12)}
+      else if(p==='5'||p==='6'||p==='7')[lr,lr+{5:7,6:9,7:10}[p]].forEach(m=>note(m,t,.6,st*1.6))}
+    for(const k in G.d){const p=G.d[k][s%G.d[k].length];if(p&&p!=='.')drum(k,t,p==='X'?1:p==='g'?.35:.75)}}
+  const end=t0+len*rep*st+.6;
+  uiT.push(setTimeout(()=>{if(nowG===i)stopAll()},(end-c.currentTime)*1000))}
 
 const SECTIONS={
  notas(){
@@ -315,53 +439,40 @@ const SECTIONS={
       '<small>Tip: always practise slowly with a metronome. Your strumming hand never stops moving (down and up); you only choose when it hits the strings.</small>')},
 
  generos(){
-  const G=[  // [nome, origem, ritmo, harmonia & escala, instrumentos típicos, na guitarra]
-   ['Blues',{pt:'EUA (Delta do Mississippi), fim do séc. XIX',en:'USA (Mississippi Delta), late 19th c.'},{pt:'4/4 com swing (shuffle), 12/8',en:'4/4 swung (shuffle), 12/8'},{pt:'12 compassos I7–IV7–V7; pentatónica menor + blue note',en:'12-bar I7–IV7–V7; minor pentatonic + blue note'},{pt:'guitarra, voz, harmónica, baixo, bateria, piano',en:'guitar, vocals, harmonica, bass, drums, piano'},{pt:'acordes de 7.ª, bends, slide; shuffle nas cordas Mi/Lá',en:'7th chords, bends, slide; shuffle riffs on E/A'}],
-   ['Jazz',{pt:'Nova Orleães, anos 1910',en:'New Orleans, 1910s'},{pt:'4/4 com swing; improvisação',en:'4/4 swing; improvisation'},{pt:'ii–V–I, acordes 7/9/13, modos e escalas alteradas',en:'ii–V–I, 7/9/13 chords, modes and altered scales'},{pt:'saxofone, trompete, contrabaixo, piano, bateria (vassouras), guitarra',en:'sax, trumpet, double bass, piano, drums (brushes), guitar'},{pt:'acordes maj7/m7 sem cordas soltas, acompanhamento (comping)',en:'closed maj7/m7 voicings, comping'}],
-   ['Soul / R&B',{pt:'EUA, anos 1950–60 (gospel + blues)',en:'USA, 1950s–60s (gospel + blues)'},{pt:'4/4, groove no 2 e 4',en:'4/4, groove on 2 and 4'},{pt:'m7, maj7, 9; pentatónica; voz muito ornamentada',en:'m7, maj7, 9 chords; pentatonic; ornamented vocals'},{pt:'voz, órgão/piano, baixo, bateria, metais, guitarra rítmica',en:'vocals, organ/piano, bass, drums, horns, rhythm guitar'},{pt:'acordes pequenos nas cordas agudas, double stops',en:'small chords on the top strings, double stops'}],
-   ['Rock',{pt:'EUA / Reino Unido, anos 1950–60',en:'USA / UK, 1950s–60s'},{pt:'4/4, caixa no 2 e 4',en:'4/4, snare on 2 and 4'},{pt:'I–IV–V, power chords (5), pentatónica',en:'I–IV–V, power chords (5), pentatonic'},{pt:'guitarra elétrica, baixo, bateria, voz',en:'electric guitar, bass, drums, vocals'},{pt:'power chords com palm mute, riffs, distorção',en:'palm-muted power chords, riffs, distortion'}],
-   ['Pop',{pt:'Global, desde os anos 1950',en:'Global, since the 1950s'},{pt:'4/4, refrão forte, 90–130 BPM',en:'4/4, strong chorus, 90–130 BPM'},{pt:'I–V–vi–IV, escala maior',en:'I–V–vi–IV, major scale'},{pt:'voz, teclados/sintetizadores, bateria eletrónica, guitarra, baixo',en:'vocals, keys/synths, drum machines, guitar, bass'},{pt:'acordes abertos, capotraste, rasgado simples',en:'open chords, capo, simple strumming'}],
-   ['Funk',{pt:'EUA, anos 1960 (James Brown)',en:'USA, 1960s (James Brown)'},{pt:'4/4 em semicolcheias, acento no "1"',en:'4/4 sixteenth-note groove, accent on the "one"'},{pt:'1 ou 2 acordes (m7, 9), dórico',en:'one or two chords (m7, 9), Dorian'},{pt:'baixo (slap), bateria, guitarra rítmica, metais, teclas',en:'bass (slap), drums, rhythm guitar, horns, keys'},{pt:'"chicken scratch": rasgado abafado, acordes de 9.ª',en:'"chicken scratch": muted strums, 9th chords'}],
-   ['Reggae',{pt:'Jamaica, fim dos anos 1960',en:'Jamaica, late 1960s'},{pt:'4/4 lento, acento no contratempo (skank)',en:'slow 4/4, offbeat accent (skank)'},{pt:'I–IV–V, tons menores, poucos acordes',en:'I–IV–V, minor keys, few chords'},{pt:'baixo em destaque, bateria (one drop), guitarra, órgão',en:'prominent bass, drums (one drop), guitar, organ'},{pt:'acordes curtos e abafados no 2 e 4',en:'short muted chords on 2 and 4'}],
-   ['Bossa nova',{pt:'Brasil, fim dos anos 1950',en:'Brazil, late 1950s'},{pt:'2/4 ou 4/4, samba suave e sincopado',en:'2/4 or 4/4, soft syncopated samba'},{pt:'acordes de jazz (maj7, m7, 7(9)), ii–V',en:'jazz chords (maj7, m7, 7(9)), ii–V'},{pt:'violão, voz, piano, contrabaixo, percussão leve',en:'nylon guitar, vocals, piano, double bass, light percussion'},{pt:'polegar no baixo + acordes sincopados',en:'thumb on the bass + syncopated chords'}],
-   ['Fado',{pt:'Portugal (Lisboa), séc. XIX',en:'Portugal (Lisbon), 19th c.'},{pt:'2/4 ou 4/4, rubato',en:'2/4 or 4/4, rubato'},{pt:'menor/maior alternados, I–V7, harmonia simples',en:'minor/major alternation, I–V7, simple harmony'},{pt:'guitarra portuguesa, viola, viola baixo, voz',en:'Portuguese guitar, classical guitar, bass guitar, vocals'},{pt:'viola: baixo alternado + acorde; melodia na guitarra portuguesa',en:'guitar: alternating bass + chord; melody on the Portuguese guitar'}],
-   ['Flamenco',{pt:'Andaluzia (Espanha)',en:'Andalusia (Spain)'},{pt:'ciclos de 12 tempos (compás), palmas',en:'12-beat cycles (compás), handclaps'},{pt:'cadência andaluza (Am–G–F–E), modo frígio',en:'Andalusian cadence (Am–G–F–E), Phrygian mode'},{pt:'guitarra flamenca, voz (cante), palmas, cajón',en:'flamenco guitar, vocals (cante), handclaps, cajón'},{pt:'rasgueado, picado, acorde de Mi frígio',en:'rasgueado, picado, E Phrygian chord'}],
-   ['Country / Folk',{pt:'EUA rural / tradições populares',en:'Rural USA / folk traditions'},{pt:'4/4 ou 3/4, baixo alternado',en:'4/4 or 3/4, alternating bass'},{pt:'I–IV–V, escala maior',en:'I–IV–V, major scale'},{pt:'guitarra acústica, banjo, violino, contrabaixo, harmónica',en:'acoustic guitar, banjo, fiddle, double bass, harmonica'},{pt:'acordes abertos, fingerpicking, Travis picking',en:'open chords, fingerpicking, Travis picking'}],
-   ['Metal',{pt:'Reino Unido, fim dos anos 1960',en:'UK, late 1960s'},{pt:'4/4 rápido, bombo duplo',en:'fast 4/4, double kick'},{pt:'power chords, eólio, frígio, afinações graves',en:'power chords, Aeolian, Phrygian, low tunings'},{pt:'guitarras distorcidas, baixo, bateria, voz',en:'distorted guitars, bass, drums, vocals'},{pt:'palm mute, palhetada alternada, Drop D',en:'palm mute, alternate picking, Drop D'}],
-   ['Hip-hop',{pt:'Nova Iorque, anos 1970',en:'New York, 1970s'},{pt:'4/4, 80–100 BPM, batida em loop',en:'4/4, 80–100 BPM, looped beat'},{pt:'samples, loops de 2–4 acordes (muitas vezes menores)',en:'samples, 2–4 chord loops (often minor)'},{pt:'voz (rap), caixa de ritmos, sampler, baixo sintetizado',en:'vocals (rap), drum machine, sampler, synth bass'},{pt:'loops curtos de acordes m7/maj7',en:'short loops of m7/maj7 chords'}],
-   ['Eletrónica',{pt:'Europa / EUA, anos 1970–80',en:'Europe / USA, 1970s–80s'},{pt:'4/4 "four on the floor", 120–140 BPM',en:'4/4 "four on the floor", 120–140 BPM'},{pt:'poucos acordes repetidos, tons menores',en:'few repeated chords, minor keys'},{pt:'sintetizadores, caixas de ritmos, computador',en:'synths, drum machines, computer'},{pt:'arpejos e efeitos (delay, reverb)',en:'arpeggios and effects (delay, reverb)'}],
-   ['Clássica',{pt:'Europa, séc. XVII–XIX (Barroco, Clássico, Romântico)',en:'Europe, 17th–19th c. (Baroque, Classical, Romantic)'},{pt:'variado, sem bateria',en:'varied, no drum kit'},{pt:'harmonia funcional, modulações, contraponto',en:'functional harmony, modulation, counterpoint'},{pt:'orquestra (cordas, madeiras, metais, percussão), piano',en:'orchestra (strings, woodwinds, brass, percussion), piano'},{pt:'guitarra clássica (nylon), leitura de pauta',en:'classical (nylon) guitar, reading notation'}]];
-  const h=L==='en'?['Genre','Origin','Rhythm','Harmony & scale','Typical instruments','On guitar']:['Género','Origem','Ritmo','Harmonia & escala','Instrumentos típicos','Na guitarra'];
+  const h=L==='en'?['Rhythm','Harmony & scale','On guitar']:['Ritmo','Harmonia & escala','Na guitarra'];
+  const byYear=GENRES.map((g,i)=>[g,i]).sort((a,b)=>a[0].y-b[0].y);
   return `<h2 class="disp">${tx(TOPICS[8][1])}</h2>`
-   +P('Cada género tem uma "receita": um ritmo, uma forma de usar os acordes e um conjunto de instrumentos. Muitos descendem uns dos outros — o <b>blues</b> deu origem ao jazz, ao rock e ao soul; o soul ao funk; o funk ao hip-hop.',
-      'Each genre has a "recipe": a rhythm, a way of using chords and a set of instruments. Many descend from one another — <b>blues</b> gave rise to jazz, rock and soul; soul to funk; funk to hip-hop.')
-   +`<div style="overflow-x:auto"><table class="tbl"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`
-   +G.map(([n,...r])=>`<tr><td><b>${n}</b></td>${r.map(x=>`<td>${tx(x)}</td>`).join('')}</tr>`).join('')+'</tbody></table></div>'
-   +P('<small>Árvore simples: Blues → Jazz · Blues → Rock → Metal · Gospel + Blues → Soul/R&B → Funk → Hip-hop · Funk/Disco → Eletrónica.</small>',
-      '<small>Simple family tree: Blues → Jazz · Blues → Rock → Metal · Gospel + Blues → Soul/R&B → Funk → Hip-hop · Funk/Disco → Electronic.</small>')},
+   +P('Cada género tem uma "receita": um ritmo, uma forma de usar os acordes e um conjunto de instrumentos. Muitos descendem uns dos outros — o <b>blues</b> deu origem ao jazz, ao rock e ao soul; o soul ao funk; o funk ao hip-hop. Carrega em ▶ para ouvir o <b>groove</b> típico de cada um.',
+      'Each genre has a "recipe": a rhythm, a way of using chords and a set of instruments. Many descend from one another — <b>blues</b> gave rise to jazz, rock and soul; soul to funk; funk to hip-hop. Press ▶ to hear each one\'s typical <b>groove</b>.')
+   +`<h3 class="mono">${L==='en'?'Timeline — tap a genre':'Linha do tempo — toca num género'}</h3>`
+   +`<div class="gtl"><div class="gtl-in">${byYear.map(([g,i])=>`<button data-goto="g-${g.img}" data-gi="${i}"><i></i><b class="mono">${g.y<1800?(L==='en'?'c. ':'c. ')+g.y:g.y}</b><span>${g.n}</span></button>`).join('')}</div></div>`
+   +`<div class="gcards">${GENRES.map((g,i)=>`<article class="gcard" id="g-${g.img}">`
+     +`<div class="gimg">${img(g.img)}<span class="gyear mono">${g.y<1800?'c. ':''}${g.y}</span></div>`
+     +`<div class="gbody"><h3 class="disp">${g.n}</h3><small class="gorig">${tx(g.o)}</small>`
+     +`<div class="gplay">${pbtn(`data-groove="${i}"`,L==='en'?'hear the groove':'ouvir o groove')}<span class="eq"><i></i><i></i><i></i></span><span class="gnow mono"></span></div>`
+     +`<dl>${[g.r,g.h,g.gt].map((x,j)=>`<dt class="mono">${h[j]}</dt><dd>${tx(x)}</dd>`).join('')}</dl>`
+     +chips(tx(g.i))+`</div></article>`).join('')}</div>`
+   +P('<small>Árvore simples: Blues → Jazz · Blues → Rock → Metal · Gospel + Blues → Soul/R&B → Funk → Hip-hop · Funk/Disco → Eletrónica. Os grooves são tocados com sons reais de guitarra e uma bateria simples, gerada no browser.</small>',
+      '<small>Simple family tree: Blues → Jazz · Blues → Rock → Metal · Gospel + Blues → Soul/R&B → Funk → Hip-hop · Funk/Disco → Electronic. The grooves use real guitar recordings and a simple drum kit generated in the browser.</small>')},
 
  instrumentos(){
-  const F=[  // [família, como produz som, instrumentos, papel, onde se ouve]
-   [{pt:'Cordas dedilhadas',en:'Plucked strings'},{pt:'cordas beliscadas com os dedos ou palheta',en:'strings plucked with fingers or a pick'},{pt:'guitarra (acústica, clássica, elétrica), baixo, guitarra portuguesa, cavaquinho, ukulele, banjo, bandolim, harpa',en:'guitar (acoustic, classical, electric), bass, Portuguese guitar, cavaquinho, ukulele, banjo, mandolin, harp'},{pt:'harmonia, ritmo e melodia; o baixo segura a base com a bateria',en:'harmony, rhythm and melody; the bass locks the groove with the drums'},{pt:'rock, pop, blues, folk, fado, bossa nova, flamenco, metal',en:'rock, pop, blues, folk, fado, bossa nova, flamenco, metal'}],
-   [{pt:'Cordas friccionadas',en:'Bowed strings'},{pt:'arco a friccionar as cordas',en:'a bow rubbing the strings'},{pt:'violino, viola d’arco, violoncelo, contrabaixo',en:'violin, viola, cello, double bass'},{pt:'melodia e fundo harmónico; contrabaixo no grave',en:'melody and harmonic pads; double bass at the bottom'},{pt:'clássica, bandas sonoras, country (fiddle), jazz (contrabaixo)',en:'classical, film scores, country (fiddle), jazz (double bass)'}],
-   [{pt:'Madeiras (sopro)',en:'Woodwinds'},{pt:'ar a vibrar numa palheta ou numa aresta',en:'air vibrating on a reed or an edge'},{pt:'flauta, clarinete, oboé, fagote, saxofone',en:'flute, clarinet, oboe, bassoon, saxophone'},{pt:'melodia, solos e contracantos',en:'melody, solos and countermelodies'},{pt:'clássica, jazz (saxofone), soul, funk',en:'classical, jazz (sax), soul, funk'}],
-   [{pt:'Metais (sopro)',en:'Brass'},{pt:'lábios a vibrar num bocal',en:'lips buzzing into a mouthpiece'},{pt:'trompete, trombone, trompa, tuba',en:'trumpet, trombone, French horn, tuba'},{pt:'frases curtas e fortes, fanfarras, baixo (tuba)',en:'short punchy phrases, fanfares, bass (tuba)'},{pt:'jazz, soul, funk, ska, clássica, filarmónicas',en:'jazz, soul, funk, ska, classical, brass bands'}],
-   [{pt:'Teclas',en:'Keyboards'},{pt:'martelos em cordas (piano), ar em tubos (órgão) ou eletrónica',en:'hammers on strings (piano), air in pipes (organ) or electronics'},{pt:'piano, órgão (Hammond), Rhodes, sintetizador, acordeão',en:'piano, organ (Hammond), Rhodes, synthesizer, accordion'},{pt:'harmonia e melodia ao mesmo tempo; baixo na mão esquerda',en:'harmony and melody at once; bass in the left hand'},{pt:'quase todos: clássica, jazz, soul, pop, eletrónica',en:'almost all: classical, jazz, soul, pop, electronic'}],
-   [{pt:'Percussão',en:'Percussion'},{pt:'bater, abanar ou raspar',en:'hitting, shaking or scraping'},{pt:'bateria (bombo, caixa, pratos), cajón, congas, pandeireta, tímpanos, xilofone',en:'drum kit (kick, snare, cymbals), cajón, congas, tambourine, timpani, xylophone'},{pt:'tempo e groove; acentos e dinâmica',en:'time and groove; accents and dynamics'},{pt:'todos — com mais peso no rock, funk, reggae, hip-hop, latino',en:'all — most prominent in rock, funk, reggae, hip-hop, Latin'}],
-   [{pt:'Voz',en:'Voice'},{pt:'cordas vocais',en:'vocal cords'},{pt:'soprano, contralto, tenor, barítono, baixo; coro',en:'soprano, alto, tenor, baritone, bass; choir'},{pt:'melodia principal e letra; os coros fazem harmonia',en:'lead melody and lyrics; backing vocals add harmony'},{pt:'todos (rap no hip-hop, cante no flamenco, fadista no fado)',en:'all (rap in hip-hop, cante in flamenco, the fadista in fado)'}],
-   [{pt:'Eletrónicos',en:'Electronic'},{pt:'osciladores e samples',en:'oscillators and samples'},{pt:'sintetizador, caixa de ritmos (808, 909), sampler, computador (DAW)',en:'synthesizer, drum machine (808, 909), sampler, computer (DAW)'},{pt:'batidas, baixos sintetizados, texturas',en:'beats, synth bass, textures'},{pt:'eletrónica, hip-hop, pop',en:'electronic, hip-hop, pop'}]];
-  const h=L==='en'?['Family','How it makes sound','Instruments','Role','Where you hear it']:['Família','Como produz som','Instrumentos','Papel','Onde se ouve'];
-  const lay=[[{pt:'Grave (baixo)',en:'Low (bass)'},{pt:'baixo, contrabaixo, tuba, bombo, mão esquerda do piano',en:'bass, double bass, tuba, kick drum, piano left hand'}],
-   [{pt:'Médio (harmonia)',en:'Mid (harmony)'},{pt:'guitarra rítmica, piano, órgão, violas d’arco, trompas',en:'rhythm guitar, piano, organ, violas, French horns'}],
-   [{pt:'Agudo (melodia)',en:'High (melody)'},{pt:'voz, guitarra solo, violino, flauta, trompete, saxofone',en:'vocals, lead guitar, violin, flute, trumpet, saxophone'}],
-   [{pt:'Ritmo (tempo)',en:'Rhythm (time)'},{pt:'bateria, percussão, rasgado da guitarra',en:'drums, percussion, guitar strumming'}]];
+  const F=INSTR,lay=[
+   [{pt:'Agudo — melodia',en:'High — melody'},{pt:'voz, guitarra solo, violino, flauta, trompete, saxofone',en:'vocals, lead guitar, violin, flute, trumpet, saxophone'},'hi'],
+   [{pt:'Médio — harmonia',en:'Mid — harmony'},{pt:'guitarra rítmica, piano, órgão, violas d’arco, trompas',en:'rhythm guitar, piano, organ, violas, French horns'},'mid'],
+   [{pt:'Grave — baixo',en:'Low — bass'},{pt:'baixo, contrabaixo, tuba, bombo, mão esquerda do piano',en:'bass, double bass, tuba, kick drum, piano left hand'},'lo'],
+   [{pt:'Ritmo — tempo',en:'Rhythm — time'},{pt:'bateria, percussão, rasgado da guitarra',en:'drums, percussion, guitar strumming'},'rh']];
+  const h=L==='en'?['Role','Where you hear it']:['Papel','Onde se ouve'];
   return `<h2 class="disp">${tx(TOPICS[9][1])}</h2>`
    +P('Os instrumentos agrupam-se em <b>famílias</b> pela forma como produzem som. Numa banda ou orquestra cada um ocupa um <b>lugar</b>: uns seguram o grave e o ritmo, outros a harmonia, outros a melodia.',
       'Instruments are grouped into <b>families</b> by how they make sound. In a band or orchestra each one has a <b>place</b>: some hold the low end and the rhythm, others the harmony, others the melody.')
-   +`<div style="overflow-x:auto"><table class="tbl"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>`
-   +F.map(r=>`<tr><td><b>${tx(r[0])}</b></td>${r.slice(1).map(x=>`<td>${tx(x)}</td>`).join('')}</tr>`).join('')+'</tbody></table></div>'
-   +`<h3 class="mono">${L==='en'?'Where each one sits in the music':'Onde cada um se enquadra na música'}</h3><table class="tbl"><tbody>`
-   +lay.map(([a,b])=>`<tr><td><b>${tx(a)}</b></td><td>${tx(b)}</td></tr>`).join('')+'</tbody></table>'
+   +`<div class="gcards">${F.map(f=>`<article class="gcard icard">`
+     +`<div class="gimg">${img(f.img)}</div>`
+     +`<div class="gbody"><h3 class="disp">${tx(f.n)}</h3><small class="gorig">${tx(f.how)}</small>`
+     +(f.img==='cordas-dedilhadas'?`<div class="gplay">${pbtn(`data-strum="40,47,52,56,59,64"`,L==='en'?'hear a guitar':'ouvir a guitarra')}</div>`:'')
+     +chips(tx(f.ins))
+     +`<dl><dt class="mono">${h[0]}</dt><dd>${tx(f.role)}</dd><dt class="mono">${h[1]}</dt><dd>${tx(f.where)}</dd></dl></div></article>`).join('')}</div>`
+   +`<h3 class="mono">${L==='en'?'Where each one sits in the music':'Onde cada um se enquadra na música'}</h3>`
+   +`<div class="layers">${lay.map(([a,b,c])=>`<div class="ly ${c}"><b>${tx(a)}</b>${chips(tx(b))}</div>`).join('')}</div>`
    +P('<small>A guitarra pode ocupar vários lugares: ritmo (rasgado), harmonia (acordes), melodia (solos) e até o baixo (dedilhado com o polegar).</small>',
       '<small>The guitar can take several places: rhythm (strumming), harmony (chords), melody (solos) and even the bass (thumb fingerpicking).</small>')}
 };
@@ -439,30 +550,103 @@ const CSS=`
 .cofk.mi circle{fill:#e4d8bd;stroke:var(--line)}.cofk.mi text{font-size:13px}
 .cofk:hover circle,.cofk.hit circle{fill:var(--gold)}.cofk:hover text,.cofk.hit text{fill:#f3ead8}
 .cofc{font:500 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;text-anchor:middle;fill:var(--gold)}
+/* página inicial da teoria, faixa com imagem, anterior/seguinte */
+.th-lede{text-align:center;margin:-14px auto 36px}
+.tiles .tile i{display:block;font-style:normal;color:#d9bf86;font-size:11.5px;margin-bottom:4px}
+.th-side .all{color:var(--gold)!important;margin-bottom:6px;padding-bottom:12px!important;border-bottom:1px solid var(--line)}.th-side .all::before{display:none}
+.th-side{top:calc(var(--hh,0px) + 24px);transition:top .5s cubic-bezier(.2,.8,.2,1)}
+.th-ban{position:relative;margin:0 0 30px;aspect-ratio:5/2;overflow:hidden;background:var(--bg3);box-shadow:0 14px 30px rgba(60,40,15,.25);outline:1px solid var(--line);outline-offset:5px}
+.th-ban.noimg{display:none}
+.th-ban img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) sepia(.45) contrast(1.05) brightness(.95);opacity:0;transition:opacity 1s;animation:kb 18s ease-in-out infinite alternate}
+.th-ban img.ok{opacity:1}
+.th-ban::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(60,40,15,.4);pointer-events:none}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
+.th-body{animation:thin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes thin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.th-pn{display:flex;justify-content:space-between;gap:20px;margin-top:60px;padding-top:22px;border-top:1px solid var(--line)}
+.th-pn a{text-decoration:none;color:var(--dim);transition:color .3s}.th-pn a:hover{color:var(--gold)}
+/* cartões (géneros e instrumentos) */
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:26px;margin:26px 0 20px}
+.gcard{display:flex;flex-direction:column;background:linear-gradient(180deg,#f3ead8,#ece1c9);border:1px solid var(--line);box-shadow:0 6px 16px rgba(60,40,15,.12);scroll-margin:100px;
+ opacity:0;transform:translateY(24px);transition:opacity .8s ease var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),box-shadow .4s,border-color .4s}
+.gcard.in{opacity:1;transform:none}
+.gcard:hover{box-shadow:0 18px 34px rgba(60,40,15,.22)}
+.gcard.playing,.gcard.flash{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 34px rgba(60,40,15,.25)}
+.gimg{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg3)}
+.gimg.noimg{display:none}
+.gimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.65) sepia(.45) contrast(1.05) brightness(.95);opacity:0;transition:opacity .8s,transform 1.4s cubic-bezier(.2,.8,.2,1),filter .7s}
+.gimg img.ok{opacity:1}
+.gimg::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 36px rgba(60,40,15,.35);pointer-events:none}
+.gcard:hover .gimg img,.gcard.playing .gimg img{transform:scale(1.06);filter:grayscale(.1) sepia(.2) contrast(1.03)}
+.gcard.playing .gimg img{animation:beat var(--beat,.6s) ease-out infinite}
+@keyframes beat{0%{transform:scale(1.075)}35%{transform:scale(1.055)}100%{transform:scale(1.06)}}
+.gyear{position:absolute;left:0;bottom:0;z-index:1;background:rgba(43,33,25,.88);color:#e9dfc9;padding:5px 10px;font-size:11.5px}
+.gbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.th-main .gbody h3{font-size:30px;font-style:italic;font-weight:500;line-height:1.05;margin:0;color:var(--ink)}
+.gorig{color:var(--dim);font-size:15px;line-height:1.4;font-style:italic}
+.gplay{display:flex;align-items:center;gap:12px;min-height:34px}
+.gplay .eq{opacity:0;transition:opacity .3s}.gcard.playing .gplay .eq{opacity:1}
+.gcard.playing .eq i{animation-duration:var(--beat,.6s)}
+.gnow{color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:none}
+.gcard.playing .pl{background:var(--gold);color:#f3ead8}
+.gbody dl{margin:4px 0 2px;font-size:15.5px;line-height:1.45}
+.gbody dt{color:var(--gold);font-size:10.5px;letter-spacing:.14em;margin-top:8px}
+.gbody dd{margin:1px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.chips span{font-size:13.5px;line-height:1.3;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:rgba(255,250,238,.5);color:var(--ink);transition:background .25s,border-color .25s}
+.chips span:hover{border-color:var(--gold);background:#f8f1e1}
+/* linha do tempo dos géneros */
+.gtl{overflow-x:auto;margin:6px 0 10px;padding:4px 0 10px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.gtl-in{position:relative;display:flex;gap:0;min-width:max-content;padding-top:4px}
+.gtl-in::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:var(--gold);opacity:.6}
+.gtl button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:92px;padding:0 4px;background:none;border:0;cursor:pointer;color:var(--ink);font:inherit}
+.gtl b{font-size:11px;color:var(--dim);font-weight:500;letter-spacing:.06em}
+.gtl i{order:2;width:11px;height:11px;margin:3px 0 4px;border-radius:50%;background:var(--bg);border:1px solid var(--gold);transition:transform .25s,background .25s}
+.gtl b{order:1}.gtl span{order:3;font-family:var(--disp);font-style:italic;font-size:17px;line-height:1.15;text-align:center;transition:color .25s}
+.gtl button:hover i{background:var(--gold);transform:scale(1.35)}.gtl button:hover span{color:var(--gold)}
+/* onde cada instrumento se enquadra */
+.layers{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px;max-width:760px}
+.ly{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:center;padding:12px 16px;border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(139,106,47,.16),rgba(139,106,47,.02))}
+.ly b{font-family:var(--disp);font-style:italic;font-size:19px}
+.ly.mid{border-color:#a0844f;margin-left:4%}.ly.lo{border-color:var(--rose);margin-left:8%;background:linear-gradient(90deg,rgba(122,46,39,.14),rgba(122,46,39,.02))}
+.ly.rh{border-color:var(--teal);background:linear-gradient(90deg,rgba(62,90,73,.15),rgba(62,90,73,.02))}
+@media(max-width:640px){.ly{grid-template-columns:1fr}.ly.mid,.ly.lo{margin-left:0}.th-ban{aspect-ratio:2/1}}
 @media(max-width:900px){
  .th{grid-template-columns:1fr;gap:18px}
  .th-side{position:static;flex-direction:row;overflow-x:auto;gap:4px 14px;padding:8px 0;-webkit-overflow-scrolling:touch}
  .th-side a{white-space:nowrap;padding:6px 2px 6px 14px}
+ .th-side .all{margin:0;padding:6px 14px 6px 2px!important;border-bottom:0;border-right:1px solid var(--line)}
  .field{grid-template-columns:repeat(4,minmax(0,1fr))}
  .chords{grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:12px}
 }`;
 let styled=false;
 function render(topic){
-  preload();
+  preload();stopAll();
   if(!styled){const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);styled=true}
-  if(!SECTIONS[topic])topic='notas';
   const title=L==='en'?'Guitar theory':'Teoria de guitarra';
-  m.innerHTML=`<div class="sec-head"><h1 class="disp">${L==='en'?'Theory':'Teoria'}</h1><span class="rule"></span></div>`
-   +`<div class="th"><div class="th-side mono">${TOPICS.map(([k,n])=>`<a href="/teoria/${k}" class="${k===topic?'on':''}">${tx(n)}</a>`).join('')}</div>`
-   +`<section class="th-main" data-topic="${topic}">${SECTIONS[topic]()}</section></div>`
-;
-  document.title=tx(TOPICS.find(t=>t[0]===topic)[1])+' — '+title}
-function rerender(){const sec=m.querySelector('.th-main');if(sec)sec.innerHTML=SECTIONS[sec.dataset.topic]()}
+  const head=`<div class="sec-head"><span class="mono">${title}</span><h1 class="disp">${L==='en'?'Theory':'Teoria'}</h1><span class="rule"></span></div>`;
+  if(!SECTIONS[topic]){  // sem tema: mosaico com todos os temas
+    m.innerHTML=head+`<p class="lede th-lede">${L==='en'?'Ten short chapters to understand — and hear — how music works on the guitar. Everything plays: tap a chord, a scale or a genre.':'Dez capítulos curtos para perceber — e ouvir — como funciona a música na guitarra. Tudo toca: carrega num acorde, numa escala ou num género.'}</p>`
+     +`<div class="tiles">${TOPICS.map(([k,n],j)=>`<a class="tile" href="/teoria/${k}"><img loading="lazy" src="/s/teoria/${TOPIC_INFO[k][0]}.jpg" alt="" onerror="this.remove()"><span><i class="mono">${String(j+1).padStart(2,'0')}</i><b>${tx(n)}</b><small>${tx(TOPIC_INFO[k][1])}</small></span></a>`).join('')}</div>`;
+    document.title=title;return}
+  const ti=TOPICS.findIndex(t=>t[0]===topic),prev=TOPICS[ti-1],next=TOPICS[ti+1],ban=topic!=='generos'&&topic!=='instrumentos';
+  m.innerHTML=head
+   +`<div class="th"><div class="th-side mono"><a href="/teoria" class="all">${L==='en'?'All topics':'Todos os temas'}</a>${TOPICS.map(([k,n])=>`<a href="/teoria/${k}" class="${k===topic?'on':''}">${tx(n)}</a>`).join('')}</div>`
+   +`<section class="th-main" data-topic="${topic}">${ban?`<figure class="th-ban">${img(TOPIC_INFO[topic][0])}</figure>`:''}<div class="th-body">${SECTIONS[topic]()}</div>`
+   +`<nav class="th-pn mono">${prev?`<a href="/teoria/${prev[0]}">← ${tx(prev[1])}</a>`:'<span></span>'}${next?`<a href="/teoria/${next[0]}">${tx(next[1])} →</a>`:''}</nav></section></div>`;
+  document.title=tx(TOPICS[ti][1])+' — '+title;
+  const on=m.querySelector('.th-side a.on');if(on&&matchMedia('(max-width:900px)').matches)on.scrollIntoView({inline:'center',block:'nearest'});
+  // cartões aparecem à medida que se desce
+  const cs=m.querySelectorAll('.gcard');if('IntersectionObserver' in window){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ob.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});cs.forEach((c,j)=>{c.style.setProperty('--d',(j%3)*.08+'s');ob.observe(c)})}else cs.forEach(c=>c.classList.add('in'))}
+function rerender(){const sec=m.querySelector('.th-main'),b=sec&&sec.querySelector('.th-body');if(b)b.innerHTML=SECTIONS[sec.dataset.topic]()}
 const hit=el=>{el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),260)};
 
 m.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-ch]');if(!b||!m.querySelector('.th'))return;
   const d=b.dataset;
+  if(d.groove!=null){const i=+d.groove,card=b.closest('.gcard');if(nowG===i)stopAll();else groove(i,card);return}
+  if(d.goto){const card=document.getElementById(d.goto);if(!card)return;card.scrollIntoView({behavior:'smooth',block:'center'});
+    card.classList.add('in','flash');setTimeout(()=>card.classList.remove('flash'),1600);groove(+d.gi,card);return}
   if(d.act){const v=d.v;
     if(d.act==='root')S.root=+v;else if(d.act==='type')S.type=v;else if(d.act==='sroot')S.sRoot=+v;else if(d.act==='scale')S.scale=v;
     else if(d.act==='key')S.key=+v;else if(d.act==='minor')S.minor=v==='1';
@@ -492,6 +676,6 @@ m.addEventListener('click',e=>{
   if(d.metro){metro(d.metro.split(',').map(Number));hit(b);return}
 });
 
-window.theoryPage=render;
+window.theoryPage=render;window.theoryStop=()=>{stopAll();seqTimer.forEach(clearTimeout);seqTimer=[]};
 window._theory={voicings,TYPES,check,TUNING,samples};  // usado nos testes
 })();

@@ -55,7 +55,7 @@ def main():
     site.translate.now(s.get("intro"), *[i.get(f) for i in items for f in site.ITEM_TR],
                        *[p.get(f) for p in posts for f in site.POST_TR], timeout=300)
 
-    paths = ["/"] + [f"/{s}" for s in site.SITE_SECS] + ["/privacidade", "/teoria"]
+    paths = ["/"] + [f"/{s}" for s in site.SITE_SECS] + ["/privacidade", "/teoria"] + [f"/teoria/{k}" for k in site.THEORY]
     paths += [f'/{i["section"]}/{i["id"]}' for i in items]
     paths += [f'/opinioes/{p["id"]}' for p in posts]
     for p in paths:

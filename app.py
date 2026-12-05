@@ -70,6 +70,11 @@ def admin(f):
 
 SITE_SECS = ["musica", "escrita", "podcast", "opinioes"]
 SEC_TITLE = {"musica": "Música", "escrita": "Escrita", "podcast": "Podcast", "opinioes": "Opiniões"}
+# temas da página Teoria (static/teoria.js): endereço -> título
+THEORY = {"notas": "Notas e braço da guitarra", "acordes": "Acordes (todos, com diagrama e som)", "intervalos": "Intervalos",
+          "escalas": "Escalas e modos", "campo": "Campo harmónico", "progressoes": "Progressões",
+          "quintas": "Círculo de quintas", "ritmo": "Ritmo e compasso", "generos": "Géneros musicais (com grooves para ouvir)",
+          "instrumentos": "Instrumentos e onde se enquadram"}
 PRIVACY_PT = [
     "Este site regista as visitas para estatísticas: data, página vista, de onde vieste, tipo de aparelho e browser, "
     "endereço IP e a localização e operador aproximados que se deduzem dele. Cada browser recebe um número anónimo "
@@ -122,12 +127,15 @@ def ssr(path):
             body += "<h2>Mais recente</h2><ul>" + "".join(li(x) for x in es[:20]) + "</ul>"
         return 200, site.get("name", ""), " ".join(lines) or site.get("name", ""), site.get("photo"), body
     if sec == "teoria":
-        topics = ["Notas e braço da guitarra", "Acordes (todos, com diagrama e som)", "Intervalos", "Escalas e modos",
-                  "Campo harmónico", "Progressões", "Círculo de quintas", "Ritmo e compasso",
-                  "Géneros musicais", "Instrumentos e onde se enquadram"]
+        lst = "<ul>" + "".join(f'<li><a href="/teoria/{k}">{t}</a></li>' for k, t in THEORY.items()) + "</ul>"
+        if pid in THEORY:
+            return (200, f"{THEORY[pid]} · Teoria musical de guitarra",
+                    f"Teoria musical de guitarra — {THEORY[pid]}.", None, f"<h1>{THEORY[pid]}</h1>" + lst)
+        if pid:
+            return 404, "Página não encontrada", "", None, "<h1>Página não encontrada</h1>" + lst
         return (200, "Teoria musical de guitarra",
-                "Teoria musical de guitarra: notas, todos os acordes com diagrama e som, escalas, intervalos, campo harmónico e mais.",
-                None, "<h1>Teoria musical de guitarra</h1><ul>" + "".join(f"<li>{t}</li>" for t in topics) + "</ul>")
+                "Teoria musical de guitarra: notas, todos os acordes com diagrama e som, escalas, intervalos, campo harmónico, géneros e instrumentos.",
+                None, "<h1>Teoria musical de guitarra</h1>" + lst)
     if sec == "privacidade" and not pid:
         return 200, "Privacidade", PRIVACY_PT[0], None, "<h1>Privacidade</h1>" + "".join(f"<p>{_e(t)}</p>" for t in PRIVACY_PT)
     if sec not in SITE_SECS:
@@ -201,7 +209,7 @@ def sitemap():
     base = request.host_url.rstrip("/")
     urls = [("/", es[0]["o"].get("date", "") if es else "")]
     urls += [(f"/{k}", next((x["o"].get("date", "") for x in es if x["sec"] == k), "")) for k in SITE_SECS if any(x["sec"] == k for x in es)]
-    urls += [(x["url"], x["o"].get("date", "")) for x in es] + [("/teoria", ""), ("/privacidade", "")]
+    urls += [(x["url"], x["o"].get("date", "")) for x in es] + [("/teoria", "")] + [(f"/teoria/{k}", "") for k in THEORY] + [("/privacidade", "")]
     xml = "".join(f"<url><loc>{base}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls)
     return Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + xml + "</urlset>",
                     mimetype="application/xml")
