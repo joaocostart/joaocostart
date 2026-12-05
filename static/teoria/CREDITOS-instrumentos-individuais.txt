@@ -1,0 +1,38 @@
+Fotos de cada instrumento (static/teoria/i-*.jpg) — Wikimedia Commons, domínio público ou CC0
+
+i-guitarra.jpg	File:Jean-Nicolas Grobert - Early Romantic Guitar, Paris around 1830.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3AJean-Nicolas_Grobert_-_Early_Romantic_Guitar%2C_Paris_around_1830.jpg
+i-guitarra-eletrica.jpg	File:Pickups Humb 2Single.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3APickups_Humb_2Single.jpg
+i-baixo.jpg	File:Fender_Precision_Bass.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3AFender_Precision_Bass.jpg
+i-guitarra-portuguesa.jpg	File:2_Portuguese_guitars.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3A2_Portuguese_guitars.jpg
+i-cavaquinho.jpg	File:2 cavaquinhos 3.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3A2_cavaquinhos_3.jpg
+i-ukulele.jpg	File:Boy w ukulele.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3ABoy_w_ukulele.jpg
+i-banjo.jpg	File:1930's Gibson bass banjo ad.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3A1930%27s_Gibson_bass_banjo_ad.jpg
+i-bandolim.jpg	File:Mandolin_MET_DP169023_(2).jpg	CC0	https://commons.wikimedia.org/wiki/File%3AMandolin_MET_DP169023_%282%29.jpg
+i-harpa.jpg	File:Harp.png	Public domain	https://commons.wikimedia.org/wiki/File%3AHarp.png
+i-violino.jpg	File:Violin_VL100.png	CC0	https://commons.wikimedia.org/wiki/File%3AViolin_VL100.png
+i-viola.jpg	File:Bratsche.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3ABratsche.jpg
+i-violoncelo.jpg	File:Cello strung gut.JPG	Public domain	https://commons.wikimedia.org/wiki/File%3ACello_strung_gut.JPG
+i-contrabaixo.jpg	File:(Portrait of Teddy Kaye, Vivien Garry, and Arv(in) Charles Garrison, Dixon's, New York, N.Y., ca. May 1947) (LOC) (4976467461).jpg	Public domain	https://commons.wikimedia.org/wiki/File%3A%28Portrait_of_Teddy_Kaye%2C_Vivien_Garry%2C_and_Arv%28in%29_Charles_Garrison%2C_Dixon%27s%2C_New_York%2C_N.Y.%2C_ca._May_1947%29_%28LOC%29_%284976467461%29.jpg
+i-flauta.jpg	File:Carlo Tommaso Giorgi and his Giorgi flute.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3ACarlo_Tommaso_Giorgi_and_his_Giorgi_flute.jpg
+i-fagote.jpg	File:Bassoon2 (PSF).jpg	Public domain	https://commons.wikimedia.org/wiki/File%3ABassoon2_%28PSF%29.jpg
+i-trombone.jpg	File:Newsboy Military Band Member with Trombone, Toledo, Ohio - DPLA - 6b52b39cf72038f9058254142eef1e79 (page 1) (cropped).jpg	Public domain	https://commons.wikimedia.org/wiki/File%3ANewsboy_Military_Band_Member_with_Trombone%2C_Toledo%2C_Ohio_-_DPLA_-_6b52b39cf72038f9058254142eef1e79_%28page_1%29_%28cropped%29.jpg
+i-trompa.jpg	File:Cor naturel.JPG	Public domain	https://commons.wikimedia.org/wiki/File%3ACor_naturel.JPG
+i-tuba.jpg	File:EuphoniumAndTuba wb (crop).jpg	Public domain	https://commons.wikimedia.org/wiki/File%3AEuphoniumAndTuba_wb_%28crop%29.jpg
+i-piano.jpg	File:DuplexScale.JPG	Public domain	https://commons.wikimedia.org/wiki/File%3ADuplexScale.JPG
+i-orgao.jpg	File:Hammond_c3_Emilio_Muñoz.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3AHammond_c3_Emilio_Mu%C3%B1oz.jpg
+i-rhodes.jpg	File:Prepiano.png	Public domain	https://commons.wikimedia.org/wiki/File%3APrepiano.png
+i-acordeao.jpg	File:A sexy street performer accordionist Accor de Nonnon or Norie ANZAI 2013-10-12 Nakano City Tokyo Japan.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3AA_sexy_street_performer_accordionist_Accor_de_Nonnon_or_Norie_ANZAI_2013-10-12_Nakano_City_Tokyo_Japan.jpg
+i-bateria.jpg	File:4-piece drum set in a music school.jpg	CC0	https://commons.wikimedia.org/wiki/File%3A4-piece_drum_set_in_a_music_school.jpg
+i-pandeireta.jpg	File:Daf-isfahan.jpg	Public domain	https://commons.wikimedia.org/wiki/File%3ADaf-isfahan.jpg
+i-sintetizador.jpg	recorte de eletronicos.jpg (ver CREDITOS-instrumentos.txt)
+i-saxofone.jpg	recorte de madeiras.jpg (ver CREDITOS-instrumentos.txt)
+i-trompete.jpg	recorte de banner-progressoes.jpg (ver CREDITOS-instrumentos.txt)
+i-caixa-de-ritmos.jpg	File:Roland MC-909 DJFLEX-mk2 8O8 PlanetFunkStudio Studio Sampling DrumMachine D…	CC0	https://commons.wikimedia.org/w/index.php?search=Roland%20MC-909%20DJFLEX-mk2%208O8%20PlanetFunkStudio%20Studio%20Sampling%20DrumMachine%20D
+i-cajon.jpg	File:Street performer playing a lap steel guitar and harmonica with microphone… (Commons)	CC0	https://commons.wikimedia.org/w/index.php?search=Street%20performer%20playing%20a%20lap%20steel%20guitar%20and%20harmonica%20with%20microphone%E2%80%A6%20%28Commons%29
+i-clarinete.jpg	File:Clarinet in C MET 262382.jpg	CC0	https://commons.wikimedia.org/w/index.php?search=Clarinet%20in%20C%20MET%20262382.jpg
+i-sampler.jpg	File:MPC 3000 Limited Edition.jpg	CC0	https://commons.wikimedia.org/w/index.php?search=MPC%203000%20Limited%20Edition.jpg
+i-daw.jpg	File:Recording studio console for DAW work (2016-03-23 15.01.29 by DayronV @pixabay)	CC0	https://commons.wikimedia.org/w/index.php?search=Recording%20studio%20console%20for%20DAW%20work%20%282016-03-23%2015.01.29%20by%20DayronV%20%40pixabay%29
+i-timpanos.jpg	File:Timpani tuning.jpg	Public domain	https://commons.wikimedia.org/w/index.php?search=Timpani%20tuning.jpg
+i-xilofone.jpg	File:Xylophone (IMSO pp59).jpg	Public domain	https://commons.wikimedia.org/w/index.php?search=Xylophone%20%28IMSO%20pp59%29.jpg
+i-congas.jpg	File:Pair of congas.jpg	Public domain	https://commons.wikimedia.org/w/index.php?search=Pair%20of%20congas.jpg
+i-oboe.jpg	File:Oboe MET 206955.jpg	CC0	https://commons.wikimedia.org/wiki/File:Oboe_MET_206955.jpg
