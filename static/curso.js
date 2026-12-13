@@ -11,8 +11,8 @@ const MAXB=25*1024*1024,MAXREC=180;
 const STATUS={pending:'Vídeo enviado · a aguardar revisão',approved:'Aprovada ✓',redo:'Para refazer'};
 let timers=[],cam=null,st={},outlineC=null;
 const CN={guitarra:'Curso de guitarra',piano:'Curso de piano'};
-const CBLURB={guitarra:'17 aulas: acordes, ritmo, pestanas, dedilhado, as cinco formas da pentatónica e técnicas de solo.',
-  piano:'10 aulas: o teclado, a postura, ler a pauta, as primeiras peças, acordes, mãos juntas e acompanhar canções.'};
+const CBLURB={guitarra:'21 aulas: notas no braço, acordes, ritmo, escalas maior e menor, campo harmónico, pestanas, capotraste, dedilhado, as cinco formas da pentatónica e solos.',
+  piano:'14 aulas: o teclado, a pauta e o ritmo, as primeiras peças, sustenidos e bemóis, dinâmicas, acordes, mãos juntas, escalas maior e menor e acompanhar canções.'};
 const heroFig=c=>window.CFIG?(c==='piano'?CFIG.piano():CFIG.guitar()):'';
 
 /* ---------- utilidades ---------- */
@@ -53,6 +53,8 @@ const CSS=`
 .cz-pick small{color:var(--dim)}.cz-pick .cz-btn{align-self:flex-start;margin-top:10px}
 .pf-cr+.pf-cr{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}.pf-cr h3{margin:0;font-family:var(--disp);font-style:italic;font-weight:500;font-size:24px}
 @media(max-width:760px){.cz-picks{grid-template-columns:1fr}.cz-pick{grid-template-rows:200px auto}.cz-pick figure svg{max-height:170px}}
+.cz-pct{margin:4px 0 22px}.cz-pct .mono{font-size:12px;letter-spacing:.16em;color:var(--dim)}.cz-pct b{color:var(--gold)}.cz-pct .cz-bar{margin:8px 0 0}
+.cz-qfig{margin:10px 0 14px;max-width:460px}.cz-qfig .cf{margin:0;padding:12px 14px}.cz-qfig .cf-staff{max-width:260px!important;min-width:0!important;width:260px!important}
 .cz-btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:13px 24px;cursor:pointer;font:700 13px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
 .cz-btn:hover{background:var(--gold);border-color:var(--gold);color:#f3ead8}
 .cz-btn.ghost{background:none;color:var(--gold);border-color:var(--gold)}.cz-btn.ghost:hover{background:var(--gold);color:#f3ead8}
@@ -180,11 +182,12 @@ async function landing(c){
   if(tok()&&!d.me&&acct&&acct.course){saveAcct({...acct,course:false})}  // sessão terminada
   const prog=d.progress||{},n=d.lessons.length,sent=d.lessons.filter(l=>prog[l.id]&&prog[l.id].video).length,
         ok=d.lessons.filter(l=>prog[l.id]&&prog[l.id].video&&prog[l.id].video.status==='approved').length;
-  const cur=d.me?d.lessons[Math.min(d.open,n-1)]:null;
+  const cur=d.me?d.lessons[Math.min(d.open,n-1)]:null,
+        pct=Math.round(d.lessons.reduce((a,l)=>{const p=prog[l.id]||{};return a+(p.theory?1:0)+(p.quiz&&p.quiz.passed?1:0)+(p.video?1:0)},0)/(3*n)*100);
   let top;
   if(d.me){
     top=`<div class="cz-me">Olá, <b>${esc(d.me.name)}</b> · <a href="/conta">o meu perfil</a> · <a data-cz="logout">sair</a>
-      <div class="cz-bar"><i style="width:${Math.round(sent/n*100)}%"></i></div><small>${sent} de ${n} aulas feitas · ${ok} aprovadas</small></div>
+      <div class="cz-bar"><i style="width:${pct}%"></i></div><small><b>${pct}%</b> do curso · ${sent} de ${n} aulas feitas · ${ok} aprovadas</small></div>
       <div class="cz-ctas"><a class="cz-btn" href="/curso/${c}/${cur.id}">${sent?'Continuar':'Começar'}: aula ${d.open+1} →</a></div>`;
   }else if(acct&&acct.token){
     top=`<div class="cz-me">Já estás registado como <b>${esc(acct.name||'')}</b> para comentar. Para fazer o curso só falta juntares um email e uma password.</div>
@@ -202,7 +205,7 @@ async function landing(c){
    <section class="cz-hero"><div><p class="lede">${esc(d.summary)}</p>${top}</div><figure class="cz-gtr${c==='piano'?' pn':''}">${heroFig(c)}</figure></section>
    <div class="cz-how"><div><b>Cria a tua conta</b><span>Com email e password. O teu progresso fica guardado e continuas em qualquer aparelho.</span></div>
     <div><b>Aprende a teoria</b><span>Textos curtos, diagramas e exemplos que podes ouvir.</span></div>
-    <div><b>Responde às perguntas</b><span>Cinco perguntas por aula; precisas de ${Math.round(d.pass*5)} certas para avançar.</span></div>
+    <div><b>Responde às perguntas</b><span>Perguntas de escolha múltipla, algumas com figuras (que nota é esta?); precisas de ${Math.round(d.pass*5)} certas para avançar.</span></div>
     <div><b>Grava a prática</b><span>Toca o exercício e grava um vídeo. A aula seguinte abre logo; eu vejo o vídeo e deixo-te comentários.</span></div></div>
    <h2 class="cz-h2">As ${n} aulas</h2><ol class="cz-list">${d.lessons.map(row).join('')}</ol></div>`;
   document.title=CN[c];
@@ -211,9 +214,9 @@ async function landing(c){
 /* ---------- escolher o curso ---------- */
 async function chooser(){
   const H=head('Música · aprende comigo','Cursos de guitarra e piano');
-  const cardC=(c,x)=>{const n=x&&x.total,pct=x&&x.started?Math.round(x.sent/x.total*100):0;
+  const cardC=(c,x)=>{const n=x&&x.total,pct=x&&x.started?(x.pct||0):0;
     return `<a class="cz-pick" href="/curso/${c}"><figure>${heroFig(c)}</figure><div><span class="mono">${c==='piano'?'Teclas':'Cordas'}</span><h2>${CN[c]}</h2>
-      <p>${CBLURB[c]}</p>${x&&x.started?`<div class="cz-bar"><i style="width:${pct}%"></i></div><small>${x.sent} de ${n} aulas feitas · ${x.approved} aprovadas</small>`:''}
+      <p>${CBLURB[c]}</p>${x&&x.started?`<div class="cz-bar"><i style="width:${pct}%"></i></div><small><b>${pct}%</b> do curso · ${x.sent} de ${n} aulas feitas</small>`:''}
       <span class="cz-btn">${x&&x.started?'Continuar':'Ver o curso'} →</span></div></a>`};
   m.innerHTML=H+`<div class="cz"><div class="cz-picks">${cardC('guitarra')}${cardC('piano')}</div></div>`;
   document.title='Cursos de guitarra e piano';
@@ -321,17 +324,19 @@ async function lessonPage(c,id){
   if(location.pathname.split('/')[3]!==id)return;  // entretanto mudou de página
   if(d.course&&d.course.id!==c){c=d.course.id;history.replaceState(null,'',`/curso/${c}/${id}`)}
   const P=d.progress||{};
-  st={c,id,d,P,tab:P.quiz&&P.quiz.passed?'practice':P.theory?'quiz':'theory',answers:[],res:null,blob:null,url:null};
+  st={c,id,d,P,pct:d.pct||0,tab:P.quiz&&P.quiz.passed?'practice':P.theory?'quiz':'theory',answers:[],res:null,blob:null,url:null};
   const l=d.lesson;
   m.innerHTML=head('Música · curso',CN[c])+`<div class="cz">
    <div class="cz-top mono"><a href="/curso/${c}">← ${CN[c].toLowerCase()}</a><span>Aula ${d.n} de ${d.total} · ${l.minutes} min</span></div>
    <h1 class="disp t">${esc(l.title)}</h1><p class="lede">${l.intro}</p>
+   <div class="cz-pct"><span class="mono">${CN[c]} · <b id="czpctn">${d.pct||0}%</b> feito</span><div class="cz-bar"><i id="czpct" style="width:${d.pct||0}%"></i></div></div>
    <nav class="cz-steps" id="czsteps"></nav><section class="cz-panel" id="czp"></section>
    <nav class="th-pn mono">${d.prev?`<a href="/curso/${c}/${d.prev.id}">← ${esc(d.prev.title)}</a>`:'<span></span>'}<a href="/curso/${c}">índice do curso</a></nav></div>`;
   document.title=l.title+' · '+CN[c];
   showTab(st.tab,true);
 }
 function steps(){
+  if(st.P&&st.P.pct!=null){st.pct=st.P.pct}const pb=$('#czpct');if(pb){pb.style.width=st.pct+'%';$('#czpctn').textContent=st.pct+'%'}
   const P=st.P,q=!!P.theory,pr=!!(P.quiz&&P.quiz.passed);
   $('#czsteps').innerHTML=[['theory','1 · Teoria',true,!!P.theory],['quiz','2 · Perguntas',q,pr],['practice','3 · Prática',pr,!!P.video]]
     .map(([k,t,open,ok])=>`<button data-tab="${k}" class="${st.tab===k?'on':''} ${ok?'ok':''} ${open?'':'lock'}" ${open?'':'aria-disabled="true"'}>${open?'':'🔒 '}${t}${ok?' ✓':''}</button>`).join('');
@@ -342,7 +347,7 @@ function showTab(t,first){
   K.stop();timers.forEach(clearTimeout);timers=[];if(t!=='practice')camOff();
   st.tab=t;steps();
   const p=$('#czp');p.innerHTML=t==='theory'?theoryHTML():t==='quiz'?quizHTML():practiceHTML();
-  window.CFIG&&CFIG.stop();if(t==='theory'&&window.CFIG)CFIG.mount(p);
+  window.CFIG&&CFIG.stop();if((t==='theory'||t==='quiz')&&window.CFIG)CFIG.mount(p);
   if(t==='quiz')wireQuiz();if(t==='practice')videoBox();
   if(!first){const s=$('#czsteps');if(s.getBoundingClientRect().top<0)s.scrollIntoView({behavior:'smooth'})}
 }
@@ -352,7 +357,7 @@ function theoryHTML(){const l=st.d.lesson;
 function quizHTML(){const q=st.d.lesson.quiz,P=st.P,need=Math.ceil(q.length*st.d.pass);
   return `${P.quiz&&P.quiz.passed?`<p class="cz-score">Já passaste nesta parte (${P.quiz.score} de ${P.quiz.total}). Podes responder outra vez ou <a href="#" data-go="practice">seguir para a prática →</a></p>`:''}
    <p>Responde às ${q.length} perguntas. Precisas de pelo menos <b>${need}</b> certas para passar à parte prática. Podes tentar as vezes que quiseres.</p>
-   <form id="czq">${q.map((x,i)=>`<fieldset class="cz-q" data-i="${i}"><legend>${i+1}. ${esc(x.q)}<span class="mark"></span></legend>
+   <form id="czq">${q.map((x,i)=>`<fieldset class="cz-q" data-i="${i}"><legend>${i+1}. ${esc(x.q)}<span class="mark"></span></legend>${x.fig&&window.CFIG?`<div class="cz-qfig">${block(x.fig)}</div>`:''}
      ${x.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> <span>${esc(o)}</span></label>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}
    <div class="cz-next"><button class="cz-btn">Corrigir</button><span class="cz-msg" id="czqm"></span></div></form>`}
 function wireQuiz(){const f=$('#czq');
@@ -361,7 +366,7 @@ function wireQuiz(){const f=$('#czq');
     const answers=st.d.lesson.quiz.map((_,i)=>{const r=f.querySelector(`input[name=q${i}]:checked`);return r?+r.value:-1});
     if(answers.includes(-1)){msg.textContent='Responde a todas as perguntas.';return}
     b.disabled=true;msg.className='cz-msg';msg.textContent='';
-    try{const r=await call(`/api/course/lesson/${st.id}/quiz`,{method:'POST',body:{answers}});st.P=r.progress;
+    try{const r=await call(`/api/course/lesson/${st.id}/quiz`,{method:'POST',body:{answers}});st.P=r.progress;if(r.pct!=null)st.pct=r.pct;
       f.querySelectorAll('.cz-q').forEach((fs,i)=>{const x=r.results[i];fs.classList.add(x.ok?'ok':'bad');fs.querySelector('.mark').textContent=x.ok?'certa':'errada';
         if(x.why!=null){fs.querySelectorAll('label')[x.a].classList.add('right');const w=fs.querySelector('.why');w.textContent=x.why;w.hidden=false}});
       if(r.passed){msg.className='cz-msg good';msg.innerHTML=`${r.score} de ${r.total} — passaste! <button class="cz-btn" type="button" data-go="practice" style="margin-left:12px">Ir para a prática →</button>`}
@@ -436,7 +441,7 @@ function send(){
   x.setRequestHeader('Authorization','Bearer '+tok());x.setRequestHeader('Content-Type',type);
   x.upload.onprogress=e=>{if(e.lengthComputable)bar.firstChild.style.width=Math.round(e.loaded/e.total*100)+'%'};
   x.onload=()=>{if(x.status>=300){msg.textContent=x.responseText||'Erro '+x.status;btns.forEach(b=>b.disabled=false);bar.hidden=true;return}
-    const r=JSON.parse(x.responseText);st.P=r.progress;st.blob=null;steps();
+    const r=JSON.parse(x.responseText);st.P=r.progress;if(r.pct!=null)st.pct=r.pct;st.blob=null;steps();
     const next=st.d.next;
     box.innerHTML=`<h3>Vídeo enviado ✓</h3><p>Obrigado! Vou ver o teu vídeo e deixar-te um comentário aqui na aula.${next?' Entretanto, a aula seguinte já está aberta.':' Esta era a última aula — parabéns por chegares ao fim!'}</p>
       <div class="cz-ctas">${next?`<a class="cz-btn" href="/curso/${st.c}/${next.id}">Aula ${st.d.n+1}: ${esc(next.title)} →</a>`:''}<a class="cz-btn ghost" href="/curso/${st.c}">Ver o meu progresso</a></div>`};
@@ -524,7 +529,7 @@ async function accountPage(){
     ${card('pf-pw','Password',p.course?'Mínimo 8 caracteres.':'A tua conta foi criada só com o nome (para comentar). Junta um email e uma password para fazeres o curso e entrares noutros aparelhos.',
       p.course?`<form class="cform" data-form="pw">${field('Password atual','old','type="password" required autocomplete="current-password"')}${field('Password nova','password','type="password" required minlength="8" autocomplete="new-password"')}${formRow('Mudar password')}</form>`
       :`<form class="cform" data-form="pw">${field('Email','email','type="email" required maxlength="120" autocomplete="email"')}${field('Password (mín. 8)','password','type="password" required minlength="8" autocomplete="new-password"')}${formRow('Criar password')}</form>`)}
-    ${card('pf-curso','Cursos','',cs.length?cs.map(pr=>`<div class="pf-cr"><h3>${esc(CN[pr.id]||pr.title)}</h3><div class="cz-bar"><i style="width:${Math.round(pr.sent/pr.total*100)}%"></i></div><p class="cz-small">${pr.sent} de ${pr.total} aulas feitas · ${pr.approved} aprovadas</p>
+    ${card('pf-curso','Cursos','',cs.length?cs.map(pr=>`<div class="pf-cr"><h3>${esc(CN[pr.id]||pr.title)}</h3><div class="cz-bar"><i style="width:${pr.pct||0}%"></i></div><p class="cz-small"><b>${pr.pct||0}%</b> do curso · ${pr.sent} de ${pr.total} aulas feitas · ${pr.approved} aprovadas</p>
       <div class="cz-ctas" style="margin-top:12px"><a class="cz-btn${pr.started?'':' ghost'}" href="/curso/${pr.id}/${pr.next}">${pr.started?'Continuar':'Começar'}: aula ${Math.min(pr.open+1,pr.total)} →</a><a class="cz-btn ghost" href="/curso/${pr.id}">Ver todas as aulas</a></div></div>`).join('')
       :`<p>Ainda não estás inscrito. Cria uma password acima e começa.</p><div class="cz-ctas"><a class="cz-btn ghost" href="/curso">Ver os cursos</a></div>`)}
     ${card('pf-cm','Os meus comentários',p.comments.length?'':'Ainda não comentaste nada.',p.comments.map(c=>`<div class="pf-cm"><a href="/${esc(c.page)}">${esc(c.title||c.page)}</a><small>${fdate(c.t.slice(0,10))}</small><p>${esc(c.text)}</p>${c.reply?`<p class="rp">${esc(c.reply)}</p>`:''}</div>`).join(''))}

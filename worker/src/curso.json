@@ -1,6 +1,6 @@
 {
  "title": "Curso de guitarra — do zero aos solos",
- "summary": "Dezassete aulas, passo a passo: dos primeiros acordes às pestanas, ao dedilhado, às cinco formas da pentatónica e às técnicas de solo. Teoria curta, perguntas para confirmar que percebeste e um exercício prático que gravas em vídeo.",
+ "summary": "Vinte e uma aulas, passo a passo: notas no braço, acordes, ritmo, escalas maior e menor, campo harmónico, pestanas, capotraste, dedilhado, as cinco formas da pentatónica e técnicas de solo. Teoria curta com figuras animadas, perguntas de escolha múltipla e um exercício prático que gravas em vídeo.",
  "pass": 0.8,
  "lessons": [
   {
@@ -69,39 +69,39 @@
      "q": "Qual é a 1.ª corda da guitarra?",
      "o": [
       "A mais grossa (mais grave)",
-      "A mais fina (mais aguda)",
-      "A do meio"
+      "A do meio",
+      "A mais fina (mais aguda)"
      ],
-     "a": 1,
+     "a": 2,
      "why": "As cordas contam-se de baixo para cima: a 1.ª é a mais fina, o Mi agudo."
     },
     {
      "q": "Qual é a afinação normal, da 6.ª para a 1.ª corda?",
      "o": [
+      "Mi – Si – Sol – Ré – Lá – Mi",
       "Mi – Lá – Ré – Sol – Si – Mi",
-      "Dó – Ré – Mi – Fá – Sol – Lá",
-      "Mi – Si – Sol – Ré – Lá – Mi"
+      "Dó – Ré – Mi – Fá – Sol – Lá"
      ],
-     "a": 0,
+     "a": 1,
      "why": "E A D G B E — “Meu Lado Rei, Sol Sempre Mi”. A terceira opção é a mesma afinação mas ao contrário (da 1.ª para a 6.ª)."
     },
     {
      "q": "Na mão esquerda, que dedo é o 3?",
      "o": [
-      "Indicador",
-      "Médio",
       "Anelar",
-      "Mindinho"
+      "Médio",
+      "Mindinho",
+      "Indicador"
      ],
-     "a": 2,
+     "a": 0,
      "why": "1 indicador, 2 médio, 3 anelar, 4 mindinho. O polegar não tem número na mão esquerda."
     },
     {
      "q": "O afinador diz que a corda está abaixo da nota (♭). O que fazes?",
      "o": [
-      "Alivio a tarraxa",
+      "Troco a corda",
       "Aperto a tarraxa devagar",
-      "Troco a corda"
+      "Alivio a tarraxa"
      ],
      "a": 1,
      "why": "Apertar estica a corda e a nota sobe."
@@ -242,39 +242,39 @@
     {
      "q": "Como se segura a palheta?",
      "o": [
-      "Entre o polegar e o lado do indicador, com a pontinha de fora",
       "Com a mão toda fechada",
-      "Entre o indicador e o médio"
+      "Entre o indicador e o médio",
+      "Entre o polegar e o lado do indicador, com a pontinha de fora"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Polegar e lado do indicador, só 2–3 mm de fora."
     },
     {
      "q": "A 60 bpm, quantos cliques há por segundo?",
      "o": [
-      "Dois",
       "Um",
-      "Sessenta"
+      "Sessenta",
+      "Dois"
      ],
-     "a": 1,
+     "a": 0,
      "why": "60 batidas por minuto = 1 por segundo."
     },
     {
      "q": "De onde deve vir o movimento da palhetada?",
      "o": [
-      "Do ombro",
       "Do pulso, pequeno e relaxado",
-      "Dos dedos da mão esquerda"
+      "Dos dedos da mão esquerda",
+      "Do ombro"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Um movimento pequeno do pulso é mais rápido, preciso e cansa menos."
     },
     {
      "q": "O que é a palhetada alternada?",
      "o": [
-      "Tocar só para baixo",
+      "Mudar de palheta",
       "Alternar ↓ e ↑",
-      "Mudar de palheta"
+      "Tocar só para baixo"
      ],
      "a": 1,
      "why": "↓ ↑ ↓ ↑ — metade do esforço para a mesma quantidade de notas."
@@ -386,41 +386,41 @@
      "q": "Na tablatura, a linha de cima corresponde a que corda?",
      "o": [
       "À 6.ª (Mi grave)",
-      "À 1.ª (Mi agudo)",
-      "À 3.ª (Sol)"
+      "À 3.ª (Sol)",
+      "À 1.ª (Mi agudo)"
      ],
-     "a": 1,
+     "a": 2,
      "why": "A tab está “ao contrário” do que vês ao olhar para baixo: em cima fica a corda mais aguda."
     },
     {
      "q": "No exercício “um dedo por casa”, que dedo carrega na casa 3?",
      "o": [
       "O 1",
+      "O 4",
       "O 2",
-      "O 3",
-      "O 4"
+      "O 3"
      ],
-     "a": 2,
+     "a": 3,
      "why": "Dedo 1 na casa 1, dedo 2 na casa 2, dedo 3 na casa 3, dedo 4 na casa 4."
     },
     {
      "q": "Um “0” na tablatura significa…",
      "o": [
+      "Abafar a corda",
       "Não tocar a corda",
-      "Tocar a corda solta",
-      "Abafar a corda"
+      "Tocar a corda solta"
      ],
-     "a": 1,
+     "a": 2,
      "why": "0 é a corda solta, sem carregar em nenhuma casa."
     },
     {
      "q": "Uma nota está a zumbir. Qual é a correção mais provável?",
      "o": [
-      "Carregar mais perto do traste e com a ponta do dedo",
+      "Afinar a guitarra",
       "Tocar com mais força com a palheta",
-      "Afinar a guitarra"
+      "Carregar mais perto do traste e com a ponta do dedo"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Zumbidos vêm quase sempre de o dedo estar longe do traste ou de pouca pressão."
     }
    ],
@@ -440,6 +440,307 @@
     "tips": [
      "Se for difícil, grava só a subir e a descer nas três cordas graves e depois nas três agudas.",
      "Relaxa a mão entre tentativas."
+    ]
+   }
+  },
+  {
+   "id": "notas-braco",
+   "title": "As notas no braço da guitarra",
+   "short": "Os nomes das notas, tons e meios-tons, e onde está cada nota nas cordas graves.",
+   "img": "",
+   "minutes": 30,
+   "intro": "Saber onde estão as notas é o que transforma “decorar formas” em perceber a guitarra. Nesta aula aprendes os nomes das notas, a regra das casas e as notas das duas cordas mais graves — a base de tudo o resto.",
+   "theory": [
+    {
+     "h": "Sete notas, duas maneiras de as escrever"
+    },
+    {
+     "p": "As notas naturais são <b>Dó, Ré, Mi, Fá, Sol, Lá, Si</b>. Nas cifras dos acordes usa-se a notação inglesa, com letras: <b>C D E F G A B</b>. Por isso “G” é Sol e “Am” é Lá menor."
+    },
+    {
+     "list": [
+      "Dó = <b>C</b>",
+      "Ré = <b>D</b>",
+      "Mi = <b>E</b>",
+      "Fá = <b>F</b>",
+      "Sol = <b>G</b>",
+      "Lá = <b>A</b>",
+      "Si = <b>B</b>"
+     ]
+    },
+    {
+     "h": "Cada casa é meio-tom"
+    },
+    {
+     "p": "Subir uma casa é subir <b>meio-tom</b>; duas casas são um <b>tom</b>. Entre as notas naturais há sempre um tom (duas casas), <b>exceto entre Mi e Fá e entre Si e Dó</b>, onde há só meio-tom (uma casa)."
+    },
+    {
+     "fig": "tons"
+    },
+    {
+     "h": "Sustenidos e bemóis"
+    },
+    {
+     "p": "A casa que fica entre duas notas naturais tem dois nomes: <b>♯ (sustenido)</b> a partir da nota de baixo ou <b>♭ (bemol)</b> a partir da de cima. Na 6.ª corda, a casa 2 fica entre Fá e Sol: é <b>Fá♯</b>, que é o mesmo que <b>Sol♭</b>."
+    },
+    {
+     "h": "As notas da 6.ª corda (Mi)"
+    },
+    {
+     "fig": "braco",
+     "frets": [
+      [
+       6,
+       [
+        1,
+        3,
+        5,
+        7,
+        8,
+        10,
+        12
+       ]
+      ]
+     ],
+     "from": 1,
+     "to": 12,
+     "root": "E",
+     "cap": "6.ª corda: solta = Mi · casa 1 Fá · 3 Sol · 5 Lá · 7 Si · 8 Dó · 10 Ré · 12 Mi outra vez (uma oitava acima)."
+    },
+    {
+     "h": "As notas da 5.ª corda (Lá)"
+    },
+    {
+     "fig": "braco",
+     "frets": [
+      [
+       5,
+       [
+        2,
+        3,
+        5,
+        7,
+        8,
+        10,
+        12
+       ]
+      ]
+     ],
+     "from": 1,
+     "to": 12,
+     "root": "A",
+     "cap": "5.ª corda: solta = Lá · casa 2 Si · 3 Dó · 5 Ré · 7 Mi · 8 Fá · 10 Sol · 12 Lá."
+    },
+    {
+     "tip": "As notas da 6.ª e da 5.ª corda são as mais importantes: são elas que dão o nome aos power chords e aos acordes com pestana. Decora-as primeiro."
+    },
+    {
+     "h": "Oitavas: a mesma nota noutro sítio"
+    },
+    {
+     "p": "A mesma nota aparece em vários sítios. Um truque: a partir da 6.ª ou da 5.ª corda, <b>salta uma corda e avança duas casas</b> — é a mesma nota uma oitava acima. O Sol da 6.ª corda (casa 3) repete-se na 4.ª corda, casa 5, e outra vez na 1.ª corda, casa 3."
+    },
+    {
+     "fig": "braco",
+     "frets": [
+      [
+       6,
+       [
+        3
+       ]
+      ],
+      [
+       4,
+       [
+        5
+       ]
+      ],
+      [
+       1,
+       [
+        3
+       ]
+      ]
+     ],
+     "from": 1,
+     "to": 6,
+     "root": "G",
+     "down": false,
+     "cap": "Três Sóis: 6.ª corda casa 3, 4.ª corda casa 5 e 1.ª corda casa 3."
+    },
+    {
+     "h": "A casa 12"
+    },
+    {
+     "p": "Na casa 12 (a das duas marcas) as notas são iguais às das cordas soltas, uma oitava acima. Daí para a frente tudo se repete."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Na notação das cifras, como se escreve Sol?",
+     "o": [
+      "D",
+      "G",
+      "C"
+     ],
+     "a": 1,
+     "why": "Dó = C, Ré = D, Mi = E, Fá = F, Sol = G, Lá = A, Si = B."
+    },
+    {
+     "q": "Que nota é esta? (6.ª corda, casa 5)",
+     "o": [
+      "Lá",
+      "Si",
+      "Sol"
+     ],
+     "a": 0,
+     "why": "Mi (solta), Fá (1), Sol (3), Lá (5).",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        6,
+        [
+         5
+        ]
+       ]
+      ],
+      "from": 2,
+      "to": 7,
+      "label": "q",
+      "still": true
+     }
+    },
+    {
+     "q": "Que nota é esta? (5.ª corda, casa 3)",
+     "o": [
+      "Si",
+      "Dó",
+      "Ré"
+     ],
+     "a": 1,
+     "why": "Lá (solta), Si (2), Dó (3).",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        5,
+        [
+         3
+        ]
+       ]
+      ],
+      "from": 1,
+      "to": 5,
+      "label": "q",
+      "still": true
+     }
+    },
+    {
+     "q": "E esta? (6.ª corda, casa 8)",
+     "o": [
+      "Dó",
+      "Si",
+      "Ré"
+     ],
+     "a": 0,
+     "why": "Na 6.ª corda: 7 = Si, 8 = Dó.",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        6,
+        [
+         8
+        ]
+       ]
+      ],
+      "from": 5,
+      "to": 10,
+      "label": "q",
+      "still": true
+     }
+    },
+    {
+     "q": "Que nota é esta? (5.ª corda, casa 7)",
+     "o": [
+      "Mi",
+      "Fá",
+      "Ré"
+     ],
+     "a": 0,
+     "why": "Na 5.ª corda: 5 = Ré, 7 = Mi.",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        5,
+        [
+         7
+        ]
+       ]
+      ],
+      "from": 4,
+      "to": 9,
+      "label": "q",
+      "still": true
+     }
+    },
+    {
+     "q": "Entre que notas naturais NÃO há casa no meio?",
+     "o": [
+      "Dó–Ré e Fá–Sol",
+      "Sol–Lá e Lá–Si",
+      "Mi–Fá e Si–Dó"
+     ],
+     "a": 2,
+     "why": "Mi–Fá e Si–Dó estão a meio-tom: uma casa só."
+    },
+    {
+     "q": "A 6.ª corda, casa 2, é…",
+     "o": [
+      "Sol",
+      "Fá",
+      "Fá♯ (ou Sol♭)"
+     ],
+     "a": 2,
+     "why": "Mi + 2 meios-tons: Fá (1), Fá♯ (2), Sol (3)."
+    },
+    {
+     "q": "O Sol da 6.ª corda, casa 3, repete-se uma oitava acima em…",
+     "o": [
+      "2.ª corda, casa 1",
+      "4.ª corda, casa 5",
+      "5.ª corda, casa 3"
+     ],
+     "a": 1,
+     "why": "Salta uma corda e avança duas casas."
+    },
+    {
+     "q": "O que acontece na casa 12?",
+     "o": [
+      "A corda desafina",
+      "As notas repetem-se uma oitava acima",
+      "Começa outra escala"
+     ],
+     "a": 1,
+     "why": "A casa 12 é a oitava das cordas soltas."
+    }
+   ],
+   "practice": {
+    "goal": "Dizer e tocar as notas naturais da 6.ª e da 5.ª corda e encontrar todos os Lás até à casa 12.",
+    "steps": [
+     "Toca as notas da 6.ª corda (0 a 12) e diz o nome de cada uma em voz alta.",
+     "O mesmo na 5.ª corda.",
+     "Encontra e toca todos os Lás entre a casa 0 e a 12 (em todas as cordas).",
+     "Pede a alguém que diga uma nota e encontra-a na 6.ª corda."
+    ],
+    "video": [
+     "As notas da 6.ª e da 5.ª corda, ditas em voz alta.",
+     "Os Lás que encontraste."
+    ],
+    "tips": [
+     "Se te enganares, volta à nota solta e conta as casas."
     ]
    }
   },
@@ -576,51 +877,51 @@
     {
      "q": "Num diagrama de acorde, o que significa um × por cima de uma corda?",
      "o": [
-      "Tocar a corda solta",
       "Não tocar essa corda",
+      "Tocar a corda solta",
       "Carregar com o dedo 1"
      ],
-     "a": 1,
+     "a": 0,
      "why": "× = essa corda não se toca. ○ = toca-se solta."
     },
     {
      "q": "No Am, que corda não se toca?",
      "o": [
       "A 1.ª",
-      "A 5.ª",
-      "A 6.ª"
+      "A 6.ª",
+      "A 5.ª"
      ],
-     "a": 2,
+     "a": 1,
      "why": "O Am começa na 5.ª corda (Lá). A 6.ª fica de fora."
     },
     {
      "q": "No Em, em que casa estão os dois dedos?",
      "o": [
+      "Casa 3",
       "Casa 1",
-      "Casa 2",
-      "Casa 3"
+      "Casa 2"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Dedos 2 e 3 na casa 2, nas cordas 5 e 4."
     },
     {
      "q": "Uma corda do acorde soa abafada. O que fazes primeiro?",
      "o": [
-      "Toco mais forte",
       "Arqueio o dedo e aproximo-o do traste",
-      "Desisto do acorde"
+      "Desisto do acorde",
+      "Toco mais forte"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Quase sempre é um dedo deitado a tocar na corda vizinha ou longe do traste."
     },
     {
      "q": "Os acordes menores costumam soar…",
      "o": [
-      "Mais alegres e brilhantes",
       "Mais tristes ou melancólicos",
+      "Mais alegres e brilhantes",
       "Desafinados"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Maior → mais alegre; menor → mais triste. É a diferença de uma só nota (a 3.ª do acorde)."
     }
    ],
@@ -769,41 +1070,41 @@
     {
      "q": "Qual é a diferença entre E e Em?",
      "o": [
-      "Uma nota: o dedo 1 na 3.ª corda, casa 1",
       "São iguais",
+      "Uma nota: o dedo 1 na 3.ª corda, casa 1",
       "O E tem menos cordas"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Essa nota é a terceira do acorde: maior no E, menor no Em."
     },
     {
      "q": "Quantas cordas se tocam no acorde de Ré (D)?",
      "o": [
       "Seis",
-      "Cinco",
-      "Quatro"
+      "Quatro",
+      "Cinco"
      ],
-     "a": 2,
+     "a": 1,
      "why": "O D usa só as quatro cordas mais finas (da 4.ª à 1.ª)."
     },
     {
      "q": "No A (Lá maior), em que casa estão os três dedos?",
      "o": [
-      "Casa 1",
       "Casa 2",
+      "Casa 1",
       "Casa 3"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Três dedos na casa 2, cordas 4, 3 e 2."
     },
     {
      "q": "O que muda quando um acorde passa de menor a maior?",
      "o": [
-      "A nota mais grave",
       "A terceira sobe meio-tom",
+      "A nota mais grave",
       "Toca-se mais depressa"
      ],
-     "a": 1,
+     "a": 0,
      "why": "A terceira (a nota do meio da tríade) decide se o acorde é maior ou menor."
     },
     {
@@ -943,11 +1244,11 @@
     {
      "q": "Quantos tempos tem um compasso de 4/4?",
      "o": [
-      "Três",
       "Quatro",
+      "Três",
       "Oito"
      ],
-     "a": 1,
+     "a": 0,
      "why": "4/4: quatro tempos (de semínima) por compasso."
     },
     {
@@ -963,9 +1264,9 @@
     {
      "q": "Para criar um padrão de batida, a mão direita…",
      "o": [
-      "Para nas pausas",
+      "Toca mais forte nas pausas",
       "Continua a mexer-se e às vezes não toca nas cordas",
-      "Toca mais forte nas pausas"
+      "Para nas pausas"
      ],
      "a": 1,
      "why": "O movimento constante é o que mantém o tempo certo."
@@ -973,21 +1274,21 @@
     {
      "q": "No padrão ↓ · ↓ ↑ · ↑ ↓ ↑, em que contagem não se toca?",
      "o": [
-      "No “e” do 1 e no 3",
       "No 2 e no 4",
-      "Toca-se em todas"
+      "Toca-se em todas",
+      "No “e” do 1 e no 3"
      ],
-     "a": 0,
+     "a": 2,
      "why": "1 (↓), e (–), 2 (↓), e (↑), 3 (–), e (↑), 4 (↓), e (↑)."
     },
     {
      "q": "Qual é uma boa primeira forma de treinar um padrão novo?",
      "o": [
-      "Com as cordas abafadas, a contar em voz alta",
+      "Sem metrónomo e sem contar",
       "Logo à velocidade da música",
-      "Sem metrónomo e sem contar"
+      "Com as cordas abafadas, a contar em voz alta"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Primeiro só a mão direita, devagar e a contar; depois juntam-se os acordes."
     }
    ],
@@ -1126,21 +1427,21 @@
     {
      "q": "No acorde de Sol (G), onde está o dedo 3?",
      "o": [
-      "Na 1.ª corda, casa 3",
       "Na 5.ª corda, casa 2",
+      "Na 1.ª corda, casa 3",
       "Na 3.ª corda, casa 1"
      ],
-     "a": 0,
+     "a": 1,
      "why": "G: dedo 2 na 6.ª (casa 3), dedo 1 na 5.ª (casa 2), dedo 3 na 1.ª (casa 3)."
     },
     {
      "q": "Que corda não se toca no Dó (C)?",
      "o": [
-      "A 1.ª",
       "A 3.ª",
-      "A 6.ª"
+      "A 6.ª",
+      "A 1.ª"
      ],
-     "a": 2,
+     "a": 1,
      "why": "O C começa na 5.ª corda, com o dedo 3 na casa 3."
     },
     {
@@ -1157,20 +1458,20 @@
      "q": "Entre C e Am, quantos dedos mudam de sítio?",
      "o": [
       "Nenhum",
-      "Um (o dedo 3)",
-      "Três"
+      "Três",
+      "Um (o dedo 3)"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Os dedos 1 e 2 ficam; o 3 passa da 5.ª corda (casa 3) para a 3.ª corda (casa 2)."
     },
     {
      "q": "Quantas cordas se tocam no G?",
      "o": [
-      "Quatro",
       "Cinco",
-      "Seis"
+      "Seis",
+      "Quatro"
      ],
-     "a": 2,
+     "a": 1,
      "why": "As seis cordas."
     }
    ],
@@ -1299,51 +1600,51 @@
     {
      "q": "Em Sol maior, qual é o acorde V?",
      "o": [
+      "Em",
       "C",
-      "D",
-      "Em"
+      "D"
      ],
-     "a": 1,
+     "a": 2,
      "why": "G (I), Am (ii), Bm (iii), C (IV), D (V), Em (vi)."
     },
     {
      "q": "O que indica um algarismo romano em minúsculas (ex.: vi)?",
      "o": [
-      "Um acorde menor",
       "Um acorde maior",
-      "Um acorde com sétima"
+      "Um acorde com sétima",
+      "Um acorde menor"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Maiúsculas = maior, minúsculas = menor."
     },
     {
      "q": "Qual é a progressão I – V – vi – IV em Sol?",
      "o": [
+      "Em – C – G – D",
       "G – C – D – Em",
-      "G – D – Em – C",
-      "Em – C – G – D"
+      "G – D – Em – C"
      ],
-     "a": 1,
+     "a": 2,
      "why": "I = G, V = D, vi = Em, IV = C. (A terceira opção é vi – IV – I – V, outra ordem famosa.)"
     },
     {
      "q": "Que acorde da tonalidade cria tensão que “pede” para voltar ao I?",
      "o": [
+      "O vi",
       "O IV",
-      "O V",
-      "O vi"
+      "O V"
      ],
-     "a": 1,
+     "a": 2,
      "why": "O V (dominante) puxa de volta para o I (tónica)."
     },
     {
      "q": "Em Sol maior, o vi (Em) é…",
      "o": [
-      "O relativo menor de Sol",
       "Um acorde de outra tonalidade",
-      "O mesmo que o V"
+      "O mesmo que o V",
+      "O relativo menor de Sol"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Sol maior e Mi menor partilham as mesmas notas: são relativos."
     }
    ],
@@ -1462,8 +1763,8 @@
      "q": "Quais são as notas da pentatónica de Lá menor?",
      "o": [
       "A C D E G",
-      "A B C D E F G",
-      "A C# E"
+      "A C# E",
+      "A B C D E F G"
      ],
      "a": 0,
      "why": "Lá, Dó, Ré, Mi, Sol."
@@ -1471,21 +1772,21 @@
     {
      "q": "Na forma 1 de Lá menor, onde está a tónica mais grave?",
      "o": [
-      "6.ª corda, casa 5",
       "5.ª corda, casa 0",
-      "1.ª corda, casa 8"
+      "1.ª corda, casa 8",
+      "6.ª corda, casa 5"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Lá na 6.ª corda, casa 5, com o dedo 1."
     },
     {
      "q": "Porque é que a pentatónica “quase nunca soa mal”?",
      "o": [
-      "Porque não tem os meios-tons que criam choques",
       "Porque se toca mais devagar",
-      "Porque só usa cordas soltas"
+      "Porque só usa cordas soltas",
+      "Porque não tem os meios-tons que criam choques"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Sem as notas que formam meio-tom (2.ª e 6.ª), sobram notas que encaixam em quase todo o acompanhamento."
     },
     {
@@ -1497,6 +1798,31 @@
      ],
      "a": 1,
      "why": "Espaço, repetição com variação e resolução na tónica tornam o solo musical."
+    },
+    {
+     "q": "Que nota é esta? É a tónica da pentatónica de Lá menor.",
+     "o": [
+      "Lá",
+      "Mi",
+      "Sol"
+     ],
+     "a": 0,
+     "why": "6.ª corda, casa 5 = Lá: é aí que começa a forma 1.",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        6,
+        [
+         5
+        ]
+       ]
+      ],
+      "from": 2,
+      "to": 7,
+      "label": "q",
+      "still": true
+     }
     }
    ],
    "practice": {
@@ -1675,31 +2001,31 @@
     {
      "q": "Quantos compassos tem a forma clássica do blues?",
      "o": [
-      "8",
       "12",
-      "16"
+      "16",
+      "8"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Daí o nome: blues de 12 compassos."
     },
     {
      "q": "Num blues em Lá, quais são os três acordes?",
      "o": [
-      "A7, D7, E7",
+      "Am, Dm, Em",
       "A, C, G",
-      "Am, Dm, Em"
+      "A7, D7, E7"
      ],
-     "a": 0,
+     "a": 2,
      "why": "I7, IV7 e V7 da tonalidade de Lá."
     },
     {
      "q": "Qual é a diferença entre A e A7 na guitarra (formas abertas)?",
      "o": [
-      "No A7 a 3.ª corda fica solta",
+      "São iguais",
       "O A7 não tem a 5.ª corda",
-      "São iguais"
+      "No A7 a 3.ª corda fica solta"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Soltar a 3.ª corda acrescenta o Sol, a sétima do acorde de Lá."
     },
     {
@@ -1715,11 +2041,11 @@
     {
      "q": "Para que serve o turnaround (o E7 do compasso 12)?",
      "o": [
+      "Para mudar de tonalidade",
       "Para acabar a música",
-      "Para preparar o regresso ao início da forma",
-      "Para mudar de tonalidade"
+      "Para preparar o regresso ao início da forma"
      ],
-     "a": 1,
+     "a": 2,
      "why": "O V7 cria tensão que resolve no A7 do compasso 1."
     }
    ],
@@ -1844,11 +2170,11 @@
     {
      "q": "No dedilhado, que dedo toca a nota do baixo?",
      "o": [
-      "O polegar (p)",
       "O indicador (i)",
-      "O anelar (a)"
+      "O anelar (a)",
+      "O polegar (p)"
      ],
-     "a": 0,
+     "a": 2,
      "why": "O polegar fica com as cordas graves (6.ª, 5.ª e 4.ª); i, m e a ficam com as agudas."
     },
     {
@@ -1864,9 +2190,9 @@
     {
      "q": "No acorde de G, onde está o baixo?",
      "o": [
-      "5.ª corda solta",
+      "4.ª corda solta",
       "6.ª corda, casa 3",
-      "4.ª corda solta"
+      "5.ª corda solta"
      ],
      "a": 1,
      "why": "O Sol mais grave do acorde está na 6.ª corda, casa 3."
@@ -2030,29 +2356,29 @@
     {
      "q": "Que notas tem um power chord?",
      "o": [
+      "Só a terceira",
       "Fundamental e quinta",
-      "Fundamental, terceira e quinta",
-      "Só a terceira"
+      "Fundamental, terceira e quinta"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Por não ter terceira, não é maior nem menor."
     },
     {
      "q": "Com a fundamental na 6.ª corda, casa 5, que power chord tocas?",
      "o": [
       "G5",
-      "A5",
-      "C5"
+      "C5",
+      "A5"
      ],
-     "a": 1,
+     "a": 2,
      "why": "6.ª corda, casa 5 = Lá."
     },
     {
      "q": "Porque é que a forma é “móvel”?",
      "o": [
       "Porque não usa cordas soltas",
-      "Porque só se toca nas casas altas",
-      "Porque usa os 4 dedos"
+      "Porque usa os 4 dedos",
+      "Porque só se toca nas casas altas"
      ],
      "a": 0,
      "why": "Sem cordas soltas, as distâncias entre as notas são sempre as mesmas, em qualquer casa."
@@ -2060,22 +2386,47 @@
     {
      "q": "O que é o palm mute?",
      "o": [
-      "Abafar as cordas com a mão esquerda",
       "Pousar a palma da mão direita junto ao cavalete enquanto se palheta",
+      "Abafar as cordas com a mão esquerda",
       "Tocar sem palheta"
      ],
-     "a": 1,
+     "a": 0,
      "why": "A palma junto ao cavalete abafa parcialmente as cordas: som curto e encorpado."
     },
     {
      "q": "Como se escreve um power chord de Dó?",
      "o": [
-      "Cm",
       "C7",
+      "Cm",
       "C5"
      ],
      "a": 2,
      "why": "O 5 indica fundamental + quinta."
+    },
+    {
+     "q": "Com o dedo 1 nesta casa (6.ª corda), que power chord tocas?",
+     "o": [
+      "A5",
+      "G5",
+      "F5"
+     ],
+     "a": 1,
+     "why": "6.ª corda, casa 3 = Sol → G5.",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        6,
+        [
+         3
+        ]
+       ]
+      ],
+      "from": 1,
+      "to": 5,
+      "label": "q",
+      "still": true
+     }
     }
    ],
    "practice": {
@@ -2244,21 +2595,21 @@
     {
      "q": "O que faz o dedo 1 numa pestana?",
      "o": [
-      "Carrega em várias cordas na mesma casa",
       "Toca só a 6.ª corda",
-      "Fica levantado"
+      "Fica levantado",
+      "Carrega em várias cordas na mesma casa"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Deitado sobre as cordas, funciona como uma pestana nova."
     },
     {
      "q": "O F com pestana é a forma de que acorde aberto?",
      "o": [
-      "Am",
       "E",
-      "D"
+      "D",
+      "Am"
      ],
-     "a": 1,
+     "a": 0,
      "why": "É o E uma casa acima, com o dedo 1 a fazer pestana."
     },
     {
@@ -2275,21 +2626,46 @@
      "q": "Que parte do dedo 1 é melhor usar na pestana?",
      "o": [
       "A almofada da ponta",
-      "O lado do polegar, mais ósseo",
-      "A unha"
+      "A unha",
+      "O lado do polegar, mais ósseo"
      ],
-     "a": 1,
+     "a": 2,
      "why": "O lado do dedo é mais firme e tem menos vincos."
     },
     {
      "q": "No Bm (pestana na casa 2), que corda não se toca?",
      "o": [
-      "A 6.ª",
+      "A 3.ª",
       "A 1.ª",
-      "A 3.ª"
+      "A 6.ª"
      ],
-     "a": 0,
+     "a": 2,
      "why": "A forma de Lá menor começa na 5.ª corda; a 6.ª fica de fora."
+    },
+    {
+     "q": "Pestana em forma de Mi com o dedo 1 aqui (6.ª corda): que acorde é?",
+     "o": [
+      "B",
+      "A",
+      "G"
+     ],
+     "a": 1,
+     "why": "6.ª corda, casa 5 = Lá → A maior.",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        6,
+        [
+         5
+        ]
+       ]
+      ],
+      "from": 2,
+      "to": 7,
+      "label": "q",
+      "still": true
+     }
     }
    ],
    "practice": {
@@ -2307,6 +2683,147 @@
     ],
     "tips": [
      "A pestana custa a toda a gente. Se ao fim de alguns dias ainda zumbir uma corda, envia o vídeo na mesma e continua a praticar."
+    ]
+   }
+  },
+  {
+   "id": "capotraste",
+   "title": "Capotraste e mudar de tonalidade",
+   "short": "Usar o capotraste e transpor acordes para a voz de quem canta.",
+   "img": "",
+   "minutes": 25,
+   "intro": "Uma canção está demasiado grave para quem canta? Com o capotraste e um pouco de contas mudas a tonalidade sem aprender acordes novos.",
+   "theory": [
+    {
+     "h": "O que faz o capotraste"
+    },
+    {
+     "p": "O <b>capotraste</b> é uma pestana mecânica: aperta todas as cordas numa casa. Com ele na casa 2, as formas de acordes que já sabes soam <b>2 meios-tons acima</b>: a forma de G soa A, a de C soa D, a de Em soa F♯m."
+    },
+    {
+     "fig": "acordes",
+     "chords": [
+      [
+       "G",
+       null,
+       "com capo na casa 2 soa A"
+      ],
+      [
+       "C",
+       null,
+       "com capo na casa 2 soa D"
+      ],
+      [
+       "D",
+       null,
+       "com capo na casa 2 soa E"
+      ],
+      [
+       "Em",
+       null,
+       "com capo na casa 2 soa F♯m"
+      ]
+     ]
+    },
+    {
+     "list": [
+      "Põe o capo <b>mesmo junto ao traste</b>, por trás, como um dedo.",
+      "Afina outra vez depois de o pôr — às vezes puxa as cordas.",
+      "As casas contam-se a partir do capo: a “casa 1” passa a ser a primeira depois dele."
+     ]
+    },
+    {
+     "h": "Transpor: as 12 notas em roda"
+    },
+    {
+     "p": "Para mudar uma canção de tonalidade, sobe (ou desce) <b>todos os acordes o mesmo número de meios-tons</b>. As 12 notas, sempre a meio-tom:"
+    },
+    {
+     "p": "<b>C – C♯ – D – D♯ – E – F – F♯ – G – G♯ – A – A♯ – B</b> – e volta ao C."
+    },
+    {
+     "p": "Exemplo: <b>C – Am – F – G</b> dois meios-tons acima fica <b>D – Bm – G – A</b>. O tipo do acorde (maior, menor, 7) não muda — só a letra."
+    },
+    {
+     "tip": "Truque para cantar: experimenta o capo em várias casas até a melodia te ficar confortável. A forma dos acordes é sempre a mesma."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Com capotraste na casa 2, a forma de G soa como…",
+     "o": [
+      "A",
+      "G♯",
+      "B"
+     ],
+     "a": 0,
+     "why": "G + 2 meios-tons = A."
+    },
+    {
+     "q": "Capo na casa 3 e forma de Em: que acorde soa?",
+     "o": [
+      "F♯m",
+      "Gm",
+      "Fm"
+     ],
+     "a": 1,
+     "why": "Mi + 3 meios-tons = Sol → Gm."
+    },
+    {
+     "q": "C – Am – F – G dois meios-tons acima fica…",
+     "o": [
+      "C♯ – A♯m – F♯ – G♯",
+      "D – Bm – G – A",
+      "D – Am – G – A"
+     ],
+     "a": 1,
+     "why": "Cada acorde sobe dois meios-tons e mantém o tipo."
+    },
+    {
+     "q": "Quantos meios-tons há de Dó a Mi?",
+     "o": [
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "why": "Dó – Dó♯ – Ré – Ré♯ – Mi: 4."
+    },
+    {
+     "q": "Quem canta acha a canção grave demais. O que fazes?",
+     "o": [
+      "Tocas mais forte",
+      "Afinas a guitarra mais grave",
+      "Pões o capo mais acima e tocas as mesmas formas"
+     ],
+     "a": 2,
+     "why": "Subir o capo sobe a tonalidade."
+    },
+    {
+     "q": "Que nota vem logo a seguir a Si, meio-tom acima?",
+     "o": [
+      "Dó♯",
+      "Si♯ não existe, é Lá",
+      "Dó"
+     ],
+     "a": 2,
+     "why": "Entre Si e Dó há só meio-tom."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a mesma progressão sem capo, com capo na casa 2 e na casa 5, e dizer que acordes soam.",
+    "steps": [
+     "G – C – D – G sem capotraste.",
+     "O mesmo com capo na casa 2 — diz em voz alta: A – D – E – A.",
+     "Com capo na casa 5: C – F – G – C.",
+     "Bónus: canta uma canção e escolhe a casa do capo que te fica melhor."
+    ],
+    "video": [
+     "As três versões da progressão.",
+     "Os nomes dos acordes que soam, ditos em voz alta."
+    ],
+    "tips": [
+     "Se não tens capotraste, faz a parte de transpor por escrito e toca as novas formas."
     ]
    }
   },
@@ -2408,29 +2925,29 @@
     {
      "q": "Na guitarra, quanto vale uma casa?",
      "o": [
-      "Um tom",
       "Um meio-tom",
-      "Uma oitava"
+      "Uma oitava",
+      "Um tom"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Cada casa sobe meio-tom; duas casas são um tom."
     },
     {
      "q": "Qual é a receita da escala maior?",
      "o": [
-      "T T M T T T M",
       "T M T T M T T",
-      "M T T M T T T"
+      "M T T M T T T",
+      "T T M T T T M"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Tom, tom, meio-tom, tom, tom, tom, meio-tom."
     },
     {
      "q": "Entre que notas naturais há só meio-tom?",
      "o": [
-      "Dó–Ré e Fá–Sol",
+      "Sol–Lá e Lá–Si",
       "Mi–Fá e Si–Dó",
-      "Sol–Lá e Lá–Si"
+      "Dó–Ré e Fá–Sol"
      ],
      "a": 1,
      "why": "São os dois meios-tons da escala de Dó maior."
@@ -2438,11 +2955,11 @@
     {
      "q": "Que nota com sustenido tem a escala de Sol maior?",
      "o": [
+      "Sol♯",
       "Dó♯",
-      "Fá♯",
-      "Sol♯"
+      "Fá♯"
      ],
-     "a": 1,
+     "a": 2,
      "why": "G A B C D E F♯: para manter a receita, o 7.º grau é Fá♯."
     },
     {
@@ -2454,6 +2971,31 @@
      ],
      "a": 1,
      "why": "A 5.ª nota da escala de Sol é Ré."
+    },
+    {
+     "q": "Que nota é esta? (5.ª corda, casa 3)",
+     "o": [
+      "Dó",
+      "Ré",
+      "Si"
+     ],
+     "a": 0,
+     "why": "Lá solta, Si casa 2, Dó casa 3.",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        5,
+        [
+         3
+        ]
+       ]
+      ],
+      "from": 1,
+      "to": 5,
+      "label": "q",
+      "still": true
+     }
     }
    ],
    "practice": {
@@ -2470,6 +3012,427 @@
     ],
     "tips": [
      "Devagar e limpo vale mais do que rápido e sujo."
+    ]
+   }
+  },
+  {
+   "id": "escala-menor",
+   "title": "A escala menor",
+   "short": "Lá menor, a receita da escala menor e as tonalidades relativas.",
+   "img": "",
+   "minutes": 35,
+   "intro": "A escala menor dá o som mais melancólico de muitas canções. A de Lá menor tem exatamente as mesmas notas que Dó maior — só muda a nota onde a música “descansa”.",
+   "theory": [
+    {
+     "h": "A receita da escala menor"
+    },
+    {
+     "p": "A escala menor natural segue as distâncias <b>T M T T M T T</b>. A partir de Lá dá: <b>Lá, Si, Dó, Ré, Mi, Fá, Sol</b> — e volta ao Lá. São as notas brancas do piano, como Dó maior."
+    },
+    {
+     "h": "Lá menor no braço (casa 5)"
+    },
+    {
+     "fig": "braco",
+     "from": 3,
+     "to": 9,
+     "root": "A",
+     "frets": [
+      [
+       6,
+       [
+        5,
+        7,
+        8
+       ]
+      ],
+      [
+       5,
+       [
+        5,
+        7,
+        8
+       ]
+      ],
+      [
+       4,
+       [
+        5,
+        7
+       ]
+      ],
+      [
+       3,
+       [
+        4,
+        5,
+        7
+       ]
+      ],
+      [
+       2,
+       [
+        5,
+        6,
+        8
+       ]
+      ],
+      [
+       1,
+       [
+        5,
+        7,
+        8
+       ]
+      ]
+     ],
+     "gap": 0.3,
+     "cap": "Lá menor em duas oitavas, a partir da 6.ª corda casa 5. A vermelho, as tónicas (Lá)."
+    },
+    {
+     "p": "Repara: é a pentatónica de Lá menor da aula 9 com mais duas notas, <b>Si e Fá</b>. A pentatónica é a escala menor “sem as notas que podem soar mal”."
+    },
+    {
+     "h": "Tonalidades relativas"
+    },
+    {
+     "p": "Cada tonalidade maior tem uma <b>relativa menor</b> com as mesmas notas, <b>três meios-tons abaixo</b> (três casas): Dó maior → Lá menor; Sol maior → Mi menor; Fá maior → Ré menor; Ré maior → Si menor."
+    },
+    {
+     "list": [
+      "C → <b>Am</b>",
+      "G → <b>Em</b>",
+      "F → <b>Dm</b>",
+      "D → <b>Bm</b>",
+      "A → <b>F♯m</b>",
+      "E → <b>C♯m</b>"
+     ]
+    },
+    {
+     "h": "Os acordes de Lá menor"
+    },
+    {
+     "p": "Numa canção em Lá menor, os acordes principais são <b>Am</b> (i), <b>Dm</b> (iv) e <b>Em</b> (v). Muitas vezes o v aparece maior, <b>E</b> ou <b>E7</b>, para puxar com mais força de volta ao Am."
+    },
+    {
+     "fig": "acordes",
+     "chords": [
+      [
+       "Am",
+       null,
+       "i"
+      ],
+      [
+       "Dm",
+       null,
+       "iv"
+      ],
+      [
+       "Em",
+       null,
+       "v"
+      ],
+      [
+       "E7",
+       null,
+       "V7 (mais força para voltar ao Am)"
+      ]
+     ]
+    },
+    {
+     "tip": "Toca Dó maior a acabar em Dó e depois Lá menor a acabar em Lá. As notas são as mesmas, mas a sensação é completamente diferente — é a tónica que manda."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Qual é a receita da escala menor natural?",
+     "o": [
+      "T T M T T T M",
+      "M T T M T T T",
+      "T M T T M T T"
+     ],
+     "a": 2,
+     "why": "Tom, meio-tom, tom, tom, meio-tom, tom, tom."
+    },
+    {
+     "q": "Que notas tem Lá menor natural?",
+     "o": [
+      "Lá Si Dó Ré Mi Fá Sol",
+      "Lá Dó Ré Mi Sol",
+      "Lá Si Dó♯ Ré Mi Fá♯ Sol♯"
+     ],
+     "a": 0,
+     "why": "As mesmas de Dó maior, a começar em Lá."
+    },
+    {
+     "q": "Qual é a relativa menor de Dó maior?",
+     "o": [
+      "Ré menor",
+      "Lá menor",
+      "Mi menor"
+     ],
+     "a": 1,
+     "why": "Três meios-tons abaixo de Dó: Lá."
+    },
+    {
+     "q": "Qual é a relativa menor de Sol maior?",
+     "o": [
+      "Dó menor",
+      "Si menor",
+      "Mi menor"
+     ],
+     "a": 2,
+     "why": "Sol – 3 meios-tons = Mi."
+    },
+    {
+     "q": "Que notas tem a escala menor a mais do que a pentatónica menor?",
+     "o": [
+      "Dó e Sol",
+      "Ré e Mi",
+      "Si e Fá (o 2.º e o 6.º grau)"
+     ],
+     "a": 2,
+     "why": "Lá Dó Ré Mi Sol + Si e Fá = escala menor."
+    },
+    {
+     "q": "O que distingue Dó maior de Lá menor?",
+     "o": [
+      "Lá menor tem sustenidos",
+      "As notas são as mesmas, mas a tónica (a nota de repouso) é outra",
+      "Nada"
+     ],
+     "a": 1,
+     "why": "Mesmas notas, centro diferente."
+    },
+    {
+     "q": "Em Lá menor, quais são os acordes i, iv e v?",
+     "o": [
+      "C, F e G",
+      "A, D e E",
+      "Am, Dm e Em"
+     ],
+     "a": 2,
+     "why": "Construídos sobre Lá, Ré e Mi da escala menor."
+    },
+    {
+     "q": "Que nota é esta? (6.ª corda, casa 7)",
+     "o": [
+      "Dó",
+      "Lá",
+      "Si"
+     ],
+     "a": 2,
+     "why": "Na 6.ª corda: 5 = Lá, 7 = Si.",
+     "fig": {
+      "fig": "braco",
+      "frets": [
+       [
+        6,
+        [
+         7
+        ]
+       ]
+      ],
+      "from": 4,
+      "to": 9,
+      "label": "q",
+      "still": true
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a escala de Lá menor em duas oitavas e a sequência Am – Dm – E7 – Am.",
+    "steps": [
+     "Escala de Lá menor a subir e a descer, a 60 bpm, palhetada alternada.",
+     "Diz os nomes das notas enquanto tocas, pelo menos uma vez.",
+     "Am – Dm – E7 – Am, quatro ↓ por acorde.",
+     "Bónus: improvisa uma frase curta com a escala e acaba no Lá."
+    ],
+    "video": [
+     "A escala completa, a subir e a descer.",
+     "A sequência de acordes."
+    ],
+    "tips": [
+     "A escala menor e a pentatónica usam a mesma posição — aproveita para as comparar."
+    ]
+   }
+  },
+  {
+   "id": "campo-harmonico",
+   "title": "Os acordes de cada tonalidade",
+   "short": "O campo harmónico: I, ii, iii, IV, V, vi, vii° e as progressões mais usadas.",
+   "img": "",
+   "minutes": 35,
+   "intro": "Porque é que C, F, G e Am soam tão bem juntos? Porque todos saem das mesmas sete notas. Nesta aula vês que acordes pertencem a cada tonalidade — e passas a perceber (e a adivinhar) os acordes das canções.",
+   "theory": [
+    {
+     "h": "Um acorde em cada nota da escala"
+    },
+    {
+     "p": "Se construíres um acorde (nota, terceira, quinta) sobre cada nota da escala de Dó maior, usando só as notas da escala, sai sempre o mesmo padrão: <b>maior, menor, menor, maior, maior, menor, diminuto</b>. Escreve-se com numeração romana: maiúsculas para maior, minúsculas para menor."
+    },
+    {
+     "list": [
+      "<b>I</b> – C (Dó maior)",
+      "<b>ii</b> – Dm",
+      "<b>iii</b> – Em",
+      "<b>IV</b> – F",
+      "<b>V</b> – G (muitas vezes G7)",
+      "<b>vi</b> – Am",
+      "<b>vii°</b> – Bdim (pouco usado)"
+     ]
+    },
+    {
+     "fig": "acordes",
+     "chords": [
+      [
+       "C",
+       null,
+       "I"
+      ],
+      [
+       "Dm",
+       null,
+       "ii"
+      ],
+      [
+       "Em",
+       null,
+       "iii"
+      ],
+      [
+       "F",
+       null,
+       "IV"
+      ],
+      [
+       "G",
+       null,
+       "V"
+      ],
+      [
+       "Am",
+       null,
+       "vi"
+      ]
+     ]
+    },
+    {
+     "h": "Noutras tonalidades"
+    },
+    {
+     "p": "O padrão é sempre o mesmo. Em <b>Sol maior</b>: G, Am, Bm, C, D, Em (F♯dim). Em <b>Ré maior</b>: D, Em, F♯m, G, A, Bm (C♯dim). Em <b>Lá maior</b>: A, Bm, C♯m, D, E, F♯m."
+    },
+    {
+     "fig": "graus"
+    },
+    {
+     "h": "As progressões mais usadas"
+    },
+    {
+     "list": [
+      "<b>I – IV – V – I</b>: rock, folk, blues (C – F – G – C).",
+      "<b>I – V – vi – IV</b>: o pop de hoje (G – D – Em – C).",
+      "<b>vi – IV – I – V</b>: a mesma, a começar no menor (Am – F – C – G).",
+      "<b>ii – V – I</b>: a base do jazz (Dm – G – C)."
+     ]
+    },
+    {
+     "h": "Descobrir a tonalidade de uma canção"
+    },
+    {
+     "p": "Olha para os acordes: a tonalidade é aquela que os tem a todos. Confirma pelo acorde onde a canção “descansa” — quase sempre o primeiro e o último. Se tens <b>G, C, D e Em</b>, estás em Sol maior."
+    },
+    {
+     "tip": "Com o campo harmónico, ao ouvir uma canção já sabes que acordes é provável aparecerem. É assim que se tira música de ouvido."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Em Dó maior, que acordes são maiores?",
+     "o": [
+      "C, Dm e G",
+      "Dm, Em e Am",
+      "C, F e G"
+     ],
+     "a": 2,
+     "why": "I, IV e V são maiores; ii, iii e vi são menores."
+    },
+    {
+     "q": "Em Sol maior, que acorde é o vi?",
+     "o": [
+      "Am",
+      "Em",
+      "Bm"
+     ],
+     "a": 1,
+     "why": "G A B C D E F♯: a 6.ª nota é Mi → Em."
+    },
+    {
+     "q": "Que tipo de acorde é o ii numa tonalidade maior?",
+     "o": [
+      "Menor",
+      "Diminuto",
+      "Maior"
+     ],
+     "a": 0,
+     "why": "O padrão: maior, menor, menor, maior, maior, menor, diminuto."
+    },
+    {
+     "q": "Em Ré maior, I – IV – V são…",
+     "o": [
+      "D – E – F♯m",
+      "D – A – Bm",
+      "D – G – A"
+     ],
+     "a": 2,
+     "why": "Ré, Sol e Lá: 1.ª, 4.ª e 5.ª notas da escala."
+    },
+    {
+     "q": "Uma canção usa G, C, D e Em e acaba em G. Em que tonalidade está?",
+     "o": [
+      "Sol maior",
+      "Dó maior",
+      "Mi menor"
+     ],
+     "a": 0,
+     "why": "Os quatro estão em Sol maior e o repouso é G."
+    },
+    {
+     "q": "C – G – Am – F corresponde a…",
+     "o": [
+      "ii – V – I – vi",
+      "I – IV – V – I",
+      "I – V – vi – IV"
+     ],
+     "a": 2,
+     "why": "C = I, G = V, Am = vi, F = IV."
+    },
+    {
+     "q": "Em Lá maior, qual é o acorde iii?",
+     "o": [
+      "E",
+      "C♯m",
+      "Bm"
+     ],
+     "a": 1,
+     "why": "A B C♯ D E F♯ G♯: o 3.º grau é Dó♯ → C♯m."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar I – IV – V – I e I – V – vi – IV em Dó maior e em Sol maior, a dizer os graus.",
+    "steps": [
+     "Em Dó: C – F – G – C, dizendo “um, quatro, cinco, um”.",
+     "Em Sol: G – C – D – G.",
+     "Em Sol: G – D – Em – C (I – V – vi – IV), duas voltas.",
+     "Escolhe uma canção que conheças e diz em que tonalidade está."
+    ],
+    "video": [
+     "As progressões nas duas tonalidades.",
+     "A canção que escolheste e a tonalidade dela."
+    ],
+    "tips": [
+     "O F com pestana ainda custa? Usa o “F pequeno” (só as cordas 1 a 4) até à aula da pestana."
     ]
    }
   },
@@ -2776,21 +3739,21 @@
     {
      "q": "Quantas formas tem a pentatónica?",
      "o": [
+      "7",
       "3",
-      "5",
-      "7"
+      "5"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Cinco notas, cinco formas — cada uma começa numa nota diferente da escala."
     },
     {
      "q": "Na pentatónica de Lá menor, onde começa a forma 2?",
      "o": [
-      "Casa 7",
       "Casa 3",
+      "Casa 7",
       "Casa 12"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Começa nas casas 7–8, logo a seguir à forma 1."
     },
     {
@@ -2806,9 +3769,9 @@
     {
      "q": "Como se ligam duas formas vizinhas?",
      "o": [
-      "Não têm notas em comum",
+      "Só pela 6.ª corda",
       "As notas da direita de uma são as da esquerda da seguinte",
-      "Só pela 6.ª corda"
+      "Não têm notas em comum"
      ],
      "a": 1,
      "why": "Partilham notas — é isso que permite passar de uma para a outra."
@@ -2816,11 +3779,11 @@
     {
      "q": "Para tocar em Sol menor, onde pões a forma 1?",
      "o": [
-      "Casa 3 da 6.ª corda",
       "Casa 5",
+      "Casa 3 da 6.ª corda",
       "Casa 7"
      ],
-     "a": 0,
+     "a": 1,
      "why": "O Sol está na casa 3 da 6.ª corda; a forma 1 começa sempre na tónica."
     }
    ],
@@ -2909,51 +3872,51 @@
     {
      "q": "No hammer-on, quantas vezes palhetas?",
      "o": [
+      "Nenhuma",
       "Uma",
-      "Duas",
-      "Nenhuma"
+      "Duas"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Só a primeira nota é palhetada; a segunda vem do dedo a martelar."
     },
     {
      "q": "O que quer dizer “7b9” numa tablatura?",
      "o": [
+      "Slide da 7 para a 9",
       "Tocar a casa 7 e depois a 9",
-      "Bend na casa 7 até soar como a casa 9",
-      "Slide da 7 para a 9"
+      "Bend na casa 7 até soar como a casa 9"
      ],
-     "a": 1,
+     "a": 2,
      "why": "b = bend; o número a seguir é a nota de destino."
     },
     {
      "q": "Como se faz um bom pull-off?",
      "o": [
-      "Levantar o dedo a direito",
       "Puxar o dedo ligeiramente para o lado, “dedilhando” a corda",
-      "Palhetar outra vez"
+      "Palhetar outra vez",
+      "Levantar o dedo a direito"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Puxar para o lado faz a corda vibrar e a nota de baixo soa."
     },
     {
      "q": "O que se escreve com “/” na tablatura?",
      "o": [
+      "Hammer-on",
       "Slide a subir",
-      "Bend",
-      "Hammer-on"
+      "Bend"
      ],
-     "a": 0,
+     "a": 1,
      "why": "/ = slide a subir; \\ = slide a descer."
     },
     {
      "q": "Qual é o erro mais comum nos bends?",
      "o": [
+      "Usar o dedo 3",
       "Ficarem desafinados",
-      "Serem muito lentos",
-      "Usar o dedo 3"
+      "Serem muito lentos"
      ],
-     "a": 0,
+     "a": 1,
      "why": "O bend tem de chegar exatamente à nota de destino."
     }
    ],
@@ -3044,50 +4007,50 @@
      "q": "Quantos compassos tem uma volta do blues?",
      "o": [
       "8",
-      "12",
-      "16"
+      "16",
+      "12"
      ],
-     "a": 1,
+     "a": 2,
      "why": "A forma clássica tem 12 compassos."
     },
     {
      "q": "Que escala usas para solar num blues em Lá?",
      "o": [
-      "Pentatónica de Lá menor",
+      "Pentatónica de Mi maior",
       "Escala de Dó maior",
-      "Pentatónica de Mi maior"
+      "Pentatónica de Lá menor"
      ],
-     "a": 0,
+     "a": 2,
      "why": "A pentatónica menor da tónica é a base do som do blues."
     },
     {
      "q": "Que acordes têm os compassos 9 e 10?",
      "o": [
       "A7 – A7",
-      "E7 – D7",
-      "D7 – D7"
+      "D7 – D7",
+      "E7 – D7"
      ],
-     "a": 1,
+     "a": 2,
      "why": "São o V7 e o IV7: a parte de maior tensão antes de voltar ao I."
     },
     {
      "q": "O que quer dizer “pergunta e resposta” num solo?",
      "o": [
-      "Tocar sem pausas",
       "Frases que dialogam, com espaço entre elas",
+      "Tocar sem pausas",
       "Repetir a mesma nota"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Frase, pausa, frase que responde e resolve."
     },
     {
      "q": "Onde é bom acabar uma frase?",
      "o": [
+      "Em qualquer nota, a meio do compasso",
       "Na tónica (Lá)",
-      "Na nota mais aguda possível",
-      "Em qualquer nota, a meio do compasso"
+      "Na nota mais aguda possível"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Acabar na tónica dá sensação de chegada."
     }
    ],

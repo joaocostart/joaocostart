@@ -534,7 +534,7 @@ async function route(){
 let theoryP=null;  // página de teoria: o script só é carregado quando se abre
 let courseP=null;  // curso: precisa do teoria.js (diagramas e som) e do curso.js
 function loadCourse(){const add=u=>new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=()=>{courseP=null;ko()};document.head.appendChild(sc)});
-  return courseP||(courseP=loadTheory().then(()=>add('/s/curso-fig.js?v=2')).then(()=>add('/s/curso.js?v=6')))}
+  return courseP||(courseP=loadTheory().then(()=>add('/s/curso-fig.js?v=3')).then(()=>add('/s/curso.js?v=7')))}
 function loadTheory(){return theoryP||(theoryP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='/s/teoria.js?v=17';sc.onload=ok;sc.onerror=()=>{theoryP=null;ko()};document.head.appendChild(sc)}))}
 
 function footer(site){  // rodapé minimalista: © · secções · privacidade · redes
@@ -581,7 +581,7 @@ const THEORY_TILES=[
 function coursePromo(){const en=L==='en';
   return `<a class="cpromo rv" href="/curso"><figure><img loading="lazy" src="/s/teoria/i-guitarra.jpg" alt=""></figure><div><span class="mono">${en?'Guitar & piano courses · in Portuguese':'Cursos de guitarra e piano'}</span>`
    +`<h2>${en?'Learn guitar or piano with me, step by step':'Aprende guitarra ou piano comigo, passo a passo'}</h2>`
-   +`<p>${en?'Guitar: 17 lessons, from tuning to barre chords, the five pentatonic shapes and soloing. Piano: 10 lessons, from the keyboard to reading music and accompanying songs. Each lesson has theory, questions and a practical exercise you record on video — and I give you feedback.':'Guitarra: 17 aulas, da afinação às pestanas, às cinco formas da pentatónica e aos solos. Piano: 10 aulas, do teclado a ler a pauta e acompanhar canções. Cada aula tem teoria, perguntas e um exercício prático que gravas em vídeo — e eu dou-te feedback.'}</p>`
+   +`<p>${en?'Guitar: 21 lessons, from the notes on the fretboard to major and minor scales, barre chords, the five pentatonic shapes and soloing. Piano: 14 lessons, from the keyboard to reading music, scales and accompanying songs. Each lesson has theory, questions and a practical exercise you record on video — and I give you feedback.':'Guitarra: 21 aulas, das notas no braço às escalas maior e menor, pestanas, cinco formas da pentatónica e solos. Piano: 14 aulas, do teclado a ler a pauta, escalas e acompanhar canções. Cada aula tem teoria, perguntas e um exercício prático que gravas em vídeo — e eu dou-te feedback.'}</p>`
    +`<ol><li>${en?'Theory':'Teoria'}</li><li>${en?'Questions':'Perguntas'}</li><li>${en?'Practice on video':'Prática em vídeo'}</li><li>${en?'Your own progress':'O teu progresso'}</li></ol>`
    +`<span class="more mono">${en?'start the course':'começar o curso'} →</span></div></a>`}
 function head(k){return `<div class="sec-head"><h1 class="disp">${T[L][k]}</h1><span class="rule"></span></div>`}

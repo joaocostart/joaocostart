@@ -56,14 +56,20 @@ function openUpTo(C, prog) {
   return i;
 }
 const outline = (C) => C.lessons.map(({ id, title, short, img, minutes }) => ({ id, title, short, img, minutes }));
+// percentagem do curso: cada aula tem 3 passos (teoria lida, perguntas certas, vídeo enviado)
+function pctOf(C, prog) {
+  let done = 0;
+  for (const l of C.lessons) { const p = prog[l.id] || {}; done += (p.theory ? 1 : 0) + (p.quiz && p.quiz.passed ? 1 : 0) + (p.video ? 1 : 0); }
+  return Math.round((done / (3 * C.lessons.length)) * 100);
+}
 function summaryOf(C, prog) { // resumo do progresso de uma pessoa num curso
   const ls = C.lessons, open = openUpTo(C, prog);
   const sent = ls.filter((l) => prog[l.id] && prog[l.id].video).length;
   const approved = ls.filter((l) => prog[l.id] && prog[l.id].video && prog[l.id].video.status === "approved").length;
   const started = ls.some((l) => prog[l.id]);
-  return { id: C.id, title: C.title, total: ls.length, sent, approved, open, started, next: ls[Math.min(open, ls.length - 1)].id };
+  return { id: C.id, title: C.title, total: ls.length, sent, approved, open, started, pct: pctOf(C, prog), next: ls[Math.min(open, ls.length - 1)].id };
 }
-const publicLesson = (l) => ({ ...l, quiz: l.quiz.map(({ q, o }) => ({ q, o })) });
+const publicLesson = (l) => ({ ...l, quiz: l.quiz.map(({ q, o, fig }) => (fig ? { q, o, fig } : { q, o })) });
 
 async function progressOf(env, uid) {
   const rows = (await env.DB.prepare("SELECT lesson, data FROM progress WHERE uid=?").bind(uid).all()).results;
@@ -289,12 +295,13 @@ export async function courseRoute(req, env, ctx, url, h) {
     const cur = prog[L.id] || {}, now = nowISO();
 
     if (!what && m === "GET")
-      return json({ lesson: publicLesson(L), course: { id: C.id, title: C.title }, n: idx + 1, total: LESSONS.length, pass: C.pass, progress: pubProg(cur),
+      return json({ lesson: publicLesson(L), course: { id: C.id, title: C.title }, n: idx + 1, total: LESSONS.length, pass: C.pass, progress: pubProg(cur), pct: pctOf(C, prog),
         prev: LESSONS[idx - 1] ? { id: LESSONS[idx - 1].id, title: LESSONS[idx - 1].title } : null,
         next: LESSONS[idx + 1] ? { id: LESSONS[idx + 1].id, title: LESSONS[idx + 1].title } : null });
     if (what === "theory" && m === "POST") {
       if (!cur.theory) { cur.theory = now; await saveProg(env, uid, L.id, cur, now); }
-      return json(pubProg(cur));
+      prog[L.id] = cur;
+      return json({ ...pubProg(cur), pct: pctOf(C, prog) });
     }
     if (what === "quiz" && m === "POST") {
       if (!cur.theory) return text("Lê primeiro a teoria.", 403);
@@ -307,7 +314,8 @@ export async function courseRoute(req, env, ctx, url, h) {
       await saveProg(env, uid, L.id, cur, now);
       // só depois de passar se mostram as respostas certas e as explicações
       const results = L.quiz.map((x, i) => (passed ? { ok: ok[i], a: x.a, why: x.why } : { ok: ok[i] }));
-      return json({ score, total, passed, results, progress: pubProg(cur) });
+      prog[L.id] = cur;
+      return json({ score, total, passed, results, progress: pubProg(cur), pct: pctOf(C, prog) });
     }
     if (what === "video" && m === "PUT") {
       if (!(cur.quiz && cur.quiz.passed)) return text("Primeiro tens de passar nas perguntas.", 403);
@@ -324,7 +332,8 @@ export async function courseRoute(req, env, ctx, url, h) {
       cur.video = { key, type, size: buf.byteLength, t: now, status: "pending" };
       await saveProg(env, uid, L.id, cur, now);
       ctx.waitUntil(h.push(env, `Vídeo novo no curso de ${C.id}: ${u.name}`, `Aula ${idx + 1}: ${L.title}`, ["movie_camera"], `${env.SITE}/admin#curso`));
-      return json({ progress: pubProg(cur), open: openUpTo(C, { ...prog, [L.id]: cur }) });
+      prog[L.id] = cur;
+      return json({ progress: pubProg(cur), open: openUpTo(C, prog), pct: pctOf(C, prog) });
     }
     if (what === "video" && m === "GET") {
       if (!cur.video) return text("Ainda sem vídeo", 404);

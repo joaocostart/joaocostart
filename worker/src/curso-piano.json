@@ -1,7 +1,7 @@
 {
  "id": "piano",
  "title": "Curso de piano — do zero a acompanhar canções",
- "summary": "Dez aulas, passo a passo: o teclado, a postura, ler a pauta, as primeiras melodias, acordes, mãos juntas e acompanhar canções. Teoria curta com teclado e pauta animados, perguntas para confirmar que percebeste e um exercício prático que gravas em vídeo.",
+ "summary": "Catorze aulas, passo a passo: o teclado, a postura, ler a pauta e o ritmo, as primeiras peças, a mão esquerda, sustenidos e bemóis, dinâmicas, acordes, mãos juntas, escalas maior e menor e acompanhar canções. Teoria curta com teclado e pauta animados, perguntas de escolha múltipla e um exercício prático que gravas em vídeo.",
  "pass": 0.8,
  "lessons": [
   {
@@ -138,28 +138,28 @@
     {
      "q": "Como estão agrupadas as teclas pretas?",
      "o": [
-      "Em grupos de 2 e de 3",
       "Todas iguais, uma entre cada branca",
+      "Em grupos de 2 e de 3",
       "Em grupos de 4"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Grupos de 2 e de 3, alternados — o mapa do teclado."
     },
     {
      "q": "Onde está o Dó?",
      "o": [
+      "No meio do grupo de 3",
       "À esquerda do grupo de 2 pretas",
-      "À direita do grupo de 3 pretas",
-      "No meio do grupo de 3"
+      "À direita do grupo de 3 pretas"
      ],
-     "a": 0,
+     "a": 1,
      "why": "É a tecla branca logo antes das duas pretas."
     },
     {
      "q": "Quantas teclas tem uma oitava (de Dó a Si)?",
      "o": [
-      "7",
       "8",
+      "7",
       "12"
      ],
      "a": 2,
@@ -168,9 +168,9 @@
     {
      "q": "Entre que notas brancas não há tecla preta?",
      "o": [
-      "Dó–Ré e Sol–Lá",
+      "Ré–Mi e Lá–Si",
       "Mi–Fá e Si–Dó",
-      "Ré–Mi e Lá–Si"
+      "Dó–Ré e Sol–Lá"
      ],
      "a": 1,
      "why": "São meios-tons naturais."
@@ -179,11 +179,57 @@
      "q": "A tecla preta entre Fá e Sol chama-se…",
      "o": [
       "Fá♯ (ou Sol♭)",
-      "Mi♯",
-      "Sol♯"
+      "Sol♯",
+      "Mi♯"
      ],
      "a": 0,
      "why": "O sustenido do Fá é o bemol do Sol."
+    },
+    {
+     "q": "Que tecla é esta?",
+     "o": [
+      "Dó",
+      "Ré",
+      "Mi"
+     ],
+     "a": 0,
+     "why": "A branca logo à esquerda do grupo de duas pretas é Dó.",
+     "fig": {
+      "fig": "teclado",
+      "from": 57,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        60,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "E esta?",
+     "o": [
+      "Ré",
+      "Fá",
+      "Mi"
+     ],
+     "a": 2,
+     "why": "A branca logo à direita do grupo de duas pretas é Mi.",
+     "fig": {
+      "fig": "teclado",
+      "from": 57,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        64,
+        "?",
+        "g"
+       ]
+      ]
+     }
     }
    ],
    "practice": {
@@ -301,29 +347,29 @@
     {
      "q": "No piano, que número tem o polegar?",
      "o": [
+      "0",
       "1",
-      "5",
-      "0"
+      "5"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Polegar = 1 e mindinho = 5, nas duas mãos."
     },
     {
      "q": "Como deve ficar o antebraço?",
      "o": [
-      "Inclinado para cima",
       "Paralelo ao chão",
-      "Encostado ao corpo"
+      "Encostado ao corpo",
+      "Inclinado para cima"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Assim o peso do braço passa para os dedos sem esforço."
     },
     {
      "q": "Com que parte do dedo se toca?",
      "o": [
       "Com a ponta, com a mão em concha",
-      "Com o dedo esticado e a almofada",
-      "Com a unha"
+      "Com a unha",
+      "Com o dedo esticado e a almofada"
      ],
      "a": 0,
      "why": "A ponta do dedo, com a mão arredondada, dá controlo e força."
@@ -331,19 +377,19 @@
     {
      "q": "Onde te deves sentar no banco?",
      "o": [
-      "Na metade da frente",
+      "De lado",
       "Bem encostado atrás",
-      "De lado"
+      "Na metade da frente"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Na metade da frente o tronco fica livre para se inclinar."
     },
     {
      "q": "Com a mão direita em Dó-Ré-Mi-Fá-Sol, que dedo toca o Mi?",
      "o": [
-      "2",
+      "4",
       "3",
-      "4"
+      "2"
      ],
      "a": 1,
      "why": "1 Dó, 2 Ré, 3 Mi, 4 Fá, 5 Sol."
@@ -582,21 +628,21 @@
     {
      "q": "Na posição de Dó (mão direita), onde fica o polegar?",
      "o": [
-      "No Dó central",
       "No Sol",
-      "No Mi"
+      "No Mi",
+      "No Dó central"
      ],
-     "a": 0,
+     "a": 2,
      "why": "1 no Dó, 5 no Sol."
     },
     {
      "q": "Que nota toca o dedo 4 na posição de Dó?",
      "o": [
-      "Mi",
       "Fá",
+      "Mi",
       "Sol"
      ],
-     "a": 1,
+     "a": 0,
      "why": "1 Dó, 2 Ré, 3 Mi, 4 Fá, 5 Sol."
     },
     {
@@ -612,9 +658,9 @@
     {
      "q": "De Dó para Mi é…",
      "o": [
-      "Um passo",
+      "A mesma nota",
       "Um salto (salta-se o Ré)",
-      "A mesma nota"
+      "Um passo"
      ],
      "a": 1,
      "why": "Salta-se o Ré: é um salto de terceira."
@@ -795,52 +841,102 @@
     {
      "q": "Quantas linhas tem a pauta?",
      "o": [
+      "6",
       "4",
-      "5",
-      "6"
+      "5"
      ],
-     "a": 1,
+     "a": 2,
      "why": "5 linhas e 4 espaços."
     },
     {
      "q": "Na clave de sol, que nota está na 2.ª linha (a contar de baixo)?",
      "o": [
       "Mi",
-      "Sol",
-      "Si"
+      "Si",
+      "Sol"
      ],
-     "a": 1,
+     "a": 2,
      "why": "É a linha onde se enrola a clave de sol."
     },
     {
      "q": "Quantos tempos dura uma mínima?",
      "o": [
       "1",
-      "2",
-      "4"
+      "4",
+      "2"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Semibreve 4, mínima 2, semínima 1, colcheia ½."
     },
     {
      "q": "Onde se escreve o Dó central na clave de sol?",
      "o": [
+      "No terceiro espaço",
       "Na primeira linha",
-      "Numa linha suplementar abaixo da pauta",
-      "No terceiro espaço"
+      "Numa linha suplementar abaixo da pauta"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Fica uma linha abaixo da pauta, com um tracinho só para ele."
     },
     {
      "q": "Num compasso 4/4, quantas semínimas cabem?",
      "o": [
-      "2",
+      "8",
       "4",
-      "8"
+      "2"
      ],
      "a": 1,
      "why": "4 tempos, uma semínima por tempo."
+    },
+    {
+     "q": "Que nota é esta?",
+     "o": [
+      "Dó",
+      "Mi",
+      "Ré"
+     ],
+     "a": 1,
+     "why": "Na clave de sol, a 1.ª linha (a de baixo) é Mi.",
+     "fig": {
+      "fig": "pauta",
+      "notes": [
+       [
+        64,
+        4
+       ]
+      ],
+      "clef": "sol",
+      "time": false,
+      "names": false,
+      "kb": false,
+      "still": true,
+      "cap": ""
+     }
+    },
+    {
+     "q": "E esta?",
+     "o": [
+      "Ré",
+      "Dó central",
+      "Si"
+     ],
+     "a": 1,
+     "why": "Uma linha suplementar abaixo da pauta: Dó central.",
+     "fig": {
+      "fig": "pauta",
+      "notes": [
+       [
+        60,
+        4
+       ]
+      ],
+      "clef": "sol",
+      "time": false,
+      "names": false,
+      "kb": false,
+      "still": true,
+      "cap": ""
+     }
     }
    ],
    "practice": {
@@ -857,6 +953,279 @@
     ],
     "tips": [
      "As mínimas e a semibreve têm de durar até ao fim — não largues a tecla antes do tempo."
+    ]
+   }
+  },
+  {
+   "id": "ritmo-pausas",
+   "title": "Ritmo: pausas, pontos e compasso 3/4",
+   "short": "Contar o silêncio, notas com ponto, ligaduras e a valsa em 3/4.",
+   "img": "",
+   "minutes": 30,
+   "intro": "A música também é feita de silêncio. Nesta aula lês pausas, notas com ponto e o compasso de três tempos — e ganhas a segurança de contar qualquer ritmo.",
+   "theory": [
+    {
+     "h": "Pausas: silêncio com duração"
+    },
+    {
+     "p": "Cada figura tem uma <b>pausa</b> com o mesmo valor: durante a pausa não tocas, mas continuas a contar. Pausa de semibreve (4 tempos), de mínima (2), de semínima (1) e de colcheia (½)."
+    },
+    {
+     "fig": "pauta",
+     "notes": [
+      [
+       60,
+       1
+      ],
+      [
+       null,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       null,
+       1
+      ],
+      [
+       67,
+       2
+      ],
+      [
+       null,
+       2
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       60,
+       2
+      ]
+     ],
+     "fingers": [
+      1,
+      null,
+      3,
+      null,
+      5,
+      null,
+      3,
+      2,
+      1
+     ],
+     "from": 60,
+     "to": 71,
+     "bpm": 84,
+     "cap": "Toca, conta o silêncio, toca. As pausas valem tanto como as notas."
+    },
+    {
+     "h": "O ponto"
+    },
+    {
+     "p": "Um <b>ponto</b> à direita da nota acrescenta <b>metade do valor</b>: mínima com ponto = 2 + 1 = <b>3 tempos</b>; semínima com ponto = 1 + ½ = <b>1 tempo e meio</b>."
+    },
+    {
+     "h": "Compasso 3/4: a valsa"
+    },
+    {
+     "p": "No <b>3/4</b> cada compasso tem <b>3 tempos</b>: conta “<b>1</b> 2 3, <b>1</b> 2 3”, com o 1 mais forte. É o compasso da valsa."
+    },
+    {
+     "fig": "pauta",
+     "meter": 3,
+     "notes": [
+      [
+       60,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       67,
+       1
+      ],
+      [
+       65,
+       3
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       60,
+       3
+      ]
+     ],
+     "fingers": [
+      1,
+      3,
+      5,
+      4,
+      3,
+      2,
+      1,
+      1
+     ],
+     "from": 60,
+     "to": 71,
+     "bpm": 96,
+     "cap": "Quatro compassos de 3/4. As mínimas com ponto duram o compasso inteiro."
+    },
+    {
+     "h": "Ligaduras de prolongamento"
+    },
+    {
+     "p": "Uma <b>ligadura</b> (arco) entre duas notas iguais junta-as numa só: tocas a primeira e seguras durante as duas. Duas mínimas ligadas = 4 tempos."
+    },
+    {
+     "tip": "Conta sempre em voz alta e com a subdivisão: “1 e 2 e 3 e 4 e”. Os erros de ritmo quase sempre vêm de deixar de contar nas notas longas e nas pausas."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantos tempos tem um compasso 3/4?",
+     "o": [
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "why": "O número de cima diz quantos tempos tem o compasso."
+    },
+    {
+     "q": "Quanto vale uma pausa de semínima?",
+     "o": [
+      "1 tempo de silêncio",
+      "½ tempo de silêncio",
+      "2 tempos de silêncio"
+     ],
+     "a": 0,
+     "why": "Tem o mesmo valor da semínima."
+    },
+    {
+     "q": "Quanto dura uma mínima com ponto?",
+     "o": [
+      "2 tempos",
+      "2 tempos e meio",
+      "3 tempos"
+     ],
+     "a": 2,
+     "why": "2 + metade de 2 = 3."
+    },
+    {
+     "q": "Duas mínimas ligadas por uma ligadura duram…",
+     "o": [
+      "Tocam-se duas vezes",
+      "2 tempos",
+      "4 tempos"
+     ],
+     "a": 2,
+     "why": "Tocas uma vez e seguras 2 + 2."
+    },
+    {
+     "q": "Que dança está em 3/4?",
+     "o": [
+      "O rock",
+      "A marcha",
+      "A valsa"
+     ],
+     "a": 2,
+     "why": "Um – dois – três, um – dois – três."
+    },
+    {
+     "q": "Quantas colcheias cabem num compasso 3/4?",
+     "o": [
+      "8",
+      "3",
+      "6"
+     ],
+     "a": 2,
+     "why": "3 tempos × 2 colcheias."
+    },
+    {
+     "q": "Que nota é esta?",
+     "o": [
+      "Sol",
+      "Si",
+      "Mi"
+     ],
+     "a": 0,
+     "why": "Na clave de sol, a 2.ª linha (a da clave) é Sol.",
+     "fig": {
+      "fig": "pauta",
+      "notes": [
+       [
+        67,
+        4
+       ]
+      ],
+      "clef": "sol",
+      "time": false,
+      "names": false,
+      "kb": false,
+      "still": true,
+      "cap": ""
+     }
+    },
+    {
+     "q": "E esta?",
+     "o": [
+      "Fá",
+      "Dó",
+      "Lá"
+     ],
+     "a": 0,
+     "why": "O 1.º espaço da clave de sol é Fá.",
+     "fig": {
+      "fig": "pauta",
+      "notes": [
+       [
+        65,
+        4
+       ]
+      ],
+      "clef": "sol",
+      "time": false,
+      "names": false,
+      "kb": false,
+      "still": true,
+      "cap": ""
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Ler e tocar os dois exemplos da aula a contar em voz alta, com as pausas certas.",
+    "steps": [
+     "Bate o primeiro exemplo com palmas, a contar 1 2 3 4 (nas pausas, abre as mãos).",
+     "Toca-o com a mão direita a 70 bpm.",
+     "Toca o exemplo em 3/4, a contar “1 2 3” com o 1 mais forte.",
+     "Repete os dois sem parar."
+    ],
+    "video": [
+     "A contagem em voz alta.",
+     "Os dois exemplos tocados."
+    ],
+    "tips": [
+     "Nas pausas, levanta mesmo a mão — o silêncio tem de se ouvir."
     ]
    }
   },
@@ -1171,11 +1540,11 @@
     {
      "q": "Quanto dura uma semínima com ponto?",
      "o": [
+      "2 tempos",
       "1 tempo",
-      "1 tempo e meio",
-      "2 tempos"
+      "1 tempo e meio"
      ],
-     "a": 1,
+     "a": 2,
      "why": "O ponto acrescenta metade do valor da nota: 1 + ½."
     },
     {
@@ -1191,9 +1560,9 @@
     {
      "q": "Quantas colcheias cabem num tempo?",
      "o": [
-      "1",
+      "4",
       "2",
-      "4"
+      "1"
      ],
      "a": 1,
      "why": "Cada colcheia vale meio tempo."
@@ -1385,21 +1754,21 @@
     {
      "q": "Que mão lê, normalmente, a clave de fá?",
      "o": [
+      "As duas ao mesmo tempo",
       "A direita",
-      "A esquerda",
-      "As duas ao mesmo tempo"
+      "A esquerda"
      ],
-     "a": 1,
+     "a": 2,
      "why": "A clave de fá é para os graves, tocados pela mão esquerda."
     },
     {
      "q": "Na clave de fá, a 4.ª linha é…",
      "o": [
-      "Fá",
+      "Dó",
       "Sol",
-      "Dó"
+      "Fá"
      ],
-     "a": 0,
+     "a": 2,
      "why": "A clave “marca” o Fá com os seus dois pontos."
     },
     {
@@ -1415,22 +1784,72 @@
     {
      "q": "Na posição de Dó da mão esquerda, que dedo toca o Dó?",
      "o": [
-      "1",
       "3",
-      "5"
+      "5",
+      "1"
      ],
-     "a": 2,
+     "a": 1,
      "why": "Na esquerda, o mindinho (5) fica no grave: o Dó."
     },
     {
      "q": "Que dedo da mão esquerda toca o Sol, na posição de Dó?",
      "o": [
-      "1 (polegar)",
       "2",
+      "1 (polegar)",
       "5"
      ],
-     "a": 0,
+     "a": 1,
      "why": "5 Dó, 4 Ré, 3 Mi, 2 Fá, 1 Sol."
+    },
+    {
+     "q": "Que nota é esta (clave de fá)?",
+     "o": [
+      "Fá",
+      "Ré",
+      "Lá"
+     ],
+     "a": 0,
+     "why": "A 4.ª linha da clave de fá — a dos dois pontos — é Fá.",
+     "fig": {
+      "fig": "pauta",
+      "notes": [
+       [
+        53,
+        4
+       ]
+      ],
+      "clef": "fa",
+      "time": false,
+      "names": false,
+      "kb": false,
+      "still": true,
+      "cap": ""
+     }
+    },
+    {
+     "q": "E esta (clave de fá)?",
+     "o": [
+      "Dó",
+      "Sol",
+      "Si"
+     ],
+     "a": 1,
+     "why": "A 1.ª linha da clave de fá é Sol.",
+     "fig": {
+      "fig": "pauta",
+      "notes": [
+       [
+        43,
+        4
+       ]
+      ],
+      "clef": "fa",
+      "time": false,
+      "names": false,
+      "kb": false,
+      "still": true,
+      "cap": ""
+     }
     }
    ],
    "practice": {
@@ -1447,6 +1866,617 @@
     ],
     "tips": [
      "Mantém a mão em concha também na esquerda."
+    ]
+   }
+  },
+  {
+   "id": "sustenidos-bemois",
+   "title": "Sustenidos, bemóis e a escala de Sol maior",
+   "short": "As teclas pretas na pauta, a armação de clave e a primeira escala com sustenido.",
+   "img": "",
+   "minutes": 30,
+   "intro": "Até agora tocaste só teclas brancas. Os sustenidos e bemóis dão nome às teclas pretas e abrem as outras tonalidades — começando por Sol maior, que tem um sustenido.",
+   "theory": [
+    {
+     "h": "♯, ♭ e ♮"
+    },
+    {
+     "list": [
+      "<b>♯ sustenido</b>: sobe meio-tom — a tecla imediatamente à direita.",
+      "<b>♭ bemol</b>: desce meio-tom — a tecla imediatamente à esquerda.",
+      "<b>♮ bequadro</b>: anula o ♯ ou o ♭ e volta à nota natural."
+     ]
+    },
+    {
+     "p": "Cada tecla preta tem dois nomes: a preta entre Fá e Sol é <b>Fá♯</b> ou <b>Sol♭</b>. Há até brancas com outro nome: Mi♯ é a tecla Fá."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       61,
+       "C♯",
+       "g"
+      ],
+      [
+       66,
+       "F♯",
+       "g"
+      ],
+      [
+       70,
+       "B♭",
+       "r"
+      ]
+     ],
+     "cap": "Dó♯/Ré♭, Fá♯/Sol♭ e Lá♯/Si♭: cada preta tem dois nomes."
+    },
+    {
+     "h": "A escala de Sol maior"
+    },
+    {
+     "p": "Para manter a receita <b>T T M T T T M</b> a partir de Sol, o 7.º grau tem de ser <b>Fá♯</b>: Sol, Lá, Si, Dó, Ré, Mi, <b>Fá♯</b>, Sol. A dedilhação é a mesma de Dó maior: <b>1 2 3 · 1 2 3 4 5</b>."
+    },
+    {
+     "fig": "teclado",
+     "from": 65,
+     "to": 81,
+     "arcs": [
+      [
+       71,
+       72,
+       "o polegar passa por baixo",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       67,
+       1
+      ],
+      [
+       69,
+       2
+      ],
+      [
+       71,
+       3
+      ],
+      [
+       72,
+       1
+      ],
+      [
+       74,
+       2
+      ],
+      [
+       76,
+       3
+      ],
+      [
+       78,
+       4
+      ],
+      [
+       79,
+       5
+      ],
+      [
+       78,
+       4
+      ],
+      [
+       76,
+       3
+      ],
+      [
+       74,
+       2
+      ],
+      [
+       72,
+       1
+      ],
+      [
+       71,
+       3
+      ],
+      [
+       69,
+       2
+      ],
+      [
+       67,
+       1,
+       2
+      ]
+     ],
+     "bpm": 104,
+     "label": "ouvir Sol maior"
+    },
+    {
+     "fig": "pauta",
+     "notes": [
+      [
+       67,
+       1
+      ],
+      [
+       69,
+       1
+      ],
+      [
+       71,
+       1
+      ],
+      [
+       72,
+       1
+      ],
+      [
+       74,
+       1
+      ],
+      [
+       76,
+       1
+      ],
+      [
+       78,
+       1
+      ],
+      [
+       79,
+       1
+      ]
+     ],
+     "time": false,
+     "fingers": [
+      1,
+      2,
+      3,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "from": 67,
+     "to": 83,
+     "bpm": 96,
+     "cap": "Na pauta, o ♯ aparece antes do Fá."
+    },
+    {
+     "h": "A armação de clave"
+    },
+    {
+     "p": "Em vez de escrever ♯ em todos os Fás, as partituras em Sol maior põem um <b>♯ na linha do Fá, logo a seguir à clave</b>: é a <b>armação de clave</b>. Quer dizer “todos os Fás são Fá♯”, em qualquer oitava. Fá maior, por exemplo, tem um <b>Si♭</b> na armação."
+    },
+    {
+     "tip": "Antes de tocar uma peça, olha sempre para a armação de clave e diz em voz alta que notas são alteradas."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "O que faz um sustenido (♯)?",
+     "o": [
+      "Desce a nota meio-tom",
+      "Faz a nota mais longa",
+      "Sobe a nota meio-tom"
+     ],
+     "a": 2,
+     "why": "♯ sobe, ♭ desce, ♮ anula."
+    },
+    {
+     "q": "Que nota alterada tem a escala de Sol maior?",
+     "o": [
+      "Fá♯",
+      "Dó♯",
+      "Si♭"
+     ],
+     "a": 0,
+     "why": "G A B C D E F♯ G."
+    },
+    {
+     "q": "Dó♯ é a mesma tecla que…",
+     "o": [
+      "Si",
+      "Ré♭",
+      "Ré♯"
+     ],
+     "a": 1,
+     "why": "A preta entre Dó e Ré: Dó♯ ou Ré♭."
+    },
+    {
+     "q": "Para que serve o bequadro (♮)?",
+     "o": [
+      "Para anular o ♯ ou ♭",
+      "Para tocar mais suave",
+      "Para repetir a nota"
+     ],
+     "a": 0,
+     "why": "Volta à nota natural."
+    },
+    {
+     "q": "A armação de clave tem um ♯ na linha do Fá. O que tocas?",
+     "o": [
+      "Nenhum Fá",
+      "Só o primeiro Fá como Fá♯",
+      "Todos os Fás como Fá♯"
+     ],
+     "a": 2,
+     "why": "A armação vale para a peça toda, em todas as oitavas."
+    },
+    {
+     "q": "Como se chama a tecla preta assinalada?",
+     "o": [
+      "Ré♯ / Mi♭",
+      "Fá♯ / Sol♭",
+      "Sol♯ / Lá♭"
+     ],
+     "a": 1,
+     "why": "É a primeira do grupo de três pretas: entre Fá e Sol.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        66,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "E esta?",
+     "o": [
+      "Sol♯ / Lá♭",
+      "Lá♯ / Si♭",
+      "Dó♯ / Ré♭"
+     ],
+     "a": 1,
+     "why": "A última do grupo de três: entre Lá e Si.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        70,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "Que tecla é esta (branca)?",
+     "o": [
+      "Mi",
+      "Fá",
+      "Sol"
+     ],
+     "a": 1,
+     "why": "A branca logo à esquerda do grupo de três pretas é Fá.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        65,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a escala de Sol maior com a mão direita e identificar as teclas pretas pelo nome.",
+    "steps": [
+     "Escala de Sol maior, mão direita, a subir e a descer, a 60 bpm (1 2 3 · 1 2 3 4 5).",
+     "Diz em voz alta o nome de cada tecla preta de uma oitava, com os dois nomes (ex.: “Dó sustenido, Ré bemol”).",
+     "Bónus: a escala de Sol maior com a mão esquerda (5 4 3 2 1 · 3 2 1)."
+    ],
+    "video": [
+     "A escala de Sol maior.",
+     "Os nomes das teclas pretas."
+    ],
+    "tips": [
+     "O Fá♯ toca-se com o dedo 4 — prepara-o antes de lá chegares."
+    ]
+   }
+  },
+  {
+   "id": "dinamicas",
+   "title": "Dinâmicas e articulação: tocar com expressão",
+   "short": "Piano e forte, crescendo, legato e staccato: dar vida às notas.",
+   "img": "",
+   "minutes": 25,
+   "intro": "Tocar as notas certas é metade do caminho; a outra metade é como as tocas. O piano chama-se “pianoforte” precisamente por conseguir tocar suave e forte.",
+   "theory": [
+    {
+     "h": "Dinâmicas: do mais suave ao mais forte"
+    },
+    {
+     "list": [
+      "<b><i>pp</i></b> pianíssimo — muito suave",
+      "<b><i>p</i></b> piano — suave",
+      "<b><i>mp</i></b> mezzo-piano — meio suave",
+      "<b><i>mf</i></b> mezzo-forte — meio forte",
+      "<b><i>f</i></b> forte",
+      "<b><i>ff</i></b> fortíssimo"
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       65,
+       4
+      ],
+      [
+       67,
+       5
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       65,
+       4
+      ],
+      [
+       67,
+       5
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       65,
+       4
+      ],
+      [
+       67,
+       5
+      ]
+     ],
+     "vols": [
+      0.18,
+      0.18,
+      0.18,
+      0.18,
+      0.18,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "bpm": 110,
+     "label": "ouvir p, mf e f",
+     "cap": "As mesmas cinco notas três vezes: piano, mezzo-forte e forte."
+    },
+    {
+     "p": "O volume vem da <b>velocidade</b> com que a tecla desce, não da força dos dedos rígidos. Para tocar forte, deixa cair o peso do braço; para suave, toca perto da tecla, devagar."
+    },
+    {
+     "h": "Crescendo e diminuendo"
+    },
+    {
+     "p": "<b>Crescendo</b> (sinal <b>&lt;</b> ou <i>cresc.</i>) é ir aumentando o volume; <b>diminuendo</b> (<b>&gt;</b> ou <i>dim.</i>) é ir diminuindo."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "seq": [
+      60,
+      62,
+      64,
+      65,
+      67,
+      69,
+      71,
+      72
+     ],
+     "vols": [
+      0.15,
+      0.25,
+      0.35,
+      0.45,
+      0.6,
+      0.72,
+      0.86,
+      1
+     ],
+     "bpm": 100,
+     "label": "ouvir um crescendo"
+    },
+    {
+     "h": "Legato e staccato"
+    },
+    {
+     "list": [
+      "<b>Legato</b> (curva por cima das notas): notas ligadas, sem buracos — só levantas um dedo quando o seguinte já tocou.",
+      "<b>Staccato</b> (ponto por cima ou por baixo da nota): notas curtas e soltas, como se a tecla estivesse quente.",
+      "<b>Acento</b> (&gt; por cima da nota): essa nota mais forte do que as outras."
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       65,
+       4
+      ],
+      [
+       67,
+       5
+      ],
+      [
+       65,
+       4
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       1
+      ]
+     ],
+     "staccato": true,
+     "bpm": 120,
+     "label": "ouvir em staccato"
+    },
+    {
+     "tip": "Grava-te: muitas vezes julgamos estar a fazer um crescendo e não se ouve nada. Exagera as dinâmicas — no fim fica no ponto certo."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "O que quer dizer “p” numa partitura?",
+     "o": [
+      "Pedal",
+      "Piano — tocar suave",
+      "Pausa"
+     ],
+     "a": 1,
+     "why": "p = piano (suave), f = forte."
+    },
+    {
+     "q": "Qual é a ordem do mais suave ao mais forte?",
+     "o": [
+      "mf – mp – p – f",
+      "pp – p – mp – mf – f – ff",
+      "p – pp – mf – f"
+     ],
+     "a": 1,
+     "why": "pianíssimo, piano, mezzo-piano, mezzo-forte, forte, fortíssimo."
+    },
+    {
+     "q": "O que pede o sinal < (crescendo)?",
+     "o": [
+      "Ir diminuindo o volume",
+      "Acelerar",
+      "Ir aumentando o volume"
+     ],
+     "a": 2,
+     "why": "Crescendo = crescer em volume, não em velocidade."
+    },
+    {
+     "q": "Como se tocam notas em staccato?",
+     "o": [
+      "Ligadas, sem buracos",
+      "Curtas e soltas",
+      "Com pedal"
+     ],
+     "a": 1,
+     "why": "O ponto pede notas destacadas."
+    },
+    {
+     "q": "O que é tocar legato?",
+     "o": [
+      "Ligar as notas, sem silêncio entre elas",
+      "Tocar muito forte",
+      "Tocar só com a mão esquerda"
+     ],
+     "a": 0,
+     "why": "Um dedo só sai quando o seguinte já está a tocar."
+    },
+    {
+     "q": "De onde vem o volume no piano?",
+     "o": [
+      "Da velocidade com que a tecla desce (peso do braço)",
+      "Do pedal da esquerda",
+      "De apertar a tecla depois de tocada"
+     ],
+     "a": 0,
+     "why": "Mais velocidade, mais som — sem tensão nos dedos."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a primeira frase da Ode à Alegria em p e depois em f, e o exercício de cinco dedos em legato e em staccato.",
+    "steps": [
+     "Ode à Alegria, 1.ª frase, piano (suave).",
+     "A mesma frase, forte.",
+     "Dó-Ré-Mi-Fá-Sol-Fá-Mi-Ré-Dó em legato.",
+     "O mesmo em staccato."
+    ],
+    "video": [
+     "A diferença clara entre p e f.",
+     "O legato e o staccato."
+    ],
+    "tips": [
+     "Se o teu teclado não é sensível à força, foca-te no legato e no staccato e explica as dinâmicas no vídeo."
     ]
    }
   },
@@ -1644,52 +2674,75 @@
     {
      "q": "Que notas tem o acorde de Dó maior?",
      "o": [
-      "Dó – Mi – Sol",
       "Dó – Ré – Mi",
+      "Dó – Mi – Sol",
       "Dó – Fá – Lá"
      ],
-     "a": 0,
+     "a": 1,
      "why": "Fundamental, terceira e quinta: uma sim, uma não."
     },
     {
      "q": "Quantos meios-tons há entre a fundamental e a terceira num acorde maior?",
      "o": [
-      "3",
       "4",
+      "3",
       "5"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Maior: 4 + 3. Menor: 3 + 4."
     },
     {
      "q": "Que acorde é Lá – Dó – Mi?",
      "o": [
       "Lá maior",
-      "Lá menor",
-      "Dó maior"
+      "Dó maior",
+      "Lá menor"
      ],
-     "a": 1,
+     "a": 2,
      "why": "De Lá a Dó são 3 meios-tons: terceira menor."
     },
     {
      "q": "Na mão direita, que dedos tocam uma tríade?",
      "o": [
-      "1 – 2 – 3",
       "1 – 3 – 5",
+      "1 – 2 – 3",
       "2 – 3 – 4"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Polegar, médio e mindinho, saltando uma tecla entre cada um."
     },
     {
      "q": "Como se transforma Dó maior em Dó menor?",
      "o": [
-      "Baixa-se o Mi meio-tom (Mi♭)",
+      "Tira-se o Dó",
       "Sobe-se o Sol",
-      "Tira-se o Dó"
+      "Baixa-se o Mi meio-tom (Mi♭)"
+     ],
+     "a": 2,
+     "why": "Só muda a terceira."
+    },
+    {
+     "q": "A tecla assinalada é a fundamental. Com a regra “uma sim, uma não”, que acorde fazes?",
+     "o": [
+      "Fá – Lá – Dó (F)",
+      "Fá – Si – Ré",
+      "Fá – Sol – Lá"
      ],
      "a": 0,
-     "why": "Só muda a terceira."
+     "why": "Fá, salta Sol, Lá, salta Si, Dó.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 77,
+      "labels": "none",
+      "marks": [
+       [
+        65,
+        "?",
+        "g"
+       ]
+      ]
+     }
     }
    ],
    "practice": {
@@ -2203,19 +3256,19 @@
     {
      "q": "Na Ode à Alegria com baixo, em que tempo toca a mão esquerda?",
      "o": [
-      "Em todos os tempos",
       "No 1.º tempo de cada compasso",
-      "Só no fim"
+      "Só no fim",
+      "Em todos os tempos"
      ],
-     "a": 1,
+     "a": 0,
      "why": "Um baixo por compasso, no tempo 1, a soar até ao compasso seguinte."
     },
     {
      "q": "Que acordes formam a progressão desta aula?",
      "o": [
       "C – G – Am – F",
-      "C – D – E – F",
-      "Am – Dm – Em – Am"
+      "Am – Dm – Em – Am",
+      "C – D – E – F"
      ],
      "a": 0,
      "why": "I – V – vi – IV em Dó maior."
@@ -2224,8 +3277,8 @@
      "q": "Qual é a nota do baixo no acorde de F?",
      "o": [
       "Fá",
-      "Lá",
-      "Dó"
+      "Dó",
+      "Lá"
      ],
      "a": 0,
      "why": "O baixo é a fundamental: Fá."
@@ -2233,11 +3286,11 @@
     {
      "q": "O que fazer quando as mãos “não se entendem”?",
      "o": [
+      "Tocar mais forte",
       "Desistir das mãos juntas",
-      "Abrandar para metade e ir compasso a compasso",
-      "Tocar mais forte"
+      "Abrandar para metade e ir compasso a compasso"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Uma velocidade lenta dá tempo ao cérebro para coordenar."
     }
    ],
@@ -2454,28 +3507,28 @@
      "q": "Na mão direita, depois de tocar o Mi com o dedo 3, que dedo toca o Fá?",
      "o": [
       "4",
-      "1 (o polegar passa por baixo)",
-      "5"
+      "5",
+      "1 (o polegar passa por baixo)"
      ],
-     "a": 1,
+     "a": 2,
      "why": "1 2 3, polegar por baixo, 1 2 3 4 5."
     },
     {
      "q": "Qual é a dedilhação da escala de Dó maior na mão direita, a subir?",
      "o": [
       "1 2 3 4 5 1 2 3",
-      "1 2 3 1 2 3 4 5",
-      "1 2 1 2 3 1 2 3"
+      "1 2 1 2 3 1 2 3",
+      "1 2 3 1 2 3 4 5"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Três dedos, passagem do polegar, cinco dedos."
     },
     {
      "q": "Na mão esquerda, a subir, o que acontece depois do polegar no Sol?",
      "o": [
       "O dedo 3 passa por cima e toca o Lá",
-      "O polegar passa por baixo",
-      "A mão salta"
+      "A mão salta",
+      "O polegar passa por baixo"
      ],
      "a": 0,
      "why": "5 4 3 2 1, depois o 3 por cima: 3 2 1."
@@ -2483,21 +3536,21 @@
     {
      "q": "Entre que notas estão os meios-tons da escala de Dó maior?",
      "o": [
-      "Mi–Fá e Si–Dó",
+      "Ré–Mi e Lá–Si",
       "Dó–Ré e Sol–Lá",
-      "Ré–Mi e Lá–Si"
+      "Mi–Fá e Si–Dó"
      ],
-     "a": 0,
+     "a": 2,
      "why": "São os pares de brancas sem preta no meio."
     },
     {
      "q": "O que deve fazer o pulso na passagem do polegar?",
      "o": [
+      "Levantar",
       "Rodar muito para o lado",
-      "Ficar estável, com o polegar a deslizar por baixo",
-      "Levantar"
+      "Ficar estável, com o polegar a deslizar por baixo"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Movimentos pequenos, com o polegar a preparar-se cedo."
     }
    ],
@@ -2516,6 +3569,374 @@
     ],
     "tips": [
      "Ouve se todas as notas têm o mesmo volume — a nota do polegar costuma sair mais forte."
+    ]
+   }
+  },
+  {
+   "id": "escala-menor-piano",
+   "title": "A escala de Lá menor",
+   "short": "A escala menor, a relativa de Dó maior e os acordes de Lá menor.",
+   "img": "",
+   "minutes": 30,
+   "intro": "Lá menor tem as mesmas teclas brancas que Dó maior, mas soa melancólica. Nesta aula tocas a escala com as duas mãos e os acordes das peças em menor.",
+   "theory": [
+    {
+     "h": "Lá menor natural"
+    },
+    {
+     "p": "São as teclas brancas de <b>Lá a Lá</b>. A receita é <b>T M T T M T T</b>. Como tem as mesmas notas de Dó maior, diz-se que Lá menor é a <b>relativa menor</b> de Dó maior."
+    },
+    {
+     "h": "Mão direita: 1 2 3 · 1 2 3 4 5"
+    },
+    {
+     "fig": "teclado",
+     "from": 67,
+     "to": 83,
+     "arcs": [
+      [
+       72,
+       74,
+       "o polegar passa por baixo",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       69,
+       1
+      ],
+      [
+       71,
+       2
+      ],
+      [
+       72,
+       3
+      ],
+      [
+       74,
+       1
+      ],
+      [
+       76,
+       2
+      ],
+      [
+       77,
+       3
+      ],
+      [
+       79,
+       4
+      ],
+      [
+       81,
+       5
+      ],
+      [
+       79,
+       4
+      ],
+      [
+       77,
+       3
+      ],
+      [
+       76,
+       2
+      ],
+      [
+       74,
+       1
+      ],
+      [
+       72,
+       3
+      ],
+      [
+       71,
+       2
+      ],
+      [
+       69,
+       1,
+       2
+      ]
+     ],
+     "bpm": 104,
+     "label": "ouvir a subir e a descer"
+    },
+    {
+     "h": "Mão esquerda: 5 4 3 2 1 · 3 2 1"
+    },
+    {
+     "fig": "teclado",
+     "from": 55,
+     "to": 71,
+     "hand": "l",
+     "arcs": [
+      [
+       64,
+       65,
+       "o dedo 3 passa por cima",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       57,
+       5
+      ],
+      [
+       59,
+       4
+      ],
+      [
+       60,
+       3
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       65,
+       3
+      ],
+      [
+       67,
+       2
+      ],
+      [
+       69,
+       1
+      ],
+      [
+       67,
+       2
+      ],
+      [
+       65,
+       3
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       3
+      ],
+      [
+       59,
+       4
+      ],
+      [
+       57,
+       5,
+       2
+      ]
+     ],
+     "bpm": 104,
+     "label": "ouvir a subir e a descer"
+    },
+    {
+     "h": "Menor harmónica: o Sol♯"
+    },
+    {
+     "p": "Muitas peças em Lá menor sobem o 7.º grau: <b>Sol♯</b> em vez de Sol. É a <b>escala menor harmónica</b>, com um som “oriental”. O Sol♯ dá o acorde de <b>Mi maior (E)</b>, que puxa com força para o Lá menor."
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "Am",
+       [
+        69,
+        72,
+        76
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Lá – Dó – Mi (i)"
+      ],
+      [
+       "Dm",
+       [
+        62,
+        65,
+        69
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Ré – Fá – Lá (iv)"
+      ],
+      [
+       "E",
+       [
+        64,
+        68,
+        71
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Mi – Sol♯ – Si (V)"
+      ],
+      [
+       "A",
+       [
+        69,
+        73,
+        76
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Lá maior, para comparar"
+      ]
+     ]
+    },
+    {
+     "p": "Compara <b>Am</b> com <b>A</b>: só muda o Dó para Dó♯ — de menor para maior."
+    },
+    {
+     "tip": "Toca a escala de Dó maior e logo a seguir a de Lá menor: as mesmas teclas, mas ouve como a sensação muda com a nota onde começas e acabas."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Que notas tem a escala de Lá menor natural?",
+     "o": [
+      "Só as teclas pretas",
+      "As teclas brancas de Lá a Lá",
+      "Lá, Si, Dó♯, Ré, Mi, Fá♯, Sol♯"
+     ],
+     "a": 1,
+     "why": "Mesmas notas de Dó maior."
+    },
+    {
+     "q": "Lá menor é a relativa menor de…",
+     "o": [
+      "Dó maior",
+      "Fá maior",
+      "Sol maior"
+     ],
+     "a": 0,
+     "why": "Partilham as mesmas notas."
+    },
+    {
+     "q": "Que nota muda na escala menor harmónica de Lá?",
+     "o": [
+      "O Fá passa a Fá♯",
+      "O Sol passa a Sol♯",
+      "O Dó passa a Dó♯"
+     ],
+     "a": 1,
+     "why": "O 7.º grau sobe meio-tom."
+    },
+    {
+     "q": "Qual é a diferença entre Am e A?",
+     "o": [
+      "Nenhuma",
+      "Am tem Dó, A tem Dó♯",
+      "Am tem Mi♭"
+     ],
+     "a": 1,
+     "why": "Só muda a terceira."
+    },
+    {
+     "q": "Na mão esquerda, a subir, que dedo passa por cima do polegar?",
+     "o": [
+      "O 5",
+      "O 2",
+      "O 3"
+     ],
+     "a": 2,
+     "why": "5 4 3 2 1, e o 3 passa por cima."
+    },
+    {
+     "q": "Como se chama a tecla assinalada?",
+     "o": [
+      "Lá",
+      "Si",
+      "Sol"
+     ],
+     "a": 0,
+     "why": "Entre a 2.ª e a 3.ª tecla preta do grupo de três.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        69,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "Que nota é esta?",
+     "o": [
+      "Lá",
+      "Mi",
+      "Dó"
+     ],
+     "a": 0,
+     "why": "Na clave de sol, o 2.º espaço é Lá.",
+     "fig": {
+      "fig": "pauta",
+      "notes": [
+       [
+        69,
+        4
+       ]
+      ],
+      "clef": "sol",
+      "time": false,
+      "names": false,
+      "kb": false,
+      "still": true,
+      "cap": ""
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a escala de Lá menor com cada mão e a sequência Am – Dm – E – Am.",
+    "steps": [
+     "Mão direita, a subir e a descer, a 60 bpm.",
+     "Mão esquerda, o mesmo.",
+     "Am – Dm – E – Am com a mão direita, um acorde por compasso.",
+     "Bónus: baixo na mão esquerda (Lá, Ré, Mi, Lá)."
+    ],
+    "video": [
+     "A escala com cada mão.",
+     "A sequência de acordes."
+    ],
+    "tips": [
+     "No acorde de E, o Sol♯ é uma tecla preta: toca-o com o dedo 3."
     ]
    }
   },
@@ -3151,20 +4572,20 @@
      "q": "Que notas tem o G na 1.ª inversão?",
      "o": [
       "Sol – Si – Ré",
-      "Si – Ré – Sol",
-      "Ré – Sol – Si"
+      "Ré – Sol – Si",
+      "Si – Ré – Sol"
      ],
-     "a": 1,
+     "a": 2,
      "why": "A terceira (Si) passa para baixo."
     },
     {
      "q": "Para que servem as inversões no acompanhamento?",
      "o": [
-      "Para a mão direita quase não saltar entre acordes",
       "Para o som ficar mais grave",
-      "Para mudar de tonalidade"
+      "Para mudar de tonalidade",
+      "Para a mão direita quase não saltar entre acordes"
      ],
-     "a": 0,
+     "a": 2,
      "why": "Notas próximas = mudanças suaves e rápidas."
     },
     {
@@ -3180,11 +4601,11 @@
     {
      "q": "Quando se troca o pedal?",
      "o": [
+      "Só no fim da canção",
       "Nunca, fica sempre carregado",
-      "Levanta-se ao mudar de acorde e volta a carregar logo a seguir",
-      "Só no fim da canção"
+      "Levanta-se ao mudar de acorde e volta a carregar logo a seguir"
      ],
-     "a": 1,
+     "a": 2,
      "why": "Assim cada acorde soa ligado sem se misturar com o anterior."
     }
    ],
