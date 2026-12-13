@@ -1,0 +1,3209 @@
+{
+ "id": "piano",
+ "title": "Curso de piano — do zero a acompanhar canções",
+ "summary": "Dez aulas, passo a passo: o teclado, a postura, ler a pauta, as primeiras melodias, acordes, mãos juntas e acompanhar canções. Teoria curta com teclado e pauta animados, perguntas para confirmar que percebeste e um exercício prático que gravas em vídeo.",
+ "pass": 0.8,
+ "lessons": [
+  {
+   "id": "o-teclado",
+   "title": "O teclado e as notas",
+   "short": "Teclas brancas e pretas, os grupos de 2 e de 3 e onde está o Dó.",
+   "img": "",
+   "minutes": 20,
+   "intro": "O teclado do piano parece uma fila interminável de teclas, mas é só o mesmo padrão de 12 teclas repetido. Quando o vês, encontras qualquer nota em segundos.",
+   "theory": [
+    {
+     "h": "O padrão das teclas pretas"
+    },
+    {
+     "p": "Olha para as teclas <b>pretas</b>: estão em grupos de <b>2</b> e de <b>3</b>, sempre alternados. São o mapa do teclado — todas as notas se encontram a partir deles."
+    },
+    {
+     "fig": "teclado",
+     "from": 48,
+     "to": 83,
+     "labels": "none",
+     "groups": true,
+     "ww": 32,
+     "cap": "Grupos de duas (verde) e de três (dourado) teclas pretas, sempre alternados."
+    },
+    {
+     "h": "Encontrar o Dó"
+    },
+    {
+     "p": "O <b>Dó</b> é a tecla branca <b>logo à esquerda do grupo de duas pretas</b>. A partir dele, as brancas são Dó, Ré, Mi, Fá, Sol, Lá, Si — e depois outro Dó. O <b>Dó central</b> fica mais ou menos a meio do piano, em frente à marca do fabricante."
+    },
+    {
+     "fig": "teclado",
+     "from": 48,
+     "to": 72,
+     "labels": "all",
+     "central": true,
+     "seq": [
+      60,
+      62,
+      64,
+      65,
+      67,
+      69,
+      71,
+      72
+     ],
+     "bpm": 100,
+     "label": "ouvir de Dó a Dó",
+     "cap": "As sete notas brancas, do Dó central ao Dó seguinte."
+    },
+    {
+     "h": "Oitavas"
+    },
+    {
+     "p": "De um Dó ao Dó seguinte há uma <b>oitava</b>: 12 teclas (7 brancas e 5 pretas). O padrão repete-se para a esquerda (sons mais graves) e para a direita (mais agudos). Um piano tem 88 teclas — pouco mais de sete oitavas."
+    },
+    {
+     "fig": "teclado",
+     "from": 36,
+     "to": 84,
+     "labels": "c",
+     "ww": 24,
+     "seq": [
+      36,
+      48,
+      60,
+      72,
+      84
+     ],
+     "bpm": 70,
+     "label": "ouvir os Dós, do grave ao agudo",
+     "cap": "Quatro oitavas: o mesmo padrão, cada vez mais agudo."
+    },
+    {
+     "h": "Meio-tom e teclas pretas"
+    },
+    {
+     "p": "Entre duas teclas vizinhas (brancas ou pretas) há um <b>meio-tom</b> — a distância mais pequena. A tecla preta à direita de uma nota é o seu <b>sustenido</b> (♯): a preta entre Dó e Ré é o <b>Dó♯</b>, que também se chama <b>Ré♭</b> (bemol). Entre <b>Mi–Fá</b> e <b>Si–Dó</b> não há preta: são meios-tons entre duas brancas."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       61,
+       "♯",
+       "g"
+      ],
+      [
+       63,
+       "♯",
+       "g"
+      ],
+      [
+       66,
+       "♯",
+       "g"
+      ],
+      [
+       68,
+       "♯",
+       "g"
+      ],
+      [
+       70,
+       "♯",
+       "g"
+      ]
+     ],
+     "arcs": [
+      [
+       64,
+       65,
+       "meio-tom",
+       "r"
+      ],
+      [
+       71,
+       72,
+       "meio-tom",
+       "r"
+      ]
+     ],
+     "cap": "As cinco pretas de cada oitava, e os dois meios-tons entre brancas."
+    },
+    {
+     "tip": "Se não tens piano, um teclado de 61 teclas chega para todo o curso — de preferência com teclas sensíveis à força (“touch sensitive”)."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Como estão agrupadas as teclas pretas?",
+     "o": [
+      "Em grupos de 2 e de 3",
+      "Todas iguais, uma entre cada branca",
+      "Em grupos de 4"
+     ],
+     "a": 0,
+     "why": "Grupos de 2 e de 3, alternados — o mapa do teclado."
+    },
+    {
+     "q": "Onde está o Dó?",
+     "o": [
+      "À esquerda do grupo de 2 pretas",
+      "À direita do grupo de 3 pretas",
+      "No meio do grupo de 3"
+     ],
+     "a": 0,
+     "why": "É a tecla branca logo antes das duas pretas."
+    },
+    {
+     "q": "Quantas teclas tem uma oitava (de Dó a Si)?",
+     "o": [
+      "7",
+      "8",
+      "12"
+     ],
+     "a": 2,
+     "why": "7 brancas + 5 pretas = 12 meios-tons."
+    },
+    {
+     "q": "Entre que notas brancas não há tecla preta?",
+     "o": [
+      "Dó–Ré e Sol–Lá",
+      "Mi–Fá e Si–Dó",
+      "Ré–Mi e Lá–Si"
+     ],
+     "a": 1,
+     "why": "São meios-tons naturais."
+    },
+    {
+     "q": "A tecla preta entre Fá e Sol chama-se…",
+     "o": [
+      "Fá♯ (ou Sol♭)",
+      "Mi♯",
+      "Sol♯"
+     ],
+     "a": 0,
+     "why": "O sustenido do Fá é o bemol do Sol."
+    }
+   ],
+   "practice": {
+    "goal": "Encontrar e tocar todos os Dós do teclado e dizer os nomes das notas brancas de uma oitava.",
+    "steps": [
+     "Toca todos os Dós do teclado, do mais grave ao mais agudo, com o dedo 3 da mão direita.",
+     "A partir do Dó central, toca e diz em voz alta: Dó, Ré, Mi, Fá, Sol, Lá, Si, Dó.",
+     "Toca todos os Fás (a branca logo à esquerda do grupo de 3 pretas)."
+    ],
+    "video": [
+     "Todos os Dós do teclado.",
+     "A oitava do Dó central com os nomes ditos em voz alta.",
+     "Todos os Fás."
+    ],
+    "tips": [
+     "Não precisas de pressa — esta aula é sobre orientação."
+    ]
+   }
+  },
+  {
+   "id": "postura-piano",
+   "title": "Postura, mãos e dedos",
+   "short": "Como te sentas, a mão em concha e a numeração dos dedos.",
+   "img": "",
+   "minutes": 20,
+   "intro": "Uma boa postura evita dores e torna tudo mais fácil: os dedos ficam livres e o som sai mais bonito. E antes de tocar tens de saber como se numeram os dedos — é a linguagem de todas as partituras.",
+   "theory": [
+    {
+     "h": "Sentado ao piano"
+    },
+    {
+     "fig": "postura-piano"
+    },
+    {
+     "list": [
+      "Senta-te na <b>metade da frente</b> do banco, de frente para o Dó central.",
+      "Altura: o <b>antebraço fica paralelo ao chão</b> e os cotovelos à altura do teclado (ou um pouco acima).",
+      "Distância: com as mãos no teclado, os cotovelos ficam ligeiramente <b>à frente do corpo</b>.",
+      "Pés assentes no chão; o direito perto do pedal, que vamos usar mais tarde.",
+      "Ombros em baixo e soltos."
+     ]
+    },
+    {
+     "h": "A mão em concha"
+    },
+    {
+     "p": "A mão fica arredondada, como se segurasse uma bola pequena. Tocas com a <b>ponta</b> dos dedos (perto da unha) e o polegar com o lado. Os dedos não ficam esticados nem “caídos” nas articulações."
+    },
+    {
+     "h": "Os números dos dedos"
+    },
+    {
+     "fig": "maos-piano"
+    },
+    {
+     "p": "No piano, os dedos contam-se a partir do polegar: <b>1 polegar, 2 indicador, 3 médio, 4 anelar, 5 mindinho</b> — igual nas duas mãos. Nas partituras, os números por cima ou por baixo das notas dizem que dedo usar: é a <b>dedilhação</b>."
+    },
+    {
+     "h": "Primeiro exercício: cinco dedos"
+    },
+    {
+     "p": "Pousa os cinco dedos da mão direita em <b>Dó Ré Mi Fá Sol</b> (polegar no Dó central) e toca um de cada vez, devagar, com os outros pousados."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       65,
+       4
+      ],
+      [
+       67,
+       5
+      ],
+      [
+       65,
+       4
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       1,
+       2
+      ]
+     ],
+     "bpm": 84,
+     "label": "ouvir 1 2 3 4 5 4 3 2 1"
+    },
+    {
+     "tip": "O dedo 4 é o mais preguiçoso de todos — não te preocupes se levantar os outros com ele. Com prática fica independente."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "No piano, que número tem o polegar?",
+     "o": [
+      "1",
+      "5",
+      "0"
+     ],
+     "a": 0,
+     "why": "Polegar = 1 e mindinho = 5, nas duas mãos."
+    },
+    {
+     "q": "Como deve ficar o antebraço?",
+     "o": [
+      "Inclinado para cima",
+      "Paralelo ao chão",
+      "Encostado ao corpo"
+     ],
+     "a": 1,
+     "why": "Assim o peso do braço passa para os dedos sem esforço."
+    },
+    {
+     "q": "Com que parte do dedo se toca?",
+     "o": [
+      "Com a ponta, com a mão em concha",
+      "Com o dedo esticado e a almofada",
+      "Com a unha"
+     ],
+     "a": 0,
+     "why": "A ponta do dedo, com a mão arredondada, dá controlo e força."
+    },
+    {
+     "q": "Onde te deves sentar no banco?",
+     "o": [
+      "Na metade da frente",
+      "Bem encostado atrás",
+      "De lado"
+     ],
+     "a": 0,
+     "why": "Na metade da frente o tronco fica livre para se inclinar."
+    },
+    {
+     "q": "Com a mão direita em Dó-Ré-Mi-Fá-Sol, que dedo toca o Mi?",
+     "o": [
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "why": "1 Dó, 2 Ré, 3 Mi, 4 Fá, 5 Sol."
+    }
+   ],
+   "practice": {
+    "goal": "Mostrar a postura e tocar 1-2-3-4-5-4-3-2-1 com cada mão, devagar e por igual.",
+    "steps": [
+     "Ajusta o banco e a distância.",
+     "Mão direita em Dó–Sol (polegar no Dó central): 1 2 3 4 5 4 3 2 1, três vezes.",
+     "Mão esquerda com o dedo 5 no Dó abaixo do central, até ao Sol: 5 4 3 2 1 2 3 4 5, três vezes.",
+     "Metrónomo a 60 bpm, uma nota por clique."
+    ],
+    "video": [
+     "Grava de lado, para se ver a postura (costas, braço e pulso).",
+     "O exercício com cada mão."
+    ],
+    "tips": [
+     "Mais vale lento e igual do que rápido e aos solavancos."
+    ]
+   }
+  },
+  {
+   "id": "posicao-de-do",
+   "title": "Posição de Dó: as primeiras melodias",
+   "short": "Cinco dedos, cinco notas: pequenas melodias sem olhar para as mãos.",
+   "img": "",
+   "minutes": 25,
+   "intro": "Na “posição de Dó” cada dedo da mão direita fica numa tecla, do Dó ao Sol. Sem mexer a mão já dá para tocar muitas melodias — e aprender a não olhar para os dedos.",
+   "theory": [
+    {
+     "h": "A posição de Dó"
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "marks": [
+      [
+       60,
+       1,
+       "r"
+      ],
+      [
+       62,
+       2,
+       "r"
+      ],
+      [
+       64,
+       3,
+       "r"
+      ],
+      [
+       65,
+       4,
+       "r"
+      ],
+      [
+       67,
+       5,
+       "r"
+      ]
+     ],
+     "central": true,
+     "cap": "Mão direita: polegar (1) no Dó central, mindinho (5) no Sol."
+    },
+    {
+     "p": "Cada dedo “mora” numa tecla. Se souberes o número do dedo, sabes a nota: 1 = Dó, 2 = Ré, 3 = Mi, 4 = Fá, 5 = Sol."
+    },
+    {
+     "h": "Passos e saltos"
+    },
+    {
+     "p": "Uma melodia anda por <b>passos</b> (teclas vizinhas: 1→2) ou por <b>saltos</b> (saltando teclas: 1→3, 3→5). Treina os dois:"
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       60,
+       1
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       67,
+       5
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       60,
+       1,
+       2
+      ]
+     ],
+     "bpm": 90,
+     "label": "ouvir os saltos 1-3-5-3-1"
+    },
+    {
+     "h": "Melodia: “Mary had a little lamb”"
+    },
+    {
+     "p": "Uma melodia tradicional, só com os dedos 1, 2, 3 e 5. Lê os números: <b>3 2 1 2 3 3 3 · 2 2 2 · 3 5 5</b>."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       64,
+       3
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       64,
+       3,
+       2
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       62,
+       2,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       67,
+       5
+      ],
+      [
+       67,
+       5,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       1,
+       4
+      ]
+     ],
+     "bpm": 112,
+     "label": "ouvir a melodia",
+     "cap": "Os números nas bolas são os dedos."
+    },
+    {
+     "tip": "Olha para os números (ou para a partitura), não para as mãos. Custa no início, mas é o hábito que mais depressa te faz evoluir."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Na posição de Dó (mão direita), onde fica o polegar?",
+     "o": [
+      "No Dó central",
+      "No Sol",
+      "No Mi"
+     ],
+     "a": 0,
+     "why": "1 no Dó, 5 no Sol."
+    },
+    {
+     "q": "Que nota toca o dedo 4 na posição de Dó?",
+     "o": [
+      "Mi",
+      "Fá",
+      "Sol"
+     ],
+     "a": 1,
+     "why": "1 Dó, 2 Ré, 3 Mi, 4 Fá, 5 Sol."
+    },
+    {
+     "q": "O que é um “passo” numa melodia?",
+     "o": [
+      "Ir para a tecla vizinha",
+      "Saltar uma tecla",
+      "Repetir a nota"
+     ],
+     "a": 0,
+     "why": "Passo = nota vizinha; salto = saltar teclas."
+    },
+    {
+     "q": "De Dó para Mi é…",
+     "o": [
+      "Um passo",
+      "Um salto (salta-se o Ré)",
+      "A mesma nota"
+     ],
+     "a": 1,
+     "why": "Salta-se o Ré: é um salto de terceira."
+    },
+    {
+     "q": "Para que serve não olhar para as mãos?",
+     "o": [
+      "Para ler a música e tocar com fluidez",
+      "Para tocar mais alto",
+      "Não serve para nada"
+     ],
+     "a": 0,
+     "why": "Os olhos ficam livres para a partitura e as mãos aprendem o teclado pelo tato."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar “Mary had a little lamb” na posição de Dó, sem parar e sem olhar muito para as mãos.",
+    "steps": [
+     "Mão direita na posição de Dó.",
+     "Toca a melodia devagar, a dizer os números dos dedos.",
+     "Depois a dizer os nomes das notas.",
+     "Toca-a duas vezes seguidas, com um tempo constante."
+    ],
+    "video": [
+     "A mão direita na posição de Dó.",
+     "A melodia duas vezes seguidas."
+    ],
+    "tips": [
+     "Se te enganares, continua — o importante é manter o tempo."
+    ]
+   }
+  },
+  {
+   "id": "ler-pauta",
+   "title": "Ler a pauta: clave de sol e figuras rítmicas",
+   "short": "Linhas, espaços, a clave de sol e quanto dura cada nota.",
+   "img": "",
+   "minutes": 30,
+   "intro": "A pauta é o mapa da música: diz que notas tocar e quanto tempo dura cada uma. Nesta aula lês as notas da posição de Dó na clave de sol e as quatro figuras rítmicas mais usadas.",
+   "theory": [
+    {
+     "h": "A pauta"
+    },
+    {
+     "p": "A <b>pauta</b> tem 5 linhas e 4 espaços. Quanto mais acima, mais aguda é a nota. A <b>clave de sol</b> (𝄞), usada pela mão direita, enrola-se à volta da 2.ª linha, que é o <b>Sol</b>."
+    },
+    {
+     "fig": "pauta",
+     "notes": [
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       67,
+       1
+      ],
+      [
+       69,
+       1
+      ],
+      [
+       71,
+       1
+      ],
+      [
+       72,
+       1
+      ]
+     ],
+     "time": false,
+     "bpm": 90,
+     "cap": "Do Dó central ao Dó seguinte. O Dó central tem uma linha só para ele (linha suplementar), abaixo da pauta."
+    },
+    {
+     "h": "Linhas e espaços"
+    },
+    {
+     "list": [
+      "Na clave de sol, as <b>linhas</b>, de baixo para cima, são: <b>Mi, Sol, Si, Ré, Fá</b>.",
+      "Os <b>espaços</b>: <b>Fá, Lá, Dó, Mi</b>.",
+      "As notas alternam: linha, espaço, linha, espaço… Cada degrau é a nota seguinte."
+     ]
+    },
+    {
+     "h": "Quanto dura cada nota"
+    },
+    {
+     "p": "A forma da nota diz quanto tempo a tecla fica carregada, em <b>tempos</b> (os cliques do metrónomo):"
+    },
+    {
+     "fig": "figuras"
+    },
+    {
+     "h": "Compasso 4/4"
+    },
+    {
+     "p": "O <b>4/4</b> no início quer dizer que cada <b>compasso</b> (o espaço entre duas barras verticais) tem 4 tempos. Lê esta linha e conta “1 2 3 4” em voz alta:"
+    },
+    {
+     "fig": "pauta",
+     "notes": [
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       67,
+       2
+      ],
+      [
+       67,
+       2
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       4
+      ]
+     ],
+     "fingers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5,
+      4,
+      3,
+      2,
+      1
+     ],
+     "from": 60,
+     "to": 71,
+     "bpm": 84,
+     "cap": "Semínimas, mínimas e uma semibreve no fim. Os números dourados são os dedos."
+    },
+    {
+     "tip": "Para decorar as linhas da clave de sol, inventa uma frase com as sílabas <b>Mi – Sol – Si – Ré – Fá</b>, por exemplo: “<b>Mi</b>nha <b>Sol</b>a <b>Si</b>m, <b>Re</b>menda <b>Fá</b>cil”."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantas linhas tem a pauta?",
+     "o": [
+      "4",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "why": "5 linhas e 4 espaços."
+    },
+    {
+     "q": "Na clave de sol, que nota está na 2.ª linha (a contar de baixo)?",
+     "o": [
+      "Mi",
+      "Sol",
+      "Si"
+     ],
+     "a": 1,
+     "why": "É a linha onde se enrola a clave de sol."
+    },
+    {
+     "q": "Quantos tempos dura uma mínima?",
+     "o": [
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "why": "Semibreve 4, mínima 2, semínima 1, colcheia ½."
+    },
+    {
+     "q": "Onde se escreve o Dó central na clave de sol?",
+     "o": [
+      "Na primeira linha",
+      "Numa linha suplementar abaixo da pauta",
+      "No terceiro espaço"
+     ],
+     "a": 1,
+     "why": "Fica uma linha abaixo da pauta, com um tracinho só para ele."
+    },
+    {
+     "q": "Num compasso 4/4, quantas semínimas cabem?",
+     "o": [
+      "2",
+      "4",
+      "8"
+     ],
+     "a": 1,
+     "why": "4 tempos, uma semínima por tempo."
+    }
+   ],
+   "practice": {
+    "goal": "Ler e tocar a linha de 4 compassos da aula, a contar os tempos em voz alta.",
+    "steps": [
+     "Diz os nomes das notas da linha sem tocar.",
+     "Bate o ritmo com palmas, a contar 1 2 3 4.",
+     "Toca com a mão direita na posição de Dó, com o metrónomo a 70 bpm.",
+     "Toca duas vezes sem parar."
+    ],
+    "video": [
+     "A contagem em voz alta enquanto tocas.",
+     "A linha completa, duas vezes."
+    ],
+    "tips": [
+     "As mínimas e a semibreve têm de durar até ao fim — não largues a tecla antes do tempo."
+    ]
+   }
+  },
+  {
+   "id": "primeira-melodia",
+   "title": "A primeira peça: Ode à Alegria",
+   "short": "Beethoven na posição de Dó, com a pauta e o teclado a acender.",
+   "img": "",
+   "minutes": 30,
+   "intro": "A “Ode à Alegria”, da 9.ª Sinfonia de Beethoven, é o hino da União Europeia e cabe quase toda na posição de Dó. É a tua primeira peça a sério.",
+   "theory": [
+    {
+     "h": "A melodia"
+    },
+    {
+     "p": "Quatro frases de 4 compassos. As frases 1, 2 e 4 são quase iguais — só muda o final. Ouve e acompanha a pauta:"
+    },
+    {
+     "fig": "pauta",
+     "notes": [
+      [
+       64,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       67,
+       1
+      ],
+      [
+       67,
+       1
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       64,
+       1.5
+      ],
+      [
+       62,
+       0.5
+      ],
+      [
+       62,
+       2
+      ]
+     ],
+     "fingers": [
+      3,
+      3,
+      4,
+      5,
+      5,
+      4,
+      3,
+      2,
+      1,
+      1,
+      2,
+      3,
+      3,
+      2,
+      2
+     ],
+     "bpm": 100,
+     "cap": "1.ª frase. A nota com ponto dura um tempo e meio; a colcheia que vem a seguir, meio tempo."
+    },
+    {
+     "fig": "pauta",
+     "notes": [
+      [
+       64,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       67,
+       1
+      ],
+      [
+       67,
+       1
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       62,
+       1.5
+      ],
+      [
+       60,
+       0.5
+      ],
+      [
+       60,
+       2
+      ]
+     ],
+     "fingers": [
+      3,
+      3,
+      4,
+      5,
+      5,
+      4,
+      3,
+      2,
+      1,
+      1,
+      2,
+      3,
+      2,
+      1,
+      1
+     ],
+     "bpm": 100,
+     "cap": "2.ª frase: igual à primeira, mas acaba no Dó — é a “resposta”."
+    },
+    {
+     "h": "A frase do meio"
+    },
+    {
+     "fig": "pauta",
+     "notes": [
+      [
+       62,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       64,
+       0.5
+      ],
+      [
+       65,
+       0.5
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       64,
+       0.5
+      ],
+      [
+       65,
+       0.5
+      ],
+      [
+       64,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       1
+      ],
+      [
+       55,
+       2
+      ]
+     ],
+     "fingers": [
+      2,
+      2,
+      3,
+      1,
+      2,
+      3,
+      4,
+      3,
+      1,
+      2,
+      3,
+      4,
+      3,
+      2,
+      1,
+      2,
+      1
+     ],
+     "bpm": 100,
+     "cap": "3.ª frase: aparecem colcheias (dois sons num tempo) e, no fim, o polegar desce ao Sol grave, três teclas brancas abaixo do Dó central."
+    },
+    {
+     "p": "A <b>4.ª frase</b> é igual à 2.ª. A peça inteira é: frase 1, frase 2, frase 3, frase 2."
+    },
+    {
+     "h": "Como estudar uma peça"
+    },
+    {
+     "steps": [
+      "Lê os nomes das notas de cada frase em voz alta.",
+      "Toca frase a frase, devagar, até sair sem erros.",
+      "Junta as frases duas a duas.",
+      "Só no fim aceleras — e nunca mais depressa do que consegues tocar sem parar."
+     ]
+    },
+    {
+     "tip": "A semínima com ponto seguida de colcheia (“taa – da”) dá o balanço da melodia: conta “1 – e – 2” e deixa a nota longa ocupar o “1 – e”."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quem compôs a “Ode à Alegria”?",
+     "o": [
+      "Mozart",
+      "Beethoven",
+      "Bach"
+     ],
+     "a": 1,
+     "why": "É o final da 9.ª Sinfonia de Beethoven (1824)."
+    },
+    {
+     "q": "Quanto dura uma semínima com ponto?",
+     "o": [
+      "1 tempo",
+      "1 tempo e meio",
+      "2 tempos"
+     ],
+     "a": 1,
+     "why": "O ponto acrescenta metade do valor da nota: 1 + ½."
+    },
+    {
+     "q": "Qual é a diferença entre a 1.ª e a 2.ª frase?",
+     "o": [
+      "Começam em notas diferentes",
+      "Só muda o final: a 1.ª acaba em Ré, a 2.ª em Dó",
+      "São completamente diferentes"
+     ],
+     "a": 1,
+     "why": "A 1.ª fica “em suspenso” no Ré; a 2.ª resolve no Dó."
+    },
+    {
+     "q": "Quantas colcheias cabem num tempo?",
+     "o": [
+      "1",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "why": "Cada colcheia vale meio tempo."
+    },
+    {
+     "q": "Qual é a melhor forma de estudar uma peça nova?",
+     "o": [
+      "Tocar tudo do início ao fim, depressa",
+      "Frase a frase, devagar, e depois juntar",
+      "Só ouvir"
+     ],
+     "a": 1,
+     "why": "Partes pequenas e lentas; depois juntar e acelerar."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a Ode à Alegria completa (frases 1, 2, 3 e 2) com a mão direita.",
+    "steps": [
+     "Estuda cada frase em separado.",
+     "Metrónomo a 70 bpm.",
+     "Toca a peça completa sem parar.",
+     "Se conseguires, sobe para 90 bpm."
+    ],
+    "video": [
+     "A peça completa, do início ao fim.",
+     "A mão direita visível."
+    ],
+    "tips": [
+     "Pequenos enganos não fazem mal; o importante é não parar."
+    ]
+   }
+  },
+  {
+   "id": "mao-esquerda-piano",
+   "title": "A mão esquerda e a clave de fá",
+   "short": "As notas graves, a clave de fá e a mão esquerda na posição de Dó.",
+   "img": "",
+   "minutes": 30,
+   "intro": "A mão esquerda toca os graves: o baixo e os acordes que sustentam a melodia. Lê-se na clave de fá, a pauta de baixo de uma partitura de piano.",
+   "theory": [
+    {
+     "h": "A clave de fá"
+    },
+    {
+     "p": "A <b>clave de fá</b> (𝄢) tem dois pontos à volta da 4.ª linha, que é o <b>Fá</b> abaixo do Dó central. As notas graves da mão esquerda escrevem-se aqui."
+    },
+    {
+     "list": [
+      "Linhas, de baixo para cima: <b>Sol, Si, Ré, Fá, Lá</b>.",
+      "Espaços: <b>Lá, Dó, Mi, Sol</b>.",
+      "O Dó central fica <b>numa linha suplementar acima</b> da pauta de fá — é o ponto de encontro das duas claves."
+     ]
+    },
+    {
+     "fig": "pauta",
+     "clef": "fa",
+     "notes": [
+      [
+       48,
+       1
+      ],
+      [
+       50,
+       1
+      ],
+      [
+       52,
+       1
+      ],
+      [
+       53,
+       1
+      ],
+      [
+       55,
+       1
+      ],
+      [
+       57,
+       1
+      ],
+      [
+       59,
+       1
+      ],
+      [
+       60,
+       1
+      ]
+     ],
+     "time": false,
+     "bpm": 90,
+     "cap": "Do Dó abaixo do central até ao Dó central, na clave de fá."
+    },
+    {
+     "h": "Posição de Dó na mão esquerda"
+    },
+    {
+     "p": "O <b>dedo 5</b> fica no Dó abaixo do central e o <b>polegar (1)</b> no Sol. Os números estão “ao contrário” da mão direita: na esquerda, o 5 é o mais grave."
+    },
+    {
+     "fig": "teclado",
+     "from": 48,
+     "to": 59,
+     "hand": "l",
+     "seq": [
+      [
+       48,
+       5
+      ],
+      [
+       50,
+       4
+      ],
+      [
+       52,
+       3
+      ],
+      [
+       53,
+       2
+      ],
+      [
+       55,
+       1
+      ],
+      [
+       53,
+       2
+      ],
+      [
+       52,
+       3
+      ],
+      [
+       50,
+       4
+      ],
+      [
+       48,
+       5,
+       2
+      ]
+     ],
+     "bpm": 84,
+     "label": "ouvir 5 4 3 2 1 2 3 4 5"
+    },
+    {
+     "h": "O baixo: Dó, Fá e Sol"
+    },
+    {
+     "p": "O papel mais comum da mão esquerda é tocar o <b>baixo</b> do acorde. Na posição de Dó, o 5 toca o Dó, o 2 o Fá e o 1 o Sol — os três baixos das canções em Dó maior."
+    },
+    {
+     "fig": "pauta",
+     "clef": "fa",
+     "notes": [
+      [
+       48,
+       4
+      ],
+      [
+       53,
+       4
+      ],
+      [
+       55,
+       4
+      ],
+      [
+       48,
+       4
+      ]
+     ],
+     "fingers": [
+      5,
+      2,
+      1,
+      5
+     ],
+     "bpm": 96,
+     "cap": "Semibreves: Dó – Fá – Sol – Dó, 4 tempos cada."
+    },
+    {
+     "tip": "A mão esquerda costuma aprender mais devagar. Dá-lhe exercícios só para ela — vale a pena."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Que mão lê, normalmente, a clave de fá?",
+     "o": [
+      "A direita",
+      "A esquerda",
+      "As duas ao mesmo tempo"
+     ],
+     "a": 1,
+     "why": "A clave de fá é para os graves, tocados pela mão esquerda."
+    },
+    {
+     "q": "Na clave de fá, a 4.ª linha é…",
+     "o": [
+      "Fá",
+      "Sol",
+      "Dó"
+     ],
+     "a": 0,
+     "why": "A clave “marca” o Fá com os seus dois pontos."
+    },
+    {
+     "q": "Onde fica o Dó central na clave de fá?",
+     "o": [
+      "Na 1.ª linha",
+      "Numa linha suplementar acima da pauta",
+      "No 2.º espaço"
+     ],
+     "a": 1,
+     "why": "É a nota de ligação entre a pauta de fá e a de sol."
+    },
+    {
+     "q": "Na posição de Dó da mão esquerda, que dedo toca o Dó?",
+     "o": [
+      "1",
+      "3",
+      "5"
+     ],
+     "a": 2,
+     "why": "Na esquerda, o mindinho (5) fica no grave: o Dó."
+    },
+    {
+     "q": "Que dedo da mão esquerda toca o Sol, na posição de Dó?",
+     "o": [
+      "1 (polegar)",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "why": "5 Dó, 4 Ré, 3 Mi, 2 Fá, 1 Sol."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar o exercício 5-4-3-2-1 e a linha de baixos Dó – Fá – Sol – Dó com a mão esquerda, a ler a clave de fá.",
+    "steps": [
+     "Mão esquerda na posição de Dó (5 no Dó abaixo do central).",
+     "5 4 3 2 1 2 3 4 5, três vezes, a 70 bpm.",
+     "A linha de baixos em semibreves, a contar 1 2 3 4.",
+     "Repete os baixos duas vezes."
+    ],
+    "video": [
+     "O exercício com a mão esquerda.",
+     "A linha de baixos, a contar em voz alta."
+    ],
+    "tips": [
+     "Mantém a mão em concha também na esquerda."
+    ]
+   }
+  },
+  {
+   "id": "acordes-piano",
+   "title": "Acordes: maiores e menores",
+   "short": "Construir acordes de três notas e tocar Dó, Fá, Sol e os menores.",
+   "img": "",
+   "minutes": 35,
+   "intro": "Um acorde é um grupo de notas tocadas ao mesmo tempo. Os mais usados têm três notas — as tríades — e constroem-se sempre da mesma maneira, “saltando” teclas.",
+   "theory": [
+    {
+     "h": "Uma tecla sim, uma não"
+    },
+    {
+     "p": "Para fazer uma tríade a partir de uma nota, toca essa nota, <b>salta uma branca</b>, toca a seguinte, salta outra e toca a seguinte. Em Dó: <b>Dó – Mi – Sol</b>, com os dedos <b>1 – 3 – 5</b> da mão direita."
+    },
+    {
+     "h": "Maior ou menor: conta os meios-tons"
+    },
+    {
+     "fig": "triade",
+     "root": 60
+    },
+    {
+     "p": "A diferença entre <b>maior</b> (alegre) e <b>menor</b> (triste) está na nota do meio, a <b>terceira</b>: no maior fica a 4 meios-tons da fundamental; no menor, a 3. Baixar a terceira meio-tom transforma Dó maior em Dó menor (Dó – Mi♭ – Sol)."
+    },
+    {
+     "h": "Os seis acordes de Dó maior"
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "C",
+       [
+        60,
+        64,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Dó – Mi – Sol"
+      ],
+      [
+       "F",
+       [
+        65,
+        69,
+        72
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Fá – Lá – Dó"
+      ],
+      [
+       "G",
+       [
+        67,
+        71,
+        74
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Sol – Si – Ré"
+      ],
+      [
+       "Am",
+       [
+        69,
+        72,
+        76
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Lá – Dó – Mi"
+      ],
+      [
+       "Dm",
+       [
+        62,
+        65,
+        69
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Ré – Fá – Lá"
+      ],
+      [
+       "Em",
+       [
+        64,
+        67,
+        71
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Mi – Sol – Si"
+      ]
+     ]
+    },
+    {
+     "p": "Só com teclas brancas e a regra “uma sim, uma não” saem três acordes maiores (<b>C, F, G</b>) e três menores (<b>Am, Dm, Em</b>) — os acordes da tonalidade de Dó maior. Carrega em cada um para o ouvir."
+    },
+    {
+     "h": "Na mão esquerda"
+    },
+    {
+     "p": "Na mão esquerda, o acorde toca-se com os dedos <b>5 – 3 – 1</b> (o 5 na nota mais grave)."
+    },
+    {
+     "fig": "teclado",
+     "from": 48,
+     "to": 64,
+     "ev": [
+      {
+       "l": [
+        48,
+        52,
+        55
+       ],
+       "fl": [
+        5,
+        3,
+        1
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        53,
+        57,
+        60
+       ],
+       "fl": [
+        5,
+        3,
+        1
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        55,
+        59,
+        62
+       ],
+       "fl": [
+        5,
+        3,
+        1
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48,
+        52,
+        55
+       ],
+       "fl": [
+        5,
+        3,
+        1
+       ],
+       "d": 2
+      }
+     ],
+     "bpm": 80,
+     "label": "ouvir C – F – G – C na mão esquerda"
+    },
+    {
+     "tip": "Pousa os três dedos ao mesmo tempo e toca-os juntos, com o peso do braço. As três notas devem soar com o mesmo volume."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Que notas tem o acorde de Dó maior?",
+     "o": [
+      "Dó – Mi – Sol",
+      "Dó – Ré – Mi",
+      "Dó – Fá – Lá"
+     ],
+     "a": 0,
+     "why": "Fundamental, terceira e quinta: uma sim, uma não."
+    },
+    {
+     "q": "Quantos meios-tons há entre a fundamental e a terceira num acorde maior?",
+     "o": [
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 1,
+     "why": "Maior: 4 + 3. Menor: 3 + 4."
+    },
+    {
+     "q": "Que acorde é Lá – Dó – Mi?",
+     "o": [
+      "Lá maior",
+      "Lá menor",
+      "Dó maior"
+     ],
+     "a": 1,
+     "why": "De Lá a Dó são 3 meios-tons: terceira menor."
+    },
+    {
+     "q": "Na mão direita, que dedos tocam uma tríade?",
+     "o": [
+      "1 – 2 – 3",
+      "1 – 3 – 5",
+      "2 – 3 – 4"
+     ],
+     "a": 1,
+     "why": "Polegar, médio e mindinho, saltando uma tecla entre cada um."
+    },
+    {
+     "q": "Como se transforma Dó maior em Dó menor?",
+     "o": [
+      "Baixa-se o Mi meio-tom (Mi♭)",
+      "Sobe-se o Sol",
+      "Tira-se o Dó"
+     ],
+     "a": 0,
+     "why": "Só muda a terceira."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar os acordes C, F, G e Am com cada mão, um por compasso.",
+    "steps": [
+     "Mão direita: C – F – G – C, um acorde por compasso (4 tempos), a 70 bpm.",
+     "Mão esquerda: o mesmo, com os dedos 5-3-1.",
+     "Mão direita: Am – Dm – Em – Am.",
+     "Diz o nome de cada acorde antes de o tocar."
+    ],
+    "video": [
+     "Os acordes com a mão direita.",
+     "Os acordes com a mão esquerda.",
+     "As três notas a soarem juntas."
+    ],
+    "tips": [
+     "Antes de mudar de acorde, olha para a forma seguinte e prepara a mão no ar."
+    ]
+   }
+  },
+  {
+   "id": "maos-juntas",
+   "title": "Mãos juntas: melodia e acompanhamento",
+   "short": "A mão esquerda no baixo e a direita na melodia, ao mesmo tempo.",
+   "img": "",
+   "minutes": 35,
+   "intro": "É aqui que o piano se torna piano: uma mão acompanha, a outra canta. No início parece impossível coordenar as duas — com o método certo, torna-se natural.",
+   "theory": [
+    {
+     "h": "Começar pelo mais simples"
+    },
+    {
+     "p": "A mão esquerda toca o <b>baixo</b> no <b>1.º tempo</b> de cada compasso e deixa-o soar; a direita toca a melodia por cima. As duas mãos só se encontram no tempo 1 — o resto é a direita sozinha."
+    },
+    {
+     "h": "Ode à Alegria com baixo"
+    },
+    {
+     "fig": "teclado",
+     "from": 48,
+     "to": 71,
+     "ev": [
+      {
+       "r": [
+        64
+       ],
+       "fr": [
+        3
+       ],
+       "d": 1,
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        64
+       ],
+       "fr": [
+        3
+       ],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        65
+       ],
+       "fr": [
+        4
+       ],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        67
+       ],
+       "fr": [
+        5
+       ],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        67
+       ],
+       "fr": [
+        5
+       ],
+       "d": 1,
+       "l": [
+        55
+       ],
+       "fl": [
+        1
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        65
+       ],
+       "fr": [
+        4
+       ],
+       "d": 1,
+       "hl": [
+        55
+       ]
+      },
+      {
+       "r": [
+        64
+       ],
+       "fr": [
+        3
+       ],
+       "d": 1,
+       "hl": [
+        55
+       ]
+      },
+      {
+       "r": [
+        62
+       ],
+       "fr": [
+        2
+       ],
+       "d": 1,
+       "hl": [
+        55
+       ]
+      },
+      {
+       "r": [
+        60
+       ],
+       "fr": [
+        1
+       ],
+       "d": 1,
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        60
+       ],
+       "fr": [
+        1
+       ],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        62
+       ],
+       "fr": [
+        2
+       ],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        64
+       ],
+       "fr": [
+        3
+       ],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        64
+       ],
+       "fr": [
+        3
+       ],
+       "d": 1.5,
+       "l": [
+        55
+       ],
+       "fl": [
+        1
+       ],
+       "ld": 4.0
+      },
+      {
+       "r": [
+        62
+       ],
+       "fr": [
+        2
+       ],
+       "d": 0.5,
+       "hl": [
+        55
+       ]
+      },
+      {
+       "r": [
+        62
+       ],
+       "fr": [
+        2
+       ],
+       "d": 2,
+       "hl": [
+        55
+       ]
+      }
+     ],
+     "bpm": 96,
+     "label": "ouvir com as duas mãos",
+     "cap": "Mão esquerda (verde): Dó com o dedo 5 e Sol com o dedo 1, um por compasso. Mão direita (vermelho): a 1.ª frase da melodia."
+    },
+    {
+     "h": "Como praticar mãos juntas"
+    },
+    {
+     "steps": [
+      "Cada mão sozinha, até sair sem pensar.",
+      "Mãos juntas <b>muito devagar</b> (metade da velocidade), compasso a compasso.",
+      "Diz “junto” em voz alta nos tempos em que as duas mãos tocam ao mesmo tempo.",
+      "Só depois juntas os compassos e aceleras."
+     ]
+    },
+    {
+     "h": "Acompanhamento: C – G – Am – F"
+    },
+    {
+     "p": "Quando o baixo sair fácil, junta acordes na mão direita. A progressão <b>C – G – Am – F</b> (I – V – vi – IV) é a base de centenas de canções pop. Esquerda: o baixo de cada acorde. Direita: o acorde, quatro vezes por compasso."
+    },
+    {
+     "fig": "teclado",
+     "from": 41,
+     "to": 77,
+     "ww": 30,
+     "ev": [
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1,
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        67,
+        71,
+        74
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1,
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        67,
+        71,
+        74
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        67,
+        71,
+        74
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        67,
+        71,
+        74
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        69,
+        72,
+        76
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1,
+       "l": [
+        45
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        69,
+        72,
+        76
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        69,
+        72,
+        76
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        69,
+        72,
+        76
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        65,
+        69,
+        72
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1,
+       "l": [
+        41
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        65,
+        69,
+        72
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        41
+       ]
+      },
+      {
+       "r": [
+        65,
+        69,
+        72
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        41
+       ]
+      },
+      {
+       "r": [
+        65,
+        69,
+        72
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        41
+       ]
+      }
+     ],
+     "bpm": 84,
+     "label": "ouvir C – G – Am – F",
+     "cap": "Por agora a mão direita desloca-se de acorde para acorde. Na última aula vais aprender a evitar estes saltos."
+    },
+    {
+     "tip": "Se uma das mãos “puxar” a outra (a direita a acelerar, por exemplo), abranda até as duas ficarem certinhas. A coordenação vem com repetição lenta."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Qual é a melhor forma de começar a tocar com as mãos juntas?",
+     "o": [
+      "Logo à velocidade final",
+      "Cada mão sozinha primeiro, depois juntas muito devagar",
+      "Só com a mão direita"
+     ],
+     "a": 1,
+     "why": "Primeiro automatizar cada mão; depois juntar devagar."
+    },
+    {
+     "q": "Na Ode à Alegria com baixo, em que tempo toca a mão esquerda?",
+     "o": [
+      "Em todos os tempos",
+      "No 1.º tempo de cada compasso",
+      "Só no fim"
+     ],
+     "a": 1,
+     "why": "Um baixo por compasso, no tempo 1, a soar até ao compasso seguinte."
+    },
+    {
+     "q": "Que acordes formam a progressão desta aula?",
+     "o": [
+      "C – G – Am – F",
+      "C – D – E – F",
+      "Am – Dm – Em – Am"
+     ],
+     "a": 0,
+     "why": "I – V – vi – IV em Dó maior."
+    },
+    {
+     "q": "Qual é a nota do baixo no acorde de F?",
+     "o": [
+      "Fá",
+      "Lá",
+      "Dó"
+     ],
+     "a": 0,
+     "why": "O baixo é a fundamental: Fá."
+    },
+    {
+     "q": "O que fazer quando as mãos “não se entendem”?",
+     "o": [
+      "Desistir das mãos juntas",
+      "Abrandar para metade e ir compasso a compasso",
+      "Tocar mais forte"
+     ],
+     "a": 1,
+     "why": "Uma velocidade lenta dá tempo ao cérebro para coordenar."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a 1.ª frase da Ode à Alegria com baixo na mão esquerda e a progressão C – G – Am – F com as duas mãos.",
+    "steps": [
+     "Cada mão sozinha.",
+     "Mãos juntas a 60 bpm, compasso a compasso.",
+     "A frase completa, duas vezes.",
+     "A progressão C – G – Am – F duas vezes (baixo + acordes)."
+    ],
+    "video": [
+     "A Ode com as duas mãos.",
+     "A progressão com as duas mãos.",
+     "As duas mãos visíveis."
+    ],
+    "tips": [
+     "Se uma das partes ainda não sair, envia a mais segura e continua a treinar a outra devagar."
+    ]
+   }
+  },
+  {
+   "id": "escala-de-do",
+   "title": "A escala de Dó maior e a passagem do polegar",
+   "short": "Oito notas seguidas com cinco dedos: o polegar passa por baixo.",
+   "img": "",
+   "minutes": 30,
+   "intro": "A escala de Dó maior tem oito notas e a mão só tem cinco dedos. A solução é o truque mais importante da técnica do piano: a passagem do polegar.",
+   "theory": [
+    {
+     "h": "A escala de Dó maior"
+    },
+    {
+     "p": "São as teclas brancas de Dó a Dó. Os meios-tons estão entre <b>Mi–Fá</b> e <b>Si–Dó</b>: a receita é <b>T T M T T T M</b> (tom, tom, meio-tom…)."
+    },
+    {
+     "h": "Mão direita: 1 2 3 · 1 2 3 4 5"
+    },
+    {
+     "p": "Toca Dó-Ré-Mi com <b>1 2 3</b>. Depois o <b>polegar passa por baixo</b> do dedo 3 e toca o Fá. A mão desloca-se e continua: Sol 2, Lá 3, Si 4, Dó 5."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "arcs": [
+      [
+       64,
+       65,
+       "o polegar passa por baixo",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       60,
+       1
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       67,
+       2
+      ],
+      [
+       69,
+       3
+      ],
+      [
+       71,
+       4
+      ],
+      [
+       72,
+       5
+      ],
+      [
+       71,
+       4
+      ],
+      [
+       69,
+       3
+      ],
+      [
+       67,
+       2
+      ],
+      [
+       65,
+       1
+      ],
+      [
+       64,
+       3
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       1,
+       2
+      ]
+     ],
+     "bpm": 104,
+     "label": "ouvir a subir e a descer"
+    },
+    {
+     "p": "A descer é ao contrário: depois do Fá (1), o <b>dedo 3 passa por cima</b> do polegar e toca o Mi."
+    },
+    {
+     "h": "Mão esquerda: 5 4 3 2 1 · 3 2 1"
+    },
+    {
+     "fig": "teclado",
+     "from": 48,
+     "to": 60,
+     "hand": "l",
+     "arcs": [
+      [
+       55,
+       57,
+       "o dedo 3 passa por cima",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       48,
+       5
+      ],
+      [
+       50,
+       4
+      ],
+      [
+       52,
+       3
+      ],
+      [
+       53,
+       2
+      ],
+      [
+       55,
+       1
+      ],
+      [
+       57,
+       3
+      ],
+      [
+       59,
+       2
+      ],
+      [
+       60,
+       1
+      ],
+      [
+       59,
+       2
+      ],
+      [
+       57,
+       3
+      ],
+      [
+       55,
+       1
+      ],
+      [
+       53,
+       2
+      ],
+      [
+       52,
+       3
+      ],
+      [
+       50,
+       4
+      ],
+      [
+       48,
+       5,
+       2
+      ]
+     ],
+     "bpm": 104,
+     "label": "ouvir a subir e a descer"
+    },
+    {
+     "p": "Na mão esquerda, a subir, é o <b>dedo 3 que passa por cima</b> do polegar (do Sol para o Lá). A descer, o <b>polegar passa por baixo</b>."
+    },
+    {
+     "tip": "O segredo da passagem é o polegar já ir a caminho, por baixo da mão, enquanto os outros dedos tocam — sem rodar o pulso nem levantar o cotovelo."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Na mão direita, depois de tocar o Mi com o dedo 3, que dedo toca o Fá?",
+     "o": [
+      "4",
+      "1 (o polegar passa por baixo)",
+      "5"
+     ],
+     "a": 1,
+     "why": "1 2 3, polegar por baixo, 1 2 3 4 5."
+    },
+    {
+     "q": "Qual é a dedilhação da escala de Dó maior na mão direita, a subir?",
+     "o": [
+      "1 2 3 4 5 1 2 3",
+      "1 2 3 1 2 3 4 5",
+      "1 2 1 2 3 1 2 3"
+     ],
+     "a": 1,
+     "why": "Três dedos, passagem do polegar, cinco dedos."
+    },
+    {
+     "q": "Na mão esquerda, a subir, o que acontece depois do polegar no Sol?",
+     "o": [
+      "O dedo 3 passa por cima e toca o Lá",
+      "O polegar passa por baixo",
+      "A mão salta"
+     ],
+     "a": 0,
+     "why": "5 4 3 2 1, depois o 3 por cima: 3 2 1."
+    },
+    {
+     "q": "Entre que notas estão os meios-tons da escala de Dó maior?",
+     "o": [
+      "Mi–Fá e Si–Dó",
+      "Dó–Ré e Sol–Lá",
+      "Ré–Mi e Lá–Si"
+     ],
+     "a": 0,
+     "why": "São os pares de brancas sem preta no meio."
+    },
+    {
+     "q": "O que deve fazer o pulso na passagem do polegar?",
+     "o": [
+      "Rodar muito para o lado",
+      "Ficar estável, com o polegar a deslizar por baixo",
+      "Levantar"
+     ],
+     "a": 1,
+     "why": "Movimentos pequenos, com o polegar a preparar-se cedo."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a escala de Dó maior, uma oitava, a subir e a descer, com cada mão e a dedilhação certa.",
+    "steps": [
+     "Mão direita: só “1 2 3 1” a subir, muitas vezes, até a passagem sair suave.",
+     "Escala completa com a mão direita, a subir e a descer, a 60 bpm.",
+     "Mão esquerda: o mesmo.",
+     "Bónus: mãos juntas (atenção: as passagens acontecem em sítios diferentes)."
+    ],
+    "video": [
+     "A escala com a mão direita, a subir e a descer.",
+     "A escala com a mão esquerda.",
+     "A dedilhação visível."
+    ],
+    "tips": [
+     "Ouve se todas as notas têm o mesmo volume — a nota do polegar costuma sair mais forte."
+    ]
+   }
+  },
+  {
+   "id": "acompanhar",
+   "title": "Projeto final: acompanhar uma canção",
+   "short": "Inversões, I – V – vi – IV, ritmo pop e pedal: acompanhar qualquer canção.",
+   "img": "",
+   "minutes": 40,
+   "intro": "O objetivo final: sentares-te ao piano e acompanhar uma canção. Para isso juntas o baixo na mão esquerda, acordes na direita com inversões (para a mão quase não saltar) e um ritmo simples.",
+   "theory": [
+    {
+     "h": "Inversões: os mesmos acordes, mais perto"
+    },
+    {
+     "p": "Uma <b>inversão</b> é o mesmo acorde com as notas por outra ordem. O <b>G</b> pode ser Sol-Si-Ré ou <b>Si-Ré-Sol</b>; o <b>F</b> pode ser <b>Dó-Fá-Lá</b>. Escolhendo bem, a mão direita mal se mexe entre acordes:"
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "C",
+       [
+        60,
+        64,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Dó – Mi – Sol"
+      ],
+      [
+       "G",
+       [
+        59,
+        62,
+        67
+       ],
+       [
+        1,
+        2,
+        5
+       ],
+       "Si – Ré – Sol (1.ª inversão)"
+      ],
+      [
+       "Am",
+       [
+        60,
+        64,
+        69
+       ],
+       [
+        1,
+        2,
+        5
+       ],
+       "Dó – Mi – Lá (1.ª inversão)"
+      ],
+      [
+       "F",
+       [
+        60,
+        65,
+        69
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Dó – Fá – Lá (2.ª inversão)"
+      ]
+     ]
+    },
+    {
+     "p": "Repara: o Dó está em quase todos e os dedos só andam uma ou duas teclas."
+    },
+    {
+     "h": "I – V – vi – IV com baixo"
+    },
+    {
+     "p": "A mão esquerda toca a <b>fundamental</b> de cada acorde, no grave (Dó, Sol, Lá, Fá), e a direita os acordes com inversões, em semínimas."
+    },
+    {
+     "fig": "teclado",
+     "from": 41,
+     "to": 72,
+     "ww": 32,
+     "ev": [
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1,
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [
+        1,
+        2,
+        5
+       ],
+       "d": 1,
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [
+        1,
+        2,
+        5
+       ],
+       "d": 1,
+       "l": [
+        45
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1,
+       "l": [
+        41
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        41
+       ]
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        41
+       ]
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        41
+       ]
+      }
+     ],
+     "bpm": 84,
+     "label": "ouvir C – G – Am – F",
+     "cap": "Compara com a aula das mãos juntas: agora a mão direita quase não sai do sítio."
+    },
+    {
+     "h": "Ritmo pop"
+    },
+    {
+     "p": "Quando o básico estiver seguro, varia o ritmo da mão direita. Um padrão muito usado: acorde no <b>1</b>, no <b>2</b>, no <b>“e” do 2</b>, no <b>“e” do 3</b> e no <b>4</b> (conta “1 – 2 e – e 4”). A esquerda continua no 1."
+    },
+    {
+     "fig": "teclado",
+     "from": 41,
+     "to": 72,
+     "ww": 32,
+     "ev": [
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1,
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4.0
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 0.5,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 0.5,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        48
+       ]
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [
+        1,
+        2,
+        5
+       ],
+       "d": 1,
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4.0
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [],
+       "d": 0.5,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [],
+       "d": 0.5,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        43
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [
+        1,
+        2,
+        5
+       ],
+       "d": 1,
+       "l": [
+        45
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4.0
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [],
+       "d": 0.5,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [],
+       "d": 0.5,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        60,
+        64,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        45
+       ]
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1,
+       "l": [
+        41
+       ],
+       "fl": [
+        5
+       ],
+       "ld": 4.0
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [],
+       "d": 0.5,
+       "hl": [
+        41
+       ]
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        41
+       ]
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [],
+       "d": 0.5,
+       "hl": [
+        41
+       ]
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [],
+       "d": 1,
+       "hl": [
+        41
+       ]
+      }
+     ],
+     "bpm": 84,
+     "label": "ouvir com o ritmo pop"
+    },
+    {
+     "h": "O pedal"
+    },
+    {
+     "p": "O <b>pedal da direita</b> (sustain) deixa as notas a soar depois de largares as teclas. Carrega-o logo <b>depois</b> de tocar o acorde novo e levanta-o no momento de mudar de acorde — assim os acordes ligam-se sem se misturarem."
+    },
+    {
+     "tip": "Muitas canções usam esta progressão — de “Let It Be” (Beatles) a “Someone Like You” (Adele). Procura uma de que gostes em Dó maior e acompanha-a."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "O que é uma inversão?",
+     "o": [
+      "O mesmo acorde com as notas por outra ordem",
+      "Um acorde menor",
+      "Tocar o acorde de trás para a frente"
+     ],
+     "a": 0,
+     "why": "As notas são as mesmas; muda qual fica em baixo."
+    },
+    {
+     "q": "Que notas tem o G na 1.ª inversão?",
+     "o": [
+      "Sol – Si – Ré",
+      "Si – Ré – Sol",
+      "Ré – Sol – Si"
+     ],
+     "a": 1,
+     "why": "A terceira (Si) passa para baixo."
+    },
+    {
+     "q": "Para que servem as inversões no acompanhamento?",
+     "o": [
+      "Para a mão direita quase não saltar entre acordes",
+      "Para o som ficar mais grave",
+      "Para mudar de tonalidade"
+     ],
+     "a": 0,
+     "why": "Notas próximas = mudanças suaves e rápidas."
+    },
+    {
+     "q": "Em Dó maior, que acorde é o vi?",
+     "o": [
+      "F",
+      "G",
+      "Am"
+     ],
+     "a": 2,
+     "why": "O 6.º grau de Dó maior é Lá menor."
+    },
+    {
+     "q": "Quando se troca o pedal?",
+     "o": [
+      "Nunca, fica sempre carregado",
+      "Levanta-se ao mudar de acorde e volta a carregar logo a seguir",
+      "Só no fim da canção"
+     ],
+     "a": 1,
+     "why": "Assim cada acorde soa ligado sem se misturar com o anterior."
+    }
+   ],
+   "practice": {
+    "goal": "Acompanhar C – G – Am – F com baixo na esquerda e inversões na direita, quatro vezes, com o ritmo pop.",
+    "steps": [
+     "Só a direita: acordes com inversões, um por compasso.",
+     "Junta a esquerda (baixo no tempo 1).",
+     "Usa o ritmo pop na direita.",
+     "Toca a progressão quatro vezes sem parar — se quiseres, canta uma canção por cima."
+    ],
+    "video": [
+     "As duas mãos e, se possível, o pé no pedal.",
+     "Quatro voltas da progressão, a tempo."
+    ],
+    "tips": [
+     "É o teu vídeo de fim de curso — escolhe uma canção de que gostes e acompanha-a!"
+    ]
+   }
+  }
+ ]
+}

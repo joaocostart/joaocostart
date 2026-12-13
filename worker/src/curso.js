@@ -1,9 +1,14 @@
-// Curso de guitarra (api.joaocostart.com/api/course/... e /api/auth/...).
+// Cursos de guitarra e de piano (api.joaocostart.com/api/course/... e /api/auth/...).
 // Contas com email e password, progresso de cada pessoa (teoria lida, perguntas, vídeo da parte prática)
-// e revisão dos vídeos no admin. O conteúdo das aulas está em curso.json (as respostas certas nunca saem daqui).
-import COURSE from "./curso.json";
+// e revisão dos vídeos no admin. O conteúdo está em curso.json (guitarra) e curso-piano.json
+// (as respostas certas nunca saem daqui). Os ids das aulas são únicos entre os dois cursos.
+import GUITAR from "./curso.json";
+import PIANO from "./curso-piano.json";
 
-const LESSONS = COURSE.lessons;
+const COURSES = [GUITAR, PIANO];
+const COURSE_BY = Object.fromEntries(COURSES.map((c) => [c.id, c]));
+const LESSON_AT = {}; // id da aula -> [curso, posição]
+for (const c of COURSES) c.lessons.forEach((l, i) => { LESSON_AT[l.id] = [c, i]; });
 const VIDEO_MAX = 25 * 1024 * 1024; // limite de um valor no KV da Cloudflare
 const VIDEO_EXT = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov", "video/x-m4v": "m4v", "video/3gpp": "3gp", "video/x-matroska": "mkv" };
 const AVATAR_TYPE = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
@@ -43,13 +48,21 @@ function pubProg(p) {
   if (p.video) o.video = { t: p.video.t, size: p.video.size, type: p.video.type, status: p.video.status, note: p.video.note || "", reviewed: p.video.reviewed || "" };
   return o;
 }
-// uma aula está aberta se todas as anteriores já têm vídeo enviado
-function openUpTo(prog) {
+// uma aula está aberta se todas as anteriores (do mesmo curso) já têm vídeo enviado
+function openUpTo(C, prog) {
+  const ls = C.lessons;
   let i = 0;
-  while (i < LESSONS.length - 1 && prog[LESSONS[i].id] && prog[LESSONS[i].id].video) i++;
+  while (i < ls.length - 1 && prog[ls[i].id] && prog[ls[i].id].video) i++;
   return i;
 }
-const outline = () => LESSONS.map(({ id, title, short, img, minutes }) => ({ id, title, short, img, minutes }));
+const outline = (C) => C.lessons.map(({ id, title, short, img, minutes }) => ({ id, title, short, img, minutes }));
+function summaryOf(C, prog) { // resumo do progresso de uma pessoa num curso
+  const ls = C.lessons, open = openUpTo(C, prog);
+  const sent = ls.filter((l) => prog[l.id] && prog[l.id].video).length;
+  const approved = ls.filter((l) => prog[l.id] && prog[l.id].video && prog[l.id].video.status === "approved").length;
+  const started = ls.some((l) => prog[l.id]);
+  return { id: C.id, title: C.title, total: ls.length, sent, approved, open, started, next: ls[Math.min(open, ls.length - 1)].id };
+}
 const publicLesson = (l) => ({ ...l, quiz: l.quiz.map(({ q, o }) => ({ q, o })) });
 
 async function progressOf(env, uid) {
@@ -171,12 +184,11 @@ export async function courseRoute(req, env, ctx, url, h) {
       const comments = [];
       for (const c of cs) comments.push({ id: c.id, page: c.page, title: (await h.pageTitle(env, c.page)) || "", text: c.text, t: c.t, reply: c.reply || "" });
       const prog = accRow ? await progressOf(env, uid) : {};
-      const sent = LESSONS.filter((l) => prog[l.id] && prog[l.id].video).length;
-      const approved = LESSONS.filter((l) => prog[l.id] && prog[l.id].video && prog[l.id].video.status === "approved").length;
+      const courses = accRow ? COURSES.map((C) => summaryOf(C, prog)) : [];
       const sessions = (await DB.prepare("SELECT COUNT(*) n FROM tokens WHERE uid=?").bind(uid).first()).n;
       return json({ uid, name: u.name, ig: u.ig || "", picture: u.picture || "", email: accRow ? accRow.email : "", created: u.created || "",
-        course: !!accRow, comments, sessions, progress: accRow ? { total: LESSONS.length, sent, approved, open: openUpTo(prog) } : null,
-        next: accRow ? LESSONS[Math.min(openUpTo(prog), LESSONS.length - 1)].id : null });
+        course: !!accRow, comments, sessions, courses,
+        progress: accRow ? courses[0] : null, next: accRow ? courses[0].next : null }); // progress/next: compatibilidade (guitarra)
     }
     if (p === "/api/profile" && m === "POST") { // nome e @instagram
       const d = await body(req);
@@ -250,30 +262,34 @@ export async function courseRoute(req, env, ctx, url, h) {
   }
 
   // ---------- curso (aluno) ----------
-  if (p === "/api/course" && m === "GET") {
+  if (p === "/api/course" && m === "GET") { // ?c=guitarra|piano (sem c: guitarra, mais a lista dos cursos)
+    const C = COURSE_BY[url.searchParams.get("c") || "guitarra"];
+    if (!C) return text("Curso não encontrado", 404);
     const [uid, u, email] = await student();
-    const out = { title: COURSE.title, summary: COURSE.summary, pass: COURSE.pass, lessons: outline(), me: null };
+    const out = { id: C.id, title: C.title, summary: C.summary, pass: C.pass, lessons: outline(C), me: null,
+      courses: COURSES.map((x) => ({ id: x.id, title: x.title, summary: x.summary, total: x.lessons.length })) };
     if (uid) {
       const prog = await progressOf(env, uid);
       out.me = { name: u.name, email };
-      out.progress = Object.fromEntries(Object.entries(prog).map(([k, v]) => [k, pubProg(v)]));
-      out.open = openUpTo(prog);
+      out.progress = Object.fromEntries(C.lessons.filter((l) => prog[l.id]).map((l) => [l.id, pubProg(prog[l.id])]));
+      out.open = openUpTo(C, prog);
+      out.courses = COURSES.map((x) => ({ ...out.courses.find((y) => y.id === x.id), ...summaryOf(x, prog) }));
     }
     return json(out);
   }
   let mm = p.match(/^\/api\/course\/lesson\/([\w-]+)(?:\/(theory|quiz|video))?$/);
   if (mm) {
-    const idx = LESSONS.findIndex((l) => l.id === mm[1]);
-    if (idx < 0) return text("Aula não encontrada", 404);
+    if (!LESSON_AT[mm[1]]) return text("Aula não encontrada", 404);
+    const [C, idx] = LESSON_AT[mm[1]], LESSONS = C.lessons;
     const L = LESSONS[idx], what = mm[2];
     const [uid, u] = await student();
     if (!uid) return text("Para fazer o curso tens de entrar na tua conta.", 401);
     const prog = await progressOf(env, uid);
-    if (idx > openUpTo(prog)) return text("Esta aula abre quando enviares o vídeo da aula anterior.", 403);
+    if (idx > openUpTo(C, prog)) return text("Esta aula abre quando enviares o vídeo da aula anterior.", 403);
     const cur = prog[L.id] || {}, now = nowISO();
 
     if (!what && m === "GET")
-      return json({ lesson: publicLesson(L), n: idx + 1, total: LESSONS.length, pass: COURSE.pass, progress: pubProg(cur),
+      return json({ lesson: publicLesson(L), course: { id: C.id, title: C.title }, n: idx + 1, total: LESSONS.length, pass: C.pass, progress: pubProg(cur),
         prev: LESSONS[idx - 1] ? { id: LESSONS[idx - 1].id, title: LESSONS[idx - 1].title } : null,
         next: LESSONS[idx + 1] ? { id: LESSONS[idx + 1].id, title: LESSONS[idx + 1].title } : null });
     if (what === "theory" && m === "POST") {
@@ -285,7 +301,7 @@ export async function courseRoute(req, env, ctx, url, h) {
       const ans = (await body(req)).answers;
       if (!Array.isArray(ans) || ans.length !== L.quiz.length) return text("Responde a todas as perguntas.", 400);
       const ok = L.quiz.map((q, i) => Number(ans[i]) === q.a);
-      const score = ok.filter(Boolean).length, total = L.quiz.length, passed = score >= Math.ceil(total * COURSE.pass);
+      const score = ok.filter(Boolean).length, total = L.quiz.length, passed = score >= Math.ceil(total * C.pass);
       const q = cur.quiz || {}; // depois de passar, fica a melhor nota
       cur.quiz = { score: q.passed ? Math.max(score, q.score) : score, total, passed: passed || !!q.passed, tries: (q.tries || 0) + 1, t: now };
       await saveProg(env, uid, L.id, cur, now);
@@ -307,8 +323,8 @@ export async function courseRoute(req, env, ctx, url, h) {
       if (cur.video && cur.video.key) await env.MEDIA.delete(cur.video.key);
       cur.video = { key, type, size: buf.byteLength, t: now, status: "pending" };
       await saveProg(env, uid, L.id, cur, now);
-      ctx.waitUntil(h.push(env, `Vídeo novo no curso: ${u.name}`, `Aula ${idx + 1}: ${L.title}`, ["movie_camera"], `${env.SITE}/admin#curso`));
-      return json({ progress: pubProg(cur), open: openUpTo({ ...prog, [L.id]: cur }) });
+      ctx.waitUntil(h.push(env, `Vídeo novo no curso de ${C.id}: ${u.name}`, `Aula ${idx + 1}: ${L.title}`, ["movie_camera"], `${env.SITE}/admin#curso`));
+      return json({ progress: pubProg(cur), open: openUpTo(C, { ...prog, [L.id]: cur }) });
     }
     if (what === "video" && m === "GET") {
       if (!cur.video) return text("Ainda sem vídeo", 404);
@@ -331,7 +347,9 @@ export async function courseRoute(req, env, ctx, url, h) {
       const last = Object.values(prog).map((x) => x.t).sort().pop() || "";
       return { uid, email, name: u.name, created: u.created, geo: u.geo || "", last, progress: prog };
     }).sort((a, b) => (b.last || b.created).localeCompare(a.last || a.created));
-    return json({ lessons: outline(), students });
+    // lessons: todas as aulas (com o curso de cada uma); courses: os cursos, pela ordem
+    return json({ lessons: COURSES.flatMap((C) => outline(C).map((l) => ({ ...l, course: C.id }))),
+      courses: COURSES.map((C) => ({ id: C.id, title: C.title, lessons: C.lessons.map((l) => l.id) })), students });
   }
   if (p === "/api/course/admin/video" && m === "GET") {
     const r = await DB.prepare("SELECT data FROM progress WHERE uid=? AND lesson=?").bind(url.searchParams.get("uid") || "", url.searchParams.get("lesson") || "").first();

@@ -55,16 +55,42 @@ function voice(m){  // [buffer, playbackRate]: o sample mais próximo, afinado s
   const k=Math.min(SMAX,Math.max(SMIN,m));
   if(samples[k])return[samples[k],Math.pow(2,(m-k)/12),true];
   loadSample(k);return[pluck(m),1,false]}
-async function play(midis,{gap=0,at=0,vol=1}={}){  // gap = segundos entre notas (rasgado/arpejo)
+async function play(midis,{gap=0,at=0,vol=1,bend=0,bendAt=.25}={}){  // bend = meios-tons (bend/slide)  // gap = segundos entre notas (rasgado/arpejo)
   const c=ac();
   await Promise.race([Promise.all(midis.map(m=>loadSample(Math.min(SMAX,Math.max(SMIN,m))))),new Promise(r=>setTimeout(r,700))]);
   const t0=c.currentTime+.03+at;
   midis.forEach((m,i)=>{const[buf,rate,real]=voice(m),s=c.createBufferSource(),g=c.createGain(),t=t0+i*gap;
     s.buffer=buf;s.playbackRate.value=rate;
+    if(bend){s.playbackRate.setValueAtTime(rate,t+bendAt);s.playbackRate.linearRampToValueAtTime(rate*Math.pow(2,bend/12),t+bendAt+.16)}
     const v=vol*(midis.length>3?.5:.85)*(real?1.4:1)*(gap&&gap<.1?(.85+Math.random()*.3):1);
     g.gain.setValueAtTime(v,t);if(!real||gap>.2)g.gain.setTargetAtTime(0,t+(gap>.2?1.4:2.6),.4);  // deixa soar e apaga suavemente
-    s.connect(g);g.connect(out);s.start(t);s.stop(t+5)})}
+    s.connect(g);g.connect(out);s.start(t);s.stop(t+5);live.push([s,g])})}
 const strum=midis=>play(midis,{gap:.032});
+
+/* ---------- som de piano (curso de piano): gravações de piano acústico (tonejs-instruments, CC BY 3.0)
+   em /s/piano/<midi>.mp3 — Dó, Ré#, Fá# e Lá de C2 a C7; as outras notas são afinadas a partir da mais próxima.
+   Enquanto não carregam, usa um piano sintetizado simples. ---------- */
+const PSET=[];for(let k=36;k<=96;k++)if(k%3===0)PSET.push(k);
+const psamp={},pload={};
+const pNear=m=>PSET.reduce((a,b)=>Math.abs(b-m)<Math.abs(a-m)?b:a);
+function pLoad(k){if(psamp[k]||pload[k])return pload[k];
+  return pload[k]=fetch('/s/piano/'+k+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,ko)=>{const p=ac().decodeAudioData(b,ok,ko);if(p&&p.catch)p.catch(()=>{})}))
+    .then(buf=>psamp[k]=buf).catch(()=>{delete pload[k]})}
+function pSynth(m){const key='p'+m;if(bufs[key])return bufs[key];
+  const c=ac(),sr=c.sampleRate,f=freq(m),len=Math.floor(sr*3),b=c.createBuffer(1,len,sr),d=b.getChannelData(0);let peak=0;
+  for(let i=0;i<len;i++){const t=i/sr;let v=0;for(let n=1;n<=7;n++)v+=Math.sin(2*Math.PI*f*n*(1+.0004*n*n)*t)*Math.exp(-t*(1.1+n*.55+f/900))/Math.pow(n,1.3);
+    v*=Math.min(1,t/.004);d[i]=v;if(Math.abs(v)>peak)peak=Math.abs(v)}
+  const g=.6/(peak||1);for(let i=0;i<len;i++)d[i]*=g;return bufs[key]=b}
+async function pplay(midis,{gap=0,at=0,vol=1,dur=0}={}){  // dur = segundos até largar a tecla (0 = deixa soar)
+  const c=ac();
+  await Promise.race([Promise.all(midis.map(m=>pLoad(pNear(m)))),new Promise(r=>setTimeout(r,700))]);
+  const t0=c.currentTime+.03+at;
+  midis.forEach((m,i)=>{const k=pNear(m),real=!!psamp[k],s=c.createBufferSource(),g=c.createGain(),t=t0+i*gap;
+    s.buffer=real?psamp[k]:pSynth(m);s.playbackRate.value=real?Math.pow(2,(m-k)/12):1;
+    const v=vol*(midis.length>2?.42:.75)*(real?1.25:1),end=t+(dur||2.6);
+    g.gain.setValueAtTime(v,t);g.gain.setTargetAtTime(0,end,dur?.12:.5);
+    s.connect(g);g.connect(out);s.start(t);s.stop(end+2);live.push([s,g])})}
+function ppreload(){[48,51,54,57,60,63,66,69,72].forEach(pLoad)}
 const arp=midis=>play(midis,{gap:.28});
 
 /* ---------- acordes ---------- */
@@ -701,6 +727,7 @@ m.addEventListener('click',e=>{
 window.theoryPage=render;window.theoryStop=()=>{stopAll();seqTimer.forEach(clearTimeout);seqTimer=[]};
 window._theory={voicings,TYPES,check,TUNING,samples};  // usado nos testes
 // usados pelo curso (static/curso.js): diagramas, som e metrónomo com o mesmo estilo
+window.pianoKit={play:pplay,preload:ppreload,metro,stop:()=>{stopAll();seqTimer.forEach(clearTimeout);seqTimer=[]}};
 window.guitarKit={diagram,play,strum,midisOf,metro,preload,stop:()=>{stopAll();seqTimer.forEach(clearTimeout);seqTimer=[]},
   css(){if(!styled){const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);styled=true}}};
 })();

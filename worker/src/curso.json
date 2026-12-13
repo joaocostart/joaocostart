@@ -1,6 +1,6 @@
 {
- "title": "Curso de guitarra — do zero ao primeiro blues",
- "summary": "Dez aulas, passo a passo: teoria curta, perguntas para confirmar que percebeste e um exercício prático que gravas em vídeo. Cada pessoa tem a sua conta e o seu progresso.",
+ "title": "Curso de guitarra — do zero aos solos",
+ "summary": "Dezassete aulas, passo a passo: dos primeiros acordes às pestanas, ao dedilhado, às cinco formas da pentatónica e às técnicas de solo. Teoria curta, perguntas para confirmar que percebeste e um exercício prático que gravas em vídeo.",
  "pass": 0.8,
  "lessons": [
   {
@@ -1518,11 +1518,11 @@
   },
   {
    "id": "blues",
-   "title": "Projeto final: blues de 12 compassos",
+   "title": "Blues de 12 compassos",
    "short": "Acordes com sétima, ritmo shuffle e um solo teu — tudo junto.",
    "img": "blues",
    "minutes": 45,
-   "intro": "O blues de 12 compassos é a base do rock, do jazz e de muita música pop. Nesta última aula juntas acordes, ritmo e solo numa peça completa.",
+   "intro": "O blues de 12 compassos é a base do rock, do jazz e de muita música pop. Nesta aula juntas acordes com sétima, ritmo shuffle e um primeiro solo numa peça completa.",
    "theory": [
     {
      "h": "Acordes com sétima"
@@ -1740,6 +1740,1375 @@
      "Se quiseres, grava primeiro o acompanhamento no telemóvel e sola por cima dele enquanto filmas com outro aparelho."
     ]
    }
+  },
+  {
+   "id": "dedilhado",
+   "title": "Dedilhado: tocar com os dedos",
+   "short": "Polegar no baixo; indicador, médio e anelar nas cordas agudas.",
+   "img": "",
+   "minutes": 30,
+   "intro": "Em vez de rasgar todas as cordas de uma vez, no dedilhado cada dedo da mão direita toca uma corda. É o som das baladas, do folk e de muitas canções acústicas.",
+   "theory": [
+    {
+     "h": "Que dedo toca que corda"
+    },
+    {
+     "p": "Pousa a mão direita sobre as cordas, perto da boca da guitarra. Cada dedo fica “responsável” por uma corda:"
+    },
+    {
+     "list": [
+      "<b>p</b> (polegar) — a corda do <b>baixo</b> do acorde: 6.ª, 5.ª ou 4.ª, conforme o acorde.",
+      "<b>i</b> (indicador) — 3.ª corda.",
+      "<b>m</b> (médio) — 2.ª corda.",
+      "<b>a</b> (anelar) — 1.ª corda."
+     ]
+    },
+    {
+     "h": "O baixo de cada acorde"
+    },
+    {
+     "p": "O polegar toca a nota mais grave, a que dá o nome ao acorde: no <b>C</b> é a 5.ª corda (casa 3, Dó), no <b>Am</b> a 5.ª corda solta (Lá), no <b>G</b> a 6.ª corda (casa 3, Sol) e no <b>Em</b> a 6.ª corda solta (Mi)."
+    },
+    {
+     "fig": "acordes",
+     "chords": [
+      [
+       "C",
+       null,
+       "baixo na 5.ª corda"
+      ],
+      [
+       "Am",
+       null,
+       "baixo na 5.ª corda"
+      ],
+      [
+       "G",
+       null,
+       "baixo na 6.ª corda"
+      ],
+      [
+       "Em",
+       null,
+       "baixo na 6.ª corda"
+      ]
+     ]
+    },
+    {
+     "h": "O padrão p – i – m – a – m – i"
+    },
+    {
+     "p": "O padrão mais usado tem seis notas: polegar, indicador, médio, anelar, médio, indicador — e repete. Ouve e segue as cordas a acender:"
+    },
+    {
+     "fig": "dedilhado",
+     "chords": [
+      "C",
+      "Am",
+      "G",
+      "Em"
+     ],
+     "pat": [
+      "B",
+      "3",
+      "2",
+      "1",
+      "2",
+      "3"
+     ],
+     "bpm": 96,
+     "bass": {
+      "C": 5,
+      "Am": 5,
+      "G": 6,
+      "Em": 6
+     },
+     "label": "ouvir C – Am – G – Em"
+    },
+    {
+     "tip": "Os dedos i, m e a puxam a corda para dentro da mão, como se a fechasses devagar. O polegar empurra para baixo, na direção do chão. Não puxes as cordas para fora da guitarra — o som fica metálico."
+    },
+    {
+     "h": "Como praticar"
+    },
+    {
+     "steps": [
+      "Só a mão direita, com as cordas soltas: p i m a m i, devagar, até sair sem pensares.",
+      "Monta o Am e repete o padrão quatro vezes.",
+      "Troca para C no último i do padrão — o polegar já tem de ir para o baixo certo.",
+      "Faz a sequência C – Am – G – Em, um padrão por acorde, com o metrónomo a 60 bpm."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "No dedilhado, que dedo toca a nota do baixo?",
+     "o": [
+      "O polegar (p)",
+      "O indicador (i)",
+      "O anelar (a)"
+     ],
+     "a": 0,
+     "why": "O polegar fica com as cordas graves (6.ª, 5.ª e 4.ª); i, m e a ficam com as agudas."
+    },
+    {
+     "q": "Que corda toca o médio (m)?",
+     "o": [
+      "A 3.ª",
+      "A 2.ª",
+      "A 1.ª"
+     ],
+     "a": 1,
+     "why": "i = 3.ª, m = 2.ª, a = 1.ª."
+    },
+    {
+     "q": "No acorde de G, onde está o baixo?",
+     "o": [
+      "5.ª corda solta",
+      "6.ª corda, casa 3",
+      "4.ª corda solta"
+     ],
+     "a": 1,
+     "why": "O Sol mais grave do acorde está na 6.ª corda, casa 3."
+    },
+    {
+     "q": "Qual é a ordem do padrão desta aula?",
+     "o": [
+      "p i m a m i",
+      "p a m i p a",
+      "i m a p a m"
+     ],
+     "a": 0,
+     "why": "Polegar, indicador, médio, anelar e volta: médio, indicador."
+    },
+    {
+     "q": "Em que direção devem puxar os dedos i, m e a?",
+     "o": [
+      "Para fora, a afastar a corda da guitarra",
+      "Para dentro da mão",
+      "Tanto faz"
+     ],
+     "a": 1,
+     "why": "Puxar para dentro da mão dá um som redondo e controlado; puxar para fora faz a corda bater nos trastes."
+    }
+   ],
+   "practice": {
+    "goal": "Dedilhar C – Am – G – Em com o padrão p i m a m i, um padrão por acorde, sem parar nas trocas.",
+    "steps": [
+     "Aquece com as cordas soltas: p i m a m i, quatro vezes.",
+     "Metrónomo a 60 bpm, duas notas do padrão por clique.",
+     "Toca a sequência C – Am – G – Em duas vezes seguidas.",
+     "Se as trocas forem difíceis, faz dois padrões por acorde."
+    ],
+    "video": [
+     "A mão direita a dedilhar (de preferência com as duas mãos no vídeo).",
+     "A sequência duas vezes, com o polegar no baixo certo de cada acorde."
+    ],
+    "tips": [
+     "Na mão direita, um pouco de unha ajuda o som, mas não é obrigatório."
+    ]
+   }
+  },
+  {
+   "id": "power-chords",
+   "title": "Power chords e o som do rock",
+   "short": "Acordes de duas notas que se movem pelo braço todo, e o palm mute.",
+   "img": "",
+   "minutes": 30,
+   "intro": "O power chord é o acorde do rock: só tem duas notas (a fundamental e a quinta), soa forte com distorção e é a mesma forma em qualquer casa.",
+   "theory": [
+    {
+     "h": "Duas notas, uma forma"
+    },
+    {
+     "p": "Um power chord escreve-se com um <b>5</b>: G5, A5, C5. Tem a <b>fundamental</b> (a nota que dá o nome) e a <b>quinta</b>, muitas vezes com a fundamental repetida uma oitava acima. Não é maior nem menor — por isso encaixa em quase tudo."
+    },
+    {
+     "fig": "acordes",
+     "chords": [
+      [
+       "E5",
+       null,
+       "6.ª corda solta + casa 2"
+      ],
+      [
+       "A5",
+       null,
+       "5.ª corda solta + casa 2"
+      ],
+      [
+       "G5",
+       null,
+       "dedo 1 na 6.ª corda, casa 3"
+      ],
+      [
+       "C5",
+       null,
+       "a mesma forma na 5.ª corda"
+      ]
+     ]
+    },
+    {
+     "h": "A forma móvel"
+    },
+    {
+     "p": "Dedo <b>1</b> na fundamental, dedo <b>3</b> duas casas acima na corda seguinte e dedo <b>4</b> ao lado dele. Como não há cordas soltas, podes <b>deslizar a forma</b> para qualquer casa: o nome do acorde é a nota debaixo do dedo 1."
+    },
+    {
+     "fig": "deslizar",
+     "shape": [
+      [
+       6,
+       0,
+       1
+      ],
+      [
+       5,
+       2,
+       3
+      ],
+      [
+       4,
+       2,
+       4
+      ]
+     ],
+     "rootString": 6,
+     "roots": [
+      [
+       3,
+       "G5"
+      ],
+      [
+       5,
+       "A5"
+      ],
+      [
+       8,
+       "C5"
+      ],
+      [
+       5,
+       "A5"
+      ]
+     ],
+     "label": "ouvir G5 – A5 – C5 – A5",
+     "cap": "A mesma forma em casas diferentes. Na 6.ª corda: casa 3 = Sol, 5 = Lá, 7 = Si, 8 = Dó, 10 = Ré."
+    },
+    {
+     "list": [
+      "Toca só as três cordas da forma; o dedo 1 encosta levemente às outras para não soarem.",
+      "Na 6.ª corda: casa 1 = F, 3 = G, 5 = A, 7 = B, 8 = C, 10 = D, 12 = E.",
+      "Na 5.ª corda: casa 2 = B, 3 = C, 5 = D, 7 = E, 8 = F, 10 = G."
+     ]
+    },
+    {
+     "h": "Palm mute"
+    },
+    {
+     "p": "O <b>palm mute</b> (escreve-se <b>P.M.</b>) é pousar o lado da palma da mão direita sobre as cordas, mesmo junto ao cavalete, e palhetar. O som fica abafado e “gordo” — o ataque típico do rock e do punk."
+    },
+    {
+     "tip": "Se a nota desaparece, a mão está demasiado longe do cavalete; se soa normal, está em cima dele. Procura o meio-termo, um ou dois centímetros para dentro."
+    },
+    {
+     "tab": "Riff — quatro palhetadas ↓ por acorde, com palm mute\n\n   P.M. - - - - - - - - - - - - - - - - - - - -\ne|-----------------------------------------|\nB|-----------------------------------------|\nG|-----------------------------------------|\nD|-5-5-5-5-7-7-7-7-10-10-10-10-7-7-7-7-|\nA|-5-5-5-5-7-7-7-7-10-10-10-10-7-7-7-7-|\nE|-3-3-3-3-5-5-5-5--8--8--8--8-5-5-5-5-|\n   G5      A5      C5          A5"
+    },
+    {
+     "h": "Como praticar"
+    },
+    {
+     "steps": [
+      "Monta o G5 e toca quatro palhetadas ↓ com palm mute.",
+      "Desliza para o A5 sem largar o braço: alivia a pressão, desliza e volta a apertar.",
+      "Toca o riff G5 – A5 – C5 – A5 a 80 bpm.",
+      "No último acorde tira o palm mute e deixa soar."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Que notas tem um power chord?",
+     "o": [
+      "Fundamental e quinta",
+      "Fundamental, terceira e quinta",
+      "Só a terceira"
+     ],
+     "a": 0,
+     "why": "Por não ter terceira, não é maior nem menor."
+    },
+    {
+     "q": "Com a fundamental na 6.ª corda, casa 5, que power chord tocas?",
+     "o": [
+      "G5",
+      "A5",
+      "C5"
+     ],
+     "a": 1,
+     "why": "6.ª corda, casa 5 = Lá."
+    },
+    {
+     "q": "Porque é que a forma é “móvel”?",
+     "o": [
+      "Porque não usa cordas soltas",
+      "Porque só se toca nas casas altas",
+      "Porque usa os 4 dedos"
+     ],
+     "a": 0,
+     "why": "Sem cordas soltas, as distâncias entre as notas são sempre as mesmas, em qualquer casa."
+    },
+    {
+     "q": "O que é o palm mute?",
+     "o": [
+      "Abafar as cordas com a mão esquerda",
+      "Pousar a palma da mão direita junto ao cavalete enquanto se palheta",
+      "Tocar sem palheta"
+     ],
+     "a": 1,
+     "why": "A palma junto ao cavalete abafa parcialmente as cordas: som curto e encorpado."
+    },
+    {
+     "q": "Como se escreve um power chord de Dó?",
+     "o": [
+      "Cm",
+      "C7",
+      "C5"
+     ],
+     "a": 2,
+     "why": "O 5 indica fundamental + quinta."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar o riff G5 – A5 – C5 – A5 com palm mute, duas vezes, sem parar.",
+    "steps": [
+     "Metrónomo a 80 bpm.",
+     "Quatro palhetadas ↓ por acorde, com palm mute.",
+     "Duas voltas completas do riff.",
+     "No fim, um G5 sem palm mute, a soar."
+    ],
+    "video": [
+     "As duas mãos: a forma a deslizar e a palma junto ao cavalete.",
+     "O riff duas vezes, a tempo.",
+     "O acorde final a soar."
+    ],
+    "tips": [
+     "Se tiveres guitarra elétrica, experimenta com um pouco de distorção — é para isto que o power chord existe."
+    ]
+   }
+  },
+  {
+   "id": "pestana",
+   "title": "Acordes com pestana",
+   "short": "O F, o Bm e as formas móveis que dão todos os acordes.",
+   "img": "",
+   "minutes": 40,
+   "intro": "A pestana é o “monstro” de quem começa — e o passaporte para tocar qualquer acorde. O dedo 1 deita-se sobre várias cordas e o resto da mão monta uma forma que já conheces.",
+   "theory": [
+    {
+     "h": "O que é uma pestana"
+    },
+    {
+     "p": "Na pestana, o <b>dedo 1 fica deitado</b> a carregar em várias cordas na mesma casa. É como mudar a pestana da guitarra de sítio: por cima, os outros dedos fazem uma forma de acorde aberto."
+    },
+    {
+     "list": [
+      "Usa o <b>lado</b> do dedo 1 (o lado do polegar), não a almofada — é mais firme.",
+      "Encosta o dedo ao traste, como nas outras notas.",
+      "O polegar fica atrás do braço, mais ou menos atrás do dedo 2: é ele que faz a pinça.",
+      "A força também vem do braço: puxa ligeiramente a guitarra para ti, em vez de apertar só com a mão."
+     ]
+    },
+    {
+     "h": "F: a forma de Mi com pestana"
+    },
+    {
+     "p": "O <b>F</b> (Fá maior) é o acorde de <b>E</b> com os dedos uma casa acima e o dedo 1 a fazer pestana na casa 1. Os dedos 2, 3 e 4 fazem exatamente a forma do E."
+    },
+    {
+     "fig": "acordes",
+     "chords": [
+      [
+       "E",
+       null,
+       "a forma de Mi aberta"
+      ],
+      [
+       "F",
+       null,
+       "a mesma forma uma casa acima, com pestana"
+      ]
+     ]
+    },
+    {
+     "fig": "deslizar",
+     "shape": [
+      [
+       6,
+       0,
+       1
+      ],
+      [
+       5,
+       2,
+       3
+      ],
+      [
+       4,
+       2,
+       4
+      ],
+      [
+       3,
+       1,
+       2
+      ],
+      [
+       2,
+       0,
+       1
+      ],
+      [
+       1,
+       0,
+       1
+      ]
+     ],
+     "barre": [
+      6,
+      1
+     ],
+     "rootString": 6,
+     "roots": [
+      [
+       1,
+       "F"
+      ],
+      [
+       3,
+       "G"
+      ],
+      [
+       5,
+       "A"
+      ],
+      [
+       3,
+       "G"
+      ]
+     ],
+     "label": "ouvir F – G – A – G",
+     "cap": "A forma de Mi com pestana é móvel: o nome do acorde é a nota da 6.ª corda debaixo da pestana."
+    },
+    {
+     "h": "Bm: a forma de Lá menor com pestana"
+    },
+    {
+     "p": "Com a pestana a começar na <b>5.ª corda</b>, a forma é a do <b>Am</b> uma casa acima. Na casa 2 dá o <b>Bm</b> (Si menor), muito comum em canções em Ré e em Sol. A 6.ª corda não se toca."
+    },
+    {
+     "fig": "acordes",
+     "chords": [
+      [
+       "Bm",
+       null,
+       "pestana na casa 2, da 5.ª à 1.ª corda"
+      ],
+      [
+       "Fm",
+       null,
+       "forma de Mi menor com pestana na casa 1"
+      ],
+      [
+       "C·3",
+       null,
+       "forma de Lá com pestana: C na casa 3"
+      ]
+     ]
+    },
+    {
+     "tip": "Toca o acorde corda a corda. Se uma corda debaixo da pestana não soa, roda ligeiramente o dedo 1 ou ajusta-o para cima ou para baixo — muitas vezes a corda calha num vinco do dedo."
+    },
+    {
+     "h": "Como praticar"
+    },
+    {
+     "steps": [
+      "Só a pestana: dedo 1 deitado na casa 1, toca as seis cordas uma a uma e ajusta até soarem quase todas.",
+      "Junta os outros dedos do F: aperta 5 segundos, relaxa 5 segundos — cinco vezes.",
+      "C – F – C – F, um acorde por compasso, a 60 bpm.",
+      "Depois G – Bm – C – D, a progressão de muitas canções."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "O que faz o dedo 1 numa pestana?",
+     "o": [
+      "Carrega em várias cordas na mesma casa",
+      "Toca só a 6.ª corda",
+      "Fica levantado"
+     ],
+     "a": 0,
+     "why": "Deitado sobre as cordas, funciona como uma pestana nova."
+    },
+    {
+     "q": "O F com pestana é a forma de que acorde aberto?",
+     "o": [
+      "Am",
+      "E",
+      "D"
+     ],
+     "a": 1,
+     "why": "É o E uma casa acima, com o dedo 1 a fazer pestana."
+    },
+    {
+     "q": "Na forma de Mi com pestana na casa 3, que acorde tocas?",
+     "o": [
+      "F",
+      "G",
+      "A"
+     ],
+     "a": 1,
+     "why": "6.ª corda, casa 3 = Sol."
+    },
+    {
+     "q": "Que parte do dedo 1 é melhor usar na pestana?",
+     "o": [
+      "A almofada da ponta",
+      "O lado do polegar, mais ósseo",
+      "A unha"
+     ],
+     "a": 1,
+     "why": "O lado do dedo é mais firme e tem menos vincos."
+    },
+    {
+     "q": "No Bm (pestana na casa 2), que corda não se toca?",
+     "o": [
+      "A 6.ª",
+      "A 1.ª",
+      "A 3.ª"
+     ],
+     "a": 0,
+     "why": "A forma de Lá menor começa na 5.ª corda; a 6.ª fica de fora."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar C – F – C – F e G – Bm – C – D com as pestanas a soar limpas.",
+    "steps": [
+     "Verifica o F corda a corda antes de começar.",
+     "C – F – C – F: quatro ↓ por acorde, a 60 bpm.",
+     "G – Bm – C – D: o mesmo padrão.",
+     "Repete as duas sequências duas vezes."
+    ],
+    "video": [
+     "O F tocado corda a corda (para se ouvir que soa limpo).",
+     "As duas sequências a tempo.",
+     "A mão esquerda visível."
+    ],
+    "tips": [
+     "A pestana custa a toda a gente. Se ao fim de alguns dias ainda zumbir uma corda, envia o vídeo na mesma e continua a praticar."
+    ]
+   }
+  },
+  {
+   "id": "escala-maior",
+   "title": "A escala maior",
+   "short": "Dó-ré-mi: tons, meios-tons e a escala em duas oitavas no braço.",
+   "img": "",
+   "minutes": 35,
+   "intro": "A escala maior é a régua da música ocidental: é dela que vêm os acordes, os graus (I, IV, V…) e a maior parte das melodias. Nesta aula vês como se constrói e tocas a primeira forma no braço.",
+   "theory": [
+    {
+     "h": "Tons e meios-tons"
+    },
+    {
+     "p": "Na guitarra, cada casa é um <b>meio-tom</b> e duas casas são um <b>tom</b>. A escala maior segue sempre a mesma receita de distâncias: <b>T T M T T T M</b>. Começando em Dó, dá as sete notas naturais — Dó, Ré, Mi, Fá, Sol, Lá, Si — e volta ao Dó."
+    },
+    {
+     "fig": "tons"
+    },
+    {
+     "p": "Entre <b>Mi e Fá</b> e entre <b>Si e Dó</b> não há casa no meio: são os dois meios-tons da escala (no piano, são as teclas brancas sem tecla preta entre elas)."
+    },
+    {
+     "h": "Sol maior em duas oitavas"
+    },
+    {
+     "p": "Na posição da casa 2, a escala de <b>Sol maior</b> (G A B C D E F♯ G) cabe debaixo da mão sem mudar de sítio. Um dedo por casa: dedo 1 na casa 2, dedo 2 na 3, dedo 3 na 4 e dedo 4 na 5. A vermelho, as tónicas (Sol)."
+    },
+    {
+     "fig": "braco",
+     "from": 1,
+     "to": 6,
+     "root": "G",
+     "frets": [
+      [
+       6,
+       [
+        3,
+        5
+       ]
+      ],
+      [
+       5,
+       [
+        2,
+        3,
+        5
+       ]
+      ],
+      [
+       4,
+       [
+        2,
+        4,
+        5
+       ]
+      ],
+      [
+       3,
+       [
+        2,
+        4,
+        5
+       ]
+      ],
+      [
+       2,
+       [
+        3,
+        5
+       ]
+      ],
+      [
+       1,
+       [
+        2,
+        3
+       ]
+      ]
+     ],
+     "gap": 0.3,
+     "cap": "Sol maior em duas oitavas: da 6.ª corda (casa 3) até à 1.ª corda (casa 3)."
+    },
+    {
+     "h": "Graus e acordes"
+    },
+    {
+     "p": "Cada nota da escala é um <b>grau</b> (1 a 7). Já os usaste na aula da primeira canção: em Sol, o I é G, o IV é C e o V é D. Agora sabes de onde vêm — são as notas 1, 4 e 5 desta escala."
+    },
+    {
+     "fig": "graus"
+    },
+    {
+     "tip": "Canta enquanto tocas: “dó, ré, mi…”. Ligar o ouvido aos dedos é o que te vai deixar tocar melodias de ouvido."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Na guitarra, quanto vale uma casa?",
+     "o": [
+      "Um tom",
+      "Um meio-tom",
+      "Uma oitava"
+     ],
+     "a": 1,
+     "why": "Cada casa sobe meio-tom; duas casas são um tom."
+    },
+    {
+     "q": "Qual é a receita da escala maior?",
+     "o": [
+      "T T M T T T M",
+      "T M T T M T T",
+      "M T T M T T T"
+     ],
+     "a": 0,
+     "why": "Tom, tom, meio-tom, tom, tom, tom, meio-tom."
+    },
+    {
+     "q": "Entre que notas naturais há só meio-tom?",
+     "o": [
+      "Dó–Ré e Fá–Sol",
+      "Mi–Fá e Si–Dó",
+      "Sol–Lá e Lá–Si"
+     ],
+     "a": 1,
+     "why": "São os dois meios-tons da escala de Dó maior."
+    },
+    {
+     "q": "Que nota com sustenido tem a escala de Sol maior?",
+     "o": [
+      "Dó♯",
+      "Fá♯",
+      "Sol♯"
+     ],
+     "a": 1,
+     "why": "G A B C D E F♯: para manter a receita, o 7.º grau é Fá♯."
+    },
+    {
+     "q": "Em Sol maior, que acorde é o grau V?",
+     "o": [
+      "C",
+      "D",
+      "Em"
+     ],
+     "a": 1,
+     "why": "A 5.ª nota da escala de Sol é Ré."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a escala de Sol maior em duas oitavas, a subir e a descer, a tempo.",
+    "steps": [
+     "Um dedo por casa, com a mão parada na posição da casa 2.",
+     "Metrónomo a 60 bpm, uma nota por clique, palhetada alternada.",
+     "Sobe e desce duas vezes sem parar.",
+     "Se conseguires, sobe para 80 bpm."
+    ],
+    "video": [
+     "A escala completa a subir e a descer, duas vezes.",
+     "A mão esquerda visível (um dedo por casa)."
+    ],
+    "tips": [
+     "Devagar e limpo vale mais do que rápido e sujo."
+    ]
+   }
+  },
+  {
+   "id": "pentatonica-formas",
+   "title": "As 5 formas da pentatónica",
+   "short": "O braço inteiro: as cinco caixas da pentatónica e como se ligam.",
+   "img": "",
+   "minutes": 40,
+   "intro": "Na aula 9 aprendeste a forma 1 da pentatónica. Mas a escala continua pelo braço fora: há cinco formas que encaixam umas nas outras e cobrem as 12 casas. Quem as conhece pode solar em qualquer zona da guitarra.",
+   "theory": [
+    {
+     "h": "O mapa completo"
+    },
+    {
+     "p": "As mesmas cinco notas (Lá, Dó, Ré, Mi, Sol) aparecem em todo o braço. Agrupando-as em zonas de 4 ou 5 casas ficam <b>cinco formas</b>. As notas da direita de uma forma são as da esquerda da seguinte — por isso se ligam."
+    },
+    {
+     "fig": "penta-formas"
+    },
+    {
+     "h": "Forma 1 (casa 5) — revisão"
+    },
+    {
+     "fig": "braco",
+     "from": 4,
+     "to": 9,
+     "root": "A",
+     "frets": [
+      [
+       6,
+       [
+        5,
+        8
+       ]
+      ],
+      [
+       5,
+       [
+        5,
+        7
+       ]
+      ],
+      [
+       4,
+       [
+        5,
+        7
+       ]
+      ],
+      [
+       3,
+       [
+        5,
+        7
+       ]
+      ],
+      [
+       2,
+       [
+        5,
+        8
+       ]
+      ],
+      [
+       1,
+       [
+        5,
+        8
+       ]
+      ]
+     ],
+     "cap": "Os números são os dedos: 1 na casa 5, 3 na 7, 4 na 8.",
+     "label": "dedo",
+     "pos": 5
+    },
+    {
+     "h": "Forma 2 (casa 7)"
+    },
+    {
+     "fig": "braco",
+     "from": 6,
+     "to": 11,
+     "root": "A",
+     "frets": [
+      [
+       6,
+       [
+        8,
+        10
+       ]
+      ],
+      [
+       5,
+       [
+        7,
+        10
+       ]
+      ],
+      [
+       4,
+       [
+        7,
+        10
+       ]
+      ],
+      [
+       3,
+       [
+        7,
+        9
+       ]
+      ],
+      [
+       2,
+       [
+        8,
+        10
+       ]
+      ],
+      [
+       1,
+       [
+        8,
+        10
+       ]
+      ]
+     ],
+     "cap": "Dedo 1 na casa 7, um dedo por casa até à 10."
+    },
+    {
+     "h": "Forma 3 (casa 9)"
+    },
+    {
+     "fig": "braco",
+     "from": 8,
+     "to": 13,
+     "root": "A",
+     "frets": [
+      [
+       6,
+       [
+        10,
+        12
+       ]
+      ],
+      [
+       5,
+       [
+        10,
+        12
+       ]
+      ],
+      [
+       4,
+       [
+        10,
+        12
+       ]
+      ],
+      [
+       3,
+       [
+        9,
+        12
+       ]
+      ],
+      [
+       2,
+       [
+        10,
+        13
+       ]
+      ],
+      [
+       1,
+       [
+        10,
+        12
+       ]
+      ]
+     ],
+     "cap": "A forma mais esticada: na 3.ª corda o dedo 1 recua para a casa 9."
+    },
+    {
+     "h": "Forma 4 (casa 12)"
+    },
+    {
+     "fig": "braco",
+     "from": 11,
+     "to": 16,
+     "root": "A",
+     "frets": [
+      [
+       6,
+       [
+        12,
+        15
+       ]
+      ],
+      [
+       5,
+       [
+        12,
+        15
+       ]
+      ],
+      [
+       4,
+       [
+        12,
+        14
+       ]
+      ],
+      [
+       3,
+       [
+        12,
+        14
+       ]
+      ],
+      [
+       2,
+       [
+        13,
+        15
+       ]
+      ],
+      [
+       1,
+       [
+        12,
+        15
+       ]
+      ]
+     ],
+     "cap": "Começa na casa 12 — a forma 4 é a forma “das cordas soltas” uma oitava acima."
+    },
+    {
+     "h": "Forma 5 (casa 14, ou casa 2)"
+    },
+    {
+     "fig": "braco",
+     "from": 13,
+     "to": 18,
+     "root": "A",
+     "frets": [
+      [
+       6,
+       [
+        15,
+        17
+       ]
+      ],
+      [
+       5,
+       [
+        15,
+        17
+       ]
+      ],
+      [
+       4,
+       [
+        14,
+        17
+       ]
+      ],
+      [
+       3,
+       [
+        14,
+        17
+       ]
+      ],
+      [
+       2,
+       [
+        15,
+        17
+       ]
+      ],
+      [
+       1,
+       [
+        15,
+        17
+       ]
+      ]
+     ],
+     "cap": "A forma 5 também existe 12 casas abaixo, entre as casas 2 e 5, e liga à forma 1 pela esquerda."
+    },
+    {
+     "h": "Noutras tonalidades"
+    },
+    {
+     "p": "As formas são móveis. Para tocar em <b>Mi menor</b>, procura o Mi na 6.ª corda (casa 12, ou solta) e põe lá a forma 1: tudo o resto desloca-se igual. Em <b>Sol menor</b>, a forma 1 começa na casa 3."
+    },
+    {
+     "tip": "Aprende uma forma nova por semana. Para as ligares, toca a forma 1 e “escorrega” para a forma 2 numa só corda — por exemplo, na 3.ª corda, da casa 7 para a 9."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantas formas tem a pentatónica?",
+     "o": [
+      "3",
+      "5",
+      "7"
+     ],
+     "a": 1,
+     "why": "Cinco notas, cinco formas — cada uma começa numa nota diferente da escala."
+    },
+    {
+     "q": "Na pentatónica de Lá menor, onde começa a forma 2?",
+     "o": [
+      "Casa 7",
+      "Casa 3",
+      "Casa 12"
+     ],
+     "a": 0,
+     "why": "Começa nas casas 7–8, logo a seguir à forma 1."
+    },
+    {
+     "q": "O que acontece a partir da casa 12?",
+     "o": [
+      "As formas acabam",
+      "Tudo se repete uma oitava acima",
+      "Muda a escala"
+     ],
+     "a": 1,
+     "why": "A casa 12 é a oitava das cordas soltas; o desenho repete-se."
+    },
+    {
+     "q": "Como se ligam duas formas vizinhas?",
+     "o": [
+      "Não têm notas em comum",
+      "As notas da direita de uma são as da esquerda da seguinte",
+      "Só pela 6.ª corda"
+     ],
+     "a": 1,
+     "why": "Partilham notas — é isso que permite passar de uma para a outra."
+    },
+    {
+     "q": "Para tocar em Sol menor, onde pões a forma 1?",
+     "o": [
+      "Casa 3 da 6.ª corda",
+      "Casa 5",
+      "Casa 7"
+     ],
+     "a": 0,
+     "why": "O Sol está na casa 3 da 6.ª corda; a forma 1 começa sempre na tónica."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar as formas 1 e 2 seguidas e improvisar 30 segundos usando as duas.",
+    "steps": [
+     "Forma 1 a subir e a descer, a 70 bpm.",
+     "Forma 2 a subir e a descer.",
+     "Liga as duas: sobe na forma 1, passa para a 2 na 3.ª corda e desce na forma 2.",
+     "Improvisa 30 segundos sobre um backing track em Lá menor, a usar as duas formas."
+    ],
+    "video": [
+     "As formas 1 e 2 a subir e a descer.",
+     "O improviso de 30 segundos a passar de uma forma para a outra."
+    ],
+    "tips": [
+     "Bónus: se já souberes as formas 3, 4 e 5, mostra-as também."
+    ]
+   }
+  },
+  {
+   "id": "tecnicas-solo",
+   "title": "Técnicas de solo",
+   "short": "Hammer-on, pull-off, slide, bend e vibrato: as técnicas que dão voz à guitarra.",
+   "img": "",
+   "minutes": 35,
+   "intro": "Uma nota de cada vez, sempre palhetada, soa a exercício. O que faz um solo “cantar” são as ligações entre as notas: martelar, puxar, deslizar e dobrar a corda.",
+   "theory": [
+    {
+     "h": "Quatro técnicas, uma palhetada"
+    },
+    {
+     "p": "Em todas estas técnicas palhetas <b>só a primeira nota</b>; a segunda nasce da mão esquerda. Vê e ouve como funciona cada uma:"
+    },
+    {
+     "fig": "tecnicas"
+    },
+    {
+     "h": "Hammer-on (h) e pull-off (p)"
+    },
+    {
+     "list": [
+      "<b>Hammer-on</b>: com o dedo 1 na casa 5, deixa cair o dedo 3 na casa 7 com força, como um martelo, junto ao traste.",
+      "<b>Pull-off</b>: com os dois dedos pousados, puxa o de cima ligeiramente para baixo (como se dedilhasses a corda), em vez de só o levantar."
+     ]
+    },
+    {
+     "h": "Slide (/) e bend (b)"
+    },
+    {
+     "list": [
+      "<b>Slide</b>: mantém a pressão enquanto deslizas; alivia um pouco, mas não largues a corda.",
+      "<b>Bend</b>: empurra a corda (nas cordas 1 a 3) com o dedo 3, ajudado pelos dedos 1 e 2 atrás dele. Um bend de <b>tom inteiro</b> da casa 7 tem de chegar à nota da casa 9 — confirma tocando primeiro a casa 9."
+     ]
+    },
+    {
+     "h": "Um lick com hammer-on e pull-off"
+    },
+    {
+     "tab": "Lick em Lá menor (forma 1)\n\ne|--------5-8p5-------|\nB|----5-8-------8-5---|\nG|5h7---------------7-|\nD|--------------------|\nA|--------------------|\nE|--------------------|",
+     "play": [
+      60,
+      62,
+      64,
+      67,
+      69,
+      72,
+      69,
+      67,
+      64,
+      62
+     ],
+     "gap": 0.3
+    },
+    {
+     "tip": "Afina o bend com o ouvido: toca a nota de destino (casa 9), depois faz o bend a partir da casa 7 até soar igual. Um bend desafinado é o erro mais comum nos solos."
+    },
+    {
+     "h": "Vibrato"
+    },
+    {
+     "p": "O <b>vibrato</b> é um bend pequeno e repetido: mexe a corda para cima e para baixo, a rodar o pulso, para a nota “respirar”. Usa-o nas notas longas, no fim das frases."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "No hammer-on, quantas vezes palhetas?",
+     "o": [
+      "Uma",
+      "Duas",
+      "Nenhuma"
+     ],
+     "a": 0,
+     "why": "Só a primeira nota é palhetada; a segunda vem do dedo a martelar."
+    },
+    {
+     "q": "O que quer dizer “7b9” numa tablatura?",
+     "o": [
+      "Tocar a casa 7 e depois a 9",
+      "Bend na casa 7 até soar como a casa 9",
+      "Slide da 7 para a 9"
+     ],
+     "a": 1,
+     "why": "b = bend; o número a seguir é a nota de destino."
+    },
+    {
+     "q": "Como se faz um bom pull-off?",
+     "o": [
+      "Levantar o dedo a direito",
+      "Puxar o dedo ligeiramente para o lado, “dedilhando” a corda",
+      "Palhetar outra vez"
+     ],
+     "a": 1,
+     "why": "Puxar para o lado faz a corda vibrar e a nota de baixo soa."
+    },
+    {
+     "q": "O que se escreve com “/” na tablatura?",
+     "o": [
+      "Slide a subir",
+      "Bend",
+      "Hammer-on"
+     ],
+     "a": 0,
+     "why": "/ = slide a subir; \\ = slide a descer."
+    },
+    {
+     "q": "Qual é o erro mais comum nos bends?",
+     "o": [
+      "Ficarem desafinados",
+      "Serem muito lentos",
+      "Usar o dedo 3"
+     ],
+     "a": 0,
+     "why": "O bend tem de chegar exatamente à nota de destino."
+    }
+   ],
+   "practice": {
+    "goal": "Mostrar as quatro técnicas isoladas e tocar o lick da aula.",
+    "steps": [
+     "Hammer-on 5h7 e pull-off 7p5 na 3.ª corda, quatro vezes cada.",
+     "Slide 5/7 na 3.ª corda, quatro vezes.",
+     "Bend 7b9 na 2.ª corda: toca a casa 9, depois faz o bend até soar igual.",
+     "O lick completo, devagar, duas vezes."
+    ],
+    "video": [
+     "Cada técnica isolada.",
+     "O bend comparado com a nota de destino.",
+     "O lick duas vezes."
+    ],
+    "tips": [
+     "Nos bends das cordas 1 a 3, empurra a corda para cima, em direção ao teto."
+    ]
+   }
+  },
+  {
+   "id": "projeto-final",
+   "title": "Projeto final: solo sobre o blues",
+   "short": "Juntar tudo: ritmo, as formas da pentatónica e as técnicas de solo.",
+   "img": "",
+   "minutes": 45,
+   "intro": "O fim do curso é tocar música a sério: acompanhar um blues de 12 compassos e, na volta seguinte, solar por cima dele com a pentatónica e as técnicas que aprendeste.",
+   "theory": [
+    {
+     "h": "O plano"
+    },
+    {
+     "p": "Vais gravar duas voltas da forma do blues em Lá: na <b>1.ª volta</b> fazes o acompanhamento (A7, D7, E7, em shuffle); na <b>2.ª volta</b> solas sobre um backing track — ou sobre uma gravação tua da 1.ª volta."
+    },
+    {
+     "fig": "blues",
+     "grid": [
+      [
+       "A7",
+       "A7",
+       "A7",
+       "A7"
+      ],
+      [
+       "D7",
+       "D7",
+       "A7",
+       "A7"
+      ],
+      [
+       "E7",
+       "D7",
+       "A7",
+       "E7"
+      ]
+     ]
+    },
+    {
+     "h": "Seguir a forma no solo"
+    },
+    {
+     "list": [
+      "Compassos 1–4 (A7): começa com uma frase curta e repete-a — é a “pergunta”.",
+      "Compassos 5–6 (D7): sobe para a forma 2 ou faz um bend na 3.ª corda.",
+      "Compassos 9–10 (E7 – D7): a parte mais intensa; usa bends e vibrato.",
+      "Compassos 11–12: volta à tónica Lá (6.ª corda, casa 5, ou 4.ª corda, casa 7) e resolve."
+     ]
+    },
+    {
+     "fig": "penta-formas"
+    },
+    {
+     "h": "Pergunta e resposta"
+    },
+    {
+     "p": "Pensa no solo como uma conversa: uma frase (pergunta), uma pausa, outra frase que responde e acaba na tónica. Deixar espaço é tão importante como as notas."
+    },
+    {
+     "fig": "shuffle"
+    },
+    {
+     "tip": "Procura “A blues backing track slow” no YouTube e escolhe um entre 70 e 90 bpm. Põe um auricular num ouvido e grava com o telemóvel, para o vídeo apanhar a guitarra e o acompanhamento."
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantos compassos tem uma volta do blues?",
+     "o": [
+      "8",
+      "12",
+      "16"
+     ],
+     "a": 1,
+     "why": "A forma clássica tem 12 compassos."
+    },
+    {
+     "q": "Que escala usas para solar num blues em Lá?",
+     "o": [
+      "Pentatónica de Lá menor",
+      "Escala de Dó maior",
+      "Pentatónica de Mi maior"
+     ],
+     "a": 0,
+     "why": "A pentatónica menor da tónica é a base do som do blues."
+    },
+    {
+     "q": "Que acordes têm os compassos 9 e 10?",
+     "o": [
+      "A7 – A7",
+      "E7 – D7",
+      "D7 – D7"
+     ],
+     "a": 1,
+     "why": "São o V7 e o IV7: a parte de maior tensão antes de voltar ao I."
+    },
+    {
+     "q": "O que quer dizer “pergunta e resposta” num solo?",
+     "o": [
+      "Tocar sem pausas",
+      "Frases que dialogam, com espaço entre elas",
+      "Repetir a mesma nota"
+     ],
+     "a": 1,
+     "why": "Frase, pausa, frase que responde e resolve."
+    },
+    {
+     "q": "Onde é bom acabar uma frase?",
+     "o": [
+      "Na tónica (Lá)",
+      "Na nota mais aguda possível",
+      "Em qualquer nota, a meio do compasso"
+     ],
+     "a": 0,
+     "why": "Acabar na tónica dá sensação de chegada."
+    }
+   ],
+   "practice": {
+    "goal": "Gravar uma volta de acompanhamento e uma volta de solo sobre o blues em Lá.",
+    "steps": [
+     "Escolhe um backing track de blues em Lá (70–90 bpm) ou grava-te a acompanhar.",
+     "1.ª volta: acompanhamento A7 – D7 – E7 com shuffle.",
+     "2.ª volta: solo com a pentatónica (pelo menos duas formas) e pelo menos duas técnicas (bend, slide, hammer-on…).",
+     "Acaba o solo na tónica, com vibrato."
+    ],
+    "video": [
+     "Uma volta completa de acompanhamento.",
+     "Uma volta completa de solo, a seguir a forma.",
+     "Pelo menos duas técnicas de solo e o final na tónica."
+    ],
+    "tips": [
+     "É o teu vídeo de fim de curso — não tem de ser perfeito, tem de ser teu."
+    ]
+   }
   }
- ]
+ ],
+ "id": "guitarra"
 }

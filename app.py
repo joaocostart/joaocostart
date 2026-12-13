@@ -75,16 +75,18 @@ THEORY = {"notas": "Notas e braço da guitarra", "acordes": "Acordes (todos, com
           "escalas": "Escalas e modos", "campo": "Campo harmónico", "progressoes": "Progressões",
           "quintas": "Círculo de quintas", "ritmo": "Ritmo e compasso", "generos": "Géneros musicais (com grooves para ouvir)",
           "instrumentos": "Instrumentos e onde se enquadram"}
-# curso de guitarra: o conteúdo está no Worker (worker/src/curso.json); aqui só se usam os títulos
-COURSE = json.loads((BASE / "worker" / "src" / "curso.json").read_text("utf-8"))
-COURSE_IDS = [l["id"] for l in COURSE["lessons"]]
+# cursos de guitarra e de piano: o conteúdo está no Worker (worker/src/curso.json e curso-piano.json); aqui só se usam os títulos
+COURSES = [json.loads((BASE / "worker" / "src" / f).read_text("utf-8")) for f in ("curso.json", "curso-piano.json")]
+COURSE_BY = {c["id"]: c for c in COURSES}
+COURSE_PATHS = [f"/curso/{c['id']}" for c in COURSES] + [f"/curso/{c['id']}/{l['id']}" for c in COURSES for l in c["lessons"]]
+COURSE_NAME = {"guitarra": "Curso de guitarra", "piano": "Curso de piano"}
 PRIVACY_PT = [
     "Este site regista as visitas para estatísticas: data, página vista, de onde vieste, tipo de aparelho e browser, "
     "endereço IP e a localização e operador aproximados que se deduzem dele. Cada browser recebe um número anónimo "
     "guardado no próprio browser, para distinguir visitas novas de repetidas.",
     "Para comentar fazes um registo simples (nome e, se quiseres, o teu @instagram), guardado neste browser. O nome, o @instagram "
     "e os comentários ficam públicos; as tuas visitas neste browser passam a estar associadas ao teu registo (visível só para mim).",
-    "Para fazer o curso de guitarra crias uma conta com nome, email e password (a password é guardada cifrada, nunca em texto). "
+    "Para fazer os cursos de guitarra e de piano crias uma conta com nome, email e password (a password é guardada cifrada, nunca em texto). "
     "Guardo o teu progresso nas aulas e os vídeos da parte prática, que só eu vejo e que são apagados se apagares a conta.",
     "Os dados ficam guardados no meu servidor, não são vendidos nem partilhados, e as visitas são apagadas ao fim de 90 dias. "
     "O site mostra anúncios do Google AdSense, que podem usar cookies próprios.",
@@ -142,16 +144,24 @@ def ssr(path):
                 "Teoria musical de guitarra: notas, todos os acordes com diagrama e som, escalas, intervalos, campo harmónico, géneros e instrumentos.",
                 None, "<h1>Teoria musical de guitarra</h1>" + lst)
     if sec == "curso":
-        ls = COURSE["lessons"]
-        lst = "<ol>" + "".join(f'<li><a href="/curso/{l["id"]}">{_e(l["title"])}</a> — {_e(l["short"])}</li>' for l in ls) + "</ol>"
-        l = next((l for l in ls if l["id"] == pid), None)
-        if l:
-            return (200, f'{l["title"]} · Curso de guitarra', f'Aula {ls.index(l) + 1} do curso de guitarra: {l["short"]}', None,
-                    f'<h1>{_e(l["title"])}</h1><p>{_e(l["intro"])}</p><p>Para fazer esta aula entra na tua conta do curso.</p>' + lst)
-        if pid and pid != "entrar":
-            return 404, "Página não encontrada", "", None, "<h1>Página não encontrada</h1>" + lst
-        return (200, "Curso de guitarra", COURSE["summary"], None,
-                f'<h1>{_e(COURSE["title"])}</h1><p>{_e(COURSE["summary"])}</p>' + lst)
+        cid, _, lid = pid.partition("/")
+        if cid not in COURSE_BY and cid not in ("", "entrar"):  # endereço antigo /curso/<aula> (guitarra)
+            cid, lid = "guitarra", cid
+        lst_of = lambda c: f'<h2><a href="/curso/{c["id"]}">{_e(c["title"])}</a></h2><ol>' + "".join(
+            f'<li><a href="/curso/{c["id"]}/{l["id"]}">{_e(l["title"])}</a> — {_e(l["short"])}</li>' for l in c["lessons"]) + "</ol>"
+        if cid in COURSE_BY:
+            C = COURSE_BY[cid]
+            ls = C["lessons"]
+            l = next((l for l in ls if l["id"] == lid), None)
+            if l:
+                return (200, f'{l["title"]} · {COURSE_NAME[cid]}', f'Aula {ls.index(l) + 1} do {COURSE_NAME[cid].lower()}: {l["short"]}', None,
+                        f'<h1>{_e(l["title"])}</h1><p>{_e(l["intro"])}</p><p>Para fazer esta aula entra na tua conta do curso.</p>' + lst_of(C))
+            if lid:
+                return 404, "Página não encontrada", "", None, "<h1>Página não encontrada</h1>" + lst_of(C)
+            return (200, COURSE_NAME[cid], C["summary"], None, f'<h1>{_e(C["title"])}</h1><p>{_e(C["summary"])}</p>' + lst_of(C))
+        return (200, "Cursos de guitarra e de piano",
+                "Cursos de guitarra e de piano, passo a passo: teoria com figuras animadas, perguntas e prática em vídeo, com o teu progresso guardado.",
+                None, "<h1>Cursos de guitarra e de piano</h1>" + "".join(lst_of(c) for c in COURSES))
     if sec == "conta" and not pid:
         return 200, "Perfil", "A tua conta: nome, foto, email, password e progresso no curso.", None, "<h1>Perfil</h1><p>Entra na tua conta para veres o teu perfil.</p>"
     if sec == "privacidade" and not pid:
@@ -215,10 +225,11 @@ def home():
 
 @app.get("/<sec>")
 @app.get("/<sec>/<pid>")
-def page(sec, pid=""):
+@app.get("/<sec>/<pid>/<sub>")
+def page(sec, pid="", sub=""):
     if sec not in SITE_SECS + ["privacidade", "teoria", "curso", "conta"]:
         return render(f"/{sec}")
-    return render(f"/{sec}/{pid}" if pid else f"/{sec}")
+    return render("/" + "/".join(x for x in (sec, pid, sub) if x))
 
 
 @app.get("/sitemap.xml")
@@ -227,7 +238,7 @@ def sitemap():
     base = request.host_url.rstrip("/")
     urls = [("/", es[0]["o"].get("date", "") if es else "")]
     urls += [(f"/{k}", next((x["o"].get("date", "") for x in es if x["sec"] == k), "")) for k in SITE_SECS if any(x["sec"] == k for x in es)]
-    urls += [(x["url"], x["o"].get("date", "")) for x in es] + [("/teoria", "")] + [(f"/teoria/{k}", "") for k in THEORY] + [("/curso", "")] + [(f"/curso/{k}", "") for k in COURSE_IDS] + [("/privacidade", "")]
+    urls += [(x["url"], x["o"].get("date", "")) for x in es] + [("/teoria", "")] + [(f"/teoria/{k}", "") for k in THEORY] + [("/curso", "")] + [(u, "") for u in COURSE_PATHS] + [("/privacidade", "")]
     xml = "".join(f"<url><loc>{base}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls)
     return Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + xml + "</urlset>",
                     mimetype="application/xml")

@@ -19,7 +19,13 @@ const CH={
  D:{f:[X,X,0,2,3,2],d:[X,X,X,1,3,2]},  Dm:{f:[X,X,0,2,3,1],d:[X,X,X,2,3,1]},
  G:{f:[3,2,0,0,0,3],d:[2,1,X,X,X,3]},  C:{f:[X,3,2,0,1,0],d:[X,3,2,X,1,X]},
  A7:{f:[X,0,2,0,2,0],d:[X,X,2,X,3,X]}, D7:{f:[X,X,0,2,1,2],d:[X,X,X,2,1,3]},
- E7:{f:[0,2,0,1,0,0],d:[X,2,X,1,X,X]}};
+ E7:{f:[0,2,0,1,0,0],d:[X,2,X,1,X,X]},
+ // power chords (p = primeira casa do diagrama) e acordes com pestana (b = [casa, corda inicial, corda final], índices 0–5)
+ E5:{f:[0,2,2,X,X,X],d:[X,1,2,X,X,X]}, A5:{f:[X,0,2,2,X,X],d:[X,X,1,2,X,X]},
+ G5:{f:[3,5,5,X,X,X],d:[1,3,4,X,X,X],p:3}, C5:{f:[X,3,5,5,X,X],d:[X,1,3,4,X,X],p:3}, D5:{f:[X,5,7,7,X,X],d:[X,1,3,4,X,X],p:5},
+ F:{f:[1,3,3,2,1,1],d:[1,3,4,2,1,1],b:[1,0,5]}, Bm:{f:[X,2,4,4,3,2],d:[X,1,3,4,2,1],b:[2,1,5]},
+ 'G·3':{n:'G',f:[3,5,5,4,3,3],d:[1,3,4,2,1,1],b:[3,0,5],p:3}, 'C·3':{n:'C',f:[X,3,5,5,5,3],d:[X,1,2,3,4,1],b:[3,1,5],p:3},
+ Fm:{f:[1,3,3,1,1,1],d:[1,3,4,1,1,1],b:[1,0,5]}, Cadd9:{f:[X,3,2,0,3,3],d:[X,2,1,X,3,4]}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(x,y,s,a='')=>`<text x="${x}" y="${y}" ${a}>${s}</text>`;
 const midiOf=(s,f)=>TUNING[6-s]+f;               // s = 1..6
@@ -56,7 +62,7 @@ function board({from=1,to=5,x0=70,fw=78,top=30,gap=26,names=true,nums=true}={}){
     :`<rect x="${x-2.5}" y="${top-14}" width="5" height="${5*gap+28}" fill="url(#cfFret)"/>`}
   for(let s=1;s<=6;s++){g+=`<rect x="${x0-24}" y="${yS(s)-strW(s)/2}" width="${n*fw+40}" height="${strW(s)}" fill="${strC(s)}"/>`;
     if(names)g+=t(x0-34,yS(s)+5,`${s}.ª ${SLET[s]}`,`font-size="13" text-anchor="end" fill="${DIM}" font-family="EB Garamond,serif"`)}
-  if(nums)for(let f=from;f<=to;f++)g+=t(x0+(f-from+.5)*fw,top+5*gap+36,`casa ${f}`,`font-size="13" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`);
+  if(nums)for(let f=from;f<=to;f++)g+=t(x0+(f-from+.5)*fw,top+5*gap+36,nums==='n'?f:`casa ${f}`,`font-size="13" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`);
   const pos=(s,f)=>[f===0?x0-16:x0+(f-from+.5)*fw,yS(s)];
   return {g,W,H,pos,yS,x0,fw,top,gap}}
 const dot=(x,y,txt='',fill=INK,r=12,cls='')=>`<g class="${cls}" transform="translate(${x} ${y})"><circle r="${r}" fill="${fill}" stroke="#f3ead8" stroke-width="2"/>${txt!==''?`<text y="5" text-anchor="middle" font-size="${r>11?14:12}" font-weight="700" fill="#fff" font-family="EB Garamond,serif">${txt}</text>`:''}</g>`;
@@ -77,13 +83,17 @@ function chordMarks(f,notes=true){const G=chordGeo();let g='';
     else if(x===0)g+=ring(cx,G.top-24,7.5,INK);
     if(notes)g+=t(cx,G.top+4*G.fh+24,x==null?'–':LET[(TUNING[i]+x)%12],`font-size="13" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)});
   return g}
-function chordSVG(name,{hl=null,notes=true}={}){const c=CH[name];if(!c)return '';const G=chordGeo();
+function chordSVG(name,{hl=null,notes=true}={}){const c=CH[name];if(!c)return '';const G=chordGeo(),P=c.p||1,bar=c.b;
   let g=chordBase()+chordMarks(c.f,notes);
-  c.f.forEach((x,i)=>{if(x>0){const cx=G.xs(i),cy=G.yf(x);if(hl!=null&&hl===i)g+=`<circle cx="${cx}" cy="${cy}" r="19" fill="none" stroke="${ROSE}" stroke-width="3" class="cf-pulse"/>`;
+  if(P>1){g+=`<rect x="${G.sx-3}" y="${G.top-7}" width="${G.sw*5+6}" height="8" fill="#f7efdc"/><line x1="${G.sx}" x2="${G.sx+G.sw*5}" y1="${G.top}" y2="${G.top}" stroke="#9c8c70" stroke-width="2"/>`;
+    for(let k=1;k<=4;k++)g+=`<rect x="${G.sx-30}" y="${G.yf(k)-9}" width="20" height="18" fill="#f8f1e1"/>`+t(G.sx-20,G.yf(k)+5,P+k-1,`font-size="13" fill="${k===1?GOLD:DIM}" font-weight="${k===1?700:400}" text-anchor="middle" font-family="EB Garamond,serif"`);
+    g+=t(G.sx+G.sw*5+12,G.yf(1)+5,`casa ${P}`,`font-size="13" fill="${GOLD}" font-family="EB Garamond,serif" font-weight="700"`)}
+  if(bar){const y=G.yf(bar[0]-P+1),x1=G.xs(bar[1]),x2=G.xs(bar[2]);g+=`<rect x="${x1-14}" y="${y-14}" width="${x2-x1+28}" height="28" rx="14" fill="${INK}" stroke="#f3ead8" stroke-width="2"/>`+t((x1+x2)/2,y+5,'1 — pestana',`font-size="13" text-anchor="middle" fill="#fff" font-weight="700" font-family="EB Garamond,serif"`)}
+  c.f.forEach((x,i)=>{if(x>0&&!(bar&&x===bar[0]&&i>=bar[1]&&i<=bar[2])){const cx=G.xs(i),cy=G.yf(x-P+1);if(hl!=null&&hl===i)g+=`<circle cx="${cx}" cy="${cy}" r="19" fill="none" stroke="${ROSE}" stroke-width="3" class="cf-pulse"/>`;
     g+=dot(cx,cy,c.d[i]||'',hl===i?ROSE:INK,14)}});
-  return `<svg viewBox="0 0 216 290" role="img" aria-label="Acorde ${name}">${g}</svg>`}
+  return `<svg viewBox="0 0 216 290" role="img" aria-label="Acorde ${c.n||name}">${g}</svg>`}
 function chordCard(name,how='',opts={}){
-  return `<button class="cf-chord" type="button" data-chord="${name}" aria-label="ouvir ${name}"><b>${name}</b>${chordSVG(name,opts)}${how?`<small>${how}</small>`:''}<span class="cf-hint">${PLAY} ouvir</span></button>`}
+  return `<button class="cf-chord" type="button" data-chord="${esc(name)}" aria-label="ouvir ${esc(CH[name]&&CH[name].n||name)}"><b>${esc(CH[name]&&CH[name].n||name)}</b>${chordSVG(name,opts)}${how?`<small>${how}</small>`:''}<span class="cf-hint">${PLAY} ouvir</span></button>`}
 
 /* ---------- som ---------- */
 const strumF=(frets,up=false,vol=1)=>{const ms=K.midisOf(frets);K.play(up?ms.slice().reverse().slice(0,4):ms,{gap:.014,vol:up?vol*.7:vol})};
@@ -385,6 +395,282 @@ ANIM.shuffle=(el,sound,p,done)=>{const hd=el.querySelector('.cf-head2'),r1=el.qu
     tm.push(setTimeout(()=>{if(sound){alive=false;done()}else cycle()},beat*8+700))};
   cycle();return()=>{alive=false;tm.forEach(clearTimeout)}};
 
+/* ======================= GUITARRA: figuras das aulas avançadas ======================= */
+
+/* --- braço com notas (escalas e posições); anima a subir --- */
+function scaleNotes(b){const out=[];(b.frets||[]).forEach(([s,fs])=>fs.forEach(f=>out.push([s,f])));(b.notes||[]).forEach(n=>out.push(n));
+  return out.sort((a,c)=>midiOf(a[0],a[1])-midiOf(c[0],c[1]))}
+F.braco=b=>{const ns=scaleNotes(b),fr=ns.map(n=>n[1]).filter(f=>f>0);
+  const from=b.from||Math.max(1,Math.min(...fr)-1),to=b.to||Math.max(from+3,Math.max(...fr));
+  const B=board({from,to,fw:to-from>8?54:70,nums:to-from>8?'n':true});let g=B.g;
+  const pos=b.pos||Math.min(...fr),lab=(s,f)=>{const m=midiOf(s,f),L=LET[m%12];
+    return b.label==='dedo'?(f===0?'':Math.min(4,Math.max(1,f-pos+1))):b.label==='grau'?(b.graus||{})[L]||L:L};
+  ns.forEach(([s,f],i)=>{const [x,y]=B.pos(s,f),m=midiOf(s,f),root=b.root&&LET[m%12]===b.root;g+=`<g class="cf-bn" data-i="${i}">${dot(x,y,lab(s,f),root?ROSE:INK,14)}</g>`});
+  return figure(`<svg viewBox="0 0 ${B.W} ${B.H}" role="img" aria-label="Braço da guitarra">${g}</svg>`,
+    {cap:b.cap||'',anim:'braco',p:{ns,gap:(b.gap||.34)*1000,down:b.down!==false},play:true,label:b.label2||'ouvir a subir e a descer'})};
+ANIM.braco=(el,sound,p,done)=>{const ds=el.querySelectorAll('.cf-bn'),n=ds.length,seq=[...Array(n).keys()];if(p.down)for(let i=n-2;i>=0;i--)seq.push(i);
+  return steps(seq.length,sound?p.gap:Math.max(220,p.gap*.75),k=>{const i=seq[k];ds.forEach((d,j)=>d.classList.toggle('on',j===i));if(sound)K.play([midiOf(...p.ns[i])])},{reps:1,loop:!sound,done})};
+
+/* --- as 5 formas da pentatónica de Lá menor no braço inteiro --- */
+const PSH=[
+ {n:1,c:'#8b6a2f',fr:[[6,[5,8]],[5,[5,7]],[4,[5,7]],[3,[5,7]],[2,[5,8]],[1,[5,8]]]},
+ {n:2,c:'#3e5a49',fr:[[6,[8,10]],[5,[7,10]],[4,[7,10]],[3,[7,9]],[2,[8,10]],[1,[8,10]]]},
+ {n:3,c:'#7a2e27',fr:[[6,[10,12]],[5,[10,12]],[4,[10,12]],[3,[9,12]],[2,[10,13]],[1,[10,12]]]},
+ {n:4,c:'#35577a',fr:[[6,[12,15]],[5,[12,15]],[4,[12,14]],[3,[12,14]],[2,[13,15]],[1,[12,15]]]},
+ {n:5,c:'#6b4a7a',fr:[[6,[15,17]],[5,[15,17]],[4,[14,17]],[3,[14,17]],[2,[15,17]],[1,[15,17]]]},
+ {n:5,c:'#6b4a7a',fr:[[6,[3]],[5,[3]],[4,[2]],[3,[2]],[2,[3]],[1,[3]]],low:true}];
+F['penta-formas']=b=>{const B=board({from:1,to:17,fw:50,nums:'n',x0:66});let g=B.g;
+  PSH.forEach((sh,k)=>{const fs=sh.fr.flatMap(([,f])=>f),lo=Math.min(...fs),hi=Math.max(...fs);
+    g+=`<g class="cf-ps" data-k="${sh.low?4:k}"><rect x="${B.x0+(lo-1)*B.fw+3}" y="${B.top-20}" width="${(hi-lo+1)*B.fw-6}" height="${5*B.gap+40}" rx="9" fill="${sh.c}" opacity=".16" stroke="${sh.c}" stroke-width="2.5"/>`
+      +(sh.low?'':t(B.x0+((lo+hi)/2-.5)*B.fw,B.top-26,`forma ${sh.n}`,`font-size="15" text-anchor="middle" fill="${sh.c}" font-weight="700" font-family="EB Garamond,serif"`))+'</g>'});
+  const seen={};for(let s=1;s<=6;s++)for(let f=0;f<=17;f++){const m=midiOf(s,f),L=LET[m%12];if(!'A C D E G'.split(' ').includes(L))continue;
+    const [x,y]=B.pos(s,f);if(f===0)continue;seen[s+'-'+f]=1;g+=`<g class="cf-pd">${dot(x,y,L,L==='A'?ROSE:INK,11)}</g>`}
+  return figure(`<svg viewBox="0 -20 ${B.W} ${B.H+20}" role="img" aria-label="As 5 formas da pentatónica">${g}</svg>`,
+    {cap:b.cap||'As cinco formas encaixam umas nas outras como peças de um puzzle: as notas da direita de uma forma são as da esquerda da seguinte. A vermelho, o Lá (tónica). Depois da casa 12 tudo se repete.',
+     anim:'pformas',p:{},play:true,label:'ouvir cada forma',min:640})};
+ANIM['pformas']=(el,sound,p,done)=>{const bx=el.querySelectorAll('.cf-ps');
+  return steps(5,sound?2600:1500,k=>{bx.forEach(b=>b.classList.toggle('on',+b.dataset.k===k));
+    if(sound){const sh=PSH[k],ms=sh.fr.slice().reverse().flatMap(([s,fs])=>fs.map(f=>midiOf(s,f))).sort((a,c)=>a-c);ms.forEach((m,i)=>setTimeout(()=>K.play([m],{vol:.8}),i*170))}},{reps:1,loop:!sound,done})};
+
+/* --- tons e meios-tons numa corda (escala maior) --- */
+F.tons=b=>{const fr=[3,5,7,8,10,12,14,15],nm=['Dó','Ré','Mi','Fá','Sol','Lá','Si','Dó'],x0=40,fw=56,y=90;let g='';
+  g+=`<rect x="${x0}" y="${y-26}" width="${fw*16}" height="52" rx="3" fill="url(#cfBoard)"/>`;
+  for(let f=0;f<=16;f++)g+=f===0?`<rect x="${x0-6}" y="${y-28}" width="8" height="56" fill="#efe6cf" stroke="#bfae86"/>`:`<rect x="${x0+f*fw-2}" y="${y-26}" width="4" height="52" fill="url(#cfFret)"/>`;
+  g+=`<rect x="${x0-10}" y="${y-1.6}" width="${fw*16+20}" height="3.2" fill="url(#cfBronze)"/>`;
+  for(let f=1;f<=16;f++)g+=t(x0+(f-.5)*fw,y+48,f,`font-size="13" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`);
+  fr.forEach((f,i)=>{const x=x0+(f-.5)*fw;if(i){const px=x0+(fr[i-1]-.5)*fw,half=f-fr[i-1]===1;
+      g+=`<path d="M${px+10} ${y-30} Q${(px+x)/2} ${y-(half?52:68)} ${x-10} ${y-30}" fill="none" stroke="${half?ROSE:GOLD}" stroke-width="2.2"/>`
+        +t((px+x)/2,y-(half?52:68)-6,half?'M':'T',`font-size="17" text-anchor="middle" font-weight="700" fill="${half?ROSE:GOLD}" font-family="EB Garamond,serif"`)}
+    g+=`<g class="cf-tn2" data-i="${i}">${dot(x,y,'',i===0||i===7?ROSE:INK,13)}</g>`+t(x,y+76,nm[i],`font-size="17" text-anchor="middle" fill="${INK}" font-family="EB Garamond,serif" font-weight="600"`)});
+  return figure(`<svg viewBox="0 0 ${x0*2+fw*16} 190" role="img" aria-label="Tons e meios-tons da escala maior">${g}</svg>`,
+    {cap:b.cap||'A escala de Dó maior numa só corda (a 5.ª). T = tom (2 casas), M = meio-tom (1 casa). A receita de qualquer escala maior: T T M T T T M.',anim:'tons',p:{fr},play:true,label:'ouvir',min:620})};
+ANIM.tons=(el,sound,p,done)=>{const ds=el.querySelectorAll('.cf-tn2');
+  return steps(8,sound?520:420,i=>{ds.forEach((d,j)=>d.classList.toggle('on',j===i));if(sound)K.play([midiOf(5,p.fr[i])])},{reps:1,loop:!sound,done})};
+
+/* --- forma móvel (power chord / pestana) a deslizar pelo braço --- */
+F.deslizar=b=>{const B=board({from:1,to:b.to||10,fw:62,nums:true});let g=B.g;
+  const shape=b.shape,r0=b.roots[0][0],strs=shape.map(x=>x[0]);
+  let grp='';if(b.barre){const [x,y1]=B.pos(b.barre[0],r0),[,y2]=B.pos(b.barre[1],r0);grp+=`<rect x="${x-13}" y="${y2-14}" width="26" height="${y1-y2+28}" rx="13" fill="${INK}" stroke="#f3ead8" stroke-width="2"/>`+t(x,y2-20,'1',`font-size="14" text-anchor="middle" fill="${INK}" font-weight="700" font-family="EB Garamond,serif"`)}
+  shape.forEach(([s,rel,fi])=>{if(b.barre&&rel===0)return;const [x,y]=B.pos(s,r0+rel);grp+=dot(x,y,fi,s===b.rootString?ROSE:INK,14)});
+  g+=`<g class="cf-mv" style="transition:transform .6s cubic-bezier(.5,0,.3,1)">${grp}</g>`;
+  g+=`<text class="cf-mvn" x="${B.W/2}" y="${B.top-26}" text-anchor="middle" font-size="26" font-family="Cormorant Garamond,serif" font-weight="700" fill="${INK}">${esc(b.roots[0][1])}</text>`;
+  for(let s=1;s<=6;s++)if(!strs.includes(s)&&!b.barre)g+=t(B.x0-12,B.yS(s)+5,'×',`font-size="16" fill="${ROSE}" text-anchor="middle" font-family="EB Garamond,serif"`);
+  return figure(`<svg viewBox="0 -44 ${B.W} ${B.H+44}" role="img" aria-label="Forma móvel">${g}</svg>`,
+    {cap:b.cap||'',anim:'deslizar',p:{roots:b.roots,shape,fw:B.fw,r0,barre:b.barre},play:true,label:b.label||'ouvir'})};
+ANIM.deslizar=(el,sound,p,done)=>{const mv=el.querySelector('.cf-mv'),nm=el.querySelector('.cf-mvn');
+  return steps(p.roots.length,sound?1400:1300,i=>{const [r,name]=p.roots[i];mv.style.transform=`translateX(${(r-p.r0)*p.fw}px)`;nm.textContent=name;
+    if(sound){const fr=[X,X,X,X,X,X];p.shape.forEach(([s,rel])=>fr[6-s]=r+rel);if(p.barre)for(let s=p.barre[1];s<=p.barre[0];s++)if(fr[6-s]==null)fr[6-s]=r;strumF(fr)}},{reps:sound?2:1,loop:!sound,done})};
+
+/* --- técnicas de solo: hammer-on, pull-off, slide, bend --- */
+F.tecnicas=b=>{const card=(k,title,tab,sub)=>{const y=70,fx=f=>30+(f-4)*62;let g=`<rect x="20" y="${y-30}" width="250" height="60" rx="3" fill="url(#cfBoard)"/>`;
+    [4,5,6,7,8].forEach(f=>g+=`<rect x="${fx(f)-2}" y="${y-30}" width="4" height="60" fill="url(#cfFret)"/>`);
+    g+=`<path class="cf-str" d="M10 ${y} L${fx(7.5)} ${y} L280 ${y}" fill="none" stroke="url(#cfSteel)" stroke-width="2.6" style="transition:d .25s"/>`;
+    const a=fx(5.5),c=fx(7.5);
+    if(k==='h')g+=dot(a,y,'1',INK,13)+`<g class="cf-t2" style="transform:translate(${c}px,${y-44}px);transition:transform .14s ease-in">${dot(0,0,'3',ROSE,13)}</g>`;
+    if(k==='p')g+=dot(a,y,'1',INK,13)+`<g class="cf-t2" style="transform:translate(${c}px,${y}px);transition:transform .2s ease-out,opacity .3s">${dot(0,0,'3',ROSE,13)}</g>`;
+    if(k==='s')g+=`<g class="cf-t2" style="transform:translate(${a}px,${y}px);transition:transform .22s ease-in-out">${dot(0,0,'3',ROSE,13)}</g>`;
+    if(k==='b')g+=`<g class="cf-t2" style="transform:translate(${c}px,${y}px);transition:transform .22s ease-out">${dot(0,0,'3',ROSE,13)}</g>`;
+    return `<div class="cf-tq" data-k="${k}"><b>${title}</b><svg viewBox="0 0 290 120">${g}</svg><code>${tab}</code><small>${sub}</small></div>`};
+  return figure(`<div class="cf-tqs">${card('h','Hammer-on','5h7','toca a casa 5 e “martela” o dedo na 7, sem palhetar outra vez')+card('p','Pull-off','7p5','com os dois dedos pousados, puxa o de cima para o lado: soa a 5')
+    +card('s','Slide','5/7','toca a 5 e desliza até à 7 sem levantar o dedo')+card('b','Bend','7b9','empurra a corda para cima até soar como a casa 9')}</div>`,
+    {cap:b.cap||'Na tablatura: h = hammer-on, p = pull-off, / = slide, b = bend. Em todas só se palheta uma vez.',anim:'tecnicas',p:{},play:true,label:'ouvir as quatro'})};
+ANIM.tecnicas=(el,sound,p,done)=>{const cs=[...el.querySelectorAll('.cf-tq')],y=70,fx=f=>30+(f-4)*62,a=fx(5.5),c=fx(7.5);let alive=true,tm=[];
+  const reset=q=>{const d=q.querySelector('.cf-t2'),k=q.dataset.k,st=q.querySelector('.cf-str');st.setAttribute('d',`M10 ${y} L${c} ${y} L280 ${y}`);st.style.d='';d.style.opacity=1;
+    d.style.transform=k==='h'?`translate(${c}px,${y-44}px)`:k==='s'?`translate(${a}px,${y}px)`:`translate(${c}px,${y}px)`};
+  const act=(q,i)=>{const d=q.querySelector('.cf-t2'),k=q.dataset.k,st=q.querySelector('.cf-str');q.classList.add('on');
+    if(k==='h'){if(sound)K.play([60]);tm.push(setTimeout(()=>{d.style.transform=`translate(${c}px,${y}px)`;if(sound)K.play([62],{vol:.65})},380))}
+    if(k==='p'){if(sound)K.play([62]);tm.push(setTimeout(()=>{d.style.transform=`translate(${c+6}px,${y-40}px)`;d.style.opacity=0;if(sound)K.play([60],{vol:.6})},380))}
+    if(k==='s'){if(sound)K.play([60],{bend:2,bendAt:.32});tm.push(setTimeout(()=>d.style.transform=`translate(${c}px,${y}px)`,330))}
+    if(k==='b'){if(sound)K.play([62],{bend:2,bendAt:.32});tm.push(setTimeout(()=>{d.style.transform=`translate(${c}px,${y-22}px)`;st.style.d=`path("M10 ${y} L${c} ${y-22} L280 ${y}")`},330))}};
+  const cycle=()=>{cs.forEach(q=>{q.classList.remove('on');reset(q)});
+    cs.forEach((q,i)=>tm.push(setTimeout(()=>{if(alive){cs.forEach(x=>x.classList.remove('on'));act(q,i)}},120+i*1500)));
+    tm.push(setTimeout(()=>{if(!alive)return;if(sound){alive=false;done()}else cycle()},120+cs.length*1500+500))};
+  cycle();return()=>{alive=false;tm.forEach(clearTimeout)}};
+
+/* --- dedilhado: p i m a nas cordas --- */
+const RH={B:'p',3:'i',2:'m',1:'a'};
+F.dedilhado=b=>{const pat=b.pat,bass=b.bass||{};let g='';const ys=s=>36+(s-1)*24;
+  for(let s=1;s<=6;s++)g+=`<rect class="cf-ds cfs${s}" x="70" y="${ys(s)-strW(s)/2}" width="430" height="${strW(s)}" fill="${strC(s)}"/>`+t(58,ys(s)+5,`${s}.ª`,`font-size="14" text-anchor="end" fill="${DIM}" font-family="EB Garamond,serif"`);
+  g+=`<g class="cf-dpk"></g>`;
+  g+=`<g class="cf-cnt">${pat.map((x,i)=>`<g transform="translate(${96+i*50} 226)"><rect x="-21" y="-22" width="42" height="44" rx="4" fill="#f7efdc" stroke="${LINE}"/>${t(0,0,RH[x],'font-size="20" text-anchor="middle" font-family="EB Garamond,serif" font-weight="700"')}${t(0,16,x==='B'?'baixo':`${x}.ª`,`font-size="11" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`).join('')}</g>`;
+  g+=`<g class="cf-dch" transform="translate(520 0) scale(.62)"></g>`;
+  return figure(`<svg viewBox="0 0 660 260" role="img" aria-label="Padrão de dedilhado">${g}</svg>`,
+    {cap:b.cap||'p (polegar) toca a corda do baixo do acorde; i, m e a tocam a 3.ª, 2.ª e 1.ª cordas. A mão esquerda mantém o acorde inteiro.',anim:'dedilhado',p:{pat,chords:b.chords,bass,bpm:b.bpm||84},play:true,label:b.label||'ouvir'})};
+ANIM.dedilhado=(el,sound,p,done)=>{const cells=el.querySelectorAll('.cf-cnt>g'),pk=el.querySelector('.cf-dpk'),ch=el.querySelector('.cf-dch'),n=p.pat.length,dt=60000/p.bpm/2;let cur='';
+  return steps(n*p.chords.length,dt,k=>{const c=p.chords[Math.floor(k/n)],i=k%n,x=p.pat[i],cd=CH[c];if(!cd)return;
+    if(c!==cur){cur=c;ch.innerHTML=`<text x="108" y="30" text-anchor="middle" font-size="34" font-family="Cormorant Garamond,serif" font-weight="700" fill="${INK}">${esc(cd.n||c)}</text>`+chordSVG(c,{notes:false}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}
+    const s=x==='B'?(p.bass[c]||(cd.f[0]!=null?6:cd.f[1]!=null?5:4)):+x;cells.forEach((q,j)=>q.classList.toggle('on',j===i));
+    const st=el.querySelector('.cfs'+s);if(st){st.classList.remove('vib');void st.getBBox();st.classList.add('vib')}
+    pk.innerHTML=dot(90+i*50,36+(s-1)*24,RH[x],x==='B'?GOLD:ROSE,12,'cf-pop');
+    const f=cd.f[6-s];if(sound&&f!=null)K.play([midiOf(s,f)],{vol:x==='B'?1:.8})},{reps:sound?2:1,loop:!sound,done})};
+
+/* ======================= PIANO ======================= */
+const PK=()=>window.pianoKit;
+const BLK=[1,3,6,8,10],isB=m=>BLK.includes(((m%12)+12)%12);
+const SOL=['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Lá♯','Si'];
+const HC={r:ROSE,l:TEAL,g:GOLD,i:INK};
+function kbd({from=48,to=72,x0=12,y0=14,ww=40,wh=170,labels='all',en=false}={}){
+  const wh2=[];for(let m=from;m<=to;m++)if(!isB(m))wh2.push(m);
+  const bw=ww*.6,bh=wh*.62,X={};wh2.forEach((m,i)=>X[m]=x0+i*ww+ww/2);for(let m=from;m<=to;m++)if(isB(m))X[m]=X[m-1]+ww/2;
+  let g=`<rect x="${x0-5}" y="${y0-8}" width="${wh2.length*ww+10}" height="${wh+14}" rx="5" fill="#1d1712"/><rect x="${x0-5}" y="${y0-8}" width="${wh2.length*ww+10}" height="6" fill="${ROSE}" opacity=".55"/>`;
+  wh2.forEach((m,i)=>{g+=`<rect class="pk w pk${m}" x="${x0+i*ww+1}" y="${y0}" width="${ww-2}" height="${wh}" rx="3"/>`;
+    if(labels==='all'||(labels==='c'&&m%12===0))g+=t(X[m],y0+wh-12,SOL[m%12],`font-size="${ww<34?11:14}" text-anchor="middle" fill="${m%12===0?ROSE:DIM}" font-weight="${m%12===0?700:400}" font-family="EB Garamond,serif" pointer-events="none"`);
+    if(en&&labels==='all')g+=t(X[m],y0+wh+16,LET[m%12],`font-size="12" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)});
+  for(let m=from;m<=to;m++)if(isB(m))g+=`<rect class="pk b pk${m}" x="${X[m]-bw/2}" y="${y0}" width="${bw}" height="${bh}" rx="2"/>`;
+  const ky=m=>isB(m)?y0+bh-18:y0+wh-(labels==='none'?24:44);
+  return {g,W:x0*2+wh2.length*ww,H:y0+wh+(en?26:10),X,ky,y0,wh,bh,ww}}
+const pdot=(K2,m,txt,c,cls='')=>dot(K2.X[m],K2.ky(m),txt,HC[c]||c||INK,K2.ww<34?11:13,cls);
+function arcs(K2,list,y){let g='';(list||[]).forEach(([a,z,lab,c])=>{const xa=K2.X[a],xz=K2.X[z],col=HC[c]||c||GOLD;
+  g+=`<path d="M${xa} ${y} Q${(xa+xz)/2} ${y+38} ${xz} ${y}" fill="none" stroke="${col}" stroke-width="2.2" marker-end="url(#cfArr)"/>`+(lab?t((xa+xz)/2,y+42,lab,`font-size="14" text-anchor="middle" fill="${col}" font-family="EB Garamond,serif" font-style="italic" font-weight="600"`):'')});return g}
+function evsOf(b){if(b.ev)return b.ev;if(!b.seq)return null;const h=b.hand||'r';return b.seq.map(x=>{const [m,f,d]=Array.isArray(x)?x:[x];return {[h]:[].concat(m),['f'+h]:f!=null?[].concat(f):[],d:d||1}})}
+function runKeys(el,sound,p,done,onStep){const kd=el.querySelector('.cf-kd'),beat=60000/p.bpm,n=p.ev.length,dur=i=>(p.ev[i].d||1)*beat;
+  return steps(n,j=>j===0?dur(n-1)+(sound?0:700):dur(j-1),i=>{const e=p.ev[i];el.querySelectorAll('.pk.on').forEach(k=>k.classList.remove('on','on-l','on-r'));let h='';
+    for(const hd of ['l','r'])(e[hd]||[]).forEach((m,k)=>{const r=el.querySelector('.pk'+m);if(r)r.classList.add('on','on-'+hd);const f=(e['f'+hd]||[])[k];if(f!=null&&p.K2.X[m]!=null)h+=pdot(p.K2,m,f,hd,'cf-pop')});
+    (e.hl||[]).forEach(m=>{const r=el.querySelector('.pk'+m);if(r)r.classList.add('on','on-l')});  // baixo a segurar (sem tocar outra vez)
+    if(kd)kd.innerHTML=h;if(onStep)onStep(i);
+    if(sound){if(e.r&&e.r.length)PK().play(e.r,{dur:dur(i)/1000*.93});if(e.l&&e.l.length)PK().play(e.l,{dur:(e.ld?e.ld*beat:dur(i))/1000*.95,vol:.9})}},{reps:sound?(p.reps||1):1,loop:!sound,done})}
+
+/* --- teclado (genérico): notas marcadas, setas e sequência animada --- */
+F.teclado=b=>{const K2=kbd({from:b.from||48,to:b.to||72,labels:b.labels||'all',ww:b.ww||40,en:b.en});let g=K2.g,H=K2.H;
+  if(b.groups){for(let m=b.from||48;m<=(b.to||72);m++){const pc=m%12;
+    if(pc===1&&K2.X[m+2]!=null)g+=`<path d="M${K2.X[m]-10} 6 L${K2.X[m]-10} -2 L${K2.X[m+2]+10} -2 L${K2.X[m+2]+10} 6" fill="none" stroke="${TEAL}" stroke-width="2.5"/>`+t((K2.X[m]+K2.X[m+2])/2,-8,'2',`font-size="15" text-anchor="middle" fill="${TEAL}" font-weight="700" font-family="EB Garamond,serif"`);
+    if(pc===6&&K2.X[m+4]!=null)g+=`<path d="M${K2.X[m]-10} 6 L${K2.X[m]-10} -2 L${K2.X[m+4]+10} -2 L${K2.X[m+4]+10} 6" fill="none" stroke="${GOLD}" stroke-width="2.5"/>`+t((K2.X[m]+K2.X[m+4])/2,-8,'3',`font-size="15" text-anchor="middle" fill="${GOLD}" font-weight="700" font-family="EB Garamond,serif"`)}}
+  (b.marks||[]).forEach(([m,txt,c])=>{if(K2.X[m]!=null)g+=pdot(K2,m,txt??'',c)});
+  if(b.arcs){g+=arcs(K2,b.arcs,H+4);H+=56}
+  if(b.central&&K2.X[60]!=null){g+=t(K2.X[60],H+14,'▲ Dó central',`font-size="15" text-anchor="middle" fill="${ROSE}" font-weight="700" font-family="EB Garamond,serif"`);H+=24}
+  g+='<g class="cf-kd"></g>';const ev=evsOf(b);
+  return figure(`<svg viewBox="0 ${b.groups?-30:0} ${K2.W} ${H+(b.groups?30:0)}" style="max-width:${Math.round(K2.W*1.3)}px;margin:0 auto;display:block" role="img" aria-label="Teclado">${g}</svg>`,
+    {cap:b.cap||'',anim:ev?'teclado':'',p:{ev,bpm:b.bpm||80,K2,reps:b.reps},play:!!ev,label:b.label||'ouvir',min:b.min||0})};
+ANIM.teclado=(el,sound,p,done)=>runKeys(el,sound,p,done);
+
+/* --- pauta (clave de sol ou de fá) ligada ao teclado --- */
+const DIA=[0,0,1,1,2,3,3,4,4,5,5,6],dOf=m=>(Math.floor(m/12)-1)*7+DIA[m%12];
+const CLEF={sol:{ch:'𝄞',ref:30,size:80,dy:15},fa:{ch:'𝄢',ref:18,size:46,dy:-2}};
+function staffSVG(notes,{clef='sol',time=true,bw=52,names=true,fingers=null,hl=true,bars=true,end=true}={}){
+  const C=CLEF[clef],gap=14,top=34,bot=top+4*gap,yd=d=>bot-(d-C.ref)*gap/2,x0=14,xs=x0+66+(time?30:0);let beats=0;
+  const sp=d=>bw*(d<=.5?.72:d<1?.85:d<=1?1:d<=1.5?1.25:d<=2?1.5:d<=3?1.9:2.2);  // espaço de cada nota (não proporcional, como nas partituras)
+  const barX=[];let xx=xs;const xsN=notes.map(([,d])=>{const x=xx+12;xx+=sp(d);beats+=d;if(beats%4===0)barX.push(xx);return x});const W=xx+28;let g='';
+  for(let k=0;k<5;k++)g+=`<line x1="${x0}" x2="${W-8}" y1="${top+k*gap}" y2="${top+k*gap}" stroke="${INK}" stroke-width="1.3"/>`;
+  g+=`<line x1="${x0}" x2="${x0}" y1="${top}" y2="${bot}" stroke="${INK}" stroke-width="1.3"/>`;
+  g+=t(x0+6,bot+C.dy,C.ch,`font-size="${C.size}" fill="${INK}" font-family="Noto Music,Segoe UI Symbol,Apple Symbols,Bravura,serif"`);
+  if(time)g+=t(x0+80,top+gap*1.75,'4',`font-size="30" font-weight="700" text-anchor="middle" fill="${INK}" font-family="EB Garamond,serif"`)+t(x0+80,top+gap*3.75,'4',`font-size="30" font-weight="700" text-anchor="middle" fill="${INK}" font-family="EB Garamond,serif"`);
+  if(bars)barX.slice(0,-1).forEach(x=>{g+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${bot}" stroke="${INK}" stroke-width="1.3"/>`});
+  g+=end?`<line x1="${W-14}" x2="${W-14}" y1="${top}" y2="${bot}" stroke="${INK}" stroke-width="1.3"/><line x1="${W-9}" x2="${W-9}" y1="${top}" y2="${bot}" stroke="${INK}" stroke-width="4"/>`
+    :`<line x1="${W-9}" x2="${W-9}" y1="${top}" y2="${bot}" stroke="${INK}" stroke-width="1.3"/>`;
+  const mid=C.ref+4;
+  notes.forEach(([m,d],i)=>{const x=xsN[i],dd=dOf(m),y=yd(dd),filled=d<2,up=dd<mid;let n='';
+    for(let L=C.ref-2;L>=dd;L-=2)n+=`<line x1="${x-14}" x2="${x+14}" y1="${yd(L)}" y2="${yd(L)}" stroke="${INK}" stroke-width="1.3"/>`;
+    for(let L=C.ref+10;L<=dd;L+=2)n+=`<line x1="${x-14}" x2="${x+14}" y1="${yd(L)}" y2="${yd(L)}" stroke="${INK}" stroke-width="1.3"/>`;
+    if(isB(m))n+=t(x-22,y+6,'♯',`font-size="20" text-anchor="middle" fill="${INK}" font-family="Segoe UI Symbol,serif"`);
+    n+=`<ellipse cx="${x}" cy="${y}" rx="8.4" ry="6" transform="rotate(-22 ${x} ${y})" fill="${filled?INK:PAPER}" stroke="${INK}" stroke-width="2.2"/>`;
+    if(d<4)n+=up?`<line x1="${x+7.6}" x2="${x+7.6}" y1="${y-2}" y2="${y-46}" stroke="${INK}" stroke-width="1.8"/>`:`<line x1="${x-7.6}" x2="${x-7.6}" y1="${y+2}" y2="${y+46}" stroke="${INK}" stroke-width="1.8"/>`;
+    if(d===.5)n+=up?`<path d="M${x+7.6} ${y-46} q2 12 12 18 q6 6 1 18" fill="none" stroke="${INK}" stroke-width="2"/>`:`<path d="M${x-7.6} ${y+46} q2 -12 12 -18 q6 -6 1 -18" fill="none" stroke="${INK}" stroke-width="2"/>`;
+    if(d===3||d===1.5)n+=`<circle cx="${x+15}" cy="${y-(dd%2?0:4)}" r="2.6" fill="${INK}"/>`;
+    if(names)n+=t(x,bot+48,SOL[m%12],`font-size="14" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`);
+    if(fingers&&fingers[i]!=null)n+=t(x,top-14,fingers[i],`font-size="14" text-anchor="middle" fill="${GOLD}" font-weight="700" font-family="EB Garamond,serif"`);
+    g+=`<g class="cf-nt">${n}</g>`});
+  return {g,W,H:bot+62}}
+F.pauta=b=>{const notes=b.notes,rows=[];let cur=null,acc=0;  // linhas de 2 compassos (8 tempos), como numa partitura
+  notes.forEach((n,i)=>{if(!cur||acc>=8){cur={n:[],f:[]};rows.push(cur);acc=0}cur.n.push(n);cur.f.push(b.fingers?b.fingers[i]:null);acc+=n[1]});
+  const Ss=rows.map((r,i)=>staffSVG(r.n,{clef:b.clef||'sol',time:i===0&&b.time!==false,bars:b.time!==false,bw:b.bw||52,fingers:b.fingers?r.f:null,end:i===rows.length-1})),mW=Math.max(...Ss.map(S=>S.W));
+  const ms=notes.map(n=>n[0]),lo=Math.min(...ms),hi=Math.max(...ms),from=b.from||lo-(lo%12),to=b.to||Math.max(hi-(hi%12)+11,from+11);
+  const K2=kbd({from,to,labels:'all',ww:34,wh:130});const h=b.hand||(b.clef==='fa'?'l':'r');
+  const ev=notes.map(([m,d],i)=>({[h]:[m],['f'+h]:b.fingers&&b.fingers[i]!=null?[b.fingers[i]]:[],d}));
+  return figure(`<div class="cf-scroll">${Ss.map(S=>`<svg class="cf-staff" viewBox="0 0 ${S.W} ${S.H}" style="width:${(S.W/mW*100).toFixed(1)}%;max-width:${Math.round(S.W*1.35)}px;min-width:${Math.round(Math.min(S.W,560)*S.W/mW)}px;display:block" role="img" aria-label="Pauta">${S.g}</svg>`).join('')}</div>
+    ${b.kb===false?'':`<svg class="cf-kb" viewBox="0 0 ${K2.W} ${K2.H}" style="max-width:${Math.round(Math.min(620,K2.W*1.45))}px" role="img" aria-label="Teclado">${K2.g}<g class="cf-kd"></g></svg>`}`,
+    {cap:b.cap||'Cada nota acende na pauta e no teclado ao mesmo tempo.',anim:'pauta',p:{ev,bpm:b.bpm||84,K2},play:true,label:b.label||'ouvir e ver',cls:'cf-pautafig'})};
+ANIM.pauta=(el,sound,p,done)=>{const ns=el.querySelectorAll('.cf-nt'),sc=el.querySelector('.cf-scroll');
+  return runKeys(el,sound,p,done,i=>{ns.forEach((n,j)=>n.classList.toggle('on',j===i));const n=ns[i];
+    if(n&&sc&&sc.scrollWidth>sc.clientWidth){const r=n.getBoundingClientRect(),s=sc.getBoundingClientRect();if(r.left<s.left||r.right>s.right-40)sc.scrollLeft+=r.left-s.left-60}})};
+
+/* --- figuras rítmicas: quanto dura cada nota --- */
+F.figuras=b=>{const rows=[['Semibreve',4,'4 tempos'],['Mínima',2,'2 tempos'],['Semínima',1,'1 tempo'],['Colcheia',.5,'½ tempo']];let g='';
+  rows.forEach(([n,d,tx],r)=>{const y=58+r*84,x=58,up=true;let s='';
+    s+=`<ellipse cx="${x}" cy="${y}" rx="10" ry="7.2" transform="rotate(-22 ${x} ${y})" fill="${d<2?INK:PAPER}" stroke="${INK}" stroke-width="2.4"/>`;
+    if(d<4)s+=`<line x1="${x+9}" x2="${x+9}" y1="${y-2}" y2="${y-52}" stroke="${INK}" stroke-width="2"/>`;
+    if(d===.5)s+=`<path d="M${x+9} ${y-52} q2 13 13 20 q7 7 1 20" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
+    s+=t(104,y-6,n,`font-size="22" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)+t(104,y+16,tx,`font-size="15" fill="${DIM}" font-family="EB Garamond,serif"`);
+    for(let k=0;k<4;k++)s+=`<rect x="${250+k*92}" y="${y-22}" width="88" height="40" fill="#f7efdc" stroke="${LINE}"/>`+t(250+k*92+44,y+5,k+1,`font-size="15" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`);
+    const per=d,cnt=4/d;for(let k=0;k<cnt;k++)s+=`<rect class="cf-fb" x="${250+k*per*92+3}" y="${y-18}" width="${per*92-6}" height="32" rx="${per<1?10:4}" fill="${GOLD}" opacity=".18"/>`;
+    g+=`<g class="cf-fr" data-d="${d}">${s}</g>`});
+  return figure(`<svg viewBox="0 0 640 380" role="img" aria-label="Figuras rítmicas">${g}</svg>`,
+    {cap:b.cap||'Num compasso de 4 tempos cabem: 1 semibreve, 2 mínimas, 4 semínimas ou 8 colcheias. A barra dourada mostra quanto tempo a tecla fica carregada.',anim:'figuras',p:{bpm:b.bpm||80},play:true,label:'ouvir as quatro'})};
+ANIM.figuras=(el,sound,p,done)=>{const rows=[...el.querySelectorAll('.cf-fr')],beat=60000/p.bpm;let alive=true,tm=[];
+  const cycle=()=>{let t0=0;rows.forEach(r=>{const d=+r.dataset.d,bars=[...r.querySelectorAll('.cf-fb')];
+      tm.push(setTimeout(()=>{if(!alive)return;rows.forEach(x=>x.classList.toggle('act',x===r));bars.forEach(x=>x.classList.remove('on'))},t0));
+      bars.forEach((x,k)=>tm.push(setTimeout(()=>{if(!alive)return;x.classList.add('on');if(sound)PK().play([67],{dur:d*beat/1000*.92})},t0+k*d*beat)));
+      for(let k=0;k<4;k++)tm.push(setTimeout(()=>{if(alive&&sound)click(k?0:1)},t0+k*beat));t0+=4*beat+500});
+    tm.push(setTimeout(()=>{if(!alive)return;rows.forEach(x=>x.classList.remove('act'));if(sound){alive=false;done()}else cycle()},t0+300))};
+  cycle();return()=>{alive=false;tm.forEach(clearTimeout)}};
+
+/* --- tríades no teclado: contar meios-tons --- */
+F.triade=b=>{const types=b.types||[['maior',4],['menor',3]],root=b.root||60;
+  const rows=types.map(([nm,third],r)=>{const K2=kbd({from:root,to:root+11,labels:'all',ww:38,wh:130,y0:30});const ch=[root,root+third,root+7];
+    let g=K2.g+t(8,18,`${SOL[root%12]} ${nm}: ${third} + ${7-third} meios-tons`,`font-size="18" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`);
+    ch.forEach((m,i)=>g+=pdot(K2,m,['1','3','5'][i],i===1?(third===4?GOLD:TEAL):ROSE));
+    g+=`<g class="cf-kd"></g>`;return {g,K2,ch,third}});
+  return figure(rows.map(r=>`<svg viewBox="0 0 ${r.K2.W} ${r.K2.H+20}" class="cf-tri" style="max-width:${Math.round(r.K2.W*1.25)}px;margin:0 auto;display:block" role="img" aria-label="Acorde">${r.g}</svg>`).join(''),
+    {cap:b.cap||'1 = fundamental, 3 = terceira, 5 = quinta. Maior: 4 meios-tons + 3. Menor: 3 + 4. A quinta é igual nos dois — só a terceira muda.',anim:'triade',p:{rows:rows.map(r=>({ch:r.ch,third:r.third,K2:r.K2}))},play:true,label:'ouvir e contar'})};
+ANIM.triade=(el,sound,p,done)=>{const svgs=el.querySelectorAll('.cf-tri');const seq=[];
+  p.rows.forEach((r,ri)=>{const [a,b,c]=r.ch;for(let m=a;m<=c;m++)seq.push({ri,m,cnt:m<=b?m-a:m-b,part:m<=b?0:1});seq.push({ri,chord:true})});
+  return steps(seq.length,k=>seq[(k-1+seq.length)%seq.length].chord?1400:300,k=>{const s=seq[k],sv=svgs[s.ri],r=p.rows[s.ri],kd=sv.querySelector('.cf-kd');
+    el.querySelectorAll('.pk.on').forEach(x=>x.classList.remove('on','on-r'));el.querySelectorAll('.cf-kd').forEach(x=>x.innerHTML='');
+    if(s.chord){r.ch.forEach(m=>sv.querySelector('.pk'+m).classList.add('on','on-r'));if(sound)PK().play(r.ch,{dur:1.2});return}
+    sv.querySelector('.pk'+s.m).classList.add('on');if(s.cnt)kd.innerHTML=`<g class="cf-pop">${dot(r.K2.X[s.m],r.K2.y0-14,s.cnt,s.part?GOLD:TEAL,11)}</g>`;if(sound)PK().play([s.m],{dur:.26,vol:.7})},{reps:1,loop:!sound,done})};
+
+/* --- cartões de acordes no teclado (carrega para ouvir) --- */
+F['acordes-piano']=b=>`<div class="cf-chords cf-pchords">${b.chords.map(([n,ms,fs,how])=>{const lo=Math.min(...ms),hi=Math.max(...ms);let from=lo-1,to=hi+1;while(from%12!==0&&from%12!==5)from--;while(to%12!==4&&to%12!==11)to++;  // começa em Dó/Fá, acaba em Mi/Si, com o acorde todo lá dentro
+  const K2=kbd({from,to,labels:'none',ww:22,wh:96,y0:8});
+  let g=K2.g;ms.forEach((m,i)=>{g=g.replace(`class="pk ${isB(m)?'b':'w'} pk${m}"`,`class="pk ${isB(m)?'b':'w'} pk${m} on on-${b.hand||'r'}"`);g+=pdot(K2,m,fs?fs[i]:'',b.hand||'r')});
+  return `<button class="cf-chord cf-pc2" type="button" data-ms="${ms.join(',')}" aria-label="ouvir ${esc(n)}"><b>${esc(n)}</b><svg viewBox="0 0 ${K2.W} ${K2.H}">${g}</svg><small>${how||ms.map(m=>SOL[m%12]).join(' · ')}</small><span class="cf-hint">${PLAY} ouvir</span></button>`}).join('')}</div>`;
+document.addEventListener('click',e=>{const c=e.target.closest('.cf-pc2');if(c&&PK()){PK().play(c.dataset.ms.split(',').map(Number),{dur:1.6});c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),300)}});
+
+/* --- mãos ao piano: numeração dos dedos --- */
+F['maos-piano']=b=>{let g=hand(190,170,true,['2','3','4','5','1'],'Mão esquerda')+hand(560,170,false,['2','3','4','5','1'],'Mão direita');
+  const sm=`font-size="15" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`;
+  g+=t(375,318,'Nas duas mãos: 1 polegar · 2 indicador · 3 médio · 4 anelar · 5 mindinho',sm)+t(375,338,'(vistas por cima, pousadas no teclado)',sm);
+  return figure(`<svg viewBox="0 0 760 350" role="img" aria-label="Numeração dos dedos no piano">${g}</svg>`,{cap:b.cap||'No piano os dedos contam-se a partir do polegar, que é o 1 — em ambas as mãos. Os números por cima das notas nas partituras são estes.'})};
+
+/* --- postura ao piano (vista de lado) e mão em concha --- */
+F['postura-piano']=b=>{const S='#6b5340',lab=(x,y,tx,ty,s,a='start')=>`<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty-5}" stroke="${GOLD}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="3.5" fill="${GOLD}"/>`+t(tx+(a==='end'?-4:4),ty,s,`font-size="15.5" text-anchor="${a}" fill="${INK}" font-family="EB Garamond,serif"`);
+  let g=`<line x1="20" y1="392" x2="640" y2="392" stroke="${LINE}" stroke-width="2"/>`;
+  g+=`<rect x="70" y="262" width="160" height="16" rx="3" fill="#3b2616"/><rect x="82" y="278" width="10" height="114" fill="#3b2616"/><rect x="208" y="278" width="10" height="114" fill="#3b2616"/>`;
+  g+=`<rect x="440" y="120" width="190" height="272" rx="4" fill="#1d1712"/><rect x="392" y="236" width="70" height="20" rx="2" fill="#f7efdc" stroke="#1d1712" stroke-width="2"/><rect x="392" y="230" width="58" height="8" fill="#1d1712"/>`;
+  g+=`<g stroke="${S}" stroke-linecap="round" fill="none"><line x1="160" y1="252" x2="185" y2="140" stroke-width="40"/><line x1="160" y1="262" x2="290" y2="262" stroke-width="32"/>
+     <line x1="290" y1="262" x2="306" y2="378" stroke-width="26"/><line x1="300" y1="384" x2="342" y2="384" stroke-width="14"/></g>`;
+  g+=`<circle cx="196" cy="92" r="32" fill="${S}"/>`;
+  g+=`<g stroke="url(#cfSkin)" stroke-linecap="round" fill="none"><line x1="190" y1="156" x2="232" y2="238" stroke-width="22"/><line x1="232" y1="238" x2="384" y2="232" stroke-width="18"/></g>
+     <path d="M378 224 Q404 214 414 238" fill="none" stroke="#d9a27c" stroke-width="13" stroke-linecap="round"/>`;
+  g+=lab(232,238,120,330,'cotovelo à altura do teclado','end')+lab(300,232,300,180,'antebraço paralelo ao chão')+lab(408,232,470,90,'pulso solto, nem caído nem levantado')
+    +lab(175,190,40,160,'costas direitas,','start')+t(44,178,'um pouco para a frente',`font-size="15.5" fill="${INK}" font-family="EB Garamond,serif"`)
+    +lab(120,262,30,240,'metade da frente do banco')+lab(330,384,360,350,'pés assentes no chão');
+  g+=`<g transform="translate(660 120)"><rect x="0" y="0" width="230" height="250" rx="6" fill="#f7efdc" stroke="${LINE}"/>
+     <rect x="20" y="186" width="190" height="20" fill="#fbf7ee" stroke="#c9bb9c"/><rect x="20" y="178" width="190" height="8" fill="#1d1712"/>
+     <circle cx="112" cy="132" r="40" fill="none" stroke="${GOLD}" stroke-width="2" stroke-dasharray="6 5"/>
+     <path d="M30 96 Q60 70 110 78 Q160 88 170 132 Q174 160 166 184" fill="none" stroke="url(#cfSkin)" stroke-width="22" stroke-linecap="round"/>
+     <path d="M30 96 Q60 70 110 78 Q160 88 170 132 Q174 160 166 184" fill="none" stroke="#9a6a4a" stroke-width="1.5" stroke-dasharray="0" opacity=".5"/>
+     ${t(115,30,'mão em concha',`font-size="20" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)}
+     ${t(115,232,'como se segurasses uma bola;',`font-size="14" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}
+     ${t(115,246,'toca com a ponta do dedo',`font-size="14" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`;
+  return figure(`<svg viewBox="0 0 900 400" role="img" aria-label="Postura ao piano">${g}</svg>`,{cap:b.cap||'Senta-te de frente para o Dó central, à distância de ter os cotovelos ligeiramente à frente do corpo.',min:620})};
+
+/* --- piano de cauda (página do curso de piano) --- */
+function grand(){  // piano de cauda visto de cima: caixa, tampo harmónico, cordas, ponte, harpa de ferro, estante e teclado
+  const body='M30 560 L330 560 L330 430 C330 350 230 320 205 240 C190 190 200 70 140 40 C100 22 46 30 36 62 Z';
+  const inner='M48 548 L314 548 L314 436 C314 366 222 334 194 256 C178 208 188 92 136 60 C104 44 62 50 54 76 Z';let g='';
+  g+=`<defs><linearGradient id="cfSb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0b66a"/><stop offset="1" stop-color="#b07a35"/></linearGradient></defs>`;
+  g+=`<path d="${body}" fill="#1d1712" stroke="#0c0906" stroke-width="4"/><path d="${inner}" fill="url(#cfSb)"/><path d="${inner}" fill="none" stroke="#3a2a1a" stroke-width="2"/>`;
+  for(let i=0;i<16;i++){const x=64+i*15.5;g+=`<line x1="${x}" y1="500" x2="${x*0.55+40}" y2="${82+i*13}" stroke="#f3e7c9" stroke-width="${i<5?1.6:1.1}" opacity=".85"/>`}
+  g+=`<path d="M86 468 C150 420 200 400 296 404" fill="none" stroke="#6b3f18" stroke-width="5" stroke-linecap="round"/>`;  // ponte
+  g+=`<path d="M74 120 C66 200 70 300 110 380" fill="none" stroke="#6b3f18" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
+  g+=`<path d="M50 548 L314 548 L314 492 C250 480 140 478 50 492 Z" fill="#c9a24a" stroke="#8b6a2f" stroke-width="2"/>`;  // harpa (ferro dourado)
+  for(let i=0;i<9;i++)g+=`<circle cx="${76+i*28}" cy="514" r="7" fill="#8b6a2f" opacity=".75"/>`;
+  g+=`<rect x="92" y="528" width="180" height="14" rx="3" fill="#0c0906"/>`;  // estante
+  g+=`<rect x="30" y="560" width="300" height="46" fill="#0c0906"/>`;
+  for(let i=0;i<20;i++)g+=`<rect x="${36+i*14.4}" y="566" width="13" height="36" rx="1.5" fill="#fbf7ee"/>`;
+  for(let i=0;i<20;i++)if([0,1,3,4,5].includes(i%7))g+=`<rect x="${36+i*14.4+9.5}" y="566" width="8" height="22" fill="#0c0906"/>`;
+  return `<svg viewBox="0 0 360 620" role="img" aria-label="Piano">${g}</svg>`}
+
 /* ---------- capas das aulas ---------- */
 const COV={
  'primeiros-passos':()=>`<g transform="translate(18 8) scale(.42)">${guitar(false)}</g>`,
@@ -396,11 +682,42 @@ const COV={
  'sol-e-do':()=>`<g transform="translate(60 6) scale(.55)">${chordSVG('G',{notes:false})}</g><g transform="translate(215 6) scale(.55)">${chordSVG('C',{notes:false})}</g>`,
  'primeira-cancao':()=>['I','V','vi','IV'].map((r,i)=>`<g transform="translate(${70+i*90} 92)"><circle r="34" fill="#f3ead8"/>${t(0,10,r,`font-size="30" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)}</g>`).join(''),
  'pentatonica':()=>{const B=board({from:4,to:8,fw:62,x0:40,top:28,gap:20,names:false,nums:false});let g=B.g;[[6,5],[6,8],[5,5],[5,7],[4,5],[4,7],[3,5],[3,7],[2,5],[2,8],[1,5],[1,8]].forEach(([s,f])=>{const[x,y]=B.pos(s,f);g+=dot(x,y,'',LET[midiOf(s,f)%12]==='A'?ROSE:'#f3ead8',8)});return `<g transform="translate(40 18)">${g}</g>`},
+ 'dedilhado':()=>{let g='';for(let s=1;s<=6;s++)g+=`<rect x="40" y="${36+(s-1)*20}" width="340" height="${strW(s)}" fill="${strC(s)}"/>`;
+   [['p',6,90],['i',3,160],['m',2,230],['a',1,300]].forEach(([l,s,x])=>g+=dot(x,36+(s-1)*20,l,l==='p'?GOLD:ROSE,13));return g},
+ 'power-chords':()=>`<g transform="translate(70 8) scale(.55)">${chordSVG('G5',{notes:false})}</g><g transform="translate(230 8) scale(.55)">${chordSVG('C5',{notes:false})}</g>`,
+ 'pestana':()=>`<g transform="translate(70 8) scale(.55)">${chordSVG('F',{notes:false})}</g><g transform="translate(230 8) scale(.55)">${chordSVG('Bm',{notes:false})}</g>`,
+ 'escala-maior':()=>{let g='';['T','T','M','T','T','T','M'].forEach((x,i)=>g+=`<g transform="translate(${54+i*52} 90)"><circle r="22" fill="${x==='M'?ROSE:'#f3ead8'}"/>${t(0,8,x,`font-size="22" text-anchor="middle" fill="${x==='M'?'#fff':INK}" font-family="EB Garamond,serif" font-weight="700"`)}</g>`);return g},
+ 'pentatonica-formas':()=>{let g='';PSH.slice(0,5).forEach((sh,k)=>g+=`<rect x="${30+k*72}" y="40" width="84" height="100" rx="8" fill="${sh.c}" opacity=".75" stroke="#f3ead8" stroke-opacity=".5"/>`+t(72+k*72,100,sh.n,`font-size="30" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond,serif" font-weight="700"`));return g},
+ 'tecnicas-solo':()=>['5h7','7p5','5/7','7b9'].map((x,i)=>`<g transform="translate(${62+i*98} 90)"><rect x="-42" y="-26" width="84" height="52" rx="4" fill="#f3ead8"/>${t(0,9,x,`font-size="24" text-anchor="middle" fill="${INK}" font-family="ui-monospace,Consolas,monospace" font-weight="700"`)}</g>`).join(''),
+ 'projeto-final':()=>{let g='';PSH.slice(0,3).forEach((sh,k)=>g+=`<rect x="${60+k*40}" y="${30+k*14}" width="150" height="110" rx="8" fill="${sh.c}" opacity=".7"/>`);return g+t(330,110,'12',`font-size="64" text-anchor="middle" fill="#f3ead8" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)},
+ 'o-teclado':()=>{const K2=kbd({from:48,to:71,labels:'none',ww:24,wh:110,x0:42,y0:40});let g=K2.g;[48,60].forEach(m=>g+=pdot(K2,m,'',ROSE));return g},
+ 'postura-piano':()=>{const K2=kbd({from:60,to:76,labels:'none',ww:30,wh:110,x0:60,y0:40});let g=K2.g;[60,62,64,65,67].forEach((m,i)=>g+=pdot(K2,m,i+1,ROSE));return g},
+ 'posicao-de-do':()=>{const K2=kbd({from:60,to:71,labels:'none',ww:40,wh:120,x0:70,y0:30});let g=K2.g;[60,62,64,65,67].forEach((m,i)=>g=g.replace(`pk w pk${m}"`,`pk w pk${m} on on-r"`)+pdot(K2,m,i+1,ROSE));return g},
+ 'ler-pauta':()=>{const S=staffSVG([[60,1],[62,1],[64,1],[65,1],[67,4]],{names:false});return `<g transform="translate(40 10) scale(1.1)" class="cf-inv">${S.g}</g>`},
+ 'primeira-melodia':()=>{const S=staffSVG([[64,1],[64,1],[65,1],[67,1],[67,1],[65,1]],{names:false,time:false});return `<g transform="translate(40 10) scale(1.1)" class="cf-inv">${S.g}</g>`},
+ 'mao-esquerda-piano':()=>{const S=staffSVG([[48,1],[50,1],[52,1],[53,1],[55,4]],{clef:'fa',names:false});return `<g transform="translate(40 10) scale(1.1)" class="cf-inv">${S.g}</g>`},
+ 'acordes-piano':()=>{const K2=kbd({from:60,to:76,labels:'none',ww:30,wh:120,x0:60,y0:30});let g=K2.g;[60,64,67].forEach((m,i)=>g=g.replace(`pk w pk${m}"`,`pk w pk${m} on on-r"`)+pdot(K2,m,[1,3,5][i],ROSE));return g},
+ 'maos-juntas':()=>{const K2=kbd({from:48,to:71,labels:'none',ww:24,wh:110,x0:42,y0:40});let g=K2.g;[48,52,55].forEach(m=>g=g.replace(`pk w pk${m}"`,`pk w pk${m} on on-l"`));[64,65,67].forEach(m=>g=g.replace(`pk w pk${m}"`,`pk w pk${m} on on-r"`));return g},
+ 'escala-de-do':()=>{const K2=kbd({from:60,to:72,labels:'none',ww:36,wh:110,x0:52,y0:20});let g=K2.g;[60,62,64,65,67,69,71,72].forEach((m,i)=>g+=pdot(K2,m,[1,2,3,1,2,3,4,5][i],i===3?GOLD:ROSE));return g+arcs(K2,[[64,65,'',GOLD]],142)},
+ 'acompanhar':()=>['C','G','Am','F'].map((r,i)=>`<g transform="translate(${70+i*92} 92)"><rect x="-38" y="-32" width="76" height="64" rx="6" fill="#f3ead8"/>${t(0,11,r,`font-size="30" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
  'blues':()=>{let g='';['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'].forEach((c,i)=>{const x=40+(i%4)*84,y=22+Math.floor(i/4)*46;g+=`<rect x="${x}" y="${y}" width="78" height="40" rx="3" fill="#f3ead8" opacity="${c==='A7'?1:.75}"/>`+t(x+39,y+27,c,`font-size="19" text-anchor="middle" fill="${INK}" font-family="EB Garamond,serif" font-weight="700"`)});return g}};
 function cover(id,big){const f=COV[id];if(!f)return '';return `<svg class="cf-cover" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true"><rect width="420" height="180" fill="url(#cfBoard)"/>${f()}</svg>`}
 
 /* ---------- estilo ---------- */
 const CSS=`
+.pk.w{fill:#fbf7ee;stroke:#c9bb9c;transition:fill .12s}.pk.b{fill:#1d1712;stroke:#000;transition:fill .12s}
+.pk.w.on{fill:#f1d28f}.pk.b.on{fill:#a07a35}.pk.w.on-r{fill:#efc2ba}.pk.b.on-r{fill:#7a2e27}.pk.w.on-l{fill:#bcd6c4}.pk.b.on-l{fill:#3e5a49}
+.cf-inv line,.cf-inv ellipse{stroke:#f3ead8}.cf-inv ellipse{fill:#f3ead8}.cf-inv text{fill:#f3ead8}.cf-inv path{stroke:#f3ead8}
+.cf-nt.on ellipse{fill:${ROSE};stroke:${ROSE}}.cf-nt.on line,.cf-nt.on path{stroke:${ROSE}}.cf-nt.on text{fill:${ROSE};font-weight:700}
+.cf-pautafig .cf-kb{max-width:620px;margin:10px auto 0;display:block}
+.cf-tri{margin-bottom:10px}
+.cf-fr{opacity:.5;transition:opacity .3s}.cf-fr.act{opacity:1}.cf-fb{transition:opacity .15s}.cf-fb.on{opacity:.95}
+.cf-bn.on circle,.cf-tn2.on circle{fill:${GOLD}}
+.cf-ps{opacity:.45;transition:opacity .4s}.cf-ps.on{opacity:1}.cf-ps.on rect{opacity:.32}
+.cf-tqs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cf-tq{border:1px solid var(--line);background:#f8f1e1;padding:10px;text-align:center;transition:border-color .2s,box-shadow .2s}
+.cf-tq.on{border-color:var(--gold);box-shadow:0 6px 14px rgba(60,40,15,.15)}.cf-tq b{font-family:var(--disp);font-size:22px;display:block}.cf-tq code{font:700 18px ui-monospace,Consolas,monospace;color:${ROSE}}.cf-tq small{display:block;font-size:13.5px;line-height:1.4;color:var(--dim);margin-top:4px}
+.cf-pchords{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.cf-pc2 svg{max-width:200px}
+@media(max-width:700px){.cf-tqs{grid-template-columns:1fr 1fr}}
 .cf{margin:20px 0 30px;padding:18px;background:linear-gradient(170deg,#f8f1e1,#efe4cc);border:1px solid var(--line);box-shadow:0 6px 18px rgba(60,40,15,.08)}
 .cf .cf-svg,.cf .cf-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .cf svg{display:block;width:100%;height:auto}
@@ -462,5 +779,5 @@ const CSS=`
 let styled=false;function style(){if(!styled){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);styled=true}
   if(!document.getElementById('cfDefs')){const d=document.createElement('div');d.id='cfDefs';d.innerHTML=DEFS;document.body.appendChild(d)}}
 
-window.CFIG={F,mount(root){style();mount(root)},stop:stopAll,cover,guitar:F.guitarraV,chordCard,CH,style};
+window.CFIG={F,mount(root){style();mount(root)},stop:stopAll,cover,guitar:F.guitarraV,piano:grand,chordCard,CH,style};
 })();

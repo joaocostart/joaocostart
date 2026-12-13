@@ -78,6 +78,17 @@ jobs:
         if: steps.decide.outputs.publish == 'true'
         run: bash guitar_samples.sh static/guitar
 
+      # sons de piano do curso de piano (idem)
+      - uses: actions/cache@v4
+        if: steps.decide.outputs.publish == 'true'
+        with:
+          path: static/piano
+          key: piano-v1-${{ hashFiles('piano_samples.sh') }}
+
+      - name: Sons de piano
+        if: steps.decide.outputs.publish == 'true'
+        run: bash piano_samples.sh static/piano
+
       - name: Gerar o site
         if: steps.decide.outputs.publish == 'true'
         run: python build_static.py

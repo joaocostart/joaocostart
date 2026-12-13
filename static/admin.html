@@ -163,7 +163,7 @@ td a{color:#e4e7e3}summary{cursor:pointer;color:#858d89;font-size:14px;margin-to
 <div class=scrollx><table class=vt><thead><tr><th>Nome</th><th>Instagram</th><th>Email</th><th>Registo</th><th>Comentários</th><th>Visitas</th><th>Última visita</th><th></th></tr></thead><tbody id=u_list></tbody></table></div>
 </section>
 <section class=tab data-tab=curso>
-<h2>Curso de guitarra</h2>
+<h2>Cursos de guitarra e piano</h2>
 <p class=ct>Vídeos por rever</p><small>Vê o vídeo, escreve um comentário (opcional, a pessoa vê-o na aula) e aprova ou pede para refazer. A aula seguinte já abriu quando o vídeo foi enviado.</small>
 <div id=cu_pending style="margin-top:12px"></div>
 <p class=ct style="margin-top:40px">Alunos</p>
@@ -454,10 +454,12 @@ async function enablePush(){
 async function removePush(id){if(!confirm('Deixar de enviar notificações para este aparelho?'))return;
   await fetch('/api/push/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});loadPush()}
 async function testNotify(){await fetch('/api/notify/test',{method:'POST'});$('nmsg').textContent='Teste enviado. Deve chegar ao telemóvel em segundos.'}
-// curso de guitarra
+// cursos de guitarra e piano (cu.lessons traz o curso de cada aula; cu.courses a ordem)
 let cu=null;const cuFmt=t=>t?t.slice(8,10)+'/'+t.slice(5,7)+' '+t.slice(11,16):'—';const escA=s=>esc(String(s??'')).replace(/"/g,'&quot;'),CU_ST={pending:'por rever',approved:'aprovado',redo:'para refazer'};
 async function loadCourse(){const r=await fetch('/api/course/admin');if(!r.ok)return;cu=await r.json();renderCourse()}
-function cuLesson(id){const i=cu.lessons.findIndex(l=>l.id===id);return (i+1)+'. '+(cu.lessons[i]||{}).title}
+const CU_N={guitarra:'Guitarra',piano:'Piano'};
+function cuLesson(id){const l=cu.lessons.find(x=>x.id===id)||{},c=(cu.courses||[]).find(x=>x.id===l.course);
+  return (c?CU_N[c.id]+' · '+(c.lessons.indexOf(id)+1):'?')+'. '+(l.title||id)}
 function cuCard(s,lid){const v=s.progress[lid].video;
   return `<div class=cu-rev id="rv_${escA(s.uid+'_'+lid)}"><b>${esc(s.name)}</b> <small>${esc(s.email)}</small><span class="cu-st ${v.status}">${CU_ST[v.status]}</span><br>
    <small>Aula ${esc(cuLesson(lid))} · enviado ${cuFmt(v.t)} · ${(v.size/1048576).toFixed(1)} MB</small>
@@ -468,10 +470,12 @@ function renderCourse(){if(!cu)return;
   const pend=[];cu.students.forEach(s=>cu.lessons.forEach(l=>{const v=(s.progress[l.id]||{}).video;if(v&&v.status==='pending')pend.push([v.t,s,l.id])}));
   pend.sort((a,b)=>a[0].localeCompare(b[0]));$('t_cu').textContent=pend.length||'';
   $('cu_pending').innerHTML=pend.length?pend.map(([,s,l])=>cuCard(s,l)).join(''):'<p><small>Nenhum vídeo à espera. 🎸</small></p>';
-  $('cu_head').innerHTML=`<tr><th>Nome</th><th>Email</th>${cu.lessons.map((l,i)=>`<th title="${escA(l.title)}" style="text-align:center">${i+1}</th>`).join('')}<th>Registo</th><th>Última atividade</th><th></th></tr>`;
-  const cell=(s,l)=>{const p=s.progress[l.id]||{},v=p.video;const t=v?{pending:'⏳',approved:'✓',redo:'↺'}[v.status]:p.quiz&&p.quiz.passed?'P':p.theory?'T':'·';
-    return `<td class="cu${v?' v':''}" title="${escA(l.title)}${p.quiz?' · perguntas '+p.quiz.score+'/'+p.quiz.total+' ('+p.quiz.tries+' tentativas)':''}"${v?` onclick="cuOpen('${escA(s.uid)}','${escA(l.id)}')"`:''}>${t}</td>`};
-  $('cu_list').innerHTML=cu.students.length?cu.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td>${cu.lessons.map(l=>cell(s,l)).join('')}<td class=n>${cuFmt(s.created)}</td><td class=n>${cuFmt(s.last)}</td>
+  const cs=cu.courses||[{id:'guitarra',lessons:cu.lessons.map(l=>l.id)}],bd=i=>i&&cu.lessons[i-1].course!==cu.lessons[i].course?' style="border-left:2px solid #86b39b"':'';
+  $('cu_head').innerHTML=`<tr><th colspan=2></th>${cs.map(c=>`<th colspan=${c.lessons.length} style="text-align:center;border-left:2px solid #86b39b">${CU_N[c.id]||c.id}</th>`).join('')}<th colspan=3></th></tr>
+   <tr><th>Nome</th><th>Email</th>${cu.lessons.map((l,i)=>`<th title="${escA(l.title)}"${bd(i)||' style="text-align:center"'}>${cs.find(c=>c.id===l.course)?cs.find(c=>c.id===l.course).lessons.indexOf(l.id)+1:i+1}</th>`).join('')}<th>Registo</th><th>Última atividade</th><th></th></tr>`;
+  const cell=(s,l,i)=>{const p=s.progress[l.id]||{},v=p.video;const t=v?{pending:'⏳',approved:'✓',redo:'↺'}[v.status]:p.quiz&&p.quiz.passed?'P':p.theory?'T':'·';
+    return `<td class="cu${v?' v':''}"${bd(i)} title="${escA(l.title)}${p.quiz?' · perguntas '+p.quiz.score+'/'+p.quiz.total+' ('+p.quiz.tries+' tentativas)':''}"${v?` onclick="cuOpen('${escA(s.uid)}','${escA(l.id)}')"`:''}>${t}</td>`};
+  $('cu_list').innerHTML=cu.students.length?cu.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td>${cu.lessons.map((l,i)=>cell(s,l,i)).join('')}<td class=n>${cuFmt(s.created)}</td><td class=n>${cuFmt(s.last)}</td>
     <td><button onclick="cuPw('${escA(s.uid)}','${escA(s.name)}')" title="Criar uma password temporária">nova password</button></td></tr>`).join('')
     :`<tr><td colspan=${cu.lessons.length+5}><small>Ainda ninguém se inscreveu. O curso está em /curso.</small></td></tr>`}
 function cuOpen(uid,lid){const s=cu.students.find(x=>x.uid===uid);$('cu_one').innerHTML=cuCard(s,lid);$('cu_one').scrollIntoView({behavior:'smooth',block:'center'})}

@@ -1,4 +1,5 @@
-/* ===== Curso de guitarra =====
+/* ===== Cursos de guitarra e de piano =====
+   /curso escolhe o curso; /curso/guitarra e /curso/piano são os índices; /curso/<curso>/<aula> as aulas.
    Carregado só quando se abre /curso (depois do teoria.js, de onde vêm os diagramas e o som).
    Cada pessoa entra com email e password; o progresso fica no Worker (api.joaocostart.com):
    1) teoria  2) perguntas (corrigidas no servidor)  3) parte prática gravada em vídeo.
@@ -9,6 +10,10 @@ const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" 
 const MAXB=25*1024*1024,MAXREC=180;
 const STATUS={pending:'Vídeo enviado · a aguardar revisão',approved:'Aprovada ✓',redo:'Para refazer'};
 let timers=[],cam=null,st={},outlineC=null;
+const CN={guitarra:'Curso de guitarra',piano:'Curso de piano'};
+const CBLURB={guitarra:'17 aulas: acordes, ritmo, pestanas, dedilhado, as cinco formas da pentatónica e técnicas de solo.',
+  piano:'10 aulas: o teclado, a postura, ler a pauta, as primeiras peças, acordes, mãos juntas e acompanhar canções.'};
+const heroFig=c=>window.CFIG?(c==='piano'?CFIG.piano():CFIG.guitar()):'';
 
 /* ---------- utilidades ---------- */
 const tok=()=>(acct&&acct.token)||'';
@@ -23,10 +28,10 @@ async function call(path,{method='GET',body}={}){
 const mb=b=>(b/1048576).toFixed(b<10485760?1:0).replace('.',',')+' MB';
 const when=t=>t?new Date(t.replace(' ','T')).toLocaleDateString('pt-PT',{day:'numeric',month:'long'}):'';
 const two=n=>String(n).padStart(2,'0');
-const head=(kick,title='Curso de guitarra')=>`<div class="sec-head"><span class="mono">${kick}</span><h1 class="disp" style="text-transform:none">${title}</h1><span class="rule"></span></div>`;
+const head=(kick,title='Cursos de guitarra e piano')=>`<div class="sec-head"><span class="mono">${kick}</span><h1 class="disp" style="text-transform:none">${title}</h1><span class="rule"></span></div>`;
 function camOff(){if(!cam)return;clearInterval(cam.tick);try{if(cam.mr&&cam.mr.state!=='inactive'){cam.mr.onstop=null;cam.mr.stop()}}catch(e){}
   cam.stream.getTracks().forEach(t=>t.stop());cam=null}
-function stop(){timers.forEach(clearTimeout);timers=[];K.stop();window.CFIG&&CFIG.stop();camOff();if(st.url){URL.revokeObjectURL(st.url);st.url=null}}
+function stop(){timers.forEach(clearTimeout);timers=[];K.stop();window.pianoKit&&pianoKit.stop();window.CFIG&&CFIG.stop();camOff();if(st.url){URL.revokeObjectURL(st.url);st.url=null}}
 function stateOf(p){p=p||{};if(p.video)return p.video.status||'pending';if(p.theory||p.quiz)return 'doing';return 'new'}
 function needLogin(next){go('/curso/entrar?next='+encodeURIComponent(next||location.pathname))}
 
@@ -37,6 +42,17 @@ const CSS=`
 .cz-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6vw;align-items:center;margin-bottom:70px}
 .cz-hero .lede{font-size:22px;margin:0 0 26px}
 .cz-hero figure{position:relative}.cz-gtr{display:flex;justify-content:center;padding:18px 0;background:radial-gradient(ellipse at 50% 45%,#f6edd9,transparent 70%)}.cz-gtr svg{height:min(560px,70vh);width:auto;filter:drop-shadow(0 18px 24px rgba(60,40,15,.3))}
+.cz-gtr.pn svg{height:auto;width:100%;max-height:420px}
+.cz-picks{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.cz-pick{display:grid;grid-template-rows:260px auto;border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .3s,transform .4s var(--ease);background:var(--bg2,transparent)}
+.cz-pick:hover{border-color:var(--gold);transform:translateY(-3px)}
+.cz-pick figure{margin:0;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 50%,#f6edd9,transparent 72%);overflow:hidden}
+.cz-pick figure svg{max-height:224px;max-width:100%;width:auto;height:auto;filter:drop-shadow(0 12px 16px rgba(60,40,15,.28))}
+.cz-pick>div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}.cz-pick .mono{color:var(--gold);font-size:12px;letter-spacing:.2em}
+.cz-pick h2{font-family:var(--disp);font-weight:500;font-style:italic;font-size:34px;margin:0}.cz-pick p{margin:0;color:var(--dim);line-height:1.55}
+.cz-pick small{color:var(--dim)}.cz-pick .cz-btn{align-self:flex-start;margin-top:10px}
+.pf-cr+.pf-cr{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}.pf-cr h3{margin:0;font-family:var(--disp);font-style:italic;font-weight:500;font-size:24px}
+@media(max-width:760px){.cz-picks{grid-template-columns:1fr}.cz-pick{grid-template-rows:200px auto}.cz-pick figure svg{max-height:170px}}
 .cz-btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:13px 24px;cursor:pointer;font:700 13px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
 .cz-btn:hover{background:var(--gold);border-color:var(--gold);color:#f3ead8}
 .cz-btn.ghost{background:none;color:var(--gold);border-color:var(--gold)}.cz-btn.ghost:hover{background:var(--gold);color:#f3ead8}
@@ -151,13 +167,15 @@ let styled=false;
 function style(){K.css();window.CFIG&&CFIG.style();if(!styled){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);styled=true}}
 
 /* ---------- página inicial do curso ---------- */
-async function landing(){
-  m.innerHTML=head('Música · aprende comigo')+'<div class="cz"><p class="lede" style="text-align:center">A carregar…</p></div>';
+async function landing(c){
+  const H=()=>head('Música · aprende comigo',CN[c]);
+  m.innerHTML=H()+'<div class="cz"><p class="lede" style="text-align:center">A carregar…</p></div>';
   let d;
-  try{d=await call('/api/course')}catch(e){  // servidor em baixo: mostra na mesma como entrar
-    m.innerHTML=head('Música · aprende comigo')+`<div class="cz" style="text-align:center"><p class="lede" style="margin:0 auto 26px">Dez aulas de guitarra, passo a passo: teoria, perguntas e prática em vídeo.</p>
+  try{d=await call('/api/course?c='+c)}catch(e){  // servidor em baixo: mostra na mesma como entrar
+    m.innerHTML=H()+`<div class="cz" style="text-align:center"><p class="lede" style="margin:0 auto 26px">${CBLURB[c]} Teoria, perguntas e prática em vídeo.</p>
      <div class="cz-ctas" style="justify-content:center"><a class="cz-btn" href="/curso/entrar">Criar conta e começar</a><a class="cz-btn ghost" href="/curso/entrar">Entrar</a></div>
      <p class="cz-msg">Não foi possível carregar a lista de aulas agora. Tenta daqui a pouco.</p></div>`;return}
+  if(location.pathname.split('/')[2]!==c)return;
   outlineC=d;
   if(tok()&&!d.me&&acct&&acct.course){saveAcct({...acct,course:false})}  // sessão terminada
   const prog=d.progress||{},n=d.lessons.length,sent=d.lessons.filter(l=>prog[l.id]&&prog[l.id].video).length,
@@ -167,7 +185,7 @@ async function landing(){
   if(d.me){
     top=`<div class="cz-me">Olá, <b>${esc(d.me.name)}</b> · <a href="/conta">o meu perfil</a> · <a data-cz="logout">sair</a>
       <div class="cz-bar"><i style="width:${Math.round(sent/n*100)}%"></i></div><small>${sent} de ${n} aulas feitas · ${ok} aprovadas</small></div>
-      <div class="cz-ctas"><a class="cz-btn" href="/curso/${cur.id}">${sent?'Continuar':'Começar'}: aula ${d.open+1} →</a></div>`;
+      <div class="cz-ctas"><a class="cz-btn" href="/curso/${c}/${cur.id}">${sent?'Continuar':'Começar'}: aula ${d.open+1} →</a></div>`;
   }else if(acct&&acct.token){
     top=`<div class="cz-me">Já estás registado como <b>${esc(acct.name||'')}</b> para comentar. Para fazer o curso só falta juntares um email e uma password.</div>
       <div class="cz-ctas"><a class="cz-btn" href="/curso/entrar">Criar password e começar</a><a class="cz-btn ghost" href="/curso/entrar#entrar">Já tenho conta</a></div>`;
@@ -175,23 +193,46 @@ async function landing(){
   const row=(l,i)=>{const p=prog[l.id],locked=d.me&&i>d.open,s=locked?'locked':stateOf(p);
     const badge=locked?'🔒 Fechada':s==='new'?(d.me?'Por começar':l.minutes+' min'):s==='doing'?'Em curso':STATUS[s];
     const inner=`<span class="n">${two(i+1)}</span><span class="cz-thumb">${window.CFIG?CFIG.cover(l.id):''}</span><div><b>${esc(l.title)}</b><small>${esc(l.short)}</small></div><span class="cz-badge">${badge}</span>`;
-    return `<li class="cz-row st-${s}">${locked?`<div title="Abre quando enviares o vídeo da aula anterior">${inner}</div>`:`<a href="/curso/${l.id}">${inner}</a>`}</li>`};
-  m.innerHTML=head('Música · aprende comigo')+`<div class="cz">
+    return `<li class="cz-row st-${s}">${locked?`<div title="Abre quando enviares o vídeo da aula anterior">${inner}</div>`:`<a href="/curso/${c}/${l.id}">${inner}</a>`}</li>`};
+  const other=(d.courses||[]).find(x=>x.id!==c);
+  m.innerHTML=H()+`<div class="cz">
+   <div class="cz-top mono"><a href="/curso">← todos os cursos</a>${other?`<a href="/curso/${other.id}">${esc(CN[other.id]||other.title)} →</a>`:''}</div>
    ${L==='en'?'<p class="cz-small" style="text-align:center;margin-bottom:20px">This course is in Portuguese.</p>':''}
    ${d.me&&ok===n?`<div class="cz-done"><span class="mono" style="color:var(--gold)">Parabéns</span><b>Terminaste o curso, ${esc(d.me.name.split(' ')[0])}!</b><span class="cz-small">Todas as aulas foram aprovadas. Agora é tocar — e mostrar ao mundo.</span></div>`:''}
-   <section class="cz-hero"><div><p class="lede">${esc(d.summary)}</p>${top}</div><figure class="cz-gtr">${window.CFIG?CFIG.guitar():''}</figure></section>
+   <section class="cz-hero"><div><p class="lede">${esc(d.summary)}</p>${top}</div><figure class="cz-gtr${c==='piano'?' pn':''}">${heroFig(c)}</figure></section>
    <div class="cz-how"><div><b>Cria a tua conta</b><span>Com email e password. O teu progresso fica guardado e continuas em qualquer aparelho.</span></div>
     <div><b>Aprende a teoria</b><span>Textos curtos, diagramas e exemplos que podes ouvir.</span></div>
     <div><b>Responde às perguntas</b><span>Cinco perguntas por aula; precisas de ${Math.round(d.pass*5)} certas para avançar.</span></div>
     <div><b>Grava a prática</b><span>Toca o exercício e grava um vídeo. A aula seguinte abre logo; eu vejo o vídeo e deixo-te comentários.</span></div></div>
    <h2 class="cz-h2">As ${n} aulas</h2><ol class="cz-list">${d.lessons.map(row).join('')}</ol></div>`;
-  document.title='Curso de guitarra';
+  document.title=CN[c];
+}
+
+/* ---------- escolher o curso ---------- */
+async function chooser(){
+  const H=head('Música · aprende comigo','Cursos de guitarra e piano');
+  const cardC=(c,x)=>{const n=x&&x.total,pct=x&&x.started?Math.round(x.sent/x.total*100):0;
+    return `<a class="cz-pick" href="/curso/${c}"><figure>${heroFig(c)}</figure><div><span class="mono">${c==='piano'?'Teclas':'Cordas'}</span><h2>${CN[c]}</h2>
+      <p>${CBLURB[c]}</p>${x&&x.started?`<div class="cz-bar"><i style="width:${pct}%"></i></div><small>${x.sent} de ${n} aulas feitas · ${x.approved} aprovadas</small>`:''}
+      <span class="cz-btn">${x&&x.started?'Continuar':'Ver o curso'} →</span></div></a>`};
+  m.innerHTML=H+`<div class="cz"><div class="cz-picks">${cardC('guitarra')}${cardC('piano')}</div></div>`;
+  document.title='Cursos de guitarra e piano';
+  let d;try{d=await call('/api/course')}catch(e){return}
+  if(location.pathname.replace(/\/+$/,'')!=='/curso')return;
+  if(tok()&&!d.me&&acct&&acct.course){saveAcct({...acct,course:false})}
+  const by=Object.fromEntries((d.courses||[]).map(x=>[x.id,x]));
+  m.innerHTML=H+`<div class="cz">
+   ${L==='en'?'<p class="cz-small" style="text-align:center;margin-bottom:20px">These courses are in Portuguese.</p>':''}
+   ${d.me?`<div class="cz-me" style="text-align:center;border:0;padding:0">Olá, <b>${esc(d.me.name)}</b> · <a href="/conta">o meu perfil</a> · <a data-cz="logout">sair</a></div>`:''}
+   <p class="lede" style="text-align:center;margin:0 auto 30px">Dois cursos, a mesma conta. Cada aula tem teoria com figuras animadas, cinco perguntas e um exercício prático que gravas em vídeo — e eu dou-te feedback. Podes fazer os dois ao mesmo tempo.</p>
+   <div class="cz-picks">${cardC('guitarra',by.guitarra)}${cardC('piano',by.piano)}</div>
+   ${d.me?'':`<div class="cz-ctas" style="justify-content:center;margin-top:28px"><a class="cz-btn" href="/curso/entrar">Criar conta e começar</a><a class="cz-btn ghost" href="/curso/entrar#entrar">Entrar</a></div>`}</div>`;
 }
 
 /* ---------- entrar / criar conta ---------- */
 function authPage(){
   const next=new URLSearchParams(location.search).get('next')||'/curso';
-  const safeNext=/^\/(curso(\/[\w-]*)?|conta)$/.test(next)?next:'/curso';
+  const safeNext=/^\/(curso(\/[\w-]+){0,2}|conta)$/.test(next)?next:'/curso';
   if(isStudent()){go(safeNext);return}
   const pre=acct&&acct.token?acct:{};
   m.innerHTML=head('Conta do curso')+`<div class="cz"><div class="cz-auth">
@@ -216,7 +257,7 @@ function authPage(){
   wire('#czsu','/api/auth/signup',f=>({name:f.name.value,email:f.email.value,password:f.password.value,accept:f.accept.checked,website:f.website.value,token:tok()}));
   wire('#czli','/api/auth/login',f=>({email:f.email.value,password:f.password.value}));
   if(location.hash==='#entrar')$('#czli').email.focus();
-  document.title='Entrar · Curso de guitarra';
+  document.title='Entrar · Cursos de guitarra e piano';
 }
 
 /* ---------- blocos de teoria ---------- */
@@ -269,24 +310,25 @@ function onClick(e){
 }
 
 /* ---------- aula ---------- */
-async function lessonPage(id){
+async function lessonPage(c,id){
   if(!tok()){needLogin();return}
-  m.innerHTML=head('Música · curso')+'<div class="cz"><p class="lede" style="text-align:center">A carregar a aula…</p></div>';
+  m.innerHTML=head('Música · curso',CN[c])+'<div class="cz"><p class="lede" style="text-align:center">A carregar a aula…</p></div>';
   let d;
   try{d=await call('/api/course/lesson/'+encodeURIComponent(id))}
   catch(e){
     if(e.status===401){saveAcct(acct?{...acct,course:false}:null);needLogin();return}
-    m.innerHTML=head('Música · curso')+`<div class="cz"><div class="soon"><b>${e.status===404?'Aula não encontrada':'Ainda não'}</b><span>${esc(e.message)}</span><br><a class="back" href="/curso">← voltar ao curso</a></div></div>`;return}
-  if(location.pathname.split('/')[2]!==id)return;  // entretanto mudou de página
+    m.innerHTML=head('Música · curso',CN[c])+`<div class="cz"><div class="soon"><b>${e.status===404?'Aula não encontrada':'Ainda não'}</b><span>${esc(e.message)}</span><br><a class="back" href="/curso/${c}">← voltar ao curso</a></div></div>`;return}
+  if(location.pathname.split('/')[3]!==id)return;  // entretanto mudou de página
+  if(d.course&&d.course.id!==c){c=d.course.id;history.replaceState(null,'',`/curso/${c}/${id}`)}
   const P=d.progress||{};
-  st={id,d,P,tab:P.quiz&&P.quiz.passed?'practice':P.theory?'quiz':'theory',answers:[],res:null,blob:null,url:null};
+  st={c,id,d,P,tab:P.quiz&&P.quiz.passed?'practice':P.theory?'quiz':'theory',answers:[],res:null,blob:null,url:null};
   const l=d.lesson;
-  m.innerHTML=head('Música · curso')+`<div class="cz">
-   <div class="cz-top mono"><a href="/curso">← todas as aulas</a><span>Aula ${d.n} de ${d.total} · ${l.minutes} min</span></div>
+  m.innerHTML=head('Música · curso',CN[c])+`<div class="cz">
+   <div class="cz-top mono"><a href="/curso/${c}">← ${CN[c].toLowerCase()}</a><span>Aula ${d.n} de ${d.total} · ${l.minutes} min</span></div>
    <h1 class="disp t">${esc(l.title)}</h1><p class="lede">${l.intro}</p>
    <nav class="cz-steps" id="czsteps"></nav><section class="cz-panel" id="czp"></section>
-   <nav class="th-pn mono">${d.prev?`<a href="/curso/${d.prev.id}">← ${esc(d.prev.title)}</a>`:'<span></span>'}<a href="/curso">índice do curso</a></nav></div>`;
-  document.title=l.title+' · Curso de guitarra';
+   <nav class="th-pn mono">${d.prev?`<a href="/curso/${c}/${d.prev.id}">← ${esc(d.prev.title)}</a>`:'<span></span>'}<a href="/curso/${c}">índice do curso</a></nav></div>`;
+  document.title=l.title+' · '+CN[c];
   showTab(st.tab,true);
 }
 function steps(){
@@ -346,7 +388,7 @@ function videoBox(mode){
       ${v.note?`<span class="note">“${esc(v.note)}”</span>`:''}</div>
       <div id="czmine"></div>
       <div class="cz-ctas"><button class="cz-btn ghost" data-go="mine">Ver o meu vídeo</button><button class="cz-btn ghost" data-go="new">${v.status==='redo'?'Enviar um vídeo novo':'Substituir o vídeo'}</button>
-      ${next?`<a class="cz-btn" href="/curso/${next.id}">Aula seguinte →</a>`:`<a class="cz-btn" href="/curso">Ver o curso →</a>`}</div>`;return}
+      ${next?`<a class="cz-btn" href="/curso/${st.c}/${next.id}">Aula seguinte →</a>`:`<a class="cz-btn" href="/curso/${st.c}">Ver o curso →</a>`}</div>`;return}
   if(mode==='review'){
     box.innerHTML=`<h3>Rever antes de enviar</h3><video src="${st.url}" controls playsinline></video>
       <p class="cz-small">${mb(st.blob.size)}${st.blob.size>MAXB?' — <b style="color:var(--rose)">passa dos 25 MB</b>: grava um vídeo mais curto ou comprime-o.':''}</p>
@@ -397,7 +439,7 @@ function send(){
     const r=JSON.parse(x.responseText);st.P=r.progress;st.blob=null;steps();
     const next=st.d.next;
     box.innerHTML=`<h3>Vídeo enviado ✓</h3><p>Obrigado! Vou ver o teu vídeo e deixar-te um comentário aqui na aula.${next?' Entretanto, a aula seguinte já está aberta.':' Esta era a última aula — parabéns por chegares ao fim!'}</p>
-      <div class="cz-ctas">${next?`<a class="cz-btn" href="/curso/${next.id}">Aula ${st.d.n+1}: ${esc(next.title)} →</a>`:''}<a class="cz-btn ghost" href="/curso">Ver o meu progresso</a></div>`};
+      <div class="cz-ctas">${next?`<a class="cz-btn" href="/curso/${st.c}/${next.id}">Aula ${st.d.n+1}: ${esc(next.title)} →</a>`:''}<a class="cz-btn ghost" href="/curso/${st.c}">Ver o meu progresso</a></div>`};
   x.onerror=()=>{msg.textContent='Sem ligação ao servidor. Tenta outra vez.';btns.forEach(b=>b.disabled=false);bar.hidden=true};
   x.send(st.blob)}
 async function showMine(){const el=$('#czmine');if(!el)return;el.innerHTML='<p class="cz-small">A carregar o vídeo…</p>';
@@ -467,7 +509,7 @@ async function accountPage(){
     m.innerHTML=head('A tua conta','Perfil')+`<p class="cz-msg" style="text-align:center">${esc(e.message)}</p>`;return}
   if(location.pathname.replace(/\/+$/,'')!=='/conta')return;
   saveAcct({...acct,name:p.name,ig:p.ig,picture:p.picture,email:p.email,course:p.course});
-  const pr=p.progress,since=p.created?new Date(p.created).toLocaleDateString('pt-PT',{month:'long',year:'numeric'}):'';
+  const cs=p.courses||[],since=p.created?new Date(p.created).toLocaleDateString('pt-PT',{month:'long',year:'numeric'}):'';
   m.innerHTML=head('A tua conta','Perfil')+`<div class="pf">
    <aside class="pf-side"><div class="pf-av" id="pfav">${avatarHTML(p)}</div><b>${esc(p.name)}</b>
     <small>${p.email?esc(p.email):'sem email'}${p.ig?' · @'+esc(p.ig):''}</small>${since?`<small>membro desde ${since}</small>`:''}
@@ -482,9 +524,9 @@ async function accountPage(){
     ${card('pf-pw','Password',p.course?'Mínimo 8 caracteres.':'A tua conta foi criada só com o nome (para comentar). Junta um email e uma password para fazeres o curso e entrares noutros aparelhos.',
       p.course?`<form class="cform" data-form="pw">${field('Password atual','old','type="password" required autocomplete="current-password"')}${field('Password nova','password','type="password" required minlength="8" autocomplete="new-password"')}${formRow('Mudar password')}</form>`
       :`<form class="cform" data-form="pw">${field('Email','email','type="email" required maxlength="120" autocomplete="email"')}${field('Password (mín. 8)','password','type="password" required minlength="8" autocomplete="new-password"')}${formRow('Criar password')}</form>`)}
-    ${card('pf-curso','Curso de guitarra','',pr?`<div class="cz-bar"><i style="width:${Math.round(pr.sent/pr.total*100)}%"></i></div><p class="cz-small">${pr.sent} de ${pr.total} aulas feitas · ${pr.approved} aprovadas</p>
-      <div class="cz-ctas" style="margin-top:12px"><a class="cz-btn" href="/curso/${p.next}">${pr.sent?'Continuar':'Começar'}: aula ${Math.min(pr.open+1,pr.total)} →</a><a class="cz-btn ghost" href="/curso">Ver todas as aulas</a></div>`
-      :`<p>Ainda não estás inscrito. Cria uma password acima e começa.</p><div class="cz-ctas"><a class="cz-btn ghost" href="/curso">Ver o curso</a></div>`)}
+    ${card('pf-curso','Cursos','',cs.length?cs.map(pr=>`<div class="pf-cr"><h3>${esc(CN[pr.id]||pr.title)}</h3><div class="cz-bar"><i style="width:${Math.round(pr.sent/pr.total*100)}%"></i></div><p class="cz-small">${pr.sent} de ${pr.total} aulas feitas · ${pr.approved} aprovadas</p>
+      <div class="cz-ctas" style="margin-top:12px"><a class="cz-btn${pr.started?'':' ghost'}" href="/curso/${pr.id}/${pr.next}">${pr.started?'Continuar':'Começar'}: aula ${Math.min(pr.open+1,pr.total)} →</a><a class="cz-btn ghost" href="/curso/${pr.id}">Ver todas as aulas</a></div></div>`).join('')
+      :`<p>Ainda não estás inscrito. Cria uma password acima e começa.</p><div class="cz-ctas"><a class="cz-btn ghost" href="/curso">Ver os cursos</a></div>`)}
     ${card('pf-cm','Os meus comentários',p.comments.length?'':'Ainda não comentaste nada.',p.comments.map(c=>`<div class="pf-cm"><a href="/${esc(c.page)}">${esc(c.title||c.page)}</a><small>${fdate(c.t.slice(0,10))}</small><p>${esc(c.text)}</p>${c.reply?`<p class="rp">${esc(c.reply)}</p>`:''}</div>`).join(''))}
     ${card('pf-sess','Sessões',`Tens sessão iniciada em ${p.sessions} ${p.sessions===1?'aparelho':'aparelhos'}.`,
       `<div class="cz-ctas">${p.sessions>1?'<button class="cz-btn ghost" data-pf="others">Sair dos outros aparelhos</button>':''}<button class="cz-btn" data-pf="logout">Sair</button></div><p class="cz-msg" id="pfsmsg"></p>`)}
@@ -530,7 +572,11 @@ m.addEventListener('click',pfAction);
 window.accountPage=()=>{stop();style();return accountPage()};
 
 
-window.coursePage=sub=>{stop();style();K.preload();
-  if(!sub)return landing();if(sub==='entrar')return authPage();return lessonPage(sub)};
+window.coursePage=()=>{stop();style();
+  const [,a,b]=location.pathname.replace(/^\/+|\/+$/g,'').split('/');
+  if(!a)return chooser();if(a==='entrar')return authPage();
+  if(a==='piano'&&window.pianoKit)pianoKit.preload();else K.preload();
+  if(CN[a])return b?lessonPage(a,b):landing(a);
+  history.replaceState(null,'','/curso/guitarra/'+a);return lessonPage('guitarra',a)};  // endereço antigo: /curso/<aula de guitarra>
 window.courseStop=stop;
 })();

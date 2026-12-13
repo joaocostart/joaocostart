@@ -24,8 +24,9 @@ docs/
 worker/node_modules/
 worker/.wrangler/
 .dev.vars
-# sons gerados no GitHub Actions (guitar_samples.sh)
+# sons gerados no GitHub Actions (guitar_samples.sh, piano_samples.sh)
 static/guitar/
+static/piano/
 
 # wrangler files
 .wrangler

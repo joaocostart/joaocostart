@@ -32,8 +32,11 @@ WORKER (so quando mudares o codigo em worker/)
   Agendamento: o GitHub desliga tarefas de 5 em 5 min se o repositorio ficar 60 dias sem
   alteracoes; nesse caso: GitHub -> Actions -> Publicar site -> Enable workflow.
 
-CURSO DE GUITARRA (joaocostart.com/curso)
-  Conteudo das aulas (teoria, perguntas com as respostas certas, parte pratica): worker/src/curso.json.
+CURSOS DE GUITARRA E PIANO (joaocostart.com/curso, /curso/guitarra, /curso/piano)
+  Conteudo das aulas (teoria, perguntas com as respostas certas, parte pratica): worker/src/curso.json
+  (guitarra) e worker/src/curso-piano.json (piano). Os ids das aulas tem de ser unicos entre os dois.
+  As figuras animadas estao em static/curso-fig.js. Os sons de piano (static/piano/) sao gerados no
+  GitHub Actions por piano_samples.sh (amostras tonejs-instruments, CC BY 3.0 — ver CREDITOS.txt).
   Depois de o mudar: npx wrangler deploy (pasta worker) e push (para as paginas do site).
   Contas com email e password, progresso e videos ficam no Worker (D1 + KV, max. 25 MB por video).
   A aula seguinte abre quando a pessoa envia o video da anterior. Os videos reveem-se em
