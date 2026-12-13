@@ -32,6 +32,14 @@ WORKER (so quando mudares o codigo em worker/)
   Agendamento: o GitHub desliga tarefas de 5 em 5 min se o repositorio ficar 60 dias sem
   alteracoes; nesse caso: GitHub -> Actions -> Publicar site -> Enable workflow.
 
+CURSO DE GUITARRA (joaocostart.com/curso)
+  Conteudo das aulas (teoria, perguntas com as respostas certas, parte pratica): worker/src/curso.json.
+  Depois de o mudar: npx wrangler deploy (pasta worker) e push (para as paginas do site).
+  Contas com email e password, progresso e videos ficam no Worker (D1 + KV, max. 25 MB por video).
+  A aula seguinte abre quando a pessoa envia o video da anterior. Os videos reveem-se em
+  joaocostart.com/admin -> Curso (aprovar / pedir para refazer, com comentario).
+  Password esquecida: admin -> Curso -> "nova password" e envias-lha.
+
 TESTAR O SITE NO COMPUTADOR
   pip install flask cryptography
   ADMIN_PASSWORD=teste python app.py   -> http://localhost:8000

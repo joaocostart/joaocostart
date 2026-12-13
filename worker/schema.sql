@@ -8,3 +8,6 @@ CREATE INDEX IF NOT EXISTS visits_t ON visits(t);
 CREATE INDEX IF NOT EXISTS visits_vid ON visits(vid);
 CREATE INDEX IF NOT EXISTS comments_page ON comments(page);
 CREATE INDEX IF NOT EXISTS tokens_uid ON tokens(uid);
+-- curso de guitarra (o Worker também as cria sozinho na 1.ª utilização)
+CREATE TABLE IF NOT EXISTS accounts (email TEXT PRIMARY KEY, uid TEXT NOT NULL UNIQUE, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS progress (uid TEXT NOT NULL, lesson TEXT NOT NULL, t TEXT, data TEXT NOT NULL, PRIMARY KEY (uid, lesson));

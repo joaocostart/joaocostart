@@ -2,6 +2,8 @@
 // Substitui a parte "viva" do app.py: comentários, registos, visitas, notificações,
 // etiquetas, links personalizados e utilizadores. O conteúdo (escritas, posts, fotos)
 // fica no GitHub e é gravado diretamente pelo admin (static/admin-shim.js).
+// O curso de guitarra (contas com password, progresso, vídeos) está em curso.js.
+import { courseRoute, deleteCourseUser, hasAccount } from "./curso.js";
 
 const SESSION_GAP = 30 * 60; // 30 min sem atividade = visita nova
 const KEEP_DAYS = 90;
@@ -353,6 +355,11 @@ async function route(req, env, ctx, url) {
   const deny = () => text("Acesso restrito", 401);
   let mm;
 
+  // ---------- curso de guitarra (curso.js) ----------
+  const course = await courseRoute(req, env, ctx, url, { json, text, empty, body, nowISO, ago, sha256, tokenUrlsafe, userFromToken,
+    ipOf, geoOf, kvGet, kvSet, push, notifyCfg, isAdmin });
+  if (course) return course;
+
   // ---------- conteúdo e ficheiros (leitura pública; é o que o site mostra) ----------
   if ((mm = p.match(/^\/api\/content\/(\w+)$/)) && m === "GET" && CONTENT.includes(mm[1])) {
     const v = await DB.prepare("SELECT v FROM kv WHERE k=?").bind("content:" + mm[1]).first();
@@ -436,8 +443,8 @@ async function route(req, env, ctx, url) {
     return json({ uid, token, name, ig });
   }
   if (p === "/api/me" && m === "POST") {
-    const [, u] = await userFromToken(env, (await body(req)).token);
-    return u ? json({ name: u.name, ig: u.ig || "", picture: u.picture || "", provider: u.provider || "", email: u.email || "" }) : json({}, 404);
+    const [uid, u] = await userFromToken(env, (await body(req)).token);
+    return u ? json({ name: u.name, ig: u.ig || "", picture: u.picture || "", provider: u.provider || "", email: u.email || "", course: await hasAccount(env, uid) }) : json({}, 404);
   }
   if (p === "/api/me/logout" && m === "POST") {
     await DB.prepare("DELETE FROM tokens WHERE h=?").bind(await sha256(String((await body(req)).token || ""))).run();
@@ -450,6 +457,7 @@ async function route(req, env, ctx, url) {
     const q = [DB.prepare("DELETE FROM users WHERE uid=?").bind(uid), DB.prepare("DELETE FROM tokens WHERE uid=?").bind(uid)];
     if (d.comments) q.push(DB.prepare("DELETE FROM comments WHERE uid=?").bind(uid));
     await DB.batch(q);
+    await deleteCourseUser(env, uid);
     return empty();
   }
   if (p === "/api/ev" && m === "POST") { // o que a pessoa fez numa página (só com consentimento)
@@ -576,6 +584,7 @@ async function route(req, env, ctx, url) {
   }
   if ((mm = p.match(/^\/api\/users\/([\w-]+)$/)) && m === "DELETE") {
     await DB.batch([DB.prepare("DELETE FROM users WHERE uid=?").bind(mm[1]), DB.prepare("DELETE FROM tokens WHERE uid=?").bind(mm[1])]);
+    await deleteCourseUser(env, mm[1]);
     return empty();
   }
   if (p === "/api/visits/raw" && m === "GET") { // em bruto; as contas fazem-se no admin

@@ -700,4 +700,7 @@ m.addEventListener('click',e=>{
 
 window.theoryPage=render;window.theoryStop=()=>{stopAll();seqTimer.forEach(clearTimeout);seqTimer=[]};
 window._theory={voicings,TYPES,check,TUNING,samples};  // usado nos testes
+// usados pelo curso (static/curso.js): diagramas, som e metrónomo com o mesmo estilo
+window.guitarKit={diagram,play,strum,midisOf,metro,preload,stop:()=>{stopAll();seqTimer.forEach(clearTimeout);seqTimer=[]},
+  css(){if(!styled){const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);styled=true}}};
 })();

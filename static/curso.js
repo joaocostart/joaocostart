@@ -1,0 +1,424 @@
+/* ===== Curso de guitarra =====
+   Carregado só quando se abre /curso (depois do teoria.js, de onde vêm os diagramas e o som).
+   Cada pessoa entra com email e password; o progresso fica no Worker (api.joaocostart.com):
+   1) teoria  2) perguntas (corrigidas no servidor)  3) parte prática gravada em vídeo.
+   A aula seguinte abre quando o vídeo da anterior é enviado; o vídeo é revisto no admin. */
+(function(){
+const K=window.guitarKit;
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const MAXB=25*1024*1024,MAXREC=180;
+const STATUS={pending:'Vídeo enviado · a aguardar revisão',approved:'Aprovada ✓',redo:'Para refazer'};
+let timers=[],cam=null,st={},outlineC=null;
+
+/* ---------- utilidades ---------- */
+const tok=()=>(acct&&acct.token)||'';
+const isStudent=()=>!!(acct&&acct.token&&acct.course);
+function saveAcct(a){acct=a;try{a?localStorage.setItem('acct',JSON.stringify(a)):localStorage.removeItem('acct')}catch(e){}}
+async function call(path,{method='GET',body}={}){
+  const h={};if(tok())h.Authorization='Bearer '+tok();
+  if(body!==undefined){h['Content-Type']='application/json';body=JSON.stringify(body)}
+  let r;try{r=await fetch(API+path,{method,headers:h,body})}catch(e){throw new Error('Sem ligação ao servidor. Tenta outra vez.')}
+  if(!r.ok){const e=new Error((await r.text())||'Erro '+r.status);e.status=r.status;throw e}
+  return r.status===204?null:r.json()}
+const mb=b=>(b/1048576).toFixed(b<10485760?1:0).replace('.',',')+' MB';
+const when=t=>t?new Date(t.replace(' ','T')).toLocaleDateString('pt-PT',{day:'numeric',month:'long'}):'';
+const two=n=>String(n).padStart(2,'0');
+const head=(kick)=>`<div class="sec-head"><span class="mono">${kick}</span><h1 class="disp" style="text-transform:none">Curso de guitarra</h1><span class="rule"></span></div>`;
+function camOff(){if(!cam)return;clearInterval(cam.tick);try{if(cam.mr&&cam.mr.state!=='inactive'){cam.mr.onstop=null;cam.mr.stop()}}catch(e){}
+  cam.stream.getTracks().forEach(t=>t.stop());cam=null}
+function stop(){timers.forEach(clearTimeout);timers=[];K.stop();camOff();if(st.url){URL.revokeObjectURL(st.url);st.url=null}}
+function stateOf(p){p=p||{};if(p.video)return p.video.status||'pending';if(p.theory||p.quiz)return 'doing';return 'new'}
+function needLogin(next){go('/curso/entrar?next='+encodeURIComponent(next||location.pathname))}
+
+/* ---------- estilo ---------- */
+const CSS=`
+.cz{max-width:900px;margin:0 auto}
+.cz .lede{margin:0;max-width:40em}
+.cz-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6vw;align-items:center;margin-bottom:70px}
+.cz-hero .lede{font-size:22px;margin:0 0 26px}
+.cz-hero figure{position:relative}.cz-hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.5) sepia(.4);box-shadow:0 18px 40px rgba(60,40,15,.3);outline:1px solid var(--line);outline-offset:10px}
+.cz-btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:13px 24px;cursor:pointer;font:700 13px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.cz-btn:hover{background:var(--gold);border-color:var(--gold);color:#f3ead8}
+.cz-btn.ghost{background:none;color:var(--gold);border-color:var(--gold)}.cz-btn.ghost:hover{background:var(--gold);color:#f3ead8}
+.cz-btn:disabled{opacity:.45;cursor:not-allowed}
+.cz-ctas{display:flex;gap:12px 16px;flex-wrap:wrap;align-items:center}
+.cz-me{border-left:1px solid var(--gold);padding:4px 0 4px 20px;margin-bottom:26px;color:var(--dim);font-size:17px}
+#czpw[hidden]{display:none}.cz-me b{color:var(--ink);font-weight:500}.cz-me a{color:var(--gold);cursor:pointer}
+.cz-bar{height:6px;background:var(--bg3);margin:14px 0 6px;overflow:hidden}.cz-bar i{display:block;height:100%;background:var(--gold);transition:width 1s var(--ease)}
+.cz-how{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:0 0 80px;counter-reset:h}
+.cz-how div{border-top:1px solid var(--gold);padding-top:14px}
+.cz-how b{display:block;font-family:var(--disp);font-size:24px;font-weight:500;font-style:italic;line-height:1.2;margin-bottom:6px}
+.cz-how b::before{counter-increment:h;content:counter(h,decimal-leading-zero);display:block;font:500 12px var(--sans);letter-spacing:.2em;color:var(--gold);font-style:normal;margin-bottom:6px}
+.cz-how span{color:var(--dim);font-size:16px;line-height:1.55;display:block}
+.cz-h2{font-family:var(--disp);font-weight:500;font-style:italic;font-size:34px;margin:0 0 18px}
+.cz-list{list-style:none;padding:0;border-top:1px solid var(--line)}
+.cz-row>a,.cz-row>div{display:grid;grid-template-columns:44px 84px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background .25s}
+.cz-row>a:hover{background:rgba(139,106,47,.07)}
+.cz-row .n{font:500 15px var(--sans);letter-spacing:.14em;color:var(--gold)}
+.cz-row img{width:84px;height:62px;object-fit:cover;filter:grayscale(.6) sepia(.4);outline:1px solid var(--line)}
+.cz-row b{display:block;font-family:var(--disp);font-size:24px;font-weight:500;line-height:1.2}
+.cz-row small{display:block;color:var(--dim);font-size:15.5px;line-height:1.45}
+.cz-badge{font:500 11.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);color:var(--dim);white-space:nowrap;text-align:center}
+.st-approved .cz-badge{background:var(--teal);border-color:var(--teal);color:#f3ead8}
+.st-pending .cz-badge{border-color:var(--gold);color:var(--gold)}
+.st-redo .cz-badge{background:var(--rose);border-color:var(--rose);color:#f3ead8}
+.st-doing .cz-badge{border-color:var(--ink);color:var(--ink)}
+.st-locked{opacity:.55}.st-locked img{filter:grayscale(1)}
+.cz-done{text-align:center;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;padding:28px;margin:0 0 60px}
+.cz-done b{display:block;font-family:var(--disp);font-size:36px;font-style:italic;font-weight:500}
+/* entrar */
+.cz-auth{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.cz-auth h2{font-family:var(--disp);font-weight:500;font-style:italic;font-size:32px;margin-bottom:6px}
+.cz-auth p.s{color:var(--dim);font-size:16px;margin-bottom:16px}
+.cz-auth .cform{display:grid;grid-template-columns:1fr;gap:12px}
+.cz-auth .cform label{display:block;color:var(--dim);font-size:15px}
+.cz-auth .cform input:not([type=checkbox]){display:block;width:100%;margin-top:4px}
+.cz-auth .note{grid-column:1/-1;color:var(--dim);font-size:15px;margin-top:30px;text-align:center}
+/* aula */
+.cz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);margin-bottom:12px}
+.cz-top a{color:var(--gold);text-decoration:none}
+.cz h1.t{font-size:clamp(32px,4vw,52px);font-weight:500;font-style:italic;margin:6px 0 14px}
+.cz-steps{display:grid;grid-template-columns:repeat(3,1fr);margin:34px 0 34px;border:1px solid var(--line);position:sticky;top:0;z-index:5;background:var(--bg)}
+.cz-steps button{background:none;border:0;border-right:1px solid var(--line);padding:14px 8px;cursor:pointer;color:var(--dim);font:500 13px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s}
+.cz-steps button:last-child{border-right:0}
+.cz-steps button.on{background:var(--ink);color:var(--bg)}
+.cz-steps button.ok:not(.on){color:var(--teal)}
+.cz-steps button.lock{opacity:.5;cursor:not-allowed}
+.cz-panel{font-size:19.5px;line-height:1.8}
+.cz-panel h3{font-family:var(--disp);font-weight:500;font-style:italic;font-size:30px;margin:40px 0 10px;line-height:1.2}
+.cz-panel h3:first-child{margin-top:0}
+.cz-panel p{margin:0 0 14px}.cz-panel ul,.cz-panel ol{margin:0 0 16px;padding-left:1.3em}.cz-panel li{margin-bottom:6px}
+.cz-panel b{font-weight:600}
+.cz-fig{margin:18px 0 26px}.cz-fig img{width:100%;max-height:380px;object-fit:cover;filter:grayscale(.5) sepia(.35);outline:1px solid var(--line)}
+.cz-fig figcaption{color:var(--dim);font-size:15px;font-style:italic;margin-top:6px}
+.cz-ban{margin:0 0 30px}.cz-ban img{width:100%;height:220px;object-fit:cover;filter:grayscale(.55) sepia(.4)}
+.cz-tip{border-left:3px solid var(--gold);background:rgba(139,106,47,.08);padding:10px 16px;font-style:italic}
+.cz-tip::before{content:"Dica · ";font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-style:normal}
+.cz-notes,.cz-act{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.cz-chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:10px 0 22px}
+.cz-chords .chord{cursor:pointer;font:inherit;color:inherit;text-align:center}
+.cz-chords .chord b{font-family:var(--disp);font-size:28px;font-weight:600;line-height:1}
+.cz-chords .chord small{display:block;font-size:13.5px;line-height:1.45;color:var(--dim);margin-top:6px}
+.cz-chords .chord.hit,.cz-chords .chord:hover{border-color:var(--gold)}
+.cz-tab{margin:10px 0 22px}.cz-tab pre{background:#f3ead8;border:1px solid var(--line);padding:14px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);margin-bottom:10px}
+.cz-strum{display:inline-grid;grid-auto-flow:column;grid-template-rows:auto auto;border:1px solid var(--line);margin:6px 0 12px;background:#f3ead8}
+.cz-strum span{width:46px;text-align:center;padding:4px 0}.cz-strum .a{font-size:26px;line-height:1.2;color:var(--ink)}.cz-strum .c{font:500 13px var(--sans);color:var(--dim);border-top:1px solid var(--line)}
+.cz-strum span.on{background:var(--gold);color:#f3ead8}
+.cz-prog{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 22px}
+.cz-prog i{font-style:normal;font-family:var(--disp);font-size:22px;border:1px solid var(--line);padding:2px 14px;transition:background .2s,color .2s}
+.cz-prog i.on{background:var(--gold);color:#f3ead8;border-color:var(--gold)}
+.cz-grid{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line);margin:8px 0 18px;max-width:520px}
+.cz-grid span{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px;text-align:center;font-family:var(--disp);font-size:22px}
+.cz-grid span small{display:block;font:500 11px var(--sans);color:var(--dim);letter-spacing:.1em}
+.cz-link{display:inline-block;color:var(--gold);margin:4px 18px 10px 0}
+.cz-next{margin-top:36px;padding-top:24px;border-top:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.cz-msg{color:var(--rose);font-style:italic;min-height:1.5em;margin-top:10px}
+.cz-msg.good{color:var(--teal)}
+/* perguntas */
+.cz-q{border:1px solid var(--line);padding:16px 20px 12px;margin:0 0 16px;background:rgba(243,234,216,.5)}
+.cz-q legend{font-family:var(--disp);font-size:23px;font-weight:500;padding:0 6px;line-height:1.3}
+.cz-q label{display:flex;gap:12px;align-items:flex-start;padding:6px 8px;cursor:pointer;line-height:1.5}
+.cz-q label:hover{background:rgba(139,106,47,.08)}
+.cz-q input{margin-top:7px;accent-color:var(--gold)}
+.cz-q.ok{border-color:var(--teal)}.cz-q.bad{border-color:var(--rose)}
+.cz-q label.right{background:rgba(62,90,73,.14)}
+.cz-q .why{font-size:16px;color:var(--dim);font-style:italic;margin:6px 8px 4px}
+.cz-q .mark{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-left:8px}
+.cz-q.ok .mark{color:var(--teal)}.cz-q.bad .mark{color:var(--rose)}
+.cz-score{border:1px solid var(--gold);padding:14px 18px;margin-bottom:18px}
+/* prática */
+.cz-goal{border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:4px;padding:18px 22px;margin:0 0 30px}
+.cz-goal .mono{color:var(--gold)}.cz-goal p{font-family:var(--disp);font-size:25px;font-style:italic;line-height:1.35;margin:6px 0 0}
+.cz-cols{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.cz-check{list-style:none;padding:0!important}.cz-check li{padding-left:28px;position:relative}.cz-check li::before{content:"✓";position:absolute;left:4px;color:var(--gold)}
+.cz-video{margin-top:36px;border:1px solid var(--line);background:linear-gradient(160deg,#f4ecdc,#e8dcc2);padding:24px}
+.cz-video h3{margin-top:0!important}
+.cz-video video{display:block;width:100%;max-height:70vh;background:#1b1510;margin:10px 0 14px}
+.cz-video video.mirror{transform:scaleX(-1)}
+.cz-rec{display:flex;align-items:center;gap:10px;font:600 14px var(--sans);letter-spacing:.12em;color:var(--rose)}
+.cz-rec::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--rose);animation:czb 1s infinite}
+@keyframes czb{50%{opacity:.2}}
+.cz-up{height:8px;background:var(--bg3);margin:12px 0}.cz-up i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
+.cz-status{padding:12px 16px;margin-bottom:14px;border-left:3px solid var(--gold);background:rgba(139,106,47,.08)}
+.cz-status.approved{border-color:var(--teal);background:rgba(62,90,73,.12)}.cz-status.redo{border-color:var(--rose);background:rgba(122,46,39,.1)}
+.cz-status .note{display:block;margin-top:6px;font-style:italic;white-space:pre-line}
+.cz-small{color:var(--dim);font-size:15px}
+.cz-file{position:relative;overflow:hidden}.cz-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+@media(max-width:860px){.cz-hero,.cz-auth,.cz-cols{grid-template-columns:1fr}.cz-hero figure{display:none}.cz-how{grid-template-columns:1fr 1fr}
+ .cz-row>a,.cz-row>div{grid-template-columns:34px minmax(0,1fr);gap:4px 12px}.cz-row img{display:none}.cz-row .cz-badge{grid-column:2;justify-self:start}
+ .cz-steps button{font-size:11px;letter-spacing:.08em;padding:12px 4px}}`;
+let styled=false;
+function style(){K.css();if(!styled){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);styled=true}}
+
+/* ---------- página inicial do curso ---------- */
+async function landing(){
+  m.innerHTML=head('Música · aprende comigo')+'<div class="cz"><p class="lede" style="text-align:center">A carregar…</p></div>';
+  let d;
+  try{d=await call('/api/course')}catch(e){m.innerHTML=head('Música')+`<div class="cz"><p class="cz-msg">${esc(e.message)}</p></div>`;return}
+  outlineC=d;
+  if(tok()&&!d.me&&acct&&acct.course){saveAcct({...acct,course:false})}  // sessão terminada
+  const prog=d.progress||{},n=d.lessons.length,sent=d.lessons.filter(l=>prog[l.id]&&prog[l.id].video).length,
+        ok=d.lessons.filter(l=>prog[l.id]&&prog[l.id].video&&prog[l.id].video.status==='approved').length;
+  const cur=d.me?d.lessons[Math.min(d.open,n-1)]:null;
+  let top;
+  if(d.me){
+    top=`<div class="cz-me">Olá, <b>${esc(d.me.name)}</b> · ${esc(d.me.email)} · <a data-cz="logout">sair</a> · <a data-cz="pw">mudar password</a>
+      <div class="cz-bar"><i style="width:${Math.round(sent/n*100)}%"></i></div><small>${sent} de ${n} aulas feitas · ${ok} aprovadas</small>
+      <form class="cform" id="czpw" hidden style="margin-top:14px;grid-template-columns:1fr 1fr"><input name="old" type="password" placeholder="password atual" autocomplete="current-password" required>
+      <input name="pw" type="password" placeholder="password nova (mín. 8)" minlength="8" autocomplete="new-password" required><div class="row"><button>Guardar</button><span class="cz-msg"></span></div></form></div>
+      <div class="cz-ctas"><a class="cz-btn" href="/curso/${cur.id}">${sent?'Continuar':'Começar'}: aula ${d.open+1} →</a></div>`;
+  }else if(acct&&acct.token){
+    top=`<div class="cz-me">Já estás registado como <b>${esc(acct.name||'')}</b> para comentar. Para fazer o curso só falta juntares um email e uma password.</div>
+      <div class="cz-ctas"><a class="cz-btn" href="/curso/entrar">Criar password e começar</a><a class="cz-btn ghost" href="/curso/entrar#entrar">Já tenho conta</a></div>`;
+  }else top=`<div class="cz-ctas"><a class="cz-btn" href="/curso/entrar">Criar conta e começar</a><a class="cz-btn ghost" href="/curso/entrar#entrar">Entrar</a></div>`;
+  const row=(l,i)=>{const p=prog[l.id],locked=d.me&&i>d.open,s=locked?'locked':stateOf(p);
+    const badge=locked?'🔒 Fechada':s==='new'?(d.me?'Por começar':l.minutes+' min'):s==='doing'?'Em curso':STATUS[s];
+    const inner=`<span class="n">${two(i+1)}</span><img loading="lazy" src="/s/teoria/${l.img}.jpg" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(l.title)}</b><small>${esc(l.short)}</small></div><span class="cz-badge">${badge}</span>`;
+    return `<li class="cz-row st-${s}">${locked?`<div title="Abre quando enviares o vídeo da aula anterior">${inner}</div>`:`<a href="/curso/${l.id}">${inner}</a>`}</li>`};
+  m.innerHTML=head('Música · aprende comigo')+`<div class="cz">
+   ${L==='en'?'<p class="cz-small" style="text-align:center;margin-bottom:20px">This course is in Portuguese.</p>':''}
+   ${d.me&&ok===n?`<div class="cz-done"><span class="mono" style="color:var(--gold)">Parabéns</span><b>Terminaste o curso, ${esc(d.me.name.split(' ')[0])}!</b><span class="cz-small">Todas as aulas foram aprovadas. Agora é tocar — e mostrar ao mundo.</span></div>`:''}
+   <section class="cz-hero"><div><p class="lede">${esc(d.summary)}</p>${top}</div><figure><img src="/s/teoria/i-guitarra.jpg" alt=""></figure></section>
+   <div class="cz-how"><div><b>Cria a tua conta</b><span>Com email e password. O teu progresso fica guardado e continuas em qualquer aparelho.</span></div>
+    <div><b>Aprende a teoria</b><span>Textos curtos, diagramas e exemplos que podes ouvir.</span></div>
+    <div><b>Responde às perguntas</b><span>Cinco perguntas por aula; precisas de ${Math.round(d.pass*5)} certas para avançar.</span></div>
+    <div><b>Grava a prática</b><span>Toca o exercício e grava um vídeo. A aula seguinte abre logo; eu vejo o vídeo e deixo-te comentários.</span></div></div>
+   <h2 class="cz-h2">As ${n} aulas</h2><ol class="cz-list">${d.lessons.map(row).join('')}</ol></div>`;
+  document.title='Curso de guitarra';
+}
+
+/* ---------- entrar / criar conta ---------- */
+function authPage(){
+  const next=new URLSearchParams(location.search).get('next')||'/curso';
+  const safeNext=/^\/curso(\/[\w-]*)?$/.test(next)?next:'/curso';
+  if(isStudent()){go(safeNext);return}
+  const pre=acct&&acct.token?acct:{};
+  m.innerHTML=head('Conta do curso')+`<div class="cz"><div class="cz-auth">
+   <div><h2>Criar conta</h2><p class="s">${pre.name?'Já te registaste para comentar — junta um email e uma password e fica tudo na mesma conta.':'Grátis. Só precisas de um email e de uma password.'}</p>
+    <form class="cform" id="czsu" autocomplete="on">
+     <label>Nome<input name="name" required maxlength="60" autocomplete="name" value="${esc(pre.name||'')}"></label>
+     <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+     <label>Password (mínimo 8 caracteres)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+     <label class="acc"><input type="checkbox" name="accept" required> <span>Li a <a href="/privacidade" target="_blank">nota de privacidade</a>. Os meus vídeos do curso só são vistos pelo autor do site.</span></label>
+     <div class="row"><button>Criar conta</button></div><p class="cz-msg"></p></form></div>
+   <div id="entrar"><h2>Entrar</h2><p class="s">Já tens conta? Entra para continuares onde ficaste.</p>
+    <form class="cform" id="czli" autocomplete="on">
+     <label>Email<input name="email" type="email" required autocomplete="username"></label>
+     <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+     <div class="row"><button>Entrar</button></div><p class="cz-msg"></p></form>
+    <p class="cz-small">Esqueceste-te da password? Fala comigo pelas redes sociais (no fundo da página) e envio-te uma password temporária.</p></div>
+  </div><p class="note"><a class="back" href="/curso">← voltar ao curso</a></p></div>`;
+  const done=a=>{saveAcct({uid:a.uid,token:a.token,name:a.name,ig:a.ig,picture:a.picture,email:a.email,course:true});go(safeNext)};
+  const wire=(id,path,payload)=>{const f=$(id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),msg=f.querySelector('.cz-msg');
+    b.disabled=true;msg.textContent='';try{done(await call(path,{method:'POST',body:payload(f)}))}catch(x){msg.textContent=x.message}b.disabled=false}};
+  wire('#czsu','/api/auth/signup',f=>({name:f.name.value,email:f.email.value,password:f.password.value,accept:f.accept.checked,website:f.website.value,token:tok()}));
+  wire('#czli','/api/auth/login',f=>({email:f.email.value,password:f.password.value}));
+  if(location.hash==='#entrar')$('#czli').email.focus();
+  document.title='Entrar · Curso de guitarra';
+}
+
+/* ---------- blocos de teoria ---------- */
+const fretsAttr=f=>f.map(x=>x==null?'x':x).join(',');
+const parseFrets=s=>s.split(',').map(x=>x==='x'?null:+x);
+function block(b){
+  if(b.h)return `<h3>${b.h}</h3>`;
+  if(b.p)return `<p>${b.p}</p>`;
+  if(b.list)return `<ul>${b.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(b.steps)return `<ol>${b.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  if(b.tip)return `<p class="cz-tip">${b.tip}</p>`;
+  if(b.img)return `<figure class="cz-fig"><img loading="lazy" src="/s/teoria/${b.img}.jpg" alt="" onerror="this.parentNode.remove()">${b.cap?`<figcaption>${b.cap}</figcaption>`:''}</figure>`;
+  if(b.notes)return `<div class="cz-notes">${b.notes.map(([l,n])=>`<button class="pl" data-note="${n}">${PLAY}<span>${l}</span></button>`).join('')}</div>`;
+  if(b.chords)return `<div class="cz-chords">${b.chords.map(([n,f,how])=>`<button class="chord" data-frets="${fretsAttr(f)}" aria-label="ouvir ${n}"><b>${n}</b>${K.diagram(f)}${how?`<small>${how}</small>`:''}</button>`).join('')}</div>`;
+  if(b.tab)return `<div class="cz-tab"><pre>${esc(b.tab)}</pre>${b.play?`<button class="pl" data-seq="${b.play.join(',')}" data-gap="${b.gap||.4}">${PLAY}<span>ouvir</span></button>`:''}</div>`;
+  if(b.metro)return `<div class="cz-act"><button class="pl" data-metro="${b.metro.join(',')}" data-bpm="${b.bpm||60}" data-bars="${b.bars||2}">${PLAY}<span>${b.label||'metrónomo'}</span></button></div>`;
+  if(b.strum)return `<div><div class="cz-strum">${b.strum.map((a,i)=>`<span class="a">${a||'·'}</span><span class="c">${b.count[i]}</span>`).join('')}</div>
+    <div class="cz-act"><button class="pl" data-pattern="${b.strum.map(a=>a==='↓'?'d':a==='↑'?'u':'-').join('')}">${PLAY}<span>${b.label||'ouvir'}</span></button></div></div>`;
+  if(b.prog)return `<div class="cz-prog">${b.prog.map(([n,f])=>`<i data-frets="${fretsAttr(f)}">${n}</i>`).join('')}<button class="pl" data-prog="${b.beat||2}" data-pat="${b.pattern?1:''}">${PLAY}<span>${b.label||'ouvir'}</span></button></div>`;
+  if(b.grid)return `<div class="cz-grid">${b.grid.flat().map((c,i)=>`<span><small>${i+1}</small>${c}</span>`).join('')}</div>`;
+  if(b.link)return `<a class="cz-link" href="${b.link}">${b.label} →</a>`;
+  return ''}
+const FOLK='d-du-udu';
+function strumAt(frets,dir,at,vol=1){const ms=K.midisOf(frets);K.play(dir==='u'?ms.slice().reverse().slice(0,4):ms,{gap:.014,at,vol:dir==='u'?vol*.75:vol})}
+function playPattern(frets,pat,at,len){const step=len/pat.length;[...pat].forEach((c,i)=>{if(c!=='-')strumAt(frets,c,at+i*step)})}
+function onClick(e){
+  const b=e.target.closest('button');if(!b||!m.querySelector('.cz'))return;const d=b.dataset;
+  const hit=el=>{el.classList.add('hit');setTimeout(()=>el.classList.remove('hit'),260)};
+  if(d.note){K.play([+d.note]);hit(b);return}
+  if(d.frets&&b.classList.contains('chord')){K.strum(K.midisOf(parseFrets(d.frets)));hit(b);return}
+  if(d.seq){K.stop();timers.forEach(clearTimeout);timers=[];K.play(d.seq.split(',').map(Number),{gap:+d.gap});return}
+  if(d.metro){K.metro(d.metro.split(',').map(Number),+d.bars,+d.bpm);hit(b);return}
+  if(d.pattern){timers.forEach(clearTimeout);timers=[];const box=b.closest('div').previousElementSibling,cells=box.querySelectorAll('.a'),len=60/80*4;
+    for(let r=0;r<2;r++){playPattern([0,2,2,0,0,0],d.pattern,r*len,len);
+      [...d.pattern].forEach((c,i)=>timers.push(setTimeout(()=>{cells.forEach((x,j)=>x.classList.toggle('on',j===i))},(r*len+i*len/8)*1000)))}
+    timers.push(setTimeout(()=>cells.forEach(x=>x.classList.remove('on')),2*len*1000));return}
+  if(d.prog){timers.forEach(clearTimeout);timers=[];const chips=[...b.parentNode.querySelectorAll('i')],beat=+d.prog;
+    chips.forEach((c,i)=>{const f=parseFrets(c.dataset.frets);
+      if(d.pat)playPattern(f,FOLK,i*beat,beat);else strumAt(f,'d',i*beat);
+      timers.push(setTimeout(()=>chips.forEach((x,j)=>x.classList.toggle('on',j===i)),i*beat*1000))});
+    timers.push(setTimeout(()=>chips.forEach(x=>x.classList.remove('on')),chips.length*beat*1000));return}
+}
+
+/* ---------- aula ---------- */
+async function lessonPage(id){
+  if(!tok()){needLogin();return}
+  m.innerHTML=head('Música · curso')+'<div class="cz"><p class="lede" style="text-align:center">A carregar a aula…</p></div>';
+  let d;
+  try{d=await call('/api/course/lesson/'+encodeURIComponent(id))}
+  catch(e){
+    if(e.status===401){saveAcct(acct?{...acct,course:false}:null);needLogin();return}
+    m.innerHTML=head('Música · curso')+`<div class="cz"><div class="soon"><b>${e.status===404?'Aula não encontrada':'Ainda não'}</b><span>${esc(e.message)}</span><br><a class="back" href="/curso">← voltar ao curso</a></div></div>`;return}
+  if(location.pathname.split('/')[2]!==id)return;  // entretanto mudou de página
+  const P=d.progress||{};
+  st={id,d,P,tab:P.quiz&&P.quiz.passed?'practice':P.theory?'quiz':'theory',answers:[],res:null,blob:null,url:null};
+  const l=d.lesson;
+  m.innerHTML=head('Música · curso')+`<div class="cz">
+   <div class="cz-top mono"><a href="/curso">← todas as aulas</a><span>Aula ${d.n} de ${d.total} · ${l.minutes} min</span></div>
+   <h1 class="disp t">${esc(l.title)}</h1><p class="lede">${l.intro}</p>
+   <nav class="cz-steps" id="czsteps"></nav><section class="cz-panel" id="czp"></section>
+   <nav class="th-pn mono">${d.prev?`<a href="/curso/${d.prev.id}">← ${esc(d.prev.title)}</a>`:'<span></span>'}<a href="/curso">índice do curso</a></nav></div>`;
+  document.title=l.title+' · Curso de guitarra';
+  showTab(st.tab,true);
+}
+function steps(){
+  const P=st.P,q=!!P.theory,pr=!!(P.quiz&&P.quiz.passed);
+  $('#czsteps').innerHTML=[['theory','1 · Teoria',true,!!P.theory],['quiz','2 · Perguntas',q,pr],['practice','3 · Prática',pr,!!P.video]]
+    .map(([k,t,open,ok])=>`<button data-tab="${k}" class="${st.tab===k?'on':''} ${ok?'ok':''} ${open?'':'lock'}" ${open?'':'aria-disabled="true"'}>${open?'':'🔒 '}${t}${ok?' ✓':''}</button>`).join('');
+}
+function showTab(t,first){
+  const P=st.P;
+  if(t==='quiz'&&!P.theory||t==='practice'&&!(P.quiz&&P.quiz.passed))return;
+  K.stop();timers.forEach(clearTimeout);timers=[];if(t!=='practice')camOff();
+  st.tab=t;steps();
+  const p=$('#czp');p.innerHTML=t==='theory'?theoryHTML():t==='quiz'?quizHTML():practiceHTML();
+  if(t==='quiz')wireQuiz();if(t==='practice')videoBox();
+  if(!first){const s=$('#czsteps');if(s.getBoundingClientRect().top<0)s.scrollIntoView({behavior:'smooth'})}
+}
+function theoryHTML(){const l=st.d.lesson;
+  return `<figure class="cz-ban"><img src="/s/teoria/${l.img}.jpg" alt="" onerror="this.parentNode.remove()"></figure>${l.theory.map(block).join('')}
+   <div class="cz-next"><button class="cz-btn" data-go="theory-done">${st.P.theory?'Ir para as perguntas →':'Li a teoria — passar às perguntas →'}</button></div>`}
+function quizHTML(){const q=st.d.lesson.quiz,P=st.P,need=Math.ceil(q.length*st.d.pass);
+  return `${P.quiz&&P.quiz.passed?`<p class="cz-score">Já passaste nesta parte (${P.quiz.score} de ${P.quiz.total}). Podes responder outra vez ou <a href="#" data-go="practice">seguir para a prática →</a></p>`:''}
+   <p>Responde às ${q.length} perguntas. Precisas de pelo menos <b>${need}</b> certas para passar à parte prática. Podes tentar as vezes que quiseres.</p>
+   <form id="czq">${q.map((x,i)=>`<fieldset class="cz-q" data-i="${i}"><legend>${i+1}. ${esc(x.q)}<span class="mark"></span></legend>
+     ${x.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}" required> <span>${esc(o)}</span></label>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}
+   <div class="cz-next"><button class="cz-btn">Corrigir</button><span class="cz-msg" id="czqm"></span></div></form>`}
+function wireQuiz(){const f=$('#czq');
+  f.onchange=()=>f.querySelectorAll('.cz-q').forEach(fs=>{fs.classList.remove('ok','bad');fs.querySelector('.mark').textContent='';fs.querySelectorAll('label').forEach(x=>x.classList.remove('right'));fs.querySelector('.why').hidden=true});
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.cz-btn'),msg=$('#czqm');
+    const answers=st.d.lesson.quiz.map((_,i)=>{const r=f.querySelector(`input[name=q${i}]:checked`);return r?+r.value:-1});
+    if(answers.includes(-1)){msg.textContent='Responde a todas as perguntas.';return}
+    b.disabled=true;msg.className='cz-msg';msg.textContent='';
+    try{const r=await call(`/api/course/lesson/${st.id}/quiz`,{method:'POST',body:{answers}});st.P=r.progress;
+      f.querySelectorAll('.cz-q').forEach((fs,i)=>{const x=r.results[i];fs.classList.add(x.ok?'ok':'bad');fs.querySelector('.mark').textContent=x.ok?'certa':'errada';
+        if(x.why!=null){fs.querySelectorAll('label')[x.a].classList.add('right');const w=fs.querySelector('.why');w.textContent=x.why;w.hidden=false}});
+      if(r.passed){msg.className='cz-msg good';msg.innerHTML=`${r.score} de ${r.total} — passaste! <button class="cz-btn" type="button" data-go="practice" style="margin-left:12px">Ir para a prática →</button>`}
+      else msg.textContent=`${r.score} de ${r.total}. Precisas de ${Math.ceil(r.total*st.d.pass)}. Revê a teoria e tenta outra vez — as respostas erradas estão assinaladas.`;
+      steps()}
+    catch(x){msg.textContent=x.message}
+    b.disabled=false}}
+function practiceHTML(){const pr=st.d.lesson.practice;
+  return `<div class="cz-goal"><span class="mono">Objetivo</span><p>${pr.goal}</p></div>
+   <div class="cz-cols"><div><h3>Passo a passo</h3><ol>${pr.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+    <div><h3>O vídeo tem de mostrar</h3><ul class="cz-check">${pr.video.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+   ${(pr.tips||[]).map(t=>`<p class="cz-tip">${t}</p>`).join('')}
+   <div class="cz-video" id="czv"></div>`}
+
+/* ---------- vídeo: gravar ou escolher, rever e enviar ---------- */
+const MIMES=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+const EXT_TYPE={mp4:'video/mp4',m4v:'video/x-m4v',mov:'video/quicktime',webm:'video/webm','3gp':'video/3gpp',mkv:'video/x-matroska'};
+const typeOf=b=>{const t=(b.type||'').split(';')[0];if(t&&t!=='application/octet-stream')return t;const e=((b.name||'').split('.').pop()||'').toLowerCase();return EXT_TYPE[e]||''};
+function videoBox(mode){
+  const box=$('#czv');if(!box)return;const v=st.P.video,next=st.d.next;
+  if(st.url&&mode!=='review'){URL.revokeObjectURL(st.url);st.url=null}
+  if(!mode&&v){
+    box.innerHTML=`<h3>O teu vídeo</h3><div class="cz-status ${v.status}"><b>${STATUS[v.status]||''}</b> <span class="cz-small">· enviado a ${when(v.t)} · ${mb(v.size)}</span>
+      ${v.note?`<span class="note">“${esc(v.note)}”</span>`:''}</div>
+      <div id="czmine"></div>
+      <div class="cz-ctas"><button class="cz-btn ghost" data-go="mine">Ver o meu vídeo</button><button class="cz-btn ghost" data-go="new">${v.status==='redo'?'Enviar um vídeo novo':'Substituir o vídeo'}</button>
+      ${next?`<a class="cz-btn" href="/curso/${next.id}">Aula seguinte →</a>`:`<a class="cz-btn" href="/curso">Ver o curso →</a>`}</div>`;return}
+  if(mode==='review'){
+    box.innerHTML=`<h3>Rever antes de enviar</h3><video src="${st.url}" controls playsinline></video>
+      <p class="cz-small">${mb(st.blob.size)}${st.blob.size>MAXB?' — <b style="color:var(--rose)">passa dos 25 MB</b>: grava um vídeo mais curto ou comprime-o.':''}</p>
+      <div class="cz-ctas"><button class="cz-btn" data-go="send" ${st.blob.size>MAXB?'disabled':''}>Enviar vídeo</button><button class="cz-btn ghost" data-go="new">Escolher outro</button></div>
+      <div class="cz-up" hidden><i></i></div><p class="cz-msg"></p>`;return}
+  const hasCam=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  box.innerHTML=`<h3>Envia a tua prática</h3>
+    <p>Grava-te a fazer o exercício. ${hasCam?'Podes gravar aqui mesmo, com a câmara do computador ou do telemóvel, ou escolher':'Escolhe'} um vídeo que já tenhas gravado.</p>
+    <div class="cz-ctas">${hasCam?'<button class="cz-btn" data-go="cam">● Gravar com a câmara</button>':''}
+     <label class="cz-btn ghost cz-file">Escolher vídeo<input type="file" accept="video/*" id="czfile"></label>
+     ${v?'<button class="cz-btn ghost" data-go="back">Cancelar</button>':''}</div>
+    <p class="cz-small" style="margin-top:12px">Máximo 25 MB (gravando aqui: até 3 minutos). Do telemóvel, um vídeo de 1 minuto costuma ter 15–40 MB; se passar, grava aqui no site, que já fica mais leve.</p><p class="cz-msg"></p>`;
+  $('#czfile').onchange=e=>{const f=e.target.files[0];if(!f)return;
+    if(!typeOf(f)||!/^video\//.test(typeOf(f))){box.querySelector('.cz-msg').textContent='Esse ficheiro não parece ser um vídeo.';return}
+    st.blob=f;st.url=URL.createObjectURL(f);videoBox('review')};
+}
+async function startCam(){
+  const box=$('#czv'),msg=()=>box.querySelector('.cz-msg');
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},
+      audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});  // som natural da guitarra
+    cam={stream};
+    box.innerHTML=`<h3>Câmara</h3><video class="mirror" autoplay muted playsinline></video>
+      <div class="cz-ctas"><button class="cz-btn" data-go="rec">● Começar a gravar</button><button class="cz-btn ghost" data-go="cancel">Cancelar</button><span class="cz-rec" hidden>0:00</span></div>
+      <p class="cz-small" style="margin-top:10px">Confirma que se vê a guitarra e as duas mãos. A imagem aparece em espelho só aqui; o vídeo fica normal.</p>`;
+    box.querySelector('video').srcObject=stream;
+  }catch(e){const t=msg()||box.appendChild(document.createElement('p'));t.className='cz-msg';
+    t.textContent=e&&e.name==='NotAllowedError'?'Não deste autorização para usar a câmara. Ativa-a nas definições do browser ou escolhe um vídeo.':'Não foi possível abrir a câmara. Escolhe um vídeo já gravado.'}
+}
+function record(){
+  if(!cam)return;const box=$('#czv'),mime=MIMES.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+  const mr=new MediaRecorder(cam.stream,mime?{mimeType:mime,videoBitsPerSecond:900000,audioBitsPerSecond:128000}:{videoBitsPerSecond:900000});
+  const chunks=[];let size=0;const t0=Date.now(),lab=box.querySelector('.cz-rec');
+  mr.ondataavailable=e=>{if(e.data&&e.data.size){chunks.push(e.data);size+=e.data.size;if(size>MAXB-600000&&mr.state==='recording')mr.stop()}};
+  mr.onstop=()=>{const type=(mr.mimeType||mime||'video/webm').split(';')[0];st.blob=new Blob(chunks,{type});camOff();st.url=URL.createObjectURL(st.blob);videoBox('review')};
+  cam.mr=mr;mr.start(1000);
+  lab.hidden=false;const b=box.querySelector('[data-go=rec]');b.textContent='■ Parar';b.dataset.go='recstop';box.querySelector('[data-go=cancel]').hidden=true;
+  cam.tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);lab.textContent=Math.floor(s/60)+':'+two(s%60)+' / 3:00';if(s>=MAXREC&&mr.state==='recording')mr.stop()},250);
+}
+function send(){
+  const box=$('#czv'),bar=box.querySelector('.cz-up'),msg=box.querySelector('.cz-msg'),btns=box.querySelectorAll('button');
+  const type=typeOf(st.blob);if(!type){msg.textContent='Formato de vídeo desconhecido.';return}
+  btns.forEach(b=>b.disabled=true);bar.hidden=false;msg.textContent='';
+  const x=new XMLHttpRequest();x.open('PUT',API+`/api/course/lesson/${st.id}/video`);
+  x.setRequestHeader('Authorization','Bearer '+tok());x.setRequestHeader('Content-Type',type);
+  x.upload.onprogress=e=>{if(e.lengthComputable)bar.firstChild.style.width=Math.round(e.loaded/e.total*100)+'%'};
+  x.onload=()=>{if(x.status>=300){msg.textContent=x.responseText||'Erro '+x.status;btns.forEach(b=>b.disabled=false);bar.hidden=true;return}
+    const r=JSON.parse(x.responseText);st.P=r.progress;st.blob=null;steps();
+    const next=st.d.next;
+    box.innerHTML=`<h3>Vídeo enviado ✓</h3><p>Obrigado! Vou ver o teu vídeo e deixar-te um comentário aqui na aula.${next?' Entretanto, a aula seguinte já está aberta.':' Esta era a última aula — parabéns por chegares ao fim!'}</p>
+      <div class="cz-ctas">${next?`<a class="cz-btn" href="/curso/${next.id}">Aula ${st.d.n+1}: ${esc(next.title)} →</a>`:''}<a class="cz-btn ghost" href="/curso">Ver o meu progresso</a></div>`};
+  x.onerror=()=>{msg.textContent='Sem ligação ao servidor. Tenta outra vez.';btns.forEach(b=>b.disabled=false);bar.hidden=true};
+  x.send(st.blob)}
+async function showMine(){const el=$('#czmine');if(!el)return;el.innerHTML='<p class="cz-small">A carregar o vídeo…</p>';
+  const vb=m.querySelector('[data-go=mine]');if(vb)vb.hidden=true;
+  try{const r=await fetch(API+`/api/course/lesson/${st.id}/video`,{headers:{Authorization:'Bearer '+tok()}});if(!r.ok)throw new Error(await r.text());
+    if(st.url)URL.revokeObjectURL(st.url);st.url=URL.createObjectURL(await r.blob());el.innerHTML=`<video src="${st.url}" controls playsinline></video>`}
+  catch(e){el.innerHTML=`<p class="cz-msg">${esc(e.message||'Não foi possível carregar o vídeo.')}</p>`}}
+
+/* ---------- ações ---------- */
+async function act(e){
+  const a=e.target.closest('[data-go],[data-tab],[data-cz]');if(!a||!m.querySelector('.cz'))return;
+  if(a.dataset.tab){showTab(a.dataset.tab);return}
+  const g=a.dataset.go,cz=a.dataset.cz;if(a.tagName==='A')e.preventDefault();
+  if(g==='theory-done'){a.disabled=true;try{st.P=await call(`/api/course/lesson/${st.id}/theory`,{method:'POST'})}catch(x){a.disabled=false;alert(x.message);return}showTab('quiz')}
+  else if(g==='practice')showTab('practice');
+  else if(g==='new'){st.blob=null;videoBox('pick')}
+  else if(g==='back'){videoBox()}
+  else if(g==='cam')startCam();
+  else if(g==='cancel'){camOff();videoBox(st.P.video?undefined:'pick')}
+  else if(g==='rec')record();
+  else if(g==='recstop'){if(cam&&cam.mr&&cam.mr.state==='recording')cam.mr.stop()}
+  else if(g==='send')send();
+  else if(g==='mine')showMine();
+  else if(cz==='logout'){try{await fetch(API+'/api/me/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok()})})}catch(x){}saveAcct(null);landing()}
+  else if(cz==='pw'){const f=$('#czpw');f.hidden=!f.hidden;if(!f.hidden){f.old.focus();f.onsubmit=async ev=>{ev.preventDefault();const s=f.querySelector('.cz-msg');
+    try{await call('/api/auth/password',{method:'POST',body:{old:f.old.value,password:f.pw.value}});s.className='cz-msg good';s.textContent='Password alterada ✓';f.reset()}
+    catch(x){s.className='cz-msg';s.textContent=x.message}}}}
+}
+m.addEventListener('click',onClick);m.addEventListener('click',act);
+
+window.coursePage=sub=>{stop();style();K.preload();
+  if(!sub)return landing();if(sub==='entrar')return authPage();return lessonPage(sub)};
+window.courseStop=stop;
+})();

@@ -94,9 +94,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:4px 6px;bord
 .cm{padding:14px 0;border-bottom:1px solid #191e21}.cm b{font-weight:400}.cm p{white-space:pre-line;margin:6px 0}.cm .rp{border-left:2px solid #86b39b;padding-left:10px;color:#959d99}.cm button{width:auto;padding:6px 12px;margin:4px 6px 0 0}
 .steps{padding-left:22px}.steps li{margin:6px 0}code{background:#191e21;padding:3px 8px;border-radius:4px;font-size:15px;color:#eef0ec;user-select:all}.steps a{color:#86b39b}
 td a{color:#e4e7e3}summary{cursor:pointer;color:#858d89;font-size:14px;margin-top:6px}
-@media(max-width:560px){.cols{grid-template-columns:1fr}}</style>
+@media(max-width:560px){.cols{grid-template-columns:1fr}}
+/* curso */
+.cu-rev{background:#121618;border:1px solid #252b2e;border-radius:8px;padding:14px 16px;margin:0 0 14px}
+.cu-rev video{display:block;width:100%;max-height:60vh;background:#000;border-radius:6px;margin:8px 0}
+.cu-rev .b{display:flex;gap:8px;flex-wrap:wrap}.cu-rev .b button{width:auto;padding:8px 14px;margin:0}
+.cu-rev button.ok{background:#86b39b;color:#0b0d0e;border-color:#86b39b}.cu-rev button.no{border-color:#c66;color:#e99}
+.cu-rev textarea{min-height:60px}
+.cu-st{font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:9px;background:#252b2e;color:#c9cfcb;margin-left:6px}
+.cu-st.pending{background:#5c4b20;color:#f0d98a}.cu-st.approved{background:#264a37;color:#a9e0c2}.cu-st.redo{background:#5a2626;color:#f0aaaa}
+.vt td.cu{text-align:center;padding:4px 2px;min-width:26px;cursor:default}.vt td.cu.v{cursor:pointer}.vt td.cu.v:hover{outline:1px solid #86b39b}
+.cu-leg{font-size:13px;color:#858d89;margin:6px 0 10px}
+</style>
 <div class=top><b>admin</b><nav class=tabs>
-<a data-t=resumo href="#resumo">Resumo</a><a data-t=publicar href="#publicar">Conteúdo</a><a data-t=comentarios href="#comentarios">Comentários <i id=t_cm></i></a><a data-t=visitas href="#visitas">Visitas</a><a data-t=definicoes href="#definicoes">Definições</a></nav><a class=site href="/" target=_blank>ver site ↗</a></div>
+<a data-t=resumo href="#resumo">Resumo</a><a data-t=publicar href="#publicar">Conteúdo</a><a data-t=comentarios href="#comentarios">Comentários <i id=t_cm></i></a><a data-t=curso href="#curso">Curso <i id=t_cu></i></a><a data-t=visitas href="#visitas">Visitas</a><a data-t=definicoes href="#definicoes">Definições</a></nav><a class=site href="/" target=_blank>ver site ↗</a></div>
 <section class=tab data-tab=resumo>
 <h2>Resumo</h2>
 <div class=tiles4><div><b id=r_today>–</b><small>visitantes hoje</small></div><div><b id=r_week>–</b><small>visitantes esta semana</small></div><div><b id=r_cm>–</b><small>comentários</small></div><div><b id=r_pub>–</b><small>publicações</small></div></div>
@@ -150,6 +161,15 @@ td a{color:#e4e7e3}summary{cursor:pointer;color:#858d89;font-size:14px;margin-to
 <div id=clist></div>
 <p class=ct style="margin-top:44px">Pessoas registadas</p><small>Quem se registou para comentar. As visitas destas pessoas aparecem com o nome em Visitas.</small>
 <div class=scrollx><table class=vt><thead><tr><th>Nome</th><th>Instagram</th><th>Email</th><th>Registo</th><th>Comentários</th><th>Visitas</th><th>Última visita</th><th></th></tr></thead><tbody id=u_list></tbody></table></div>
+</section>
+<section class=tab data-tab=curso>
+<h2>Curso de guitarra</h2>
+<p class=ct>Vídeos por rever</p><small>Vê o vídeo, escreve um comentário (opcional, a pessoa vê-o na aula) e aprova ou pede para refazer. A aula seguinte já abriu quando o vídeo foi enviado.</small>
+<div id=cu_pending style="margin-top:12px"></div>
+<p class=ct style="margin-top:40px">Alunos</p>
+<p class=cu-leg>· por começar · <b>T</b> teoria lida · <b>P</b> passou nas perguntas · <b>⏳</b> vídeo por rever · <b>✓</b> aprovado · <b>↺</b> para refazer — carrega numa aula com vídeo para o rever.</p>
+<div class=scrollx><table class=vt><thead id=cu_head></thead><tbody id=cu_list></tbody></table></div>
+<div id=cu_one style="margin-top:16px"></div>
 </section>
 <section class=tab data-tab=visitas>
 <h2>Visitas</h2>
@@ -434,6 +454,39 @@ async function enablePush(){
 async function removePush(id){if(!confirm('Deixar de enviar notificações para este aparelho?'))return;
   await fetch('/api/push/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});loadPush()}
 async function testNotify(){await fetch('/api/notify/test',{method:'POST'});$('nmsg').textContent='Teste enviado. Deve chegar ao telemóvel em segundos.'}
+// curso de guitarra
+let cu=null;const cuFmt=t=>t?t.slice(8,10)+'/'+t.slice(5,7)+' '+t.slice(11,16):'—';const escA=s=>esc(String(s??'')).replace(/"/g,'&quot;'),CU_ST={pending:'por rever',approved:'aprovado',redo:'para refazer'};
+async function loadCourse(){const r=await fetch('/api/course/admin');if(!r.ok)return;cu=await r.json();renderCourse()}
+function cuLesson(id){const i=cu.lessons.findIndex(l=>l.id===id);return (i+1)+'. '+(cu.lessons[i]||{}).title}
+function cuCard(s,lid){const v=s.progress[lid].video;
+  return `<div class=cu-rev id="rv_${escA(s.uid+'_'+lid)}"><b>${esc(s.name)}</b> <small>${esc(s.email)}</small><span class="cu-st ${v.status}">${CU_ST[v.status]}</span><br>
+   <small>Aula ${esc(cuLesson(lid))} · enviado ${cuFmt(v.t)} · ${(v.size/1048576).toFixed(1)} MB</small>
+   <div class=vid><button style="width:auto;padding:8px 14px" onclick="cuVideo('${escA(s.uid)}','${escA(lid)}',this)">▶ ver vídeo</button></div>
+   <textarea placeholder="Comentário para a pessoa (opcional)">${esc(v.note||'')}</textarea>
+   <div class=b><button class=ok onclick="cuReview('${escA(s.uid)}','${escA(lid)}','approved',this)">✓ Aprovar</button><button class=no onclick="cuReview('${escA(s.uid)}','${escA(lid)}','redo',this)">↺ Pedir para refazer</button></div></div>`}
+function renderCourse(){if(!cu)return;
+  const pend=[];cu.students.forEach(s=>cu.lessons.forEach(l=>{const v=(s.progress[l.id]||{}).video;if(v&&v.status==='pending')pend.push([v.t,s,l.id])}));
+  pend.sort((a,b)=>a[0].localeCompare(b[0]));$('t_cu').textContent=pend.length||'';
+  $('cu_pending').innerHTML=pend.length?pend.map(([,s,l])=>cuCard(s,l)).join(''):'<p><small>Nenhum vídeo à espera. 🎸</small></p>';
+  $('cu_head').innerHTML=`<tr><th>Nome</th><th>Email</th>${cu.lessons.map((l,i)=>`<th title="${escA(l.title)}" style="text-align:center">${i+1}</th>`).join('')}<th>Registo</th><th>Última atividade</th><th></th></tr>`;
+  const cell=(s,l)=>{const p=s.progress[l.id]||{},v=p.video;const t=v?{pending:'⏳',approved:'✓',redo:'↺'}[v.status]:p.quiz&&p.quiz.passed?'P':p.theory?'T':'·';
+    return `<td class="cu${v?' v':''}" title="${escA(l.title)}${p.quiz?' · perguntas '+p.quiz.score+'/'+p.quiz.total+' ('+p.quiz.tries+' tentativas)':''}"${v?` onclick="cuOpen('${escA(s.uid)}','${escA(l.id)}')"`:''}>${t}</td>`};
+  $('cu_list').innerHTML=cu.students.length?cu.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td>${cu.lessons.map(l=>cell(s,l)).join('')}<td class=n>${cuFmt(s.created)}</td><td class=n>${cuFmt(s.last)}</td>
+    <td><button onclick="cuPw('${escA(s.uid)}','${escA(s.name)}')" title="Criar uma password temporária">nova password</button></td></tr>`).join('')
+    :`<tr><td colspan=${cu.lessons.length+5}><small>Ainda ninguém se inscreveu. O curso está em /curso.</small></td></tr>`}
+function cuOpen(uid,lid){const s=cu.students.find(x=>x.uid===uid);$('cu_one').innerHTML=cuCard(s,lid);$('cu_one').scrollIntoView({behavior:'smooth',block:'center'})}
+async function cuVideo(uid,lid,b){b.disabled=true;b.textContent='a carregar…';
+  const r=await fetch(`/api/course/admin/video?uid=${encodeURIComponent(uid)}&lesson=${encodeURIComponent(lid)}`);
+  if(!r.ok){b.textContent='erro: '+await r.text();return}
+  const u=URL.createObjectURL(await r.blob());b.parentNode.innerHTML=`<video src="${u}" controls playsinline></video>`}
+async function cuReview(uid,lid,status,b){const box=b.closest('.cu-rev'),note=box.querySelector('textarea').value;
+  if(status==='redo'&&!note.trim()&&!confirm('Pedir para refazer sem deixar comentário?'))return;
+  b.disabled=true;const r=await fetch('/api/course/admin/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid,lesson:lid,status,note})});
+  if(!r.ok){alert(await r.text());b.disabled=false;return}toast(status==='approved'?'Aprovado ✓':'Pedido para refazer');$('cu_one').innerHTML='';loadCourse()}
+async function cuPw(uid,name){if(!confirm('Criar uma password temporária para '+name+'? A password antiga deixa de funcionar e a pessoa sai de todos os aparelhos.'))return;
+  const r=await fetch('/api/course/admin/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid})});
+  if(!r.ok){alert(await r.text());return}const d=await r.json();
+  prompt('Envia isto a '+name+' (depois pode mudar a password na página do curso):','Email: '+d.email+' · Password temporária: '+d.password)}
 // separadores
 const OLD={notif:'definicoes',notificacoes:'definicoes',conteudos:'publicar',coments:'comentarios',sobre:'definicoes',i_head:'publicar',p_head:'publicar'};
 function showTab(t){t=OLD[t]||t;if(!document.querySelector(`.tab[data-tab="${t}"]`))t='resumo';
@@ -444,7 +497,7 @@ function showTab(t){t=OLD[t]||t;if(!document.querySelector(`.tab[data-tab="${t}"
   scrollTo(0,0)}
 onhashchange=()=>showTab(location.hash.slice(1));
 showTab(location.hash.slice(1)||'resumo');
-refresh().then(()=>{$('r_pub').textContent=Object.keys(items).length+Object.keys(posts).length}).then(loadVisits).then(loadComments).then(loadNotify).then(loadPush)
+refresh().then(()=>{$('r_pub').textContent=Object.keys(items).length+Object.keys(posts).length}).then(loadVisits).then(loadComments).then(loadCourse).then(loadNotify).then(loadPush)
 
 /* arrastar a tabela com o rato; roda do rato desloca para o lado quando já não há mais para baixo */
 document.addEventListener('mousedown',e=>{const b=e.target.closest('.scrollx');if(!b||e.button||e.target.closest('button,a,input'))return;

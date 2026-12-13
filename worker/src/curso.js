@@ -1,0 +1,264 @@
+// Curso de guitarra (api.joaocostart.com/api/course/... e /api/auth/...).
+// Contas com email e password, progresso de cada pessoa (teoria lida, perguntas, vídeo da parte prática)
+// e revisão dos vídeos no admin. O conteúdo das aulas está em curso.json (as respostas certas nunca saem daqui).
+import COURSE from "./curso.json";
+
+const LESSONS = COURSE.lessons;
+const VIDEO_MAX = 25 * 1024 * 1024; // limite de um valor no KV da Cloudflare
+const VIDEO_EXT = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov", "video/x-m4v": "m4v", "video/3gpp": "3gp", "video/x-matroska": "mkv" };
+const PBKDF2_ITER = 20000; // fica guardado com cada password (pode subir-se mais tarde sem estragar as antigas)
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const rid = (n) => hex(crypto.getRandomValues(new Uint8Array(n)));
+
+let ready = false;
+export async function courseTables(env) {
+  if (ready) return;
+  await env.DB.batch([
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS accounts (email TEXT PRIMARY KEY, uid TEXT NOT NULL UNIQUE, data TEXT NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS progress (uid TEXT NOT NULL, lesson TEXT NOT NULL, t TEXT, data TEXT NOT NULL, PRIMARY KEY (uid, lesson))"),
+  ]);
+  ready = true;
+}
+
+async function derive(pw, salt, iter) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(salt), iterations: iter }, key, 256));
+}
+async function newPw(pw) { const salt = rid(16); return { salt, iter: PBKDF2_ITER, hash: await derive(pw, salt, PBKDF2_ITER) }; }
+async function pwOk(rec, pw) {
+  const h = await derive(pw, rec.salt, rec.iter || PBKDF2_ITER);
+  return h.length === rec.hash.length && crypto.subtle.timingSafeEqual(enc.encode(h), enc.encode(rec.hash));
+}
+const cleanEmail = (v) => String(v || "").trim().toLowerCase().slice(0, 120);
+const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+// o que o browser recebe do progresso (sem o nome do ficheiro no KV)
+function pubProg(p) {
+  if (!p) return {};
+  const o = {};
+  if (p.theory) o.theory = p.theory;
+  if (p.quiz) o.quiz = { score: p.quiz.score, total: p.quiz.total, passed: !!p.quiz.passed, tries: p.quiz.tries || 0 };
+  if (p.video) o.video = { t: p.video.t, size: p.video.size, type: p.video.type, status: p.video.status, note: p.video.note || "", reviewed: p.video.reviewed || "" };
+  return o;
+}
+// uma aula está aberta se todas as anteriores já têm vídeo enviado
+function openUpTo(prog) {
+  let i = 0;
+  while (i < LESSONS.length - 1 && prog[LESSONS[i].id] && prog[LESSONS[i].id].video) i++;
+  return i;
+}
+const outline = () => LESSONS.map(({ id, title, short, img, minutes }) => ({ id, title, short, img, minutes }));
+const publicLesson = (l) => ({ ...l, quiz: l.quiz.map(({ q, o }) => ({ q, o })) });
+
+async function progressOf(env, uid) {
+  const rows = (await env.DB.prepare("SELECT lesson, data FROM progress WHERE uid=?").bind(uid).all()).results;
+  return Object.fromEntries(rows.map((r) => [r.lesson, JSON.parse(r.data)]));
+}
+const saveProg = (env, uid, lesson, data, now) =>
+  env.DB.prepare("INSERT INTO progress(uid,lesson,t,data) VALUES(?,?,?,?) ON CONFLICT(uid,lesson) DO UPDATE SET t=excluded.t, data=excluded.data")
+    .bind(uid, lesson, now, JSON.stringify(data)).run();
+
+// apagar uma pessoa: conta, progresso e vídeos
+export async function deleteCourseUser(env, uid) {
+  await courseTables(env);
+  const prog = await progressOf(env, uid);
+  for (const p of Object.values(prog)) if (p.video && p.video.key) await env.MEDIA.delete(p.video.key);
+  await env.DB.batch([env.DB.prepare("DELETE FROM accounts WHERE uid=?").bind(uid), env.DB.prepare("DELETE FROM progress WHERE uid=?").bind(uid)]);
+}
+export async function hasAccount(env, uid) {
+  await courseTables(env);
+  return !!(await env.DB.prepare("SELECT 1 FROM accounts WHERE uid=?").bind(uid).first());
+}
+
+// h = utilidades do index.js: { json, text, empty, body, nowISO, ago, sha256, tokenUrlsafe, userFromToken, ipOf, geoOf, kvGet, kvSet, push, isAdmin }
+export async function courseRoute(req, env, ctx, url, h) {
+  const p = url.pathname, m = req.method, DB = env.DB;
+  const { json, text, empty, body, nowISO, ago } = h;
+  if (!p.startsWith("/api/course") && !p.startsWith("/api/auth/")) return null;
+  await courseTables(env);
+
+  const bearer = () => { const a = req.headers.get("Authorization") || ""; return a.startsWith("Bearer ") ? a.slice(7) : ""; };
+  async function student() { // pessoa com conta do curso (email + password)
+    const [uid, u] = await h.userFromToken(env, bearer());
+    if (!u) return [null, null, null];
+    const acc = await DB.prepare("SELECT email FROM accounts WHERE uid=?").bind(uid).first();
+    return acc ? [uid, u, acc.email] : [null, null, null];
+  }
+  async function session(uid, u, email) {
+    const token = h.tokenUrlsafe(24);
+    await DB.prepare("INSERT INTO tokens(h,uid) VALUES(?,?)").bind(await h.sha256(token), uid).run();
+    return json({ uid, token, name: u.name, ig: u.ig || "", picture: u.picture || "", email, course: true });
+  }
+
+  // ---------- contas ----------
+  if (p === "/api/auth/signup" && m === "POST") {
+    const d = await body(req);
+    if (d.website) return empty();
+    const name = String(d.name || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    const email = cleanEmail(d.email), pw = String(d.password || "");
+    if (!name) return text("Escreve o teu nome", 400);
+    if (!EMAIL.test(email)) return text("Email inválido", 400);
+    if (pw.length < 8) return text("A password tem de ter pelo menos 8 caracteres", 400);
+    if (pw.length > 200) return text("Password demasiado comprida", 400);
+    if (!d.accept) return text("Tens de aceitar a nota de privacidade", 400);
+    if (await DB.prepare("SELECT 1 FROM accounts WHERE email=?").bind(email).first())
+      return text("Já existe uma conta com este email. Entra com a tua password.", 409);
+    const ip = h.ipOf(req), now = nowISO();
+    // quem já se registou para comentar (só com o nome) fica com a mesma conta
+    let [uid, u] = await h.userFromToken(env, d.token);
+    if (uid && await DB.prepare("SELECT 1 FROM accounts WHERE uid=?").bind(uid).first()) [uid, u] = [null, null];
+    if (!uid) {
+      if ((await DB.prepare("SELECT COUNT(*) n FROM users WHERE ip=? AND created>?").bind(ip, ago(86400)).first()).n >= 5)
+        return text("Demasiados registos a partir desta rede. Tenta amanhã.", 429);
+      uid = rid(4);
+      u = { name, ig: "", email, created: now, provider: "email", ip, geo: h.geoOf(req) };
+      await DB.prepare("INSERT INTO users(uid,created,ip,data) VALUES(?,?,?,?)").bind(uid, now, ip, JSON.stringify(u)).run();
+    } else {
+      u = { ...u, name, email, provider: "email" };
+      await DB.prepare("UPDATE users SET data=? WHERE uid=?").bind(JSON.stringify(u), uid).run();
+    }
+    await DB.prepare("INSERT INTO accounts(email,uid,data) VALUES(?,?,?)").bind(email, uid, JSON.stringify({ ...(await newPw(pw)), created: now })).run();
+    ctx.waitUntil((async () => {
+      if ((await h.notifyCfg(env)).comments) await h.push(env, `Novo aluno no curso: ${name}`, email, ["guitar"], `${env.SITE}/admin#curso`);
+    })());
+    return session(uid, u, email);
+  }
+  if (p === "/api/auth/login" && m === "POST") {
+    const d = await body(req);
+    const ip = h.ipOf(req), now = nowISO(), fk = "login_fail:" + ip;
+    const fails = (await h.kvGet(env, fk, [])).filter((t) => t > ago(15 * 60));
+    if (fails.length >= 10) return text("Demasiadas tentativas. Espera 15 minutos.", 429);
+    const email = cleanEmail(d.email);
+    const acc = await DB.prepare("SELECT uid, data FROM accounts WHERE email=?").bind(email).first();
+    if (!acc || !(await pwOk(JSON.parse(acc.data), String(d.password || "")))) {
+      await h.kvSet(env, fk, fails.concat([now]));
+      return text("Email ou password errados.", 401);
+    }
+    const r = await DB.prepare("SELECT data FROM users WHERE uid=?").bind(acc.uid).first();
+    if (!r) return text("Email ou password errados.", 401);
+    return session(acc.uid, JSON.parse(r.data), email);
+  }
+  if (p === "/api/auth/password" && m === "POST") {
+    const [uid, , email] = await student();
+    if (!uid) return text("Entra outra vez.", 401);
+    const d = await body(req), pw = String(d.password || "");
+    const acc = await DB.prepare("SELECT data FROM accounts WHERE uid=?").bind(uid).first();
+    if (!(await pwOk(JSON.parse(acc.data), String(d.old || "")))) return text("A password atual está errada.", 403);
+    if (pw.length < 8 || pw.length > 200) return text("A password nova tem de ter pelo menos 8 caracteres", 400);
+    await DB.prepare("UPDATE accounts SET data=? WHERE email=?").bind(JSON.stringify({ ...JSON.parse(acc.data), ...(await newPw(pw)) }), email).run();
+    return empty();
+  }
+
+  // ---------- curso (aluno) ----------
+  if (p === "/api/course" && m === "GET") {
+    const [uid, u, email] = await student();
+    const out = { title: COURSE.title, summary: COURSE.summary, pass: COURSE.pass, lessons: outline(), me: null };
+    if (uid) {
+      const prog = await progressOf(env, uid);
+      out.me = { name: u.name, email };
+      out.progress = Object.fromEntries(Object.entries(prog).map(([k, v]) => [k, pubProg(v)]));
+      out.open = openUpTo(prog);
+    }
+    return json(out);
+  }
+  let mm = p.match(/^\/api\/course\/lesson\/([\w-]+)(?:\/(theory|quiz|video))?$/);
+  if (mm) {
+    const idx = LESSONS.findIndex((l) => l.id === mm[1]);
+    if (idx < 0) return text("Aula não encontrada", 404);
+    const L = LESSONS[idx], what = mm[2];
+    const [uid, u] = await student();
+    if (!uid) return text("Para fazer o curso tens de entrar na tua conta.", 401);
+    const prog = await progressOf(env, uid);
+    if (idx > openUpTo(prog)) return text("Esta aula abre quando enviares o vídeo da aula anterior.", 403);
+    const cur = prog[L.id] || {}, now = nowISO();
+
+    if (!what && m === "GET")
+      return json({ lesson: publicLesson(L), n: idx + 1, total: LESSONS.length, pass: COURSE.pass, progress: pubProg(cur),
+        prev: LESSONS[idx - 1] ? { id: LESSONS[idx - 1].id, title: LESSONS[idx - 1].title } : null,
+        next: LESSONS[idx + 1] ? { id: LESSONS[idx + 1].id, title: LESSONS[idx + 1].title } : null });
+    if (what === "theory" && m === "POST") {
+      if (!cur.theory) { cur.theory = now; await saveProg(env, uid, L.id, cur, now); }
+      return json(pubProg(cur));
+    }
+    if (what === "quiz" && m === "POST") {
+      if (!cur.theory) return text("Lê primeiro a teoria.", 403);
+      const ans = (await body(req)).answers;
+      if (!Array.isArray(ans) || ans.length !== L.quiz.length) return text("Responde a todas as perguntas.", 400);
+      const ok = L.quiz.map((q, i) => Number(ans[i]) === q.a);
+      const score = ok.filter(Boolean).length, total = L.quiz.length, passed = score >= Math.ceil(total * COURSE.pass);
+      const q = cur.quiz || {}; // depois de passar, fica a melhor nota
+      cur.quiz = { score: q.passed ? Math.max(score, q.score) : score, total, passed: passed || !!q.passed, tries: (q.tries || 0) + 1, t: now };
+      await saveProg(env, uid, L.id, cur, now);
+      // só depois de passar se mostram as respostas certas e as explicações
+      const results = L.quiz.map((x, i) => (passed ? { ok: ok[i], a: x.a, why: x.why } : { ok: ok[i] }));
+      return json({ score, total, passed, results, progress: pubProg(cur) });
+    }
+    if (what === "video" && m === "PUT") {
+      if (!(cur.quiz && cur.quiz.passed)) return text("Primeiro tens de passar nas perguntas.", 403);
+      const type = (req.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+      const ext = VIDEO_EXT[type];
+      if (!ext) return text("Formato de vídeo não aceite (usa mp4, mov ou webm).", 415);
+      if (Number(req.headers.get("Content-Length") || 0) > VIDEO_MAX) return text("O vídeo tem mais de 25 MB.", 413);
+      const buf = await req.arrayBuffer();
+      if (buf.byteLength > VIDEO_MAX) return text("O vídeo tem mais de 25 MB.", 413);
+      if (buf.byteLength < 1000) return text("O vídeo está vazio.", 400);
+      const key = `curso/${uid}/${L.id}/${rid(8)}.${ext}`;
+      await env.MEDIA.put(key, buf, { metadata: { type } });
+      if (cur.video && cur.video.key) await env.MEDIA.delete(cur.video.key);
+      cur.video = { key, type, size: buf.byteLength, t: now, status: "pending" };
+      await saveProg(env, uid, L.id, cur, now);
+      ctx.waitUntil(h.push(env, `Vídeo novo no curso: ${u.name}`, `Aula ${idx + 1}: ${L.title}`, ["movie_camera"], `${env.SITE}/admin#curso`));
+      return json({ progress: pubProg(cur), open: openUpTo({ ...prog, [L.id]: cur }) });
+    }
+    if (what === "video" && m === "GET") {
+      if (!cur.video) return text("Ainda sem vídeo", 404);
+      const o = await env.MEDIA.get(cur.video.key, "stream");
+      return o ? new Response(o, { headers: { "Content-Type": cur.video.type, "Cache-Control": "private, no-store" } }) : text("Vídeo não encontrado", 404);
+    }
+    return text("Pedido inválido", 400);
+  }
+
+  // ---------- curso (admin) ----------
+  if (!p.startsWith("/api/course/admin")) return text("Pedido inválido", 400);
+  if (!(await h.isAdmin(req, env))) return text("Acesso restrito", 401);
+  if (p === "/api/course/admin" && m === "GET") {
+    const accs = (await DB.prepare("SELECT a.email, a.uid, u.data FROM accounts a JOIN users u ON u.uid=a.uid").all()).results;
+    const rows = (await DB.prepare("SELECT uid, lesson, t, data FROM progress").all()).results;
+    const by = {};
+    for (const r of rows) (by[r.uid] ||= {})[r.lesson] = { ...pubProg(JSON.parse(r.data)), t: r.t };
+    const students = accs.map(({ email, uid, data }) => {
+      const u = JSON.parse(data), prog = by[uid] || {};
+      const last = Object.values(prog).map((x) => x.t).sort().pop() || "";
+      return { uid, email, name: u.name, created: u.created, geo: u.geo || "", last, progress: prog };
+    }).sort((a, b) => (b.last || b.created).localeCompare(a.last || a.created));
+    return json({ lessons: outline(), students });
+  }
+  if (p === "/api/course/admin/video" && m === "GET") {
+    const r = await DB.prepare("SELECT data FROM progress WHERE uid=? AND lesson=?").bind(url.searchParams.get("uid") || "", url.searchParams.get("lesson") || "").first();
+    const v = r && JSON.parse(r.data).video;
+    const o = v && await env.MEDIA.get(v.key, "stream");
+    return o ? new Response(o, { headers: { "Content-Type": v.type, "Cache-Control": "private, no-store" } }) : text("Vídeo não encontrado", 404);
+  }
+  if (p === "/api/course/admin/review" && m === "POST") {
+    const d = await body(req);
+    if (!["approved", "redo", "pending"].includes(d.status)) return text("Estado inválido", 400);
+    const r = await DB.prepare("SELECT data FROM progress WHERE uid=? AND lesson=?").bind(String(d.uid || ""), String(d.lesson || "")).first();
+    const cur = r && JSON.parse(r.data);
+    if (!cur || !cur.video) return text("Sem vídeo para rever", 404);
+    cur.video = { ...cur.video, status: d.status, note: String(d.note || "").trim().slice(0, 2000), reviewed: nowISO() };
+    await DB.prepare("UPDATE progress SET data=? WHERE uid=? AND lesson=?").bind(JSON.stringify(cur), d.uid, d.lesson).run();
+    return empty();
+  }
+  if (p === "/api/course/admin/password" && m === "POST") { // password temporária para quem se esqueceu
+    const uid = String((await body(req)).uid || "");
+    const acc = await DB.prepare("SELECT email, data FROM accounts WHERE uid=?").bind(uid).first();
+    if (!acc) return text("Sem conta", 404);
+    const pw = h.tokenUrlsafe(9).replace(/[-_]/g, "x");
+    await DB.batch([
+      DB.prepare("UPDATE accounts SET data=? WHERE uid=?").bind(JSON.stringify({ ...JSON.parse(acc.data), ...(await newPw(pw)) }), uid),
+      DB.prepare("DELETE FROM tokens WHERE uid=?").bind(uid)]);
+    return json({ email: acc.email, password: pw });
+  }
+  return text("Pedido inválido", 400);
+}
