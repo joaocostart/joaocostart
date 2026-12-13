@@ -154,7 +154,10 @@ function style(){K.css();if(!styled){const s=document.createElement('style');s.t
 async function landing(){
   m.innerHTML=head('Música · aprende comigo')+'<div class="cz"><p class="lede" style="text-align:center">A carregar…</p></div>';
   let d;
-  try{d=await call('/api/course')}catch(e){m.innerHTML=head('Música')+`<div class="cz"><p class="cz-msg">${esc(e.message)}</p></div>`;return}
+  try{d=await call('/api/course')}catch(e){  // servidor em baixo: mostra na mesma como entrar
+    m.innerHTML=head('Música · aprende comigo')+`<div class="cz" style="text-align:center"><p class="lede" style="margin:0 auto 26px">Dez aulas de guitarra, passo a passo: teoria, perguntas e prática em vídeo.</p>
+     <div class="cz-ctas" style="justify-content:center"><a class="cz-btn" href="/curso/entrar">Criar conta e começar</a><a class="cz-btn ghost" href="/curso/entrar">Entrar</a></div>
+     <p class="cz-msg">Não foi possível carregar a lista de aulas agora. Tenta daqui a pouco.</p></div>`;return}
   outlineC=d;
   if(tok()&&!d.me&&acct&&acct.course){saveAcct({...acct,course:false})}  // sessão terminada
   const prog=d.progress||{},n=d.lessons.length,sent=d.lessons.filter(l=>prog[l.id]&&prog[l.id].video).length,
