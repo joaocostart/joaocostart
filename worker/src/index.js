@@ -357,7 +357,7 @@ async function route(req, env, ctx, url) {
 
   // ---------- curso de guitarra (curso.js) ----------
   const course = await courseRoute(req, env, ctx, url, { json, text, empty, body, nowISO, ago, sha256, tokenUrlsafe, userFromToken,
-    ipOf, geoOf, kvGet, kvSet, push, notifyCfg, isAdmin });
+    ipOf, geoOf, kvGet, kvSet, push, notifyCfg, isAdmin, cleanIg, pageTitle });
   if (course) return course;
 
   // ---------- conteúdo e ficheiros (leitura pública; é o que o site mostra) ----------

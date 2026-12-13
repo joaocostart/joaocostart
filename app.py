@@ -152,6 +152,8 @@ def ssr(path):
             return 404, "Página não encontrada", "", None, "<h1>Página não encontrada</h1>" + lst
         return (200, "Curso de guitarra", COURSE["summary"], None,
                 f'<h1>{_e(COURSE["title"])}</h1><p>{_e(COURSE["summary"])}</p>' + lst)
+    if sec == "conta" and not pid:
+        return 200, "Perfil", "A tua conta: nome, foto, email, password e progresso no curso.", None, "<h1>Perfil</h1><p>Entra na tua conta para veres o teu perfil.</p>"
     if sec == "privacidade" and not pid:
         return 200, "Privacidade", PRIVACY_PT[0], None, "<h1>Privacidade</h1>" + "".join(f"<p>{_e(t)}</p>" for t in PRIVACY_PT)
     if sec not in SITE_SECS:
@@ -214,7 +216,7 @@ def home():
 @app.get("/<sec>")
 @app.get("/<sec>/<pid>")
 def page(sec, pid=""):
-    if sec not in SITE_SECS + ["privacidade", "teoria", "curso"]:
+    if sec not in SITE_SECS + ["privacidade", "teoria", "curso", "conta"]:
         return render(f"/{sec}")
     return render(f"/{sec}/{pid}" if pid else f"/{sec}")
 
@@ -238,7 +240,7 @@ def ads_txt():
 
 @app.get("/robots.txt")
 def robots():
-    return Response(f"User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /auth/\nSitemap: {request.host_url}sitemap.xml\n",
+    return Response(f"User-agent: *\nDisallow: /admin\nDisallow: /api/\nDisallow: /auth/\nDisallow: /conta\nSitemap: {request.host_url}sitemap.xml\n",
                     mimetype="text/plain")
 
 

@@ -47,6 +47,25 @@ nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:-2px;heigh
 nav a:hover,nav a.on{color:var(--ink)}
 nav a.on::after,nav a:hover::after{transform:scaleX(1)}
 #lg{color:var(--dim);padding-left:16px;border-left:1px solid var(--line);white-space:nowrap}
+#accw{position:relative;padding-left:16px;border-left:1px solid var(--line)}
+#acc{display:inline-flex;align-items:center;gap:8px;color:var(--gold);text-decoration:none;white-space:nowrap;max-width:220px;background:none;border:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:2px 0}
+#acc span{overflow:hidden;text-overflow:ellipsis}#acc:hover,#acc[aria-expanded=true]{color:var(--ink)}
+#acc i{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--gold);color:#f3ead8;font:italic 500 16px var(--disp);letter-spacing:0;overflow:hidden}
+#acc i img{width:100%;height:100%;object-fit:cover}
+#acc .car{font-size:9px;transition:transform .25s}#acc[aria-expanded=true] .car{transform:rotate(180deg)}
+#accm{position:absolute;right:0;top:calc(100% + 12px);z-index:60;min-width:250px;background:#f4ecdc;border:1px solid var(--line);outline:1px solid var(--line);outline-offset:3px;box-shadow:0 18px 36px rgba(60,40,15,.25);padding:8px 0;text-transform:none;letter-spacing:0;font:17px/1.4 var(--serif);animation:accm .18s ease}
+@keyframes accm{from{opacity:0;transform:translateY(-6px)}}
+#accm .who{display:flex;gap:12px;align-items:center;padding:10px 18px 14px;border-bottom:1px solid var(--line);margin-bottom:6px}
+#accm .who i{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--gold);color:#f3ead8;font:italic 500 22px var(--disp);overflow:hidden}
+#accm .who i img{width:100%;height:100%;object-fit:cover}
+#accm .who b{display:block;font-family:var(--disp);font-size:21px;font-weight:500;font-style:italic;line-height:1.15;color:var(--ink)}
+#accm .who small{display:block;color:var(--dim);font-size:13.5px;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+#accm a,#accm button{display:flex;gap:12px;align-items:center;width:100%;padding:9px 18px;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;font:inherit;text-align:left}
+#accm a:hover,#accm button:hover{background:rgba(139,106,47,.12);color:var(--gold)}
+#accm a em,#accm button em{font-style:normal;width:18px;text-align:center;color:var(--gold)}
+#accm hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+#accm .bar{height:4px;background:var(--bg3);margin:2px 18px 8px}#accm .bar i{display:block;height:100%;background:var(--gold)}
+.cav{overflow:hidden}.cav img{width:100%;height:100%;object-fit:cover}
 #lg a{cursor:pointer;text-decoration:none;margin:0 4px;transition:color .2s}
 #lg a:hover,#lg a.on{color:var(--gold)}
 main{flex:1;padding:40px 0 110px}
@@ -310,6 +329,8 @@ main.enter{animation:pin .6s var(--ease) backwards}
  header .wrap{padding:14px 0 10px;gap:6px 12px}
  .hright{display:contents}
  #lg{order:1;border:0;padding:0}
+ #accw{order:1;border:0;padding:0;margin-left:auto}
+ #accm{right:-8px;min-width:240px}
  nav{order:2;width:100%;justify-content:space-between;gap:2px 0;margin-top:4px}
  nav a{padding:4px 2px;letter-spacing:.12em;font-size:12.5px}nav a::after{left:2px;right:2px}nav a+a::before{display:none}
  main{padding:26px 0 70px}
@@ -328,7 +349,7 @@ main.enter{animation:pin .6s var(--ease) backwards}
  .lk img{width:100%}
 }
 </style></head><body>
-<header><div class="wrap"><a id="logo" href="/"><span id="logoname"></span></a><div class="hright"><nav id="nav" class="mono"></nav><span id="lg" class="mono"><a data-l="pt" onclick="setLang('pt')">PT</a>/<a data-l="en" onclick="setLang('en')">EN</a></span></div></div></header>
+<header><div class="wrap"><a id="logo" href="/"><span id="logoname"></span></a><div class="hright"><nav id="nav" class="mono"></nav><div id="accw" class="mono"></div><span id="lg" class="mono"><a data-l="pt" onclick="setLang('pt')">PT</a>/<a data-l="en" onclick="setLang('en')">EN</a></span></div></div></header>
 <main id="m" class="wrap"></main>
 <footer id="ft"></footer>
 <div id="prog" aria-hidden="true"></div>
@@ -341,6 +362,28 @@ const T={pt:{musica:'música',escrita:'escrita',podcast:'podcast',opinioes:'opin
  en:{musica:'music',escrita:'writing',podcast:'podcast',opinioes:'opinions',curso:'course',teoria:'theory',desc:{musica:'Original songs and covers.',escrita:'Poems and loose thoughts.',podcast:'Conversations about whatever is on my mind.',opinioes:'What I’ve been listening to — and what I make of it.'},contents:'Contents',read:'open link',listen:'listen to my take',copy:'copy link',copied:'link copied ✓',igcopied:'link copied — paste it on Instagram (stories or bio)',recent:'Latest',featured:'Featured',readmore:'read',open:'view',explore:'explore',openon:'open on',readtxt:'Read as text',theory:'Guitar theory',theoryAll:'see every topic',prev:'previous',next:'next',items:n=>n+(n===1?' piece':' pieces'),audio:'audio',tag:'Music, writing, a podcast and opinions on what I listen to.',soon:'Coming soon.',soonTxt:"I'm still preparing this part.",follow:'Follow',explorefoot:'Explore',top:'back to top ↑',privacy:'Privacy',privacyTxt:['If you accept cookies, the site also uses Google Analytics and records what you do on each page (time, how far you read, what you listened to and which links you clicked), plus device details (graphics card, battery). If you choose “Essential only”, none of this is collected. ','This site records visits for statistics: date, page viewed, where you came from, device type and browser, IP address and the approximate location and provider derived from it. Each browser gets an anonymous number stored in the browser itself, to tell new visits from repeat ones.','To comment you do a simple sign-up (your name and, optionally, your @instagram), saved in this browser. Your name, @instagram and comments are public; your visits from this browser become linked to your registration (visible only to me).','To take the guitar course you create an account with your name, email and password (the password is stored hashed, never as plain text). I keep your lesson progress and the videos of the practical part, which only I can see and which are deleted if you delete the account.','Data is stored on my own server, is not sold or shared, and visits are deleted after 90 days. The site shows Google AdSense ads, which may use their own cookies.','To delete your data or ask questions, contact me through the social links at the bottom of the page. You can also clear this site’s data in your browser to stop being recognised.'],notfound:"I couldn't find this page.",comments:'Comments',cmn:n=>n===1?'1 comment':n+' comments',nocm:'No comments yet. Be the first.',leave:'Comment',signin:'Sign in',welcome:'Welcome',welcomeTxt:'Sign in with one click to comment and keep your thoughts. I only use your name, email and photo.',later:'Not now',withFb:'Continue with Facebook',withG:'Continue with Google',orName:'or sign up with just your name',account:'My account',mycm:'Your comments',nomycm:'You haven’t commented yet.',logout:'Sign out',delacct:'Delete my account',delask:'Delete your account? Your registration data will be erased.',delcm:'Also delete your comments?',via:'signed in with',loginToComment:'Sign in to comment:',as:'Commenting as',notyou:'not you?',regintro:'To comment, sign up once — it stays saved in this browser.',email:'Email (optional, only I see it)',accept:'I accept the <a href="/privacidade">privacy policy</a>',regsend:'Sign up and post',name:'Name',ig:'Instagram (optional)',say:'Comment',send:'Post',sending:'Posting…',cmnote:'Your name and comment are public; @instagram is optional. After commenting, your later visits from this browser are linked to your name (only I can see this). <a href="/privacidade">Privacy</a>',replied:' replied',cmerr:"Couldn't post. Please try again."}};
 let L='pt';try{L=localStorage.getItem('lang')||'pt'}catch(e){}
 let cache=null,keyNav=null;
+function accLink(){const w=$('#accw');if(!w)return;let u=null;try{u=JSON.parse(localStorage.getItem('acct')||'null')}catch(e){}
+  const n=u&&u.token&&(u.name||'').trim(),en=L==='en';
+  if(!n){w.innerHTML=`<a id="acc" href="/curso/entrar?next=%2Fconta" title="${en?'Sign in or create an account':'Entrar ou criar conta'}"><span>${en?'sign in':'entrar'}</span></a>`;return}
+  const ini=esc(n.charAt(0).toUpperCase()),av=u.picture?`<img src="${esc(u.picture)}" alt="" data-i="${ini}" onerror="this.replaceWith(this.dataset.i)">`:ini;
+  const it=(href,ic,pt,e)=>`<a href="${href}" role="menuitem"><em>${ic}</em>${en?e:pt}</a>`;
+  w.innerHTML=`<button id="acc" type="button" aria-haspopup="menu" aria-expanded="false"><i>${av}</i><span>${esc(n.split(' ')[0])}</span><span class="car">▼</span></button>`
+   +`<div id="accm" role="menu" hidden><div class="who"><i>${av}</i><div><b>${esc(n)}</b><small>${esc(u.email||(u.ig?'@'+u.ig:''))}</small></div></div>`
+   +it('/conta','◉','O meu perfil','My profile')
+   +(u.course?it('/curso','♪','O meu progresso no curso','My course progress'):it('/conta#pf-pw','♪','Inscrever-me no curso','Join the course'))
+   +it('/conta#pf-cm','❝','Os meus comentários','My comments')
+   +it('/conta#pf-dados','✎','Editar nome e foto','Edit name and photo')
+   +it('/conta#pf-pw','⚿','Password e segurança','Password and security')
+   +`<hr><button type="button" role="menuitem" id="accout"><em>⇥</em>${en?'Sign out':'Sair'}</button></div>`}
+function accClose(){const b=$('#acc'),mm=$('#accm');if(mm&&!mm.hidden){mm.hidden=true;b.setAttribute('aria-expanded','false')}}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('#acc');
+  if(b&&b.tagName==='BUTTON'){const mm=$('#accm'),open=mm.hidden;mm.hidden=!open;b.setAttribute('aria-expanded',String(open));return}
+  if(e.target.closest('#accout')){let u=null;try{u=JSON.parse(localStorage.getItem('acct')||'null')}catch(x){}
+    try{if(u&&u.token)await fetch(API+'/api/me/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:u.token})})}catch(x){}
+    acct=null;try{localStorage.removeItem('acct')}catch(x){}accLink();if(/^\/(conta|curso\/.)/.test(location.pathname))go('/curso');else route();return}
+  if(!e.target.closest('#accm'))accClose();else if(e.target.closest('a'))accClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')accClose()});
 function setLang(l){L=l;try{localStorage.setItem('lang',l)}catch(e){}route()}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const src=i=>'/media/'+i.file;
@@ -468,11 +511,12 @@ async function route(){
   document.documentElement.lang=L;
   $('#logoname').textContent=site.name||'';document.title=site.name||'';
   const has=k=>k==='opinioes'?d.posts.length:d.items.some(i=>i.section===k);
-  $('#nav').innerHTML=['musica','curso',...SECS.slice(1),'teoria'].map((k,n)=>`<a href="/${k}" class="${sec===k?'on':''}"><b>${num(n+1)}</b>${T[L][k]}</a>`).join('');
+  $('#nav').innerHTML=[...SECS,'teoria','curso'].map((k,n)=>`<a href="/${k}" class="${sec===k?'on':''}"><b>${num(n+1)}</b>${T[L][k]}</a>`).join('');
   document.querySelectorAll('#lg a').forEach(a=>a.classList.toggle('on',a.dataset.l===L));
-  footer(site);
+  footer(site);accLink();
   if(sec==='privacidade'){m.innerHTML=`<article class="post"><h1 class="disp">${T[L].privacy}</h1><span class="rule"></span>${T[L].privacyTxt.map(t=>`<p style="margin-bottom:18px">${t}</p>`).join('')}</article>`}
   else if(sec==='teoria'){await loadTheory();if(location.pathname.split('/')[1]!=='teoria')return;theoryPage(id||'')}
+  else if(sec==='conta'){await loadCourse();if(location.pathname.split('/')[1]!=='conta')return;accountPage()}
   else if(sec==='curso'){await loadCourse();if(location.pathname.split('/')[1]!=='curso')return;coursePage(id||'')}
   else if(sec==='opinioes')id?postPage(d,id):listPage(d,'opinioes');
   else if(SECS.includes(sec))id?itemPage(d,sec,id):listPage(d,sec);
@@ -481,7 +525,7 @@ async function route(){
 
 let theoryP=null;  // página de teoria: o script só é carregado quando se abre
 let courseP=null;  // curso: precisa do teoria.js (diagramas e som) e do curso.js
-function loadCourse(){return courseP||(courseP=loadTheory().then(()=>new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='/s/curso.js?v=2';sc.onload=ok;sc.onerror=()=>{courseP=null;ko()};document.head.appendChild(sc)})))}
+function loadCourse(){return courseP||(courseP=loadTheory().then(()=>new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='/s/curso.js?v=4';sc.onload=ok;sc.onerror=()=>{courseP=null;ko()};document.head.appendChild(sc)})))}
 function loadTheory(){return theoryP||(theoryP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='/s/teoria.js?v=16';sc.onload=ok;sc.onerror=()=>{theoryP=null;ko()};document.head.appendChild(sc)}))}
 
 function footer(site){  // rodapé minimalista: © · secções · privacidade · redes
@@ -578,8 +622,8 @@ function postPage(d,id){
 let me={};try{me=JSON.parse(localStorage.getItem('me')||'{}')}catch(e){}
 let acct=null;try{acct=JSON.parse(localStorage.getItem('acct')||'null')}catch(e){}
 if(acct&&acct.token)fetch(API+'/api/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:acct.token})})
-  .then(async r=>{if(r.status===404){acct=null;try{localStorage.removeItem('acct')}catch(e){}}else if(r.ok){const u=await r.json();acct={...acct,...u};try{localStorage.setItem('acct',JSON.stringify(acct))}catch(e){}}}).catch(()=>{});
-const commentHTML=c=>`<div class="cm"><div class="cmh"><span class="cav" aria-hidden="true">${esc((c.name||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(c.name)}</b>${c.ig?`<a href="https://www.instagram.com/${encodeURIComponent(c.ig)}/" target="_blank" rel="nofollow ugc noopener">@${esc(c.ig)}</a>`:''}<span class="mono">${fdate(c.t.slice(0,10))}</span></div><p>${esc(en(c,'text'))}</p>`
+  .then(async r=>{if(r.status===404){acct=null;try{localStorage.removeItem('acct')}catch(e){}window.accLink&&accLink()}else if(r.ok){const u=await r.json();acct={...acct,...u};try{localStorage.setItem('acct',JSON.stringify(acct))}catch(e){}window.accLink&&accLink()}}).catch(()=>{});
+const commentHTML=c=>`<div class="cm"><div class="cmh"><span class="cav" aria-hidden="true">${c.picture?`<img src="${esc(c.picture)}" alt="" loading="lazy" data-i="${esc((c.name||'?').trim().charAt(0).toUpperCase())}" onerror="this.replaceWith(this.dataset.i)">`:esc((c.name||'?').trim().charAt(0).toUpperCase())}</span><b>${esc(c.name)}</b>${c.ig?`<a href="https://www.instagram.com/${encodeURIComponent(c.ig)}/" target="_blank" rel="nofollow ugc noopener">@${esc(c.ig)}</a>`:''}<span class="mono">${fdate(c.t.slice(0,10))}</span></div><p>${esc(en(c,'text'))}</p>`
   +(c.reply?`<div class="rp"><span class="mono">${esc(cache.site.name||'')}${T[L].replied}</span><p>${esc(en(c,'reply'))}</p></div>`:'')+'</div>';
 const commentsSection=key=>`<section class="comments" id="comentarios"><h2 class="mono">${T[L].comments}</h2><div id="clist"></div><div id="cbox">${commentForm(key)}</div></section>`;
 async function loadComments(key){
@@ -598,7 +642,7 @@ function commentForm(key){
     +fld(T[L].say,`<textarea name="text" required maxlength="1500" rows="4"></textarea>`,'full')
     +`<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">`
     +`<div class="row"><label class="acc"><input type="checkbox" name="accept" required><span>${T[L].accept}</span></label><button>${T[L].send}</button></div><p class="cmsg" role="status"></p></form>`}
-function signOut(key){acct=null;try{localStorage.removeItem('acct')}catch(e){};$('#cbox').innerHTML=commentForm(key)}
+function signOut(key){acct=null;try{localStorage.removeItem('acct')}catch(e){};accLink();$('#cbox').innerHTML=commentForm(key)}
 async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error((await r.text())||T[L].cmerr);return r.json()}
 async function sendComment(ev,key){
   ev.preventDefault();const f=ev.target,b=f.querySelector('button'),msg=f.querySelector('.cmsg'),label=b.textContent;
@@ -607,7 +651,7 @@ async function sendComment(ev,key){
     if(!acct){
       const a=await post(API+'/api/register',{name:f.name.value,ig:f.ig.value,accept:f.accept.checked,website:f.website.value});
       if(!a.token)throw new Error(T[L].cmerr);
-      acct={token:a.token,name:a.name,ig:a.ig};try{localStorage.setItem('acct',JSON.stringify(acct))}catch(e){};}
+      acct={token:a.token,name:a.name,ig:a.ig};try{localStorage.setItem('acct',JSON.stringify(acct))}catch(e){};accLink();}
     await post(API+'/api/comments',{page:key,token:acct.token,text:f.text.value});
     const [sec,id]=key.split('/'),o=(sec==='opinioes'?cache.posts:cache.items).find(x=>x.id===id);if(o)o.comments=(o.comments||0)+1;
     await loadComments(key);$('#cbox').innerHTML=commentForm(key);
@@ -665,11 +709,11 @@ onkeydown=e=>{if(!keyNav||/INPUT|TEXTAREA/.test(document.activeElement.tagName))
   if(e.key==='ArrowLeft'&&keyNav.prev)go(keyNav.prev);
   if(e.key==='ArrowRight'&&keyNav.next)go(keyNav.next)};
 /* navegação sem recarregar a página (os endereços são reais, para a Google os ver) */
-function go(url){if(url!==location.pathname+location.search)history.pushState(null,'',url);route()}
+function go(url){if(url!==location.pathname+location.search+location.hash)history.pushState(null,'',url);accClose();route()}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||a.target||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
   const u=new URL(a.getAttribute('href'),location.href);if(u.origin!==location.origin)return;
   if(/^\/(admin|media|api|auth|p|s)(\/|$)|\.(xml|txt|js|webmanifest)$/.test(u.pathname))return;
   if(u.hash&&u.pathname===location.pathname)return;  // âncora na própria página
-  e.preventDefault();go(u.pathname)});
+  e.preventDefault();go(u.pathname+u.search+u.hash)});
 onpopstate=route;onhashchange=()=>{if(/^#\//.test(location.hash))route()};route();
 </script></body></html>

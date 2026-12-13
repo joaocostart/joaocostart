@@ -13,7 +13,7 @@ let timers=[],cam=null,st={},outlineC=null;
 /* ---------- utilidades ---------- */
 const tok=()=>(acct&&acct.token)||'';
 const isStudent=()=>!!(acct&&acct.token&&acct.course);
-function saveAcct(a){acct=a;try{a?localStorage.setItem('acct',JSON.stringify(a)):localStorage.removeItem('acct')}catch(e){}}
+function saveAcct(a){acct=a;try{a?localStorage.setItem('acct',JSON.stringify(a)):localStorage.removeItem('acct')}catch(e){}window.accLink&&accLink()}
 async function call(path,{method='GET',body}={}){
   const h={};if(tok())h.Authorization='Bearer '+tok();
   if(body!==undefined){h['Content-Type']='application/json';body=JSON.stringify(body)}
@@ -23,7 +23,7 @@ async function call(path,{method='GET',body}={}){
 const mb=b=>(b/1048576).toFixed(b<10485760?1:0).replace('.',',')+' MB';
 const when=t=>t?new Date(t.replace(' ','T')).toLocaleDateString('pt-PT',{day:'numeric',month:'long'}):'';
 const two=n=>String(n).padStart(2,'0');
-const head=(kick)=>`<div class="sec-head"><span class="mono">${kick}</span><h1 class="disp" style="text-transform:none">Curso de guitarra</h1><span class="rule"></span></div>`;
+const head=(kick,title='Curso de guitarra')=>`<div class="sec-head"><span class="mono">${kick}</span><h1 class="disp" style="text-transform:none">${title}</h1><span class="rule"></span></div>`;
 function camOff(){if(!cam)return;clearInterval(cam.tick);try{if(cam.mr&&cam.mr.state!=='inactive'){cam.mr.onstop=null;cam.mr.stop()}}catch(e){}
   cam.stream.getTracks().forEach(t=>t.stop());cam=null}
 function stop(){timers.forEach(clearTimeout);timers=[];K.stop();camOff();if(st.url){URL.revokeObjectURL(st.url);st.url=null}}
@@ -165,10 +165,8 @@ async function landing(){
   const cur=d.me?d.lessons[Math.min(d.open,n-1)]:null;
   let top;
   if(d.me){
-    top=`<div class="cz-me">Olá, <b>${esc(d.me.name)}</b> · ${esc(d.me.email)} · <a data-cz="logout">sair</a> · <a data-cz="pw">mudar password</a>
-      <div class="cz-bar"><i style="width:${Math.round(sent/n*100)}%"></i></div><small>${sent} de ${n} aulas feitas · ${ok} aprovadas</small>
-      <form class="cform" id="czpw" hidden style="margin-top:14px;grid-template-columns:1fr 1fr"><input name="old" type="password" placeholder="password atual" autocomplete="current-password" required>
-      <input name="pw" type="password" placeholder="password nova (mín. 8)" minlength="8" autocomplete="new-password" required><div class="row"><button>Guardar</button><span class="cz-msg"></span></div></form></div>
+    top=`<div class="cz-me">Olá, <b>${esc(d.me.name)}</b> · <a href="/conta">o meu perfil</a> · <a data-cz="logout">sair</a>
+      <div class="cz-bar"><i style="width:${Math.round(sent/n*100)}%"></i></div><small>${sent} de ${n} aulas feitas · ${ok} aprovadas</small></div>
       <div class="cz-ctas"><a class="cz-btn" href="/curso/${cur.id}">${sent?'Continuar':'Começar'}: aula ${d.open+1} →</a></div>`;
   }else if(acct&&acct.token){
     top=`<div class="cz-me">Já estás registado como <b>${esc(acct.name||'')}</b> para comentar. Para fazer o curso só falta juntares um email e uma password.</div>
@@ -193,7 +191,7 @@ async function landing(){
 /* ---------- entrar / criar conta ---------- */
 function authPage(){
   const next=new URLSearchParams(location.search).get('next')||'/curso';
-  const safeNext=/^\/curso(\/[\w-]*)?$/.test(next)?next:'/curso';
+  const safeNext=/^\/(curso(\/[\w-]*)?|conta)$/.test(next)?next:'/curso';
   if(isStudent()){go(safeNext);return}
   const pre=acct&&acct.token?acct:{};
   m.innerHTML=head('Conta do curso')+`<div class="cz"><div class="cz-auth">
@@ -415,11 +413,113 @@ async function act(e){
   else if(g==='send')send();
   else if(g==='mine')showMine();
   else if(cz==='logout'){try{await fetch(API+'/api/me/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok()})})}catch(x){}saveAcct(null);landing()}
-  else if(cz==='pw'){const f=$('#czpw');f.hidden=!f.hidden;if(!f.hidden){f.old.focus();f.onsubmit=async ev=>{ev.preventDefault();const s=f.querySelector('.cz-msg');
-    try{await call('/api/auth/password',{method:'POST',body:{old:f.old.value,password:f.pw.value}});s.className='cz-msg good';s.textContent='Password alterada ✓';f.reset()}
-    catch(x){s.className='cz-msg';s.textContent=x.message}}}}
 }
 m.addEventListener('click',onClick);m.addEventListener('click',act);
+
+/* ---------- perfil (/conta): nome, @instagram, foto, email, password, sessões, comentários, apagar conta ---------- */
+const PCSS=`
+.pf{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start;max-width:1000px;margin:0 auto}
+.pf-side{position:sticky;top:20px;text-align:center}
+.pf-av{width:170px;height:170px;margin:0 auto 16px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--ink);color:#f3ead8;font:500 64px var(--disp);font-style:italic;outline:1px solid var(--gold);outline-offset:6px;box-shadow:0 12px 26px rgba(60,40,15,.25)}
+.pf-av img{width:100%;height:100%;object-fit:cover}
+.pf-side b{display:block;font-family:var(--disp);font-size:30px;font-weight:500;font-style:italic;line-height:1.15}
+.pf-side small{display:block;color:var(--dim);font-size:15px;margin-top:4px;word-break:break-all}
+.pf-side .cz-ctas{justify-content:center;margin-top:14px}
+.pf-side .cz-btn{padding:8px 14px;font-size:11.5px}
+.pf-nav{display:flex;flex-direction:column;gap:2px;margin-top:26px;text-align:left;border-top:1px solid var(--line);padding-top:12px}
+.pf-nav a{color:var(--dim);text-decoration:none;padding:5px 2px;font:500 12.5px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.pf-nav a:hover{color:var(--gold)}
+.pf-card{border:1px solid var(--line);background:rgba(243,234,216,.6);padding:24px 28px;margin:0 0 26px;scroll-margin-top:20px}
+.pf-card h2{font-family:var(--disp);font-weight:500;font-style:italic;font-size:30px;line-height:1.2;margin-bottom:4px}
+.pf-card>p.s{color:var(--dim);font-size:16px;margin-bottom:14px}
+.pf-card .cform{margin:0;padding:0;border:0;background:none;box-shadow:none;gap:10px 24px}
+.pf-card .cform label{display:block;color:var(--dim);font-size:15px}
+.pf-card .cform input:not([type=checkbox]){display:block;margin-top:2px}
+.pf-card .cform .row{margin-top:8px}
+.pf-card.danger{border-color:var(--rose)}
+.pf-card.danger h2{color:var(--rose)}
+.pf-card.danger .cform button{border-color:var(--rose);color:var(--rose)}.pf-card.danger .cform button:hover{background:var(--rose);color:#f3ead8}
+.pf-cm{border-top:1px solid var(--line);padding:12px 0}.pf-cm:first-of-type{border-top:0}
+.pf-cm a{color:var(--gold);text-decoration:none;font-family:var(--disp);font-size:20px}
+.pf-cm p{margin:4px 0 0;font-size:17px;white-space:pre-line}.pf-cm .rp{color:var(--dim);font-style:italic;border-left:2px solid var(--gold);padding-left:10px;margin-top:6px}
+.pf-cm small{color:var(--dim);font-size:13.5px;margin-left:8px}
+@media(max-width:860px){.pf{grid-template-columns:1fr;gap:20px}.pf-side{position:static}.pf-nav{display:none}.pf-card{padding:20px 18px}.pf-card .cform{grid-template-columns:1fr}}`;
+let pstyled=false;
+const field=(lab,name,attrs='',val='')=>`<label>${lab}<input name="${name}" ${attrs} value="${esc(val)}"></label>`;
+const card=(id,title,sub,html,cls='')=>`<section class="pf-card ${cls}" id="${id}"><h2>${title}</h2>${sub?`<p class="s">${sub}</p>`:''}${html}</section>`;
+const formRow=label=>`<div class="row"><button>${label}</button></div><p class="cz-msg"></p>`;
+function avatarHTML(p){const i=esc((p.name||'?').trim().charAt(0).toUpperCase());return p.picture?`<img src="${esc(p.picture)}" alt="" data-i="${i}" onerror="this.replaceWith(this.dataset.i)">`:i}
+async function accountPage(){
+  if(!tok()){go('/curso/entrar?next=%2Fconta');return}
+  if(!pstyled){const s=document.createElement('style');s.textContent=PCSS;document.head.appendChild(s);pstyled=true}
+  m.innerHTML=head('A tua conta','Perfil')+'<p class="lede" style="text-align:center">A carregar…</p>';
+  let p;
+  try{p=await call('/api/profile')}catch(e){if(e.status===401){saveAcct(null);go('/curso/entrar?next=%2Fconta');return}
+    m.innerHTML=head('A tua conta','Perfil')+`<p class="cz-msg" style="text-align:center">${esc(e.message)}</p>`;return}
+  if(location.pathname.replace(/\/+$/,'')!=='/conta')return;
+  saveAcct({...acct,name:p.name,ig:p.ig,picture:p.picture,email:p.email,course:p.course});
+  const pr=p.progress,since=p.created?new Date(p.created).toLocaleDateString('pt-PT',{month:'long',year:'numeric'}):'';
+  m.innerHTML=head('A tua conta','Perfil')+`<div class="pf">
+   <aside class="pf-side"><div class="pf-av" id="pfav">${avatarHTML(p)}</div><b>${esc(p.name)}</b>
+    <small>${p.email?esc(p.email):'sem email'}${p.ig?' · @'+esc(p.ig):''}</small>${since?`<small>membro desde ${since}</small>`:''}
+    <div class="cz-ctas"><label class="cz-btn ghost cz-file">${p.picture?'Mudar foto':'Pôr foto'}<input type="file" accept="image/*" id="pfphoto"></label>${p.picture?'<button class="cz-btn ghost" data-pf="nophoto">Remover</button>':''}</div>
+    <p class="cz-msg" id="pfphmsg"></p>
+    <nav class="pf-nav"><a href="#pf-dados">Dados pessoais</a>${p.course?'<a href="#pf-email">Email</a>':''}<a href="#pf-pw">Password</a><a href="#pf-curso">Curso</a><a href="#pf-cm">Comentários</a><a href="#pf-sess">Sessões</a><a href="#pf-del">Apagar conta</a></nav></aside>
+   <div>
+    ${card('pf-dados','Dados pessoais','O nome e o @instagram aparecem nos teus comentários.',
+      `<form class="cform" data-form="dados">${field('Nome','name','required maxlength="60" autocomplete="name"',p.name)}${field('@instagram (opcional)','ig','maxlength="31" autocapitalize="off" placeholder="@"',p.ig?'@'+p.ig:'')}${formRow('Guardar')}</form>`)}
+    ${p.course?card('pf-email','Email','É com ele que entras. Para o mudar, confirma a tua password.',
+      `<form class="cform" data-form="email">${field('Email','email','type="email" required maxlength="120" autocomplete="email"',p.email)}${field('Password atual','password','type="password" required autocomplete="current-password"')}${formRow('Mudar email')}</form>`):''}
+    ${card('pf-pw','Password',p.course?'Mínimo 8 caracteres.':'A tua conta foi criada só com o nome (para comentar). Junta um email e uma password para fazeres o curso e entrares noutros aparelhos.',
+      p.course?`<form class="cform" data-form="pw">${field('Password atual','old','type="password" required autocomplete="current-password"')}${field('Password nova','password','type="password" required minlength="8" autocomplete="new-password"')}${formRow('Mudar password')}</form>`
+      :`<form class="cform" data-form="pw">${field('Email','email','type="email" required maxlength="120" autocomplete="email"')}${field('Password (mín. 8)','password','type="password" required minlength="8" autocomplete="new-password"')}${formRow('Criar password')}</form>`)}
+    ${card('pf-curso','Curso de guitarra','',pr?`<div class="cz-bar"><i style="width:${Math.round(pr.sent/pr.total*100)}%"></i></div><p class="cz-small">${pr.sent} de ${pr.total} aulas feitas · ${pr.approved} aprovadas</p>
+      <div class="cz-ctas" style="margin-top:12px"><a class="cz-btn" href="/curso/${p.next}">${pr.sent?'Continuar':'Começar'}: aula ${Math.min(pr.open+1,pr.total)} →</a><a class="cz-btn ghost" href="/curso">Ver todas as aulas</a></div>`
+      :`<p>Ainda não estás inscrito. Cria uma password acima e começa.</p><div class="cz-ctas"><a class="cz-btn ghost" href="/curso">Ver o curso</a></div>`)}
+    ${card('pf-cm','Os meus comentários',p.comments.length?'':'Ainda não comentaste nada.',p.comments.map(c=>`<div class="pf-cm"><a href="/${esc(c.page)}">${esc(c.title||c.page)}</a><small>${fdate(c.t.slice(0,10))}</small><p>${esc(c.text)}</p>${c.reply?`<p class="rp">${esc(c.reply)}</p>`:''}</div>`).join(''))}
+    ${card('pf-sess','Sessões',`Tens sessão iniciada em ${p.sessions} ${p.sessions===1?'aparelho':'aparelhos'}.`,
+      `<div class="cz-ctas">${p.sessions>1?'<button class="cz-btn ghost" data-pf="others">Sair dos outros aparelhos</button>':''}<button class="cz-btn" data-pf="logout">Sair</button></div><p class="cz-msg" id="pfsmsg"></p>`)}
+    ${card('pf-del','Apagar conta','Apaga o teu registo, o progresso no curso, os vídeos e a foto. Não dá para desfazer.',
+      `<form class="cform" data-form="del">${p.course?field('Password','password','type="password" required autocomplete="current-password"'):''}
+       <label class="acc" style="grid-column:1/-1"><input type="checkbox" name="comments"> <span>Apagar também os meus comentários</span></label>${formRow('Apagar a minha conta')}</form>`,'danger')}
+   </div></div>`;
+  document.title='Perfil';
+  $('#pfphoto').onchange=e=>{const f=e.target.files[0];if(f)uploadPhoto(f)};
+  m.querySelectorAll('form[data-form]').forEach(f=>f.onsubmit=ev=>{ev.preventDefault();saveForm(f,p)});
+  const h=/^#pf-[a-z]+$/.test(location.hash)&&document.querySelector(location.hash);if(h)requestAnimationFrame(()=>h.scrollIntoView({behavior:'smooth',block:'start'}));
+}
+async function saveForm(f,p){
+  const k=f.dataset.form,msg=f.querySelector('.cz-msg'),b=f.querySelector('button'),v=n=>f[n]?f[n].value:'';
+  if(k==='del'&&!confirm('Apagar mesmo a tua conta? Não dá para desfazer.'))return;
+  b.disabled=true;msg.className='cz-msg';msg.textContent='';
+  try{
+    if(k==='dados'){const r=await call('/api/profile',{method:'POST',body:{name:v('name'),ig:v('ig')}});saveAcct({...acct,...r});msg.textContent='Guardado ✓'}
+    if(k==='email'){const r=await call('/api/profile/email',{method:'POST',body:{email:v('email'),password:v('password')}});saveAcct({...acct,email:r.email});f.password.value='';msg.textContent='Email mudado ✓'}
+    if(k==='pw'){const r=await call('/api/profile/password',{method:'POST',body:p.course?{old:v('old'),password:v('password')}:{email:v('email'),password:v('password')}});
+      f.reset();if(!p.course){saveAcct({...acct,email:r.email,course:true});return accountPage()}msg.textContent='Password mudada ✓'}
+    if(k==='del'){await call('/api/profile/delete',{method:'POST',body:{password:v('password'),comments:f.comments.checked}});saveAcct(null);go('/');return}
+    msg.className='cz-msg good';if(k==='dados')accountPage()}
+  catch(x){msg.className='cz-msg';msg.textContent=x.message}
+  b.disabled=false}
+function uploadPhoto(file){  // recorta ao centro e reduz para 400×400 antes de enviar
+  const msg=$('#pfphmsg');msg.className='cz-msg';msg.textContent='A enviar…';
+  const img=new Image(),u=URL.createObjectURL(file);
+  img.onerror=()=>{URL.revokeObjectURL(u);msg.textContent='Essa imagem não abre. Experimenta outra (jpg ou png).'};
+  img.onload=()=>{const s=Math.min(img.naturalWidth,img.naturalHeight),c=document.createElement('canvas');c.width=c.height=400;
+    c.getContext('2d').drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,400,400);URL.revokeObjectURL(u);
+    c.toBlob(async blob=>{try{const r=await fetch(API+'/api/profile/photo',{method:'PUT',headers:{Authorization:'Bearer '+tok(),'Content-Type':'image/jpeg'},body:blob});
+      if(!r.ok)throw new Error(await r.text());const d=await r.json();saveAcct({...acct,picture:d.picture});accountPage()}
+      catch(e){msg.textContent=e.message||'Erro ao enviar a foto.'}},'image/jpeg',.86)};
+  img.src=u}
+async function pfAction(e){
+  const a=e.target.closest('[data-pf]');if(!a||!m.querySelector('.pf'))return;const k=a.dataset.pf;
+  if(k==='nophoto'){try{await fetch(API+'/api/profile/photo',{method:'DELETE',headers:{Authorization:'Bearer '+tok()}});saveAcct({...acct,picture:''})}catch(x){}accountPage()}
+  if(k==='others'){await call('/api/profile/logout-all',{method:'POST'}).catch(()=>{});accountPage()}
+  if(k==='logout'){try{await fetch(API+'/api/me/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok()})})}catch(x){}saveAcct(null);go('/')}
+}
+m.addEventListener('click',pfAction);
+window.accountPage=()=>{stop();style();return accountPage()};
+
 
 window.coursePage=sub=>{stop();style();K.preload();
   if(!sub)return landing();if(sub==='entrar')return authPage();return lessonPage(sub)};

@@ -6,6 +6,7 @@ import COURSE from "./curso.json";
 const LESSONS = COURSE.lessons;
 const VIDEO_MAX = 25 * 1024 * 1024; // limite de um valor no KV da Cloudflare
 const VIDEO_EXT = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov", "video/x-m4v": "m4v", "video/3gpp": "3gp", "video/x-matroska": "mkv" };
+const AVATAR_TYPE = { jpg: "image/jpeg", png: "image/png", webp: "image/webp" };
 const PBKDF2_ITER = 20000; // fica guardado com cada password (pode subir-se mais tarde sem estragar as antigas)
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -64,6 +65,9 @@ export async function deleteCourseUser(env, uid) {
   await courseTables(env);
   const prog = await progressOf(env, uid);
   for (const p of Object.values(prog)) if (p.video && p.video.key) await env.MEDIA.delete(p.video.key);
+  const u = await env.DB.prepare("SELECT json_extract(data,'$.picture') pic FROM users WHERE uid=?").bind(uid).first();
+  const av = u && String(u.pic || "").match(/\/api\/avatar\/([\w.-]+)$/);
+  if (av) await env.MEDIA.delete("avatar/" + av[1]);
   await env.DB.batch([env.DB.prepare("DELETE FROM accounts WHERE uid=?").bind(uid), env.DB.prepare("DELETE FROM progress WHERE uid=?").bind(uid)]);
 }
 export async function hasAccount(env, uid) {
@@ -75,7 +79,8 @@ export async function hasAccount(env, uid) {
 export async function courseRoute(req, env, ctx, url, h) {
   const p = url.pathname, m = req.method, DB = env.DB;
   const { json, text, empty, body, nowISO, ago } = h;
-  if (!p.startsWith("/api/course") && !p.startsWith("/api/auth/")) return null;
+  let mm0;
+  if (!p.startsWith("/api/course") && !p.startsWith("/api/auth/") && !p.startsWith("/api/profile") && !p.startsWith("/api/avatar/")) return null;
   await courseTables(env);
 
   const bearer = () => { const a = req.headers.get("Authorization") || ""; return a.startsWith("Bearer ") ? a.slice(7) : ""; };
@@ -148,6 +153,100 @@ export async function courseRoute(req, env, ctx, url, h) {
     if (pw.length < 8 || pw.length > 200) return text("A password nova tem de ter pelo menos 8 caracteres", 400);
     await DB.prepare("UPDATE accounts SET data=? WHERE email=?").bind(JSON.stringify({ ...JSON.parse(acc.data), ...(await newPw(pw)) }), email).run();
     return empty();
+  }
+
+  // ---------- perfil (qualquer pessoa registada: só com nome, ou com email e password) ----------
+  if ((mm0 = p.match(/^\/api\/avatar\/([\w]{4,40}-[0-9a-f]{12}\.(jpg|webp|png))$/)) && m === "GET") {
+    const o = await env.MEDIA.get("avatar/" + mm0[1], "stream");
+    return o ? new Response(o, { headers: { "Content-Type": AVATAR_TYPE[mm0[2]], "Cache-Control": "public, max-age=31536000, immutable" } }) : text("Não encontrado", 404);
+  }
+  if (p.startsWith("/api/profile")) {
+    const [uid, u] = await h.userFromToken(env, bearer());
+    if (!uid) return text("Entra outra vez.", 401);
+    const accRow = await DB.prepare("SELECT email, data FROM accounts WHERE uid=?").bind(uid).first();
+    const saveUser = (nu) => DB.prepare("UPDATE users SET data=? WHERE uid=?").bind(JSON.stringify(nu), uid).run();
+    const needPw = async (pw) => !accRow || await pwOk(JSON.parse(accRow.data), String(pw || ""));
+    if (p === "/api/profile" && m === "GET") {
+      const cs = (await DB.prepare("SELECT data FROM comments WHERE uid=? ORDER BY t DESC LIMIT 50").bind(uid).all()).results.map((r) => JSON.parse(r.data));
+      const comments = [];
+      for (const c of cs) comments.push({ id: c.id, page: c.page, title: (await h.pageTitle(env, c.page)) || "", text: c.text, t: c.t, reply: c.reply || "" });
+      const prog = accRow ? await progressOf(env, uid) : {};
+      const sent = LESSONS.filter((l) => prog[l.id] && prog[l.id].video).length;
+      const approved = LESSONS.filter((l) => prog[l.id] && prog[l.id].video && prog[l.id].video.status === "approved").length;
+      const sessions = (await DB.prepare("SELECT COUNT(*) n FROM tokens WHERE uid=?").bind(uid).first()).n;
+      return json({ uid, name: u.name, ig: u.ig || "", picture: u.picture || "", email: accRow ? accRow.email : "", created: u.created || "",
+        course: !!accRow, comments, sessions, progress: accRow ? { total: LESSONS.length, sent, approved, open: openUpTo(prog) } : null,
+        next: accRow ? LESSONS[Math.min(openUpTo(prog), LESSONS.length - 1)].id : null });
+    }
+    if (p === "/api/profile" && m === "POST") { // nome e @instagram
+      const d = await body(req);
+      const name = String(d.name || "").replace(/\s+/g, " ").trim().slice(0, 60);
+      const ig = h.cleanIg(d.ig);
+      if (!name) return text("Escreve o teu nome", 400);
+      if (ig === null) return text("O @instagram só pode ter letras, números, pontos e _", 400);
+      await saveUser({ ...u, name, ig });
+      // os comentários guardam uma cópia do nome: atualiza-os também
+      await DB.prepare("UPDATE comments SET data=json_set(data,'$.name',?,'$.ig',?) WHERE uid=?").bind(name, ig, uid).run();
+      return json({ name, ig });
+    }
+    if (p === "/api/profile/email" && m === "POST") {
+      if (!accRow) return text("Esta conta ainda não tem password.", 400);
+      const d = await body(req), email = cleanEmail(d.email);
+      if (!EMAIL.test(email)) return text("Email inválido", 400);
+      if (!(await needPw(d.password))) return text("A password está errada.", 403);
+      if (email !== accRow.email) {
+        if (await DB.prepare("SELECT 1 FROM accounts WHERE email=?").bind(email).first()) return text("Já existe uma conta com esse email.", 409);
+        await DB.batch([DB.prepare("UPDATE accounts SET email=? WHERE uid=?").bind(email, uid),
+          DB.prepare("UPDATE users SET data=json_set(data,'$.email',?) WHERE uid=?").bind(email, uid)]);
+      }
+      return json({ email });
+    }
+    if (p === "/api/profile/password" && m === "POST") { // criar (contas só com nome) ou mudar a password
+      const d = await body(req), pw = String(d.password || "");
+      if (pw.length < 8 || pw.length > 200) return text("A password nova tem de ter pelo menos 8 caracteres", 400);
+      if (accRow) {
+        if (!(await needPw(d.old))) return text("A password atual está errada.", 403);
+        await DB.prepare("UPDATE accounts SET data=? WHERE uid=?").bind(JSON.stringify({ ...JSON.parse(accRow.data), ...(await newPw(pw)) }), uid).run();
+        return json({ email: accRow.email });
+      }
+      const email = cleanEmail(d.email);
+      if (!EMAIL.test(email)) return text("Escreve o teu email", 400);
+      if (await DB.prepare("SELECT 1 FROM accounts WHERE email=?").bind(email).first()) return text("Já existe uma conta com esse email.", 409);
+      await DB.prepare("INSERT INTO accounts(email,uid,data) VALUES(?,?,?)").bind(email, uid, JSON.stringify({ ...(await newPw(pw)), created: nowISO() })).run();
+      await saveUser({ ...u, email, provider: "email" });
+      return json({ email, course: true });
+    }
+    if (p === "/api/profile/photo" && (m === "PUT" || m === "DELETE")) {
+      const old = (u.picture || "").match(/\/api\/avatar\/([\w.-]+)$/);
+      if (m === "PUT") {
+        const type = (req.headers.get("Content-Type") || "").split(";")[0].trim();
+        const ext = Object.keys(AVATAR_TYPE).find((k) => AVATAR_TYPE[k] === type);
+        if (!ext) return text("Usa uma imagem jpg, png ou webp.", 415);
+        const buf = await req.arrayBuffer();
+        if (buf.byteLength > 1024 * 1024) return text("A imagem tem mais de 1 MB.", 413);
+        if (buf.byteLength < 100) return text("Imagem vazia.", 400);
+        const name = `${uid}-${rid(6)}.${ext}`;
+        await env.MEDIA.put("avatar/" + name, buf);
+        u.picture = `${url.origin}/api/avatar/${name}`;
+      } else delete u.picture;
+      if (old) await env.MEDIA.delete("avatar/" + old[1]);
+      await saveUser(u);
+      return json({ picture: u.picture || "" });
+    }
+    if (p === "/api/profile/logout-all" && m === "POST") { // sai de todos os outros aparelhos
+      await DB.prepare("DELETE FROM tokens WHERE uid=? AND h<>?").bind(uid, await h.sha256(bearer())).run();
+      return empty();
+    }
+    if (p === "/api/profile/delete" && m === "POST") {
+      const d = await body(req);
+      if (!(await needPw(d.password))) return text("A password está errada.", 403);
+      await deleteCourseUser(env, uid); // conta, progresso, vídeos e foto
+      const q = [DB.prepare("DELETE FROM users WHERE uid=?").bind(uid), DB.prepare("DELETE FROM tokens WHERE uid=?").bind(uid)];
+      if (d.comments) q.push(DB.prepare("DELETE FROM comments WHERE uid=?").bind(uid));
+      await DB.batch(q);
+      return empty();
+    }
+    return text("Pedido inválido", 400);
   }
 
   // ---------- curso (aluno) ----------
