@@ -26,7 +26,7 @@ const two=n=>String(n).padStart(2,'0');
 const head=(kick,title='Curso de guitarra')=>`<div class="sec-head"><span class="mono">${kick}</span><h1 class="disp" style="text-transform:none">${title}</h1><span class="rule"></span></div>`;
 function camOff(){if(!cam)return;clearInterval(cam.tick);try{if(cam.mr&&cam.mr.state!=='inactive'){cam.mr.onstop=null;cam.mr.stop()}}catch(e){}
   cam.stream.getTracks().forEach(t=>t.stop());cam=null}
-function stop(){timers.forEach(clearTimeout);timers=[];K.stop();camOff();if(st.url){URL.revokeObjectURL(st.url);st.url=null}}
+function stop(){timers.forEach(clearTimeout);timers=[];K.stop();window.CFIG&&CFIG.stop();camOff();if(st.url){URL.revokeObjectURL(st.url);st.url=null}}
 function stateOf(p){p=p||{};if(p.video)return p.video.status||'pending';if(p.theory||p.quiz)return 'doing';return 'new'}
 function needLogin(next){go('/curso/entrar?next='+encodeURIComponent(next||location.pathname))}
 
@@ -36,7 +36,7 @@ const CSS=`
 .cz .lede{margin:0;max-width:40em}
 .cz-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:6vw;align-items:center;margin-bottom:70px}
 .cz-hero .lede{font-size:22px;margin:0 0 26px}
-.cz-hero figure{position:relative}.cz-hero figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(.5) sepia(.4);box-shadow:0 18px 40px rgba(60,40,15,.3);outline:1px solid var(--line);outline-offset:10px}
+.cz-hero figure{position:relative}.cz-gtr{display:flex;justify-content:center;padding:18px 0;background:radial-gradient(ellipse at 50% 45%,#f6edd9,transparent 70%)}.cz-gtr svg{height:min(560px,70vh);width:auto;filter:drop-shadow(0 18px 24px rgba(60,40,15,.3))}
 .cz-btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:13px 24px;cursor:pointer;font:700 13px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
 .cz-btn:hover{background:var(--gold);border-color:var(--gold);color:#f3ead8}
 .cz-btn.ghost{background:none;color:var(--gold);border-color:var(--gold)}.cz-btn.ghost:hover{background:var(--gold);color:#f3ead8}
@@ -55,7 +55,7 @@ const CSS=`
 .cz-row>a,.cz-row>div{display:grid;grid-template-columns:44px 84px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background .25s}
 .cz-row>a:hover{background:rgba(139,106,47,.07)}
 .cz-row .n{font:500 15px var(--sans);letter-spacing:.14em;color:var(--gold)}
-.cz-row img{width:84px;height:62px;object-fit:cover;filter:grayscale(.6) sepia(.4);outline:1px solid var(--line)}
+.cz-row .cz-thumb{display:block;width:84px;height:62px;overflow:hidden;outline:1px solid var(--line);background:linear-gradient(180deg,#4a3222,#2c1c11)}.cz-row .cz-thumb svg{width:100%;height:100%}
 .cz-row b{display:block;font-family:var(--disp);font-size:24px;font-weight:500;line-height:1.2}
 .cz-row small{display:block;color:var(--dim);font-size:15.5px;line-height:1.45}
 .cz-badge{font:500 11.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);color:var(--dim);white-space:nowrap;text-align:center}
@@ -63,7 +63,7 @@ const CSS=`
 .st-pending .cz-badge{border-color:var(--gold);color:var(--gold)}
 .st-redo .cz-badge{background:var(--rose);border-color:var(--rose);color:#f3ead8}
 .st-doing .cz-badge{border-color:var(--ink);color:var(--ink)}
-.st-locked{opacity:.55}.st-locked img{filter:grayscale(1)}
+.st-locked{opacity:.55}.st-locked .cz-thumb{filter:grayscale(1)}
 .cz-done{text-align:center;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;padding:28px;margin:0 0 60px}
 .cz-done b{display:block;font-family:var(--disp);font-size:36px;font-style:italic;font-weight:500}
 /* entrar */
@@ -91,7 +91,7 @@ const CSS=`
 .cz-panel b{font-weight:600}
 .cz-fig{margin:18px 0 26px}.cz-fig img{width:100%;max-height:380px;object-fit:cover;filter:grayscale(.5) sepia(.35);outline:1px solid var(--line)}
 .cz-fig figcaption{color:var(--dim);font-size:15px;font-style:italic;margin-top:6px}
-.cz-ban{margin:0 0 30px}.cz-ban img{width:100%;height:220px;object-fit:cover;filter:grayscale(.55) sepia(.4)}
+.cz-ban{position:relative;margin:0 0 30px;height:220px;background:linear-gradient(180deg,#4a3222,#3a2618 50%,#2c1c11);overflow:hidden;outline:1px solid var(--line);outline-offset:4px}.cz-ban svg{width:100%;height:100%}.cz-ban span{position:absolute;left:18px;bottom:14px;color:#f3ead8;font:italic 600 30px var(--disp);text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .cz-tip{border-left:3px solid var(--gold);background:rgba(139,106,47,.08);padding:10px 16px;font-style:italic}
 .cz-tip::before{content:"Dica · ";font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-style:normal}
 .cz-notes,.cz-act{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
@@ -145,10 +145,10 @@ const CSS=`
 .cz-small{color:var(--dim);font-size:15px}
 .cz-file{position:relative;overflow:hidden}.cz-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 @media(max-width:860px){.cz-hero,.cz-auth,.cz-cols{grid-template-columns:1fr}.cz-hero figure{display:none}.cz-how{grid-template-columns:1fr 1fr}
- .cz-row>a,.cz-row>div{grid-template-columns:34px minmax(0,1fr);gap:4px 12px}.cz-row img{display:none}.cz-row .cz-badge{grid-column:2;justify-self:start}
+ .cz-row>a,.cz-row>div{grid-template-columns:34px minmax(0,1fr);gap:4px 12px}.cz-row .cz-thumb{display:none}.cz-row .cz-badge{grid-column:2;justify-self:start}
  .cz-steps button{font-size:11px;letter-spacing:.08em;padding:12px 4px}}`;
 let styled=false;
-function style(){K.css();if(!styled){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);styled=true}}
+function style(){K.css();window.CFIG&&CFIG.style();if(!styled){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);styled=true}}
 
 /* ---------- página inicial do curso ---------- */
 async function landing(){
@@ -174,12 +174,12 @@ async function landing(){
   }else top=`<div class="cz-ctas"><a class="cz-btn" href="/curso/entrar">Criar conta e começar</a><a class="cz-btn ghost" href="/curso/entrar#entrar">Entrar</a></div>`;
   const row=(l,i)=>{const p=prog[l.id],locked=d.me&&i>d.open,s=locked?'locked':stateOf(p);
     const badge=locked?'🔒 Fechada':s==='new'?(d.me?'Por começar':l.minutes+' min'):s==='doing'?'Em curso':STATUS[s];
-    const inner=`<span class="n">${two(i+1)}</span><img loading="lazy" src="/s/teoria/${l.img}.jpg" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(l.title)}</b><small>${esc(l.short)}</small></div><span class="cz-badge">${badge}</span>`;
+    const inner=`<span class="n">${two(i+1)}</span><span class="cz-thumb">${window.CFIG?CFIG.cover(l.id):''}</span><div><b>${esc(l.title)}</b><small>${esc(l.short)}</small></div><span class="cz-badge">${badge}</span>`;
     return `<li class="cz-row st-${s}">${locked?`<div title="Abre quando enviares o vídeo da aula anterior">${inner}</div>`:`<a href="/curso/${l.id}">${inner}</a>`}</li>`};
   m.innerHTML=head('Música · aprende comigo')+`<div class="cz">
    ${L==='en'?'<p class="cz-small" style="text-align:center;margin-bottom:20px">This course is in Portuguese.</p>':''}
    ${d.me&&ok===n?`<div class="cz-done"><span class="mono" style="color:var(--gold)">Parabéns</span><b>Terminaste o curso, ${esc(d.me.name.split(' ')[0])}!</b><span class="cz-small">Todas as aulas foram aprovadas. Agora é tocar — e mostrar ao mundo.</span></div>`:''}
-   <section class="cz-hero"><div><p class="lede">${esc(d.summary)}</p>${top}</div><figure><img src="/s/teoria/i-guitarra.jpg" alt=""></figure></section>
+   <section class="cz-hero"><div><p class="lede">${esc(d.summary)}</p>${top}</div><figure class="cz-gtr">${window.CFIG?CFIG.guitar():''}</figure></section>
    <div class="cz-how"><div><b>Cria a tua conta</b><span>Com email e password. O teu progresso fica guardado e continuas em qualquer aparelho.</span></div>
     <div><b>Aprende a teoria</b><span>Textos curtos, diagramas e exemplos que podes ouvir.</span></div>
     <div><b>Responde às perguntas</b><span>Cinco perguntas por aula; precisas de ${Math.round(d.pass*5)} certas para avançar.</span></div>
@@ -223,6 +223,14 @@ function authPage(){
 const fretsAttr=f=>f.map(x=>x==null?'x':x).join(',');
 const parseFrets=s=>s.split(',').map(x=>x==='x'?null:+x);
 function block(b){
+  const FG=window.CFIG&&CFIG.F;
+  if(b.fig&&FG&&FG[b.fig])return FG[b.fig](b);
+  if(FG&&b.chords)return FG.acordes(b);
+  if(FG&&b.tab&&b.play)return FG.tab(b);
+  if(FG&&b.strum)return FG.ritmo(b);
+  if(FG&&b.prog)return FG.prog(b);
+  if(FG&&b.grid)return FG.blues(b);
+  if(FG&&b.metro)return FG.metronomo(b);
   if(b.h)return `<h3>${b.h}</h3>`;
   if(b.p)return `<p>${b.p}</p>`;
   if(b.list)return `<ul>${b.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
@@ -292,11 +300,12 @@ function showTab(t,first){
   K.stop();timers.forEach(clearTimeout);timers=[];if(t!=='practice')camOff();
   st.tab=t;steps();
   const p=$('#czp');p.innerHTML=t==='theory'?theoryHTML():t==='quiz'?quizHTML():practiceHTML();
+  window.CFIG&&CFIG.stop();if(t==='theory'&&window.CFIG)CFIG.mount(p);
   if(t==='quiz')wireQuiz();if(t==='practice')videoBox();
   if(!first){const s=$('#czsteps');if(s.getBoundingClientRect().top<0)s.scrollIntoView({behavior:'smooth'})}
 }
 function theoryHTML(){const l=st.d.lesson;
-  return `<figure class="cz-ban"><img src="/s/teoria/${l.img}.jpg" alt="" onerror="this.parentNode.remove()"></figure>${l.theory.map(block).join('')}
+  return `<figure class="cz-ban">${window.CFIG?CFIG.cover(st.id):''}<span>Aula ${st.d.n}</span></figure>${l.theory.map(block).join('')}
    <div class="cz-next"><button class="cz-btn" data-go="theory-done">${st.P.theory?'Ir para as perguntas →':'Li a teoria — passar às perguntas →'}</button></div>`}
 function quizHTML(){const q=st.d.lesson.quiz,P=st.P,need=Math.ceil(q.length*st.d.pass);
   return `${P.quiz&&P.quiz.passed?`<p class="cz-score">Já passaste nesta parte (${P.quiz.score} de ${P.quiz.total}). Podes responder outra vez ou <a href="#" data-go="practice">seguir para a prática →</a></p>`:''}
