@@ -11,8 +11,8 @@ const MAXB=25*1024*1024,MAXREC=180;
 const STATUS={pending:'Vídeo enviado · a aguardar revisão',approved:'Aprovada ✓',redo:'Para refazer'};
 let timers=[],cam=null,st={},outlineC=null;
 const CN={guitarra:'Curso de guitarra',piano:'Curso de piano'};
-const CBLURB={guitarra:'21 aulas: notas no braço, acordes, ritmo, escalas maior e menor, campo harmónico, pestanas, capotraste, dedilhado, as cinco formas da pentatónica e solos.',
-  piano:'14 aulas: o teclado, a pauta e o ritmo, as primeiras peças, sustenidos e bemóis, dinâmicas, acordes, mãos juntas, escalas maior e menor e acompanhar canções.'};
+const CBLURB={guitarra:'31 aulas, explicadas de forma simples: notas no braço e meios-tons, todos os intervalos, como se constroem os acordes, sétimas, ritmo, todas as escalas (maior, menores, pentatónicas, blues, modos), campo harmónico, círculo de quintas, pestanas, dedilhado, arpejos e solos.',
+  piano:'25 aulas, explicadas de forma simples: o teclado, a pauta e o ritmo, todos os intervalos, acordes e sétimas, todas as escalas (maior, menores, pentatónicas, blues, modos), círculo de quintas, campo harmónico, arpejos e acompanhar canções.'};
 const heroFig=c=>window.CFIG?(c==='piano'?CFIG.piano():CFIG.guitar()):'';
 
 /* ---------- utilidades ---------- */
@@ -81,6 +81,7 @@ const CSS=`
 .st-pending .cz-badge{border-color:var(--gold);color:var(--gold)}
 .st-redo .cz-badge{background:var(--rose);border-color:var(--rose);color:#f3ead8}
 .st-doing .cz-badge{border-color:var(--ink);color:var(--ink)}
+.cz-sum{margin:34px 0 10px;padding:20px 24px 14px;background:var(--bg3);border-left:4px solid var(--gold)}.cz-sum .mono{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}.cz-sum ul{margin:0;padding-left:20px}.cz-sum li{margin:6px 0;font-size:18px;line-height:1.5}
 .st-locked{opacity:.55}.st-locked .cz-thumb{filter:grayscale(1)}
 .cz-done{text-align:center;border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:5px;padding:28px;margin:0 0 60px}
 .cz-done b{display:block;font-family:var(--disp);font-size:36px;font-style:italic;font-weight:500}
@@ -182,13 +183,13 @@ async function landing(c){
   if(tok()&&!d.me&&acct&&acct.course){saveAcct({...acct,course:false})}  // sessão terminada
   const prog=d.progress||{},n=d.lessons.length,sent=d.lessons.filter(l=>prog[l.id]&&prog[l.id].video).length,
         ok=d.lessons.filter(l=>prog[l.id]&&prog[l.id].video&&prog[l.id].video.status==='approved').length;
-  const cur=d.me?d.lessons[Math.min(d.open,n-1)]:null,
+  const ci=d.me?d.lessons.findIndex((l,i)=>i<=d.open&&!(prog[l.id]&&prog[l.id].video)):0,cur=d.me?d.lessons[ci<0?Math.min(d.open,n-1):ci]:null,
         pct=Math.round(d.lessons.reduce((a,l)=>{const p=prog[l.id]||{};return a+(p.theory?1:0)+(p.quiz&&p.quiz.passed?1:0)+(p.video?1:0)},0)/(3*n)*100);
   let top;
   if(d.me){
     top=`<div class="cz-me">Olá, <b>${esc(d.me.name)}</b> · <a href="/conta">o meu perfil</a> · <a data-cz="logout">sair</a>
       <div class="cz-bar"><i style="width:${pct}%"></i></div><small><b>${pct}%</b> do curso · ${sent} de ${n} aulas feitas · ${ok} aprovadas</small></div>
-      <div class="cz-ctas"><a class="cz-btn" href="/curso/${c}/${cur.id}">${sent?'Continuar':'Começar'}: aula ${d.open+1} →</a></div>`;
+      <div class="cz-ctas"><a class="cz-btn" href="/curso/${c}/${cur.id}">${sent?'Continuar':'Começar'}: aula ${d.lessons.indexOf(cur)+1} →</a></div>`;
   }else if(acct&&acct.token){
     top=`<div class="cz-me">Já estás registado como <b>${esc(acct.name||'')}</b> para comentar. Para fazer o curso só falta juntares um email e uma password.</div>
       <div class="cz-ctas"><a class="cz-btn" href="/curso/entrar">Criar password e começar</a><a class="cz-btn ghost" href="/curso/entrar#entrar">Já tenho conta</a></div>`;
@@ -280,6 +281,7 @@ function block(b){
   if(b.list)return `<ul>${b.list.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   if(b.steps)return `<ol>${b.steps.map(x=>`<li>${x}</li>`).join('')}</ol>`;
   if(b.tip)return `<p class="cz-tip">${b.tip}</p>`;
+  if(b.sum)return `<div class="cz-sum"><span class="mono">Em poucas palavras</span><ul>${b.sum.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   if(b.img)return `<figure class="cz-fig"><img loading="lazy" src="/s/teoria/${b.img}.jpg" alt="" onerror="this.parentNode.remove()">${b.cap?`<figcaption>${b.cap}</figcaption>`:''}</figure>`;
   if(b.notes)return `<div class="cz-notes">${b.notes.map(([l,n])=>`<button class="pl" data-note="${n}">${PLAY}<span>${l}</span></button>`).join('')}</div>`;
   if(b.chords)return `<div class="cz-chords">${b.chords.map(([n,f,how])=>`<button class="chord" data-frets="${fretsAttr(f)}" aria-label="ouvir ${n}"><b>${n}</b>${K.diagram(f)}${how?`<small>${how}</small>`:''}</button>`).join('')}</div>`;

@@ -25,7 +25,14 @@ const CH={
  G5:{f:[3,5,5,X,X,X],d:[1,3,4,X,X,X],p:3}, C5:{f:[X,3,5,5,X,X],d:[X,1,3,4,X,X],p:3}, D5:{f:[X,5,7,7,X,X],d:[X,1,3,4,X,X],p:5},
  F:{f:[1,3,3,2,1,1],d:[1,3,4,2,1,1],b:[1,0,5]}, Bm:{f:[X,2,4,4,3,2],d:[X,1,3,4,2,1],b:[2,1,5]},
  'G·3':{n:'G',f:[3,5,5,4,3,3],d:[1,3,4,2,1,1],b:[3,0,5],p:3}, 'C·3':{n:'C',f:[X,3,5,5,5,3],d:[X,1,2,3,4,1],b:[3,1,5],p:3},
- Fm:{f:[1,3,3,1,1,1],d:[1,3,4,1,1,1],b:[1,0,5]}, Cadd9:{f:[X,3,2,0,3,3],d:[X,2,1,X,3,4]}};
+ Fm:{f:[1,3,3,1,1,1],d:[1,3,4,1,1,1],b:[1,0,5]}, Cadd9:{f:[X,3,2,0,3,3],d:[X,2,1,X,3,4]},
+ // tríades diminuta/aumentada, suspensos e acordes de sétima
+ Bdim:{n:'B°',f:[X,2,3,4,3,X],d:[X,1,2,4,3,X]}, Caug:{n:'C+',f:[X,3,2,1,1,0],d:[X,4,3,2,1,X]},
+ Dsus2:{f:[X,X,0,2,3,0],d:[X,X,X,1,3,X]}, Dsus4:{f:[X,X,0,2,3,3],d:[X,X,X,1,2,3]},
+ G7:{f:[3,2,0,0,0,1],d:[3,2,X,X,X,1]}, C7:{f:[X,3,2,3,1,0],d:[X,3,2,4,1,X]}, B7:{f:[X,2,1,2,0,2],d:[X,2,1,3,X,4]},
+ Cmaj7:{f:[X,3,2,0,0,0],d:[X,3,2,X,X,X]}, Fmaj7:{f:[X,X,3,2,1,0],d:[X,X,3,2,1,X]}, Dmaj7:{f:[X,X,0,2,2,2],d:[X,X,X,1,2,3]},
+ Am7:{f:[X,0,2,0,1,0],d:[X,X,2,X,1,X]}, Dm7:{f:[X,X,0,2,1,1],d:[X,X,X,2,1,1]}, Em7:{f:[0,2,0,0,0,0],d:[X,2,X,X,X,X]},
+ Bm7b5:{n:'Bm7♭5',f:[X,2,3,2,3,X],d:[X,1,3,2,4,X]}, Bdim7:{n:'B°7',f:[X,2,3,1,3,X],d:[X,2,3,1,4,X]}};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=(x,y,s,a='')=>`<text x="${x}" y="${y}" ${a}>${s}</text>`;
 const midiOf=(s,f)=>TUNING[6-s]+f;               // s = 1..6
@@ -714,6 +721,32 @@ const COV={
  'escala-menor-piano':()=>{const K2=kbd({from:57,to:71,labels:'none',ww:28,wh:120,x0:0,y0:0});let g=K2.g;[57,59,60,62,64,65,67,69].forEach(m=>{g=g.replace(`class="pk w pk${m}"`,`class="pk w pk${m} on on-r"`)});return `<g transform="translate(${(420-K2.W)/2} 26)">${g}</g>`},
  'acompanhar':()=>['C','G','Am','F'].map((r,i)=>`<g transform="translate(${70+i*92} 92)"><rect x="-38" y="-32" width="76" height="64" rx="6" fill="#f3ead8"/>${t(0,11,r,`font-size="30" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
  'blues':()=>{let g='';['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'].forEach((c,i)=>{const x=40+(i%4)*84,y=22+Math.floor(i/4)*46;g+=`<rect x="${x}" y="${y}" width="78" height="40" rx="3" fill="#f3ead8" opacity="${c==='A7'?1:.75}"/>`+t(x+39,y+27,c,`font-size="19" text-anchor="middle" fill="${INK}" font-family="EB Garamond,serif" font-weight="700"`)});return g}};
+/* capas das aulas de teoria (iguais nos dois cursos) */
+const CT={
+ tons:()=>{const nm=['Dó','','Ré','','Mi','Fá','','Sol','','Lá','','Si','Dó'];let g=`<line x1="30" x2="390" y1="100" y2="100" stroke="#f3ead8" stroke-width="2"/>`;
+   nm.forEach((n,i)=>{const x=30+i*30;g+=`<line x1="${x}" x2="${x}" y1="${n?84:92}" y2="100" stroke="#f3ead8" stroke-width="${n?2.4:1.4}"/>`+(n?t(x,130,n,`font-size="14" text-anchor="middle" fill="${[4,5,11,12].includes(i)?'#c9a24a':'#f3ead8'}" font-family="EB Garamond,serif" font-weight="700"`):'')});
+   return g+t(210,60,'meio-tom · tom',`font-size="26" text-anchor="middle" fill="#f3ead8" font-style="italic" font-family="Cormorant Garamond,serif" font-weight="700"`)},
+ int:()=>{let g='';[['2ª',2],['3ª',4],['5ª',7],['8ª',12]].forEach(([l,n],i)=>{const x=40+i*95,w=Math.min(80,n*7);g+=`<circle cx="${x}" cy="120" r="9" fill="#f3ead8"/><circle cx="${x+w}" cy="${120-n*5}" r="9" fill="${ROSE}" stroke="#f3ead8"/><path d="M${x} 108 Q${x+w/2} ${70-n*4} ${x+w} ${108-n*5}" fill="none" stroke="#c9a24a" stroke-width="2"/>`+t(x+w/2,160,l,`font-size="22" text-anchor="middle" fill="#f3ead8" font-family="Cormorant Garamond,serif" font-weight="700"`)});return g},
+ tri:()=>{let g='';[['5','#f3ead8',40],['3','#c9a24a',90],['1',ROSE,140]].forEach(([n,c,y])=>g+=`<g transform="translate(210 ${y})"><circle r="22" fill="${c}"/>${t(0,8,n,`font-size="24" text-anchor="middle" fill="${c===ROSE?'#fff':INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`);
+   return g+t(100,100,'maior',`font-size="22" text-anchor="middle" fill="#f3ead8" font-style="italic" font-family="Cormorant Garamond,serif"`)+t(320,100,'menor',`font-size="22" text-anchor="middle" fill="#c9a24a" font-style="italic" font-family="Cormorant Garamond,serif"`)},
+ set:()=>['7','maj7','m7','m7♭5','°7'].map((x,i)=>`<g transform="translate(${50+i*80} ${90+(i%2?16:-16)})"><rect x="-34" y="-24" width="68" height="48" rx="5" fill="${i===0?'#c9a24a':'#f3ead8'}"/>${t(0,8,x,`font-size="22" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
+ cir:()=>{const ks=['C','G','D','A','E','B','F♯','D♭','A♭','E♭','B♭','F'];let g=`<circle cx="210" cy="90" r="70" fill="none" stroke="#c9a24a" stroke-width="1.5"/>`;
+   ks.forEach((k,i)=>{const a=(i/12)*2*Math.PI-Math.PI/2,x=210+70*Math.cos(a),y=90+70*Math.sin(a);g+=`<circle cx="${x}" cy="${y}" r="14" fill="${i===0?ROSE:'#f3ead8'}"/>`+t(x,y+5,k,`font-size="13" text-anchor="middle" fill="${i===0?'#fff':INK}" font-family="EB Garamond,serif" font-weight="700"`)});return g},
+ men:()=>['natural','harmónica','melódica'].map((n,i)=>`<g transform="translate(0 ${42+i*48})"><rect x="60" y="-20" width="300" height="36" rx="5" fill="${i===1?'#c9a24a':'#f3ead8'}" opacity="${1-i*.12}"/>${t(210,6,'Lá menor '+n,`font-size="20" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)}</g>`).join(''),
+ mod:()=>['lídio','jónio','mixolídio','dórico','eólio','frígio','lócrio'].map((n,i)=>{const c=Math.round(243-i*26);return `<g transform="translate(${42+i*56} 90)"><rect x="-25" y="-56" width="50" height="112" rx="4" fill="rgb(${c},${Math.round(c*.96)},${Math.round(c*.89)})"/>${t(0,4,n,`font-size="12" text-anchor="middle" fill="${i<4?INK:'#f3ead8'}" font-family="EB Garamond,serif" font-weight="700" transform="rotate(-90)"`)}</g>`}).join(''),
+ mapa:()=>{const rows=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,10],[0,3,5,7,10],[0,3,5,6,7,10],[0,2,4,6,8,10]];let g='';
+   rows.forEach((r,j)=>{for(let k=0;k<12;k++)g+=`<circle cx="${60+k*27}" cy="${32+j*29}" r="${r.includes(k)?9:3}" fill="${r.includes(k)?(k===0?ROSE:'#f3ead8'):'#8a7658'}"/>`});return g},
+ arp:()=>[0,1,2,3,2,1,0,1,2,3].map((h,i)=>`<circle cx="${50+i*36}" cy="${140-h*30}" r="13" fill="${h===0?ROSE:h===3?'#c9a24a':'#f3ead8'}"/>`).join('')+`<path d="M50 140 ${[0,1,2,3,2,1,0,1,2,3].map((h,i)=>`L${50+i*36} ${140-h*30}`).join(' ')}" fill="none" stroke="#f3ead8" stroke-opacity=".4" stroke-width="2"/>`,
+ rit:()=>{let g='';for(let i=0;i<4;i++){const x=70+i*34;g+=`<ellipse cx="${x}" cy="120" rx="10" ry="7" transform="rotate(-22 ${x} 120)" fill="#f3ead8"/><line x1="${x+9}" x2="${x+9}" y1="118" y2="60" stroke="#f3ead8" stroke-width="2.4"/>`}
+   g+=`<rect x="79" y="58" width="102" height="7" fill="#f3ead8"/><rect x="79" y="72" width="102" height="7" fill="#f3ead8"/>`;
+   for(let i=0;i<3;i++){const x=250+i*40;g+=`<ellipse cx="${x}" cy="120" rx="10" ry="7" transform="rotate(-22 ${x} 120)" fill="#c9a24a"/><line x1="${x+9}" x2="${x+9}" y1="118" y2="64" stroke="#c9a24a" stroke-width="2.4"/>`}
+   return g+`<rect x="259" y="62" width="80" height="7" fill="#c9a24a"/>`+t(299,48,'3',`font-size="24" text-anchor="middle" fill="#c9a24a" font-style="italic" font-family="Cormorant Garamond,serif" font-weight="700"`)},
+ penta:()=>{const K2=kbd({from:60,to:83,labels:'none',ww:22,wh:120,x0:0,y0:0});let g=K2.g;[61,63,66,68,70,73,75,78,80,82].forEach(m=>{g=g.replace(`class="pk b pk${m}"`,`class="pk b pk${m} on on-r"`)});return `<g transform="translate(${(420-K2.W)/2} 30)">${g}</g>`},
+};
+Object.assign(COV,{'meios-tons':CT.tons,'intervalos':CT.int,'intervalos-piano':CT.int,'construir-acordes':CT.tri,'construir-acordes-piano':CT.tri,
+ 'acordes-setima':CT.set,'acordes-setima-piano':CT.set,'circulo-quintas':CT.cir,'circulo-quintas-piano':CT.cir,'escalas-menores':CT.men,'escalas-menores-piano':CT.men,
+ 'modos':CT.mod,'modos-piano':CT.mod,'mapa-escalas':CT.mapa,'mapa-escalas-piano':CT.mapa,'arpejos':CT.arp,'arpejos-piano':CT.arp,'ritmo-avancado':CT.rit,'ritmo-avancado-piano':CT.rit,
+ 'pentatonica-blues-piano':CT.penta,'campo-harmonico-piano':COV['campo-harmonico']});
 function cover(id,big){const f=COV[id];if(!f)return '';return `<svg class="cf-cover" viewBox="0 0 420 180" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true"><rect width="420" height="180" fill="url(#cfBoard)"/>${f()}</svg>`}
 
 /* ---------- estilo ---------- */

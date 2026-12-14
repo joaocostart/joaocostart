@@ -1,7 +1,7 @@
 {
  "id": "piano",
  "title": "Curso de piano — do zero a acompanhar canções",
- "summary": "Catorze aulas, passo a passo: o teclado, a postura, ler a pauta e o ritmo, as primeiras peças, a mão esquerda, sustenidos e bemóis, dinâmicas, acordes, mãos juntas, escalas maior e menor e acompanhar canções. Teoria curta com teclado e pauta animados, perguntas de escolha múltipla e um exercício prático que gravas em vídeo.",
+ "summary": "Vinte e cinco aulas, passo a passo e explicadas com calma: o teclado, a postura, ler a pauta e todo o ritmo (das pausas às semicolcheias, tercinas e 6/8), a mão esquerda, sustenidos e bemóis, todos os intervalos, dinâmicas, como se constrói qualquer acorde (maiores, menores, diminutos, aumentados, suspensos e de sétima), mãos juntas, as escalas maiores e as três menores, o círculo de quintas, os acordes de cada tonalidade, arpejos, pentatónica e blues, os modos, o mapa de todas as escalas e acompanhar canções. Teoria simples com teclado e pauta animados, um resumo no fim de cada aula, perguntas de escolha múltipla e um exercício prático que gravas em vídeo.",
  "pass": 0.8,
  "lessons": [
   {
@@ -132,6 +132,15 @@
     },
     {
      "tip": "Se não tens piano, um teclado de 61 teclas chega para todo o curso — de preferência com teclas sensíveis à força (“touch sensitive”)."
+    },
+    {
+     "sum": [
+      "As teclas pretas estão em grupos de 2 e de 3 — são o mapa do teclado.",
+      "O Dó é a branca logo à esquerda das duas pretas.",
+      "As brancas chamam-se Dó Ré Mi Fá Sol Lá Si, e depois repete.",
+      "Uma oitava = 12 teclas (7 brancas e 5 pretas).",
+      "Meio-tom = de uma tecla à vizinha; Mi–Fá e Si–Dó são meios-tons entre brancas."
+     ]
     }
    ],
    "quiz": [
@@ -341,6 +350,14 @@
     },
     {
      "tip": "O dedo 4 é o mais preguiçoso de todos — não te preocupes se levantar os outros com ele. Com prática fica independente."
+    },
+    {
+     "sum": [
+      "Senta-te na metade da frente do banco, com o antebraço paralelo ao chão.",
+      "Mão em concha, como a segurar uma bola pequena.",
+      "Dedos numerados: 1 polegar … 5 mindinho, nas duas mãos.",
+      "Toca com a ponta dos dedos, sem tensão."
+     ]
     }
    ],
    "quiz": [
@@ -622,6 +639,13 @@
     },
     {
      "tip": "Olha para os números (ou para a partitura), não para as mãos. Custa no início, mas é o hábito que mais depressa te faz evoluir."
+    },
+    {
+     "sum": [
+      "Na posição de Dó, cada dedo fica numa tecla: 1 Dó, 2 Ré, 3 Mi, 4 Fá, 5 Sol.",
+      "Passo = tecla vizinha; salto = saltar teclas.",
+      "Olha para a música, não para as mãos."
+     ]
     }
    ],
    "quiz": [
@@ -835,6 +859,14 @@
     },
     {
      "tip": "Para decorar as linhas da clave de sol, inventa uma frase com as sílabas <b>Mi – Sol – Si – Ré – Fá</b>, por exemplo: “<b>Mi</b>nha <b>Sol</b>a <b>Si</b>m, <b>Re</b>menda <b>Fá</b>cil”."
+    },
+    {
+     "sum": [
+      "A pauta tem 5 linhas e 4 espaços; mais acima = mais agudo.",
+      "Clave de sol: linhas Mi Sol Si Ré Fá, espaços Fá Lá Dó Mi.",
+      "Semibreve 4 tempos, mínima 2, semínima 1, colcheia ½.",
+      "4/4 = 4 tempos em cada compasso."
+     ]
     }
    ],
    "quiz": [
@@ -1098,6 +1130,14 @@
     },
     {
      "tip": "Conta sempre em voz alta e com a subdivisão: “1 e 2 e 3 e 4 e”. Os erros de ritmo quase sempre vêm de deixar de contar nas notas longas e nas pausas."
+    },
+    {
+     "sum": [
+      "A pausa é silêncio com duração: continuas a contar.",
+      "O ponto acrescenta metade do valor (mínima com ponto = 3 tempos).",
+      "3/4 = três tempos por compasso, como a valsa.",
+      "A ligadura junta duas notas iguais numa só."
+     ]
     }
    ],
    "quiz": [
@@ -1524,6 +1564,13 @@
     },
     {
      "tip": "A semínima com ponto seguida de colcheia (“taa – da”) dá o balanço da melodia: conta “1 – e – 2” e deixa a nota longa ocupar o “1 – e”."
+    },
+    {
+     "sum": [
+      "A Ode à Alegria tem quatro frases: 1, 2, 3 e 2 outra vez.",
+      "Estuda frase a frase, devagar, e só depois junta.",
+      "Semínima com ponto + colcheia = “taa – da”."
+     ]
     }
    ],
    "quiz": [
@@ -1592,6 +1639,551 @@
     ],
     "tips": [
      "Pequenos enganos não fazem mal; o importante é não parar."
+    ]
+   }
+  },
+  {
+   "id": "ritmo-avancado-piano",
+   "title": "Ritmo: semicolcheias, tercinas, síncopas e 6/8",
+   "short": "Dividir o tempo em 2, 3 e 4, os contratempos e o compasso de seis por oito.",
+   "img": "",
+   "minutes": 35,
+   "intro": "Já sabes contar semínimas, colcheias e pausas. Agora vais aprender a dividir cada tempo em pedaços mais pequenos — e a tocar “fora” do tempo, que é o que dá balanço à música.",
+   "theory": [
+    {
+     "h": "O tempo é um bolo"
+    },
+    {
+     "p": "Pensa em cada <b>tempo</b> (cada clique do metrónomo) como um bolo. Podes comê-lo inteiro, ou cortá-lo em 2, 3 ou 4 fatias iguais. A fatia é sempre do mesmo bolo: o tempo <b>não fica mais lento nem mais rápido</b>, só tem mais notas lá dentro."
+    },
+    {
+     "p": "Um truque que ajuda muito: diz uma palavra por tempo. Cada sílaba é uma nota."
+    },
+    {
+     "list": [
+      "<b>1 nota por tempo</b> (semínima): “<b>pão</b>”.",
+      "<b>2 notas por tempo</b> (colcheias): “<b>ma-çã</b>”.",
+      "<b>3 notas por tempo</b> (tercina): “<b>ba-na-na</b>”.",
+      "<b>4 notas por tempo</b> (semicolcheias): “<b>me-lan-ci-a</b>”."
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       67
+      ],
+      [
+       67
+      ],
+      [
+       67
+      ],
+      [
+       67
+      ],
+      [
+       67,
+       null,
+       0.5
+      ],
+      [
+       67,
+       null,
+       0.5
+      ],
+      [
+       67,
+       null,
+       0.5
+      ],
+      [
+       67,
+       null,
+       0.5
+      ],
+      [
+       67,
+       null,
+       0.5
+      ],
+      [
+       67,
+       null,
+       0.5
+      ],
+      [
+       67,
+       null,
+       0.5
+      ],
+      [
+       67,
+       null,
+       0.5
+      ]
+     ],
+     "vols": [
+      1,
+      0.6,
+      0.6,
+      0.6,
+      1,
+      0.5,
+      0.7,
+      0.5,
+      0.7,
+      0.5,
+      0.7,
+      0.5
+     ],
+     "bpm": 70,
+     "label": "ouvir “pão” e “ma-çã”",
+     "cap": "Quatro semínimas (“pão, pão, pão, pão”) e depois oito colcheias (“ma-çã, ma-çã…”). O clique do tempo é sempre o mesmo."
+    },
+    {
+     "h": "Semicolcheias: 4 notas num tempo"
+    },
+    {
+     "p": "A <b>semicolcheia</b> dura <b>um quarto de tempo</b>. Na pauta parece uma colcheia mas tem <b>duas bandeirinhas</b> (ou, quando estão juntas, duas barras a ligá-las). Conta “<b>1</b>-e-i-a, <b>2</b>-e-i-a…”, ou diz “me-lan-ci-a” em cada tempo."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       60,
+       1,
+       0.25
+      ],
+      [
+       62,
+       2,
+       0.25
+      ],
+      [
+       64,
+       3,
+       0.25
+      ],
+      [
+       65,
+       4,
+       0.25
+      ],
+      [
+       60,
+       1,
+       0.25
+      ],
+      [
+       62,
+       2,
+       0.25
+      ],
+      [
+       64,
+       3,
+       0.25
+      ],
+      [
+       65,
+       4,
+       0.25
+      ],
+      [
+       67,
+       5,
+       0.25
+      ],
+      [
+       65,
+       4,
+       0.25
+      ],
+      [
+       64,
+       3,
+       0.25
+      ],
+      [
+       62,
+       2,
+       0.25
+      ],
+      [
+       67,
+       5,
+       0.25
+      ],
+      [
+       65,
+       4,
+       0.25
+      ],
+      [
+       64,
+       3,
+       0.25
+      ],
+      [
+       62,
+       2,
+       0.25
+      ]
+     ],
+     "bpm": 60,
+     "vols": [
+      1,
+      0.6,
+      0.75,
+      0.6,
+      1,
+      0.6,
+      0.75,
+      0.6,
+      1,
+      0.6,
+      0.75,
+      0.6,
+      1,
+      0.6,
+      0.75,
+      0.6
+     ],
+     "label": "ouvir “me-lan-ci-a”",
+     "cap": "Quatro tempos com 4 semicolcheias cada. A primeira de cada grupo está um pouco mais forte — é onde cai o clique."
+    },
+    {
+     "h": "Tercinas: 3 notas num tempo"
+    },
+    {
+     "p": "Uma <b>tercina</b> são <b>3 notas iguais no espaço de 2</b>. Na pauta tem um pequeno <b>3</b> por cima. Diz “<b>ba</b>-na-na” em cada tempo: as três sílabas têm o mesmo tamanho."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       60,
+       1,
+       0.3333333333333333
+      ],
+      [
+       64,
+       3,
+       0.3333333333333333
+      ],
+      [
+       67,
+       5,
+       0.3333333333333333
+      ],
+      [
+       60,
+       1,
+       0.3333333333333333
+      ],
+      [
+       64,
+       3,
+       0.3333333333333333
+      ],
+      [
+       67,
+       5,
+       0.3333333333333333
+      ],
+      [
+       60,
+       1,
+       0.3333333333333333
+      ],
+      [
+       64,
+       3,
+       0.3333333333333333
+      ],
+      [
+       67,
+       5,
+       0.3333333333333333
+      ],
+      [
+       60,
+       1,
+       0.3333333333333333
+      ],
+      [
+       64,
+       3,
+       0.3333333333333333
+      ],
+      [
+       67,
+       5,
+       0.3333333333333333
+      ]
+     ],
+     "bpm": 60,
+     "vols": [
+      1,
+      0.6,
+      0.6,
+      1,
+      0.6,
+      0.6,
+      1,
+      0.6,
+      0.6,
+      1,
+      0.6,
+      0.6
+     ],
+     "label": "ouvir “ba-na-na”",
+     "cap": "Dó–Mi–Sol em tercinas: três notas por tempo, durante quatro tempos."
+    },
+    {
+     "tip": "Para sentires a diferença, alterna “ma-çã” e “ba-na-na” no mesmo tempo, a bater o pé. O pé não muda — só o número de sílabas."
+    },
+    {
+     "h": "Síncopa: tocar entre os tempos"
+    },
+    {
+     "p": "Normalmente as notas começam <b>em cima</b> do tempo (no “1”, no “2”…). Uma <b>síncopa</b> é uma nota que começa <b>no “e”</b> (entre dois tempos) e continua por cima do tempo seguinte. Soa “aos tropeções”, com balanço — é o ritmo do pop, do jazz e da música latina."
+    },
+    {
+     "p": "O padrão mais comum: <b>colcheia – semínima – colcheia</b>. Conta “<b>1</b> e <b>2</b> e”: tocas no 1, no “e” do 1 (e seguras por cima do 2) e no “e” do 2."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       60,
+       1,
+       0.5
+      ],
+      [
+       64,
+       3,
+       1
+      ],
+      [
+       64,
+       3,
+       0.5
+      ],
+      [
+       67,
+       5,
+       0.5
+      ],
+      [
+       67,
+       5,
+       1
+      ],
+      [
+       64,
+       3,
+       0.5
+      ],
+      [
+       60,
+       1,
+       2
+      ]
+     ],
+     "bpm": 80,
+     "label": "ouvir a síncopa",
+     "cap": "“ta-TAA-ta”: a nota longa começa entre dois tempos. É isso que a torna sincopada."
+    },
+    {
+     "p": "Lembras-te das <b>ligaduras</b> da aula de pausas e pontos? Muitas síncopas escrevem-se com uma ligadura a atravessar a barra de compasso: a nota começa no “e” do 4 e continua no 1 do compasso seguinte."
+    },
+    {
+     "h": "O compasso 6/8"
+    },
+    {
+     "p": "No <b>6/8</b> cada compasso tem <b>6 colcheias</b>, agrupadas em <b>dois grupos de três</b>: “<b>1</b> 2 3 <b>4</b> 5 6”. Sente-se a <b>dois</b> (no 1 e no 4), mas cada metade divide-se em três — como uma tercina contínua. Soa a embalar, a barco a balançar."
+    },
+    {
+     "p": "Atenção à diferença: <b>3/4</b> são três tempos (“<b>1</b> 2 3”); <b>6/8</b> são dois tempos, cada um com três pedaços (“<b>1</b>-2-3 <b>4</b>-5-6”)."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 71,
+     "seq": [
+      [
+       60,
+       1,
+       1.5
+      ],
+      [
+       60,
+       1,
+       1.5
+      ],
+      [
+       60,
+       1,
+       1
+      ],
+      [
+       62,
+       2,
+       0.5
+      ],
+      [
+       64,
+       3,
+       1.5
+      ],
+      [
+       64,
+       3,
+       1
+      ],
+      [
+       62,
+       2,
+       0.5
+      ],
+      [
+       64,
+       3,
+       1
+      ],
+      [
+       65,
+       4,
+       0.5
+      ],
+      [
+       67,
+       5,
+       3
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir em 6/8",
+     "cap": "O início da canção tradicional “Row, row, row your boat”, em 6/8. Conta “1 2 3 4 5 6” e repara que o balanço tem dois apoios por compasso."
+    },
+    {
+     "sum": [
+      "Um tempo pode ter 1, 2, 3 ou 4 notas: “pão”, “ma-çã”, “ba-na-na”, “me-lan-ci-a”.",
+      "A semicolcheia dura ¼ de tempo e tem duas bandeirinhas.",
+      "A tercina põe 3 notas iguais num tempo (tem um 3 por cima).",
+      "A síncopa começa entre os tempos e dá balanço.",
+      "O 6/8 sente-se a dois, com cada tempo dividido em três."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantas semicolcheias cabem num tempo?",
+     "o": [
+      "2",
+      "4",
+      "3"
+     ],
+     "a": 1,
+     "why": "Cada semicolcheia vale ¼ de tempo: 4 por tempo (“me-lan-ci-a”)."
+    },
+    {
+     "q": "Uma tercina é…",
+     "o": [
+      "3 notas iguais no espaço de 2",
+      "uma nota que dura 3 tempos",
+      "um acorde de 3 notas"
+     ],
+     "a": 0,
+     "why": "Três notas iguais dentro de um tempo, marcadas com um 3."
+    },
+    {
+     "q": "Que palavra ajuda a sentir 2 notas por tempo?",
+     "o": [
+      "me-lan-ci-a",
+      "pão",
+      "ma-çã"
+     ],
+     "a": 2,
+     "why": "Duas sílabas, duas colcheias."
+    },
+    {
+     "q": "Como se reconhece uma semicolcheia na pauta?",
+     "o": [
+      "Tem duas bandeirinhas (ou duas barras)",
+      "É uma bola branca sem haste",
+      "Tem um ponto ao lado"
+     ],
+     "a": 0,
+     "why": "A colcheia tem uma bandeirinha; a semicolcheia tem duas."
+    },
+    {
+     "q": "O que é uma síncopa?",
+     "o": [
+      "Uma nota muito forte",
+      "Uma nota que começa entre os tempos e continua por cima do tempo seguinte",
+      "Uma pausa longa"
+     ],
+     "a": 1,
+     "why": "Começa no “e” e passa por cima do tempo — dá balanço."
+    },
+    {
+     "q": "Num compasso de 6/8, onde estão os apoios mais fortes?",
+     "o": [
+      "Em todas as colcheias",
+      "No 1 e no 4",
+      "No 2 e no 5"
+     ],
+     "a": 1,
+     "why": "Dois grupos de três: 1 2 3, 4 5 6."
+    },
+    {
+     "q": "Qual é a diferença entre 3/4 e 6/8?",
+     "o": [
+      "3/4 tem três tempos; 6/8 tem dois tempos divididos em três",
+      "São iguais",
+      "6/8 é sempre mais rápido"
+     ],
+     "a": 0,
+     "why": "No 3/4 sentes 1-2-3; no 6/8 sentes 1-2-3-4-5-6 com apoio no 1 e no 4."
+    },
+    {
+     "q": "Quando divides um tempo em mais notas, o tempo…",
+     "o": [
+      "fica mais lento",
+      "fica mais rápido",
+      "fica igual — só cabem mais notas"
+     ],
+     "a": 2,
+     "why": "O clique do metrónomo não muda."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar Dó–Ré–Mi–Fá em colcheias, tercinas e semicolcheias sobre o mesmo metrónomo, e o exemplo de síncopa.",
+    "steps": [
+     "Metrónomo a 60 bpm. Toca Dó–Ré–Mi–Fá–Sol–Fá–Mi–Ré em colcheias (“ma-çã”).",
+     "Sem parar o metrónomo, toca Dó–Mi–Sol em tercinas (“ba-na-na”).",
+     "Toca Dó–Ré–Mi–Fá em semicolcheias (“me-lan-ci-a”).",
+     "Toca o exemplo de síncopa a dizer “1 e 2 e” em voz alta.",
+     "Bónus: “Row, row, row your boat” em 6/8."
+    ],
+    "video": [
+     "As três divisões (2, 3 e 4 notas por tempo) seguidas, com o metrónomo a soar.",
+     "O exemplo de síncopa."
+    ],
+    "tips": [
+     "Diz as palavras em voz alta enquanto tocas — parece infantil, mas funciona mesmo.",
+     "Se te perderes, volta ao “pão” (uma nota por tempo) e recomeça."
     ]
    }
   },
@@ -1748,6 +2340,14 @@
     },
     {
      "tip": "A mão esquerda costuma aprender mais devagar. Dá-lhe exercícios só para ela — vale a pena."
+    },
+    {
+     "sum": [
+      "A clave de fá serve para as notas graves (mão esquerda).",
+      "Linhas: Sol Si Ré Fá Lá; espaços: Lá Dó Mi Sol.",
+      "O Dó central é o ponto de encontro das duas claves.",
+      "Na mão esquerda, o 5 fica na nota mais grave."
+     ]
     }
    ],
    "quiz": [
@@ -2058,6 +2658,14 @@
     },
     {
      "tip": "Antes de tocar uma peça, olha sempre para a armação de clave e diz em voz alta que notas são alteradas."
+    },
+    {
+     "sum": [
+      "♯ sobe meio-tom, ♭ desce meio-tom, ♮ anula.",
+      "Cada tecla preta tem dois nomes (Fá♯ = Sol♭).",
+      "Sol maior tem um ♯: Fá♯, para manter T T M T T T M.",
+      "A armação de clave diz que notas são sempre alteradas."
+     ]
     }
    ],
    "quiz": [
@@ -2194,6 +2802,782 @@
     ],
     "tips": [
      "O Fá♯ toca-se com o dedo 4 — prepara-o antes de lá chegares."
+    ]
+   }
+  },
+  {
+   "id": "intervalos-piano",
+   "title": "Intervalos: a distância entre duas notas",
+   "short": "Todos os intervalos, da segunda à oitava: contar meios-tons, ouvir e reconhecer.",
+   "img": "",
+   "minutes": 40,
+   "intro": "Toda a música é feita de distâncias entre notas. Essas distâncias chamam-se intervalos. Quando os percebes, os acordes e as escalas deixam de ser coisas para decorar e passam a fazer sentido.",
+   "theory": [
+    {
+     "h": "O que é um intervalo"
+    },
+    {
+     "p": "Um <b>intervalo</b> é a <b>distância entre duas notas</b>. É como medir com uma régua: a unidade da régua é o <b>meio-tom</b> — a distância entre duas teclas vizinhas, contando as brancas e as pretas."
+    },
+    {
+     "p": "Para medir, <b>não contas a tecla de onde partes</b>. Contas os passos: de Dó para Dó♯ é 1 passo (1 meio-tom); de Dó para Ré são 2 passos."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       60,
+       "0",
+       "r"
+      ],
+      [
+       61,
+       "1",
+       "g"
+      ],
+      [
+       62,
+       "2",
+       "g"
+      ],
+      [
+       63,
+       "3",
+       "g"
+      ],
+      [
+       64,
+       "4",
+       "g"
+      ],
+      [
+       65,
+       "5",
+       "g"
+      ],
+      [
+       66,
+       "6",
+       "g"
+      ],
+      [
+       67,
+       "7",
+       "g"
+      ],
+      [
+       68,
+       "8",
+       "g"
+      ],
+      [
+       69,
+       "9",
+       "g"
+      ],
+      [
+       70,
+       "10",
+       "g"
+      ],
+      [
+       71,
+       "11",
+       "g"
+      ],
+      [
+       72,
+       "12",
+       "g"
+      ]
+     ],
+     "cap": "A régua dos meios-tons a partir do Dó: cada tecla (branca ou preta) é mais um meio-tom. Ao 12 chegas ao Dó seguinte — a oitava."
+    },
+    {
+     "h": "Os nomes: número + apelido"
+    },
+    {
+     "p": "Cada intervalo tem <b>um número</b> e <b>um apelido</b>."
+    },
+    {
+     "list": [
+      "O <b>número</b> conta os <b>nomes das notas</b>, incluindo a primeira e a última: Dó → Mi é “Dó, Ré, Mi” = <b>3 nomes</b> = uma <b>terceira</b> (3.ª).",
+      "O <b>apelido</b> diz o tamanho exato: <b>menor</b> (m) é a versão mais pequena, <b>maior</b> (M) a maior. A 4.ª, a 5.ª e a 8.ª chamam-se <b>perfeitas</b> (P), porque só há uma versão “normal”."
+     ]
+    },
+    {
+     "p": "Porquê dois apelidos? Porque Dó → Mi e Dó → Mi♭ são as duas “terceiras” (três nomes), mas uma tem 4 meios-tons e a outra 3. O apelido distingue-as."
+    },
+    {
+     "h": "A tabela completa"
+    },
+    {
+     "list": [
+      "<b>0</b> meios-tons — <b>uníssono</b> (a mesma nota)",
+      "<b>1</b> — <b>2.ª menor</b> (Dó → Ré♭)",
+      "<b>2</b> — <b>2.ª maior</b> (Dó → Ré) = um <b>tom</b>",
+      "<b>3</b> — <b>3.ª menor</b> (Dó → Mi♭)",
+      "<b>4</b> — <b>3.ª maior</b> (Dó → Mi)",
+      "<b>5</b> — <b>4.ª perfeita</b> (Dó → Fá)",
+      "<b>6</b> — <b>trítono</b> (Dó → Fá♯), o intervalo do meio, exatamente meia oitava",
+      "<b>7</b> — <b>5.ª perfeita</b> (Dó → Sol)",
+      "<b>8</b> — <b>6.ª menor</b> (Dó → Lá♭)",
+      "<b>9</b> — <b>6.ª maior</b> (Dó → Lá)",
+      "<b>10</b> — <b>7.ª menor</b> (Dó → Si♭)",
+      "<b>11</b> — <b>7.ª maior</b> (Dó → Si)",
+      "<b>12</b> — <b>oitava</b> (Dó → Dó)"
+     ]
+    },
+    {
+     "tip": "Não precisas de decorar a tabela de uma vez. Basta saber contar teclas: com a régua dos meios-tons descobres qualquer intervalo."
+    },
+    {
+     "h": "Ouvir: as segundas e as terceiras"
+    },
+    {
+     "p": "Agora ouve cada intervalo: primeiro as duas notas uma a seguir à outra (<b>intervalo melódico</b>), depois juntas (<b>intervalo harmónico</b>)."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       60,
+       "1",
+       "r"
+      ],
+      [
+       61,
+       "m",
+       "l"
+      ],
+      [
+       62,
+       "M",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       60
+      ],
+      [
+       61
+      ],
+      [
+       [
+        60,
+        61
+       ],
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       62
+      ],
+      [
+       [
+        60,
+        62
+       ],
+       null,
+       2
+      ]
+     ],
+     "bpm": 90,
+     "label": "ouvir 2.ª menor e 2.ª maior",
+     "cap": "2.ª menor (1 meio-tom): o tema do filme “Tubarão”. 2.ª maior (2 meios-tons): o início de “Parabéns a você” (“pa-ra-<b>béns</b>” sobe uma 2.ª maior)."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       60,
+       "1",
+       "r"
+      ],
+      [
+       63,
+       "m",
+       "l"
+      ],
+      [
+       64,
+       "M",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       60
+      ],
+      [
+       63
+      ],
+      [
+       [
+        60,
+        63
+       ],
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       64
+      ],
+      [
+       [
+        60,
+        64
+       ],
+       null,
+       2
+      ]
+     ],
+     "bpm": 90,
+     "label": "ouvir 3.ª menor e 3.ª maior",
+     "cap": "3.ª menor (3 meios-tons): soa triste — é o início de “Greensleeves”. 3.ª maior (4): soa alegre — o início de “When the Saints Go Marching In”."
+    },
+    {
+     "h": "Ouvir: a quarta, o trítono e a quinta"
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       60,
+       "1",
+       "r"
+      ],
+      [
+       65,
+       "4",
+       "g"
+      ],
+      [
+       66,
+       "T",
+       "l"
+      ],
+      [
+       67,
+       "5",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       60
+      ],
+      [
+       65
+      ],
+      [
+       [
+        60,
+        65
+       ],
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       66
+      ],
+      [
+       [
+        60,
+        66
+       ],
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       67
+      ],
+      [
+       [
+        60,
+        67
+       ],
+       null,
+       2
+      ]
+     ],
+     "bpm": 90,
+     "label": "ouvir 4.ª, trítono e 5.ª",
+     "cap": "4.ª perfeita (5): o início do tema de Harry Potter. Trítono (6): instável, “estranho” — o início de “Maria”, do musical West Side Story. 5.ª perfeita (7): aberta e forte — “Brilha, brilha, estrelinha” (“bri-lha, <b>bri</b>-lha”)."
+    },
+    {
+     "h": "Ouvir: as sextas, as sétimas e a oitava"
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       60,
+       "1",
+       "r"
+      ],
+      [
+       68,
+       "m",
+       "l"
+      ],
+      [
+       69,
+       "M",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       60
+      ],
+      [
+       68
+      ],
+      [
+       [
+        60,
+        68
+       ],
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       69
+      ],
+      [
+       [
+        60,
+        69
+       ],
+       null,
+       2
+      ]
+     ],
+     "bpm": 90,
+     "label": "ouvir 6.ª menor e 6.ª maior",
+     "cap": "6.ª menor (8): doce e um pouco triste. 6.ª maior (9): larga e luminosa — o início de “My Bonnie Lies Over the Ocean”."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       60,
+       "1",
+       "r"
+      ],
+      [
+       70,
+       "m",
+       "l"
+      ],
+      [
+       71,
+       "M",
+       "g"
+      ],
+      [
+       72,
+       "8",
+       "r"
+      ]
+     ],
+     "seq": [
+      [
+       60
+      ],
+      [
+       70
+      ],
+      [
+       [
+        60,
+        70
+       ],
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       71
+      ],
+      [
+       [
+        60,
+        71
+       ],
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       72
+      ],
+      [
+       [
+        60,
+        72
+       ],
+       null,
+       2
+      ]
+     ],
+     "bpm": 90,
+     "label": "ouvir as 7.as e a oitava",
+     "cap": "7.ª menor (10): pede para continuar. 7.ª maior (11): quase a oitava, “a roçar” — um meio-tom antes do Dó. Oitava (12): a mesma nota mais aguda — o salto de “Some-<b>where</b> over the rainbow”."
+    },
+    {
+     "h": "Consonantes e dissonantes"
+    },
+    {
+     "p": "Alguns intervalos soam <b>calmos e estáveis</b> (<b>consonantes</b>): uníssono, oitava, 5.ª, 4.ª, 3.as e 6.as. Outros soam <b>tensos</b>, como uma pergunta (<b>dissonantes</b>): as 2.as, as 7.as e o trítono. A tensão não é má — é ela que faz a música andar, porque o ouvido quer que se resolva."
+    },
+    {
+     "h": "O truque da escala maior"
+    },
+    {
+     "p": "Toca a escala de Dó maior e mede cada nota a partir do Dó: todos os intervalos são <b>maiores ou perfeitos</b> — 2.ª M, 3.ª M, 4.ª P, 5.ª P, 6.ª M, 7.ª M, 8.ª P. Se tirares um meio-tom a um intervalo maior, ele fica <b>menor</b>."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "seq": [
+      [
+       60
+      ],
+      [
+       62
+      ],
+      [
+       [
+        60,
+        62
+       ],
+       null,
+       1.5
+      ],
+      [
+       64
+      ],
+      [
+       [
+        60,
+        64
+       ],
+       null,
+       1.5
+      ],
+      [
+       65
+      ],
+      [
+       [
+        60,
+        65
+       ],
+       null,
+       1.5
+      ],
+      [
+       67
+      ],
+      [
+       [
+        60,
+        67
+       ],
+       null,
+       1.5
+      ],
+      [
+       69
+      ],
+      [
+       [
+        60,
+        69
+       ],
+       null,
+       1.5
+      ],
+      [
+       71
+      ],
+      [
+       [
+        60,
+        71
+       ],
+       null,
+       1.5
+      ],
+      [
+       72
+      ],
+      [
+       [
+        60,
+        72
+       ],
+       null,
+       2
+      ]
+     ],
+     "hand": "r",
+     "bpm": 96,
+     "label": "ouvir os intervalos da escala",
+     "cap": "Dó com cada nota da escala de Dó maior: 2.ª, 3.ª, 4.ª, 5.ª, 6.ª, 7.ª e oitava. Todos maiores ou perfeitos."
+    },
+    {
+     "h": "Na pauta"
+    },
+    {
+     "p": "Na pauta também se vê o número do intervalo: de uma <b>linha para o espaço vizinho</b> é uma 2.ª; de uma <b>linha para a linha seguinte</b> é uma 3.ª; de uma linha para <b>duas linhas acima</b> é uma 5.ª. O desenho na pauta dá o número; os ♯ e ♭ dão o apelido."
+    },
+    {
+     "fig": "pauta",
+     "notes": [
+      [
+       60,
+       2
+      ],
+      [
+       62,
+       2
+      ],
+      [
+       60,
+       2
+      ],
+      [
+       64,
+       2
+      ],
+      [
+       60,
+       2
+      ],
+      [
+       67,
+       2
+      ],
+      [
+       60,
+       2
+      ],
+      [
+       72,
+       2
+      ]
+     ],
+     "time": false,
+     "bpm": 80,
+     "cap": "Dó–Ré (2.ª), Dó–Mi (3.ª), Dó–Sol (5.ª) e Dó–Dó (oitava): repara na distância no desenho."
+    },
+    {
+     "h": "Porque é que a terceira decide tudo"
+    },
+    {
+     "p": "Lembras-te da aula de acordes maiores e menores? Um acorde maior tem uma <b>3.ª maior</b> (4 meios-tons) em baixo; um menor tem uma <b>3.ª menor</b> (3 meios-tons). A 5.ª é igual nos dois. Por isso é a terceira que decide se a música soa alegre ou triste."
+    },
+    {
+     "fig": "triade",
+     "root": 62,
+     "cap": "Ré maior (Ré–Fá♯–Lá) e Ré menor (Ré–Fá–Lá): só a terceira muda, de 4 para 3 meios-tons."
+    },
+    {
+     "sum": [
+      "Um intervalo é a distância entre duas notas, medida em meios-tons (teclas vizinhas).",
+      "O número conta os nomes das notas (Dó→Mi = 3.ª); o apelido (menor, maior, perfeita) diz o tamanho exato.",
+      "São 12 intervalos até à oitava: 1 meio-tom = 2.ª menor… 12 = oitava.",
+      "Na escala maior, a partir da tónica, todos os intervalos são maiores ou perfeitos.",
+      "A 3.ª decide se um acorde é maior (4 meios-tons) ou menor (3)."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantos meios-tons há de Dó a Mi?",
+     "o": [
+      "3",
+      "4",
+      "2"
+     ],
+     "a": 1,
+     "why": "Dó♯, Ré, Ré♯, Mi: 4 passos. É uma 3.ª maior."
+    },
+    {
+     "q": "Que intervalo tem 7 meios-tons?",
+     "o": [
+      "5.ª perfeita",
+      "4.ª perfeita",
+      "6.ª maior"
+     ],
+     "a": 0,
+     "why": "Dó → Sol: 7 meios-tons."
+    },
+    {
+     "q": "Porque é que Dó → Mi se chama “terceira”?",
+     "o": [
+      "Porque tem 3 meios-tons",
+      "Porque usa 3 dedos",
+      "Porque conta 3 nomes de notas: Dó, Ré, Mi"
+     ],
+     "a": 2,
+     "why": "O número conta os nomes, incluindo a primeira e a última."
+    },
+    {
+     "q": "Qual é o intervalo de 6 meios-tons, exatamente meia oitava?",
+     "o": [
+      "5.ª diminuta",
+      "Trítono",
+      "6.ª menor"
+     ],
+     "a": 1,
+     "why": "O trítono: Dó → Fá♯."
+    },
+    {
+     "q": "Que intervalo é este? (conta os meios-tons)",
+     "o": [
+      "3.ª menor",
+      "3.ª maior",
+      "4.ª perfeita"
+     ],
+     "a": 0,
+     "why": "Dó → Mi♭: 3 meios-tons = 3.ª menor.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        60,
+        "1",
+        "r"
+       ],
+       [
+        63,
+        "2",
+        "r"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "E este?",
+     "o": [
+      "6.ª maior",
+      "5.ª perfeita",
+      "4.ª perfeita"
+     ],
+     "a": 2,
+     "why": "Ré → Sol: Ré♯, Mi, Fá, Fá♯, Sol = 5 meios-tons = 4.ª perfeita.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        62,
+        "1",
+        "r"
+       ],
+       [
+        67,
+        "2",
+        "r"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "Que intervalo soa tenso (dissonante)?",
+     "o": [
+      "5.ª perfeita",
+      "Oitava",
+      "7.ª maior"
+     ],
+     "a": 2,
+     "why": "As 2.as, as 7.as e o trítono soam tensos."
+    },
+    {
+     "q": "O que muda entre um acorde maior e um menor?",
+     "o": [
+      "A 3.ª: maior tem 4 meios-tons, menor tem 3",
+      "A 5.ª",
+      "A nota de baixo"
+     ],
+     "a": 0,
+     "why": "A 5.ª é igual; só a terceira muda."
+    },
+    {
+     "q": "Se tirares um meio-tom a uma 6.ª maior (Dó → Lá), obténs…",
+     "o": [
+      "uma 5.ª perfeita",
+      "uma 6.ª menor",
+      "uma 7.ª menor"
+     ],
+     "a": 1,
+     "why": "Dó → Lá♭: 8 meios-tons = 6.ª menor."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar e dizer o nome de todos os intervalos a partir do Dó central, do uníssono à oitava.",
+    "steps": [
+     "Toca o Dó central e a nota de cima, um meio-tom de cada vez, dizendo o nome: “2.ª menor, 2.ª maior, 3.ª menor…” até à oitava.",
+     "Toca cada intervalo primeiro separado e depois junto.",
+     "Canta (ou trauteia) a melodia de ajuda de três intervalos à tua escolha.",
+     "Bónus: faz o mesmo a partir do Sol, contando as teclas pretas."
+    ],
+    "video": [
+     "Os 12 intervalos a partir do Dó, a dizer o nome de cada um.",
+     "Três intervalos com a melodia que te ajuda a reconhecê-los."
+    ],
+    "tips": [
+     "Conta sempre os passos, nunca a tecla de partida.",
+     "Fecha os olhos e pede a alguém que toque dois sons: tenta adivinhar se é uma 3.ª, uma 5.ª ou uma oitava."
     ]
    }
   },
@@ -2399,6 +3783,14 @@
     },
     {
      "tip": "Grava-te: muitas vezes julgamos estar a fazer um crescendo e não se ouve nada. Exagera as dinâmicas — no fim fica no ponto certo."
+    },
+    {
+     "sum": [
+      "Dinâmicas: pp, p, mp, mf, f, ff — do mais suave ao mais forte.",
+      "O volume vem da velocidade da tecla, não de dedos rígidos.",
+      "Crescendo = aumentar; diminuendo = diminuir.",
+      "Legato = ligado; staccato = curto e solto."
+     ]
     }
    ],
    "quiz": [
@@ -2668,6 +4060,14 @@
     },
     {
      "tip": "Pousa os três dedos ao mesmo tempo e toca-os juntos, com o peso do braço. As três notas devem soar com o mesmo volume."
+    },
+    {
+     "sum": [
+      "Tríade = 3 notas: “uma tecla sim, uma não”.",
+      "Maior: a 3.ª está a 4 meios-tons; menor: a 3.",
+      "Com as brancas há 3 acordes maiores (C, F, G) e 3 menores (Am, Dm, Em).",
+      "Mão direita 1-3-5; mão esquerda 5-3-1."
+     ]
     }
    ],
    "quiz": [
@@ -2760,6 +4160,492 @@
     ],
     "tips": [
      "Antes de mudar de acorde, olha para a forma seguinte e prepara a mão no ar."
+    ]
+   }
+  },
+  {
+   "id": "construir-acordes-piano",
+   "title": "Construir qualquer acorde",
+   "short": "Maiores, menores, diminutos, aumentados e suspensos, em qualquer nota, e os nomes das inversões.",
+   "img": "",
+   "minutes": 40,
+   "intro": "Na aula de acordes aprendeste a regra “uma tecla sim, uma não”. Agora vais perceber a lógica por trás dela: com duas medidas (3 e 4 meios-tons) constróis qualquer acorde a partir de qualquer tecla.",
+   "theory": [
+    {
+     "h": "Um acorde é uma pilha de terceiras"
+    },
+    {
+     "p": "Uma <b>tríade</b> é um acorde de 3 notas: a <b>fundamental</b> (a nota que dá o nome), a <b>terceira</b> e a <b>quinta</b>. Constrói-se empilhando duas terceiras, como dois degraus de uma escada."
+    },
+    {
+     "p": "Há só dois tipos de degrau: o pequeno, uma <b>3.ª menor</b> (<b>3</b> meios-tons), e o grande, uma <b>3.ª maior</b> (<b>4</b> meios-tons). Combinando-os saem os quatro tipos de tríade."
+    },
+    {
+     "list": [
+      "<b>Maior</b> = grande + pequeno = <b>4 + 3</b>. Alegre. Escreve-se só a letra: <b>C</b>.",
+      "<b>Menor</b> = pequeno + grande = <b>3 + 4</b>. Triste. Escreve-se com “m”: <b>Cm</b>.",
+      "<b>Diminuto</b> = pequeno + pequeno = <b>3 + 3</b>. Tenso, assustado. Escreve-se <b>C°</b> ou <b>Cdim</b>.",
+      "<b>Aumentado</b> = grande + grande = <b>4 + 4</b>. Misterioso, “de sonho”. Escreve-se <b>C+</b> ou <b>Caug</b>."
+     ]
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "C",
+       [
+        60,
+        64,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "maior: 4 + 3"
+      ],
+      [
+       "Cm",
+       [
+        60,
+        63,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "menor: 3 + 4"
+      ],
+      [
+       "C°",
+       [
+        60,
+        63,
+        66
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "diminuto: 3 + 3"
+      ],
+      [
+       "C+",
+       [
+        60,
+        64,
+        68
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "aumentado: 4 + 4"
+      ]
+     ]
+    },
+    {
+     "p": "Carrega em cada um e compara. A partir do mesmo Dó, mudar uma tecla meio-tom muda o carácter todo."
+    },
+    {
+     "h": "Qualquer acorde maior, em qualquer tecla"
+    },
+    {
+     "p": "A receita não depende da nota. Para fazer um acorde <b>maior</b>: põe o polegar na fundamental, conta <b>4</b> teclas para cima (pretas incluídas) e depois mais <b>3</b>. Para <b>menor</b>: 3 e depois 4."
+    },
+    {
+     "fig": "triade",
+     "root": 64,
+     "cap": "Mi maior (Mi–Sol♯–Si) e Mi menor (Mi–Sol–Si). Conta os meios-tons na animação."
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "D",
+       [
+        62,
+        66,
+        69
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Ré – Fá♯ – Lá"
+      ],
+      [
+       "E",
+       [
+        64,
+        68,
+        71
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Mi – Sol♯ – Si"
+      ],
+      [
+       "A",
+       [
+        69,
+        73,
+        76
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Lá – Dó♯ – Mi"
+      ],
+      [
+       "B♭",
+       [
+        70,
+        74,
+        77
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Si♭ – Ré – Fá"
+      ],
+      [
+       "Dm",
+       [
+        62,
+        65,
+        69
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Ré – Fá – Lá"
+      ],
+      [
+       "Bm",
+       [
+        71,
+        74,
+        78
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Si – Ré – Fá♯"
+      ]
+     ]
+    },
+    {
+     "tip": "Truque visual: os acordes maiores de Dó, Fá e Sol são só teclas brancas. Ré, Mi e Lá maiores têm uma preta no meio. Ré♭, Mi♭ e Lá♭ maiores têm uma branca no meio. Si maior tem pretas em cima — cada acorde tem a sua “forma”."
+    },
+    {
+     "h": "Acordes suspensos: sem terceira"
+    },
+    {
+     "p": "E se tirares a terceira? O acorde deixa de ser maior ou menor — fica “no ar”, <b>suspenso</b>. Trocas a 3.ª por outra nota:"
+    },
+    {
+     "list": [
+      "<b>sus2</b>: a 3.ª é trocada pela <b>2.ª</b> (Dó – <b>Ré</b> – Sol). Soa aberto, moderno.",
+      "<b>sus4</b>: a 3.ª é trocada pela <b>4.ª</b> (Dó – <b>Fá</b> – Sol). Soa a “ainda não acabou” — e quase sempre volta ao acorde maior."
+     ]
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "Csus2",
+       [
+        60,
+        62,
+        67
+       ],
+       [
+        1,
+        2,
+        5
+       ],
+       "Dó – Ré – Sol"
+      ],
+      [
+       "C",
+       [
+        60,
+        64,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "Dó – Mi – Sol"
+      ],
+      [
+       "Csus4",
+       [
+        60,
+        65,
+        67
+       ],
+       [
+        1,
+        4,
+        5
+       ],
+       "Dó – Fá – Sol"
+      ]
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "seq": [
+      [
+       [
+        60,
+        64,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       2
+      ],
+      [
+       [
+        60,
+        65,
+        67
+       ],
+       [
+        1,
+        4,
+        5
+       ],
+       2
+      ],
+      [
+       [
+        60,
+        64,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       3
+      ]
+     ],
+     "bpm": 70,
+     "label": "ouvir C – Csus4 – C",
+     "cap": "O Fá do sus4 “quer” descer para o Mi. Quando desce, a tensão resolve-se."
+    },
+    {
+     "h": "Os nomes das inversões"
+    },
+    {
+     "p": "As notas de um acorde podem aparecer por qualquer ordem (vais usar isto no projeto final para a mão quase não saltar). Cada ordem tem um nome, conforme a nota que fica <b>em baixo</b>:"
+    },
+    {
+     "list": [
+      "<b>Estado fundamental</b>: a fundamental em baixo (Dó – Mi – Sol).",
+      "<b>1.ª inversão</b>: a terceira em baixo (Mi – Sol – Dó). Escreve-se <b>C/E</b> (“Dó com baixo em Mi”).",
+      "<b>2.ª inversão</b>: a quinta em baixo (Sol – Dó – Mi). Escreve-se <b>C/G</b>."
+     ]
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "C",
+       [
+        60,
+        64,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "estado fundamental"
+      ],
+      [
+       "C/E",
+       [
+        64,
+        67,
+        72
+       ],
+       [
+        1,
+        2,
+        5
+       ],
+       "1.ª inversão"
+      ],
+      [
+       "C/G",
+       [
+        67,
+        72,
+        76
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "2.ª inversão"
+      ]
+     ]
+    },
+    {
+     "p": "É sempre o mesmo acorde de Dó maior — as notas são as mesmas, só muda a ordem. Por isso soam “da mesma família”."
+    },
+    {
+     "sum": [
+      "Um acorde (tríade) é uma pilha de duas terceiras: fundamental, terceira e quinta.",
+      "Maior = 4 + 3 meios-tons; menor = 3 + 4; diminuto = 3 + 3; aumentado = 4 + 4.",
+      "A receita funciona a partir de qualquer tecla — é só contar, incluindo as pretas.",
+      "Os acordes suspensos trocam a 3.ª pela 2.ª (sus2) ou pela 4.ª (sus4).",
+      "Inversão: as mesmas notas por outra ordem; o nome vem da nota que fica em baixo."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Qual é a receita de um acorde menor?",
+     "o": [
+      "4 + 3 meios-tons",
+      "3 + 3 meios-tons",
+      "3 + 4 meios-tons"
+     ],
+     "a": 2,
+     "why": "Terceira menor (3) e depois terceira maior (4)."
+    },
+    {
+     "q": "Que notas tem o acorde de Ré maior (D)?",
+     "o": [
+      "Ré – Fá – Lá",
+      "Ré – Fá♯ – Lá",
+      "Ré – Sol – Lá"
+     ],
+     "a": 1,
+     "why": "Ré + 4 = Fá♯; Fá♯ + 3 = Lá."
+    },
+    {
+     "q": "Um acorde com 3 + 3 meios-tons é…",
+     "o": [
+      "diminuto",
+      "aumentado",
+      "suspenso"
+     ],
+     "a": 0,
+     "why": "Duas terceiras menores: diminuto (°)."
+    },
+    {
+     "q": "Dó – Mi – Sol♯ é um acorde…",
+     "o": [
+      "menor",
+      "aumentado",
+      "diminuto"
+     ],
+     "a": 1,
+     "why": "4 + 4 meios-tons: aumentado (C+)."
+    },
+    {
+     "q": "No Csus4, que nota substitui o Mi?",
+     "o": [
+      "Ré",
+      "Fá",
+      "Sol"
+     ],
+     "a": 1,
+     "why": "A 4.ª a partir de Dó é Fá."
+    },
+    {
+     "q": "Mi – Sol – Dó é que acorde?",
+     "o": [
+      "Em",
+      "C na 1.ª inversão",
+      "G"
+     ],
+     "a": 1,
+     "why": "São as notas de Dó maior com o Mi (a terceira) em baixo."
+    },
+    {
+     "q": "A tecla marcada é a fundamental. Que acorde maior começa aqui?",
+     "o": [
+      "Lá – Dó – Mi",
+      "Lá – Ré – Fá",
+      "Lá – Dó♯ – Mi"
+     ],
+     "a": 2,
+     "why": "Lá + 4 meios-tons = Dó♯; + 3 = Mi.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 77,
+      "labels": "none",
+      "marks": [
+       [
+        69,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "O que acontece a um acorde maior se baixares a terceira meio-tom?",
+     "o": [
+      "Fica menor",
+      "Fica aumentado",
+      "Fica igual"
+     ],
+     "a": 0,
+     "why": "De 4 para 3 meios-tons: maior passa a menor."
+    }
+   ],
+   "practice": {
+    "goal": "Construir e tocar, a contar meios-tons, os acordes maior, menor, diminuto e aumentado de Dó, Ré e Sol, e C – Csus4 – C.",
+    "steps": [
+     "Mão direita: C, Cm, C°, C+, devagar, a dizer “4 e 3”, “3 e 4”…",
+     "O mesmo a partir de Ré e de Sol.",
+     "C – Csus4 – C, dois tempos cada.",
+     "Dó maior em estado fundamental, 1.ª e 2.ª inversão, a subir."
+    ],
+    "video": [
+     "Os quatro tipos de tríade a partir de Dó e de Ré.",
+     "C – Csus4 – C e as três posições do acorde de Dó."
+    ],
+    "tips": [
+     "Se te perderes, toca as teclas uma a uma a contar em voz alta — não há pressa.",
+     "Usa os dedos 1-3-5; nas inversões com a fundamental em cima, 1-2-5 fica mais confortável."
     ]
    }
   },
@@ -3240,6 +5126,13 @@
     },
     {
      "tip": "Se uma das mãos “puxar” a outra (a direita a acelerar, por exemplo), abranda até as duas ficarem certinhas. A coordenação vem com repetição lenta."
+    },
+    {
+     "sum": [
+      "Começa com o baixo no 1.º tempo e a melodia por cima.",
+      "Cada mão sozinha primeiro; depois juntas, muito devagar.",
+      "C – G – Am – F (I – V – vi – IV) é a base de muitas canções."
+     ]
     }
    ],
    "quiz": [
@@ -3500,6 +5393,14 @@
     },
     {
      "tip": "O segredo da passagem é o polegar já ir a caminho, por baixo da mão, enquanto os outros dedos tocam — sem rodar o pulso nem levantar o cotovelo."
+    },
+    {
+     "sum": [
+      "Dó maior = as brancas de Dó a Dó, receita T T M T T T M.",
+      "Mão direita: 1 2 3, o polegar passa por baixo, 1 2 3 4 5.",
+      "Mão esquerda: 5 4 3 2 1, o 3 passa por cima, 3 2 1.",
+      "O polegar já vai a caminho enquanto os outros dedos tocam."
+     ]
     }
    ],
    "quiz": [
@@ -3821,6 +5722,14 @@
     },
     {
      "tip": "Toca a escala de Dó maior e logo a seguir a de Lá menor: as mesmas teclas, mas ouve como a sensação muda com a nota onde começas e acabas."
+    },
+    {
+     "sum": [
+      "Lá menor natural = as brancas de Lá a Lá, receita T M T T M T T.",
+      "Lá menor é a relativa de Dó maior: as mesmas notas, outra casa.",
+      "Na harmónica, o Sol passa a Sol♯ e o acorde E puxa para Am.",
+      "Am e A só diferem na 3.ª: Dó ou Dó♯."
+     ]
     }
    ],
    "quiz": [
@@ -3937,6 +5846,4536 @@
     ],
     "tips": [
      "No acorde de E, o Sol♯ é uma tecla preta: toca-o com o dedo 3."
+    ]
+   }
+  },
+  {
+   "id": "escalas-menores-piano",
+   "title": "As três escalas menores",
+   "short": "Menor natural, harmónica e melódica: o que muda e porquê.",
+   "img": "",
+   "minutes": 35,
+   "intro": "A escala menor tem três versões. Não é para complicar: cada uma resolve um problema. Quando percebes qual, deixas de as confundir.",
+   "theory": [
+    {
+     "h": "Primeiro, a menor natural"
+    },
+    {
+     "p": "Na aula de Lá menor viste a <b>menor natural</b>: as teclas brancas de Lá a Lá, com a receita <b>T M T T M T T</b> (T = tom = 2 meios-tons; M = meio-tom)."
+    },
+    {
+     "fig": "teclado",
+     "from": 67,
+     "to": 83,
+     "labels": "all",
+     "marks": [
+      [
+       69,
+       "1",
+       "r"
+      ],
+      [
+       81,
+       "8",
+       "r"
+      ]
+     ],
+     "seq": [
+      [
+       69,
+       1,
+       1
+      ],
+      [
+       71,
+       2,
+       1
+      ],
+      [
+       72,
+       3,
+       1
+      ],
+      [
+       74,
+       1,
+       1
+      ],
+      [
+       76,
+       2,
+       1
+      ],
+      [
+       77,
+       3,
+       1
+      ],
+      [
+       79,
+       4,
+       1
+      ],
+      [
+       81,
+       5,
+       1
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Lá menor natural"
+    },
+    {
+     "h": "O problema: falta a “sensível”"
+    },
+    {
+     "p": "Na escala <b>maior</b>, a 7.ª nota fica a <b>meio-tom</b> da tónica (em Dó maior: Si → Dó). Esse meio-tom puxa o ouvido para “casa”, como um íman. Chama-se <b>sensível</b>."
+    },
+    {
+     "p": "Na menor natural, a 7.ª nota (Sol) está a <b>um tom</b> do Lá. O íman é fraco: a música não “fecha” tão bem."
+    },
+    {
+     "h": "A solução 1: menor harmónica"
+    },
+    {
+     "p": "Sobe-se a 7.ª nota meio-tom: <b>Sol → Sol♯</b>. Agora há sensível (Sol♯ → Lá) e o acorde do 5.º grau passa a ser <b>Mi maior (E)</b>, que puxa com força para Lá menor. É a <b>menor harmónica</b> — “harmónica” porque nasceu para os acordes (a harmonia)."
+    },
+    {
+     "fig": "teclado",
+     "from": 67,
+     "to": 83,
+     "labels": "all",
+     "marks": [
+      [
+       80,
+       "♯",
+       "r"
+      ]
+     ],
+     "arcs": [
+      [
+       77,
+       80,
+       "tom e meio",
+       "r"
+      ],
+      [
+       80,
+       81,
+       "meio-tom",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       69,
+       1,
+       1
+      ],
+      [
+       71,
+       2,
+       1
+      ],
+      [
+       72,
+       3,
+       1
+      ],
+      [
+       74,
+       1,
+       1
+      ],
+      [
+       76,
+       2,
+       1
+      ],
+      [
+       77,
+       3,
+       1
+      ],
+      [
+       80,
+       4,
+       1
+      ],
+      [
+       81,
+       5,
+       1
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Lá menor harmónica",
+     "cap": "Receita: T M T T M <b>T½</b> M. Entre Fá e Sol♯ ficou um salto de 3 meios-tons (“tom e meio”) — dá o som “oriental”."
+    },
+    {
+     "h": "A solução 2: menor melódica"
+    },
+    {
+     "p": "O salto de tom e meio é difícil de cantar. Para a melodia ficar suave, sobe-se também a 6.ª: <b>Fá → Fá♯</b>. É a <b>menor melódica</b> — “melódica” porque nasceu para as melodias."
+    },
+    {
+     "p": "Na música clássica, a melódica usa-se <b>a subir</b>; <b>a descer</b> volta-se à natural (já não é preciso o íman, porque se vai a afastar do Lá). No jazz usa-se igual nos dois sentidos."
+    },
+    {
+     "fig": "teclado",
+     "from": 67,
+     "to": 83,
+     "labels": "all",
+     "marks": [
+      [
+       78,
+       "♯",
+       "r"
+      ],
+      [
+       80,
+       "♯",
+       "r"
+      ]
+     ],
+     "seq": [
+      [
+       69,
+       1,
+       1
+      ],
+      [
+       71,
+       2,
+       1
+      ],
+      [
+       72,
+       3,
+       1
+      ],
+      [
+       74,
+       1,
+       1
+      ],
+      [
+       76,
+       2,
+       1
+      ],
+      [
+       78,
+       3,
+       1
+      ],
+      [
+       80,
+       4,
+       1
+      ],
+      [
+       81,
+       5,
+       1
+      ],
+      [
+       79,
+       4,
+       1
+      ],
+      [
+       77,
+       3,
+       1
+      ],
+      [
+       76,
+       2,
+       1
+      ],
+      [
+       74,
+       1,
+       1
+      ],
+      [
+       72,
+       3,
+       1
+      ],
+      [
+       71,
+       2,
+       1
+      ],
+      [
+       69,
+       1,
+       1
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir a melódica (sobe) e a natural (desce)",
+     "cap": "A subir: Lá Si Dó Ré Mi <b>Fá♯ Sol♯</b> Lá (T M T T T T M). A descer: Sol e Fá naturais."
+    },
+    {
+     "h": "As três lado a lado"
+    },
+    {
+     "list": [
+      "<b>Natural</b>: Lá Si Dó Ré Mi Fá Sol — T M T T M T T. A “de base”, igual à relativa maior.",
+      "<b>Harmónica</b>: … Fá <b>Sol♯</b> — T M T T M T½ M. Para os acordes: dá o acorde maior no 5.º grau.",
+      "<b>Melódica</b>: … <b>Fá♯ Sol♯</b> — T M T T T T M (a subir). Para as melodias: sem saltos estranhos."
+     ]
+    },
+    {
+     "p": "As três começam igual: <b>Lá Si Dó Ré Mi</b>. A 3.ª é sempre menor (Lá → Dó, 3 meios-tons) — é isso que as faz menores. Só mudam as duas últimas notas."
+    },
+    {
+     "h": "Em qualquer nota: Dó menor"
+    },
+    {
+     "p": "As receitas funcionam a partir de qualquer tecla. Dó menor natural usa três teclas pretas: <b>Dó Ré Mi♭ Fá Sol Lá♭ Si♭</b>."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       63,
+       "♭",
+       "l"
+      ],
+      [
+       68,
+       "♭",
+       "l"
+      ],
+      [
+       70,
+       "♭",
+       "l"
+      ]
+     ],
+     "seq": [
+      [
+       60,
+       1,
+       1
+      ],
+      [
+       62,
+       2,
+       1
+      ],
+      [
+       63,
+       3,
+       1
+      ],
+      [
+       65,
+       1,
+       1
+      ],
+      [
+       67,
+       2,
+       1
+      ],
+      [
+       68,
+       3,
+       1
+      ],
+      [
+       70,
+       4,
+       1
+      ],
+      [
+       72,
+       5,
+       1
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Dó menor natural",
+     "cap": "Dó menor natural: T M T T M T T, a partir do Dó."
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "Em",
+       [
+        64,
+        67,
+        71
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "v na menor natural"
+      ],
+      [
+       "E",
+       [
+        64,
+        68,
+        71
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "V na harmónica: puxa para Am"
+      ],
+      [
+       "Am",
+       [
+        69,
+        72,
+        76
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "i — a casa"
+      ]
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 52,
+     "to": 76,
+     "ev": [
+      {
+       "r": [
+        64,
+        68,
+        71
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "l": [
+        52
+       ],
+       "fl": [
+        5
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        64,
+        69,
+        72
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "l": [
+        57
+       ],
+       "fl": [
+        5
+       ],
+       "d": 3
+      }
+     ],
+     "bpm": 70,
+     "label": "ouvir E → Am",
+     "cap": "O Sol♯ sobe ao Lá: é a sensível a fazer de íman."
+    },
+    {
+     "sum": [
+      "Natural: T M T T M T T (as brancas de Lá a Lá).",
+      "Harmónica: sobe a 7.ª (Sol♯) para haver sensível e um acorde maior no 5.º grau.",
+      "Melódica: sobe a 6.ª e a 7.ª (Fá♯, Sol♯) para a melodia não dar um salto estranho.",
+      "As três têm a 3.ª menor — é isso que as torna menores.",
+      "A sensível é a nota a meio-tom da tónica, que puxa a música para casa."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "O que muda da menor natural para a harmónica?",
+     "o": [
+      "A 3.ª desce",
+      "A 7.ª sobe meio-tom",
+      "A 6.ª desce"
+     ],
+     "a": 1,
+     "why": "Em Lá menor: Sol → Sol♯."
+    },
+    {
+     "q": "Que notas mudam na menor melódica (a subir) de Lá?",
+     "o": [
+      "Fá e Sol passam a Fá♯ e Sol♯",
+      "Só o Dó",
+      "Si e Dó"
+     ],
+     "a": 0,
+     "why": "A 6.ª e a 7.ª sobem meio-tom."
+    },
+    {
+     "q": "Porque existe a menor harmónica?",
+     "o": [
+      "Para ter mais teclas pretas",
+      "Para soar mais grave",
+      "Para haver sensível e o 5.º acorde ser maior"
+     ],
+     "a": 2,
+     "why": "O Sol♯ puxa para o Lá e faz o acorde E."
+    },
+    {
+     "q": "O que é a sensível?",
+     "o": [
+      "A 7.ª nota, a meio-tom da tónica",
+      "A nota mais aguda",
+      "A primeira nota"
+     ],
+     "a": 0,
+     "why": "Puxa para casa como um íman."
+    },
+    {
+     "q": "Na harmónica, entre que notas fica o salto de tom e meio (em Lá)?",
+     "o": [
+      "Lá e Si",
+      "Mi e Fá",
+      "Fá e Sol♯"
+     ],
+     "a": 2,
+     "why": "Fá → Sol♯: 3 meios-tons."
+    },
+    {
+     "q": "Na música clássica, a menor melódica a descer…",
+     "o": [
+      "volta a ser natural",
+      "fica igual",
+      "sobe tudo"
+     ],
+     "a": 0,
+     "why": "A descer usa-se a natural."
+    },
+    {
+     "q": "Que tecla está assinalada (a 7.ª da Lá menor harmónica)?",
+     "o": [
+      "Sol",
+      "Lá♭ / Sol♯",
+      "Fá♯"
+     ],
+     "a": 1,
+     "why": "É a preta entre Sol e Lá: Sol♯.",
+     "fig": {
+      "fig": "teclado",
+      "from": 67,
+      "to": 81,
+      "labels": "none",
+      "marks": [
+       [
+        80,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "O que têm as três escalas menores em comum?",
+     "o": [
+      "As mesmas sete notas",
+      "A 3.ª menor (Lá → Dó)",
+      "Nenhuma tecla branca"
+     ],
+     "a": 1,
+     "why": "A terceira menor faz delas escalas menores."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar Lá menor natural, harmónica e melódica com a mão direita, e E → Am.",
+    "steps": [
+     "Lá menor natural, a subir e a descer, a 60 bpm.",
+     "Lá menor harmónica (Sol♯).",
+     "Lá menor melódica: Fá♯ e Sol♯ a subir, naturais a descer.",
+     "E → Am com baixo na mão esquerda."
+    ],
+    "video": [
+     "As três escalas menores seguidas, a dizer o nome de cada uma antes.",
+     "E → Am, duas vezes."
+    ],
+    "tips": [
+     "Na harmónica, o Sol♯ toca-se com o dedo 4: é uma preta, por isso a mão avança um pouco.",
+     "Diz “natural, harmónica, melódica” em voz alta: o nome ajuda a lembrar o que muda."
+    ]
+   }
+  },
+  {
+   "id": "circulo-quintas-piano",
+   "title": "O círculo de quintas e todas as tonalidades",
+   "short": "As 12 tonalidades maiores, quantos ♯ ou ♭ tem cada uma, a ordem e as relativas menores.",
+   "img": "",
+   "minutes": 40,
+   "intro": "Há 12 tonalidades maiores. Parece muito, mas todas seguem a mesma regra — e há um “relógio” que as arruma: o círculo de quintas.",
+   "theory": [
+    {
+     "h": "Uma tonalidade é uma escala que serve de casa"
+    },
+    {
+     "p": "Uma <b>tonalidade</b> é o conjunto de notas de uma escala, com uma nota principal, a <b>tónica</b> (a “casa”). Uma canção em Sol maior usa as notas da escala de Sol maior e acaba quase sempre no Sol."
+    },
+    {
+     "p": "A receita da escala maior é sempre <b>T T M T T T M</b>. Começando em teclas diferentes, para manter a receita, algumas notas têm de ser pretas. É daí que vêm os ♯ e ♭."
+    },
+    {
+     "h": "Subir uma quinta = mais um sustenido"
+    },
+    {
+     "p": "Começa em Dó (0 sustenidos). Sobe uma <b>5.ª</b> (7 meios-tons): Sol. Sol maior precisa de <b>1 ♯ (Fá♯)</b>. Sobe outra 5.ª: Ré. Ré maior precisa de <b>2 ♯ (Fá♯, Dó♯)</b>. Cada quinta acima acrescenta <b>um sustenido</b>, sempre na 7.ª nota da nova escala."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 74,
+     "labels": "all",
+     "marks": [
+      [
+       66,
+       "♯",
+       "r"
+      ],
+      [
+       73,
+       "♯",
+       "r"
+      ]
+     ],
+     "seq": [
+      [
+       62,
+       1,
+       1
+      ],
+      [
+       64,
+       2,
+       1
+      ],
+      [
+       66,
+       3,
+       1
+      ],
+      [
+       67,
+       1,
+       1
+      ],
+      [
+       69,
+       2,
+       1
+      ],
+      [
+       71,
+       3,
+       1
+      ],
+      [
+       73,
+       4,
+       1
+      ],
+      [
+       74,
+       5,
+       1
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Ré maior",
+     "cap": "Ré maior: Ré Mi <b>Fá♯</b> Sol Lá Si <b>Dó♯</b> Ré. Dois sustenidos para manter T T M T T T M."
+    },
+    {
+     "list": [
+      "<b>Dó</b> — 0",
+      "<b>Sol</b> — 1 ♯: Fá♯",
+      "<b>Ré</b> — 2 ♯: Fá♯ Dó♯",
+      "<b>Lá</b> — 3 ♯: + Sol♯",
+      "<b>Mi</b> — 4 ♯: + Ré♯",
+      "<b>Si</b> — 5 ♯: + Lá♯",
+      "<b>Fá♯</b> — 6 ♯: + Mi♯ (a tecla Fá)",
+      "<b>Dó♯</b> — 7 ♯: + Si♯ (a tecla Dó) — todas as notas com ♯"
+     ]
+    },
+    {
+     "h": "Descer uma quinta = mais um bemol"
+    },
+    {
+     "p": "Agora ao contrário: de Dó, <b>desce uma 5.ª</b>: Fá. Fá maior precisa de <b>1 ♭ (Si♭)</b>. Desce outra: Si♭ maior, com <b>2 ♭</b>. Cada quinta abaixo acrescenta <b>um bemol</b>, sempre na 4.ª nota da nova escala."
+    },
+    {
+     "fig": "teclado",
+     "from": 65,
+     "to": 77,
+     "labels": "all",
+     "marks": [
+      [
+       70,
+       "♭",
+       "l"
+      ]
+     ],
+     "seq": [
+      [
+       65,
+       1,
+       1
+      ],
+      [
+       67,
+       2,
+       1
+      ],
+      [
+       69,
+       3,
+       1
+      ],
+      [
+       70,
+       4,
+       1
+      ],
+      [
+       72,
+       1,
+       1
+      ],
+      [
+       74,
+       2,
+       1
+      ],
+      [
+       76,
+       3,
+       1
+      ],
+      [
+       77,
+       4,
+       1
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Fá maior",
+     "cap": "Fá maior: Fá Sol Lá <b>Si♭</b> Dó Ré Mi Fá. Na mão direita a dedilhação é especial: 1 2 3 4 · 1 2 3 4 (o polegar passa depois do Si♭)."
+    },
+    {
+     "list": [
+      "<b>Fá</b> — 1 ♭: Si♭",
+      "<b>Si♭</b> — 2 ♭: Si♭ Mi♭",
+      "<b>Mi♭</b> — 3 ♭: + Lá♭",
+      "<b>Lá♭</b> — 4 ♭: + Ré♭",
+      "<b>Ré♭</b> — 5 ♭: + Sol♭",
+      "<b>Sol♭</b> — 6 ♭: + Dó♭ (a tecla Si)",
+      "<b>Dó♭</b> — 7 ♭: todas as notas com ♭"
+     ]
+    },
+    {
+     "h": "A ordem dos sustenidos e dos bemóis"
+    },
+    {
+     "p": "Os sustenidos aparecem sempre pela mesma ordem: <b>Fá – Dó – Sol – Ré – Lá – Mi – Si</b>. Os bemóis, pela ordem contrária: <b>Si – Mi – Lá – Ré – Sol – Dó – Fá</b>. Repara: cada um está uma quinta acima (ou abaixo) do anterior."
+    },
+    {
+     "p": "É esta ordem que aparece na <b>armação de clave</b> (os ♯ ou ♭ logo a seguir à clave, que viste na aula de sustenidos e bemóis). Uma partitura com 3 ♯ tem sempre Fá♯, Dó♯ e Sol♯ — nunca outros."
+    },
+    {
+     "h": "Dois truques para ler a armação"
+    },
+    {
+     "list": [
+      "<b>Com sustenidos</b>: o último ♯ + meio-tom = a tónica. Três ♯ (Fá♯ Dó♯ <b>Sol♯</b>) → Sol♯ + meio-tom = <b>Lá maior</b>.",
+      "<b>Com bemóis</b>: o <b>penúltimo</b> ♭ é a tónica. Três ♭ (Si♭ <b>Mi♭</b> Lá♭) → <b>Mi♭ maior</b>. (Com um só ♭ é Fá maior — esse decora-se.)"
+     ]
+    },
+    {
+     "h": "O relógio: o círculo de quintas"
+    },
+    {
+     "p": "Se puseres as tonalidades num relógio — Dó ao meio-dia, Sol à 1, Ré às 2… — e fores sempre uma quinta acima, passas pelas <b>12 teclas</b> e voltas ao Dó. É o <b>círculo de quintas</b>. Para a direita somas ♯, para a esquerda somas ♭. Em baixo (às 6) encontram-se: Fá♯ é a mesma tecla que Sol♭."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "seq": [
+      [
+       60
+      ],
+      [
+       67
+      ],
+      [
+       62
+      ],
+      [
+       69
+      ],
+      [
+       64
+      ],
+      [
+       71
+      ],
+      [
+       66
+      ],
+      [
+       61
+      ],
+      [
+       68
+      ],
+      [
+       63
+      ],
+      [
+       70
+      ],
+      [
+       65
+      ],
+      [
+       72,
+       null,
+       2
+      ]
+     ],
+     "bpm": 90,
+     "label": "ouvir a volta do círculo",
+     "cap": "Dó → Sol → Ré → Lá → Mi → Si → Fá♯ → Ré♭ → Lá♭ → Mi♭ → Si♭ → Fá → Dó. Uma quinta de cada vez (às vezes desce uma quarta, que dá a mesma nota uma oitava abaixo). As 12 teclas, sem repetir nenhuma."
+    },
+    {
+     "list": [
+      "12h <b>Dó</b> / Lá m — 0",
+      "1h <b>Sol</b> / Mi m — 1 ♯",
+      "2h <b>Ré</b> / Si m — 2 ♯",
+      "3h <b>Lá</b> / Fá♯ m — 3 ♯",
+      "4h <b>Mi</b> / Dó♯ m — 4 ♯",
+      "5h <b>Si</b> / Sol♯ m — 5 ♯",
+      "6h <b>Fá♯ = Sol♭</b> / Ré♯ m = Mi♭ m — 6 ♯ ou 6 ♭",
+      "7h <b>Ré♭</b> / Si♭ m — 5 ♭",
+      "8h <b>Lá♭</b> / Fá m — 4 ♭",
+      "9h <b>Mi♭</b> / Dó m — 3 ♭",
+      "10h <b>Si♭</b> / Sol m — 2 ♭",
+      "11h <b>Fá</b> / Ré m — 1 ♭"
+     ]
+    },
+    {
+     "h": "As relativas menores"
+    },
+    {
+     "p": "Cada tonalidade maior tem uma <b>relativa menor</b> com a mesma armação de clave. Encontra-se <b>3 meios-tons abaixo</b> da tónica maior (ou na 6.ª nota da escala). Dó maior → <b>Lá menor</b>; Sol maior → <b>Mi menor</b>; Fá maior → <b>Ré menor</b>."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       67,
+       "1",
+       "r"
+      ],
+      [
+       64,
+       "m",
+       "l"
+      ]
+     ],
+     "arcs": [
+      [
+       67,
+       64,
+       "3 meios-tons abaixo",
+       "l"
+      ]
+     ],
+     "cap": "Sol maior e Mi menor partilham o Fá♯: são relativas."
+    },
+    {
+     "h": "Para que serve tudo isto"
+    },
+    {
+     "list": [
+      "Saber logo, pela armação, em que tonalidade está uma peça.",
+      "Saber que tonalidades são “vizinhas” (lado a lado no relógio, só muda uma nota) — as canções mudam muitas vezes para uma vizinha.",
+      "Transpor: tocar a mesma canção noutra tonalidade, mais aguda ou mais grave, para caber na voz."
+     ]
+    },
+    {
+     "sum": [
+      "Todas as escalas maiores seguem T T M T T T M; os ♯ e ♭ aparecem para manter a receita.",
+      "Cada quinta acima acrescenta um ♯; cada quinta abaixo acrescenta um ♭.",
+      "Ordem dos ♯: Fá Dó Sol Ré Lá Mi Si. Ordem dos ♭: ao contrário.",
+      "O círculo de quintas é um relógio com as 12 tonalidades.",
+      "A relativa menor fica 3 meios-tons abaixo e tem a mesma armação de clave."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantos sustenidos tem Ré maior?",
+     "o": [
+      "1",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "why": "Fá♯ e Dó♯."
+    },
+    {
+     "q": "Que tonalidade maior tem um só bemol (Si♭)?",
+     "o": [
+      "Fá maior",
+      "Si♭ maior",
+      "Ré menor"
+     ],
+     "a": 0,
+     "why": "Fá maior. (Ré menor é a relativa, com a mesma armação, mas é menor.)"
+    },
+    {
+     "q": "Qual é a ordem dos sustenidos?",
+     "o": [
+      "Dó Ré Mi Fá Sol Lá Si",
+      "Fá Dó Sol Ré Lá Mi Si",
+      "Si Mi Lá Ré Sol Dó Fá"
+     ],
+     "a": 1,
+     "why": "Cada um uma quinta acima do anterior."
+    },
+    {
+     "q": "Uma armação com Fá♯, Dó♯, Sol♯ e Ré♯ é de…",
+     "o": [
+      "Mi maior",
+      "Ré maior",
+      "Lá maior"
+     ],
+     "a": 0,
+     "why": "Último ♯ (Ré♯) + meio-tom = Mi."
+    },
+    {
+     "q": "Uma armação com Si♭, Mi♭ e Lá♭ é de…",
+     "o": [
+      "Lá♭ maior",
+      "Mi♭ maior",
+      "Si♭ maior"
+     ],
+     "a": 1,
+     "why": "O penúltimo bemol (Mi♭) é a tónica."
+    },
+    {
+     "q": "Qual é a relativa menor de Fá maior?",
+     "o": [
+      "Lá menor",
+      "Mi menor",
+      "Ré menor"
+     ],
+     "a": 2,
+     "why": "Fá − 3 meios-tons = Ré."
+    },
+    {
+     "q": "No círculo de quintas, qual é a tonalidade à direita de Dó (uma quinta acima)?",
+     "o": [
+      "Fá",
+      "Sol",
+      "Ré"
+     ],
+     "a": 1,
+     "why": "Dó + 7 meios-tons = Sol."
+    },
+    {
+     "q": "A tecla marcada é a tónica de uma escala maior com 3 ♯. Que tecla é?",
+     "o": [
+      "Lá",
+      "Sol",
+      "Si"
+     ],
+     "a": 0,
+     "why": "Lá maior: Fá♯, Dó♯, Sol♯.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        69,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar as escalas de Ré maior e de Fá maior com a mão direita e dizer a armação de clave de 6 tonalidades.",
+    "steps": [
+     "Ré maior, mão direita (1 2 3 · 1 2 3 4 5), a dizer “Fá sustenido, Dó sustenido” quando lá chegas.",
+     "Fá maior, mão direita (1 2 3 4 · 1 2 3 4).",
+     "Toca a volta do círculo (Dó, Sol, Ré, Lá…) e diz quantos ♯ ou ♭ tem cada uma.",
+     "Bónus: Lá maior (3 ♯) e Si♭ maior (2 ♭)."
+    ],
+    "video": [
+     "Ré maior e Fá maior, a subir e a descer.",
+     "A volta do círculo de quintas a dizer a armação de cada tonalidade."
+    ],
+    "tips": [
+     "Escreve o relógio num papel e cola-o no piano.",
+     "Para os bemóis não precisas de decorar nada novo: é a ordem dos sustenidos lida ao contrário (Si Mi Lá Ré Sol Dó Fá)."
+    ]
+   }
+  },
+  {
+   "id": "campo-harmonico-piano",
+   "title": "Os acordes de cada tonalidade",
+   "short": "Os sete acordes de uma escala, os números romanos e as funções casa, passeio e tensão.",
+   "img": "",
+   "minutes": 40,
+   "intro": "Porque é que tantas canções usam Dó, Fá, Sol e Lá menor? Porque são acordes da mesma família. Nesta aula descobres como se forma essa família em qualquer tonalidade.",
+   "theory": [
+    {
+     "h": "Um acorde em cada degrau"
+    },
+    {
+     "p": "Pensa na escala como uma <b>escada de 7 degraus</b>. Em cada degrau constróis um acorde com a regra “uma tecla sim, uma não”, mas <b>usando só notas da escala</b>. Saem 7 acordes: o <b>campo harmónico</b> da tonalidade."
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "C",
+       [
+        60,
+        64,
+        67
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "I · Dó Mi Sol"
+      ],
+      [
+       "Dm",
+       [
+        62,
+        65,
+        69
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "ii · Ré Fá Lá"
+      ],
+      [
+       "Em",
+       [
+        64,
+        67,
+        71
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "iii · Mi Sol Si"
+      ],
+      [
+       "F",
+       [
+        65,
+        69,
+        72
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "IV · Fá Lá Dó"
+      ],
+      [
+       "G",
+       [
+        67,
+        71,
+        74
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "V · Sol Si Ré"
+      ],
+      [
+       "Am",
+       [
+        69,
+        72,
+        76
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "vi · Lá Dó Mi"
+      ],
+      [
+       "B°",
+       [
+        71,
+        74,
+        77
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "vii° · Si Ré Fá"
+      ]
+     ]
+    },
+    {
+     "p": "Conta os meios-tons de cada um e vês o padrão: <b>maior, menor, menor, maior, maior, menor, diminuto</b>. Este padrão é igual em <b>todas</b> as tonalidades maiores, porque a escala tem sempre a mesma receita."
+    },
+    {
+     "h": "Os números romanos"
+    },
+    {
+     "p": "Para falar dos acordes sem depender da tonalidade, usam-se <b>números romanos</b>: I, II, III, IV, V, VI, VII. <b>Maiúsculas</b> = acorde maior (I, IV, V). <b>Minúsculas</b> = menor (ii, iii, vi). O <b>°</b> = diminuto (vii°)."
+    },
+    {
+     "p": "Assim, “I – V – vi – IV” é a mesma progressão em qualquer tonalidade: em Dó é C – G – Am – F; em Sol é G – D – Em – C."
+    },
+    {
+     "h": "O mesmo em Sol maior"
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "G",
+       [
+        67,
+        71,
+        74
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "I"
+      ],
+      [
+       "Am",
+       [
+        69,
+        72,
+        76
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "ii"
+      ],
+      [
+       "Bm",
+       [
+        71,
+        74,
+        78
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "iii"
+      ],
+      [
+       "C",
+       [
+        72,
+        76,
+        79
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "IV"
+      ],
+      [
+       "D",
+       [
+        74,
+        78,
+        81
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "V"
+      ],
+      [
+       "Em",
+       [
+        76,
+        79,
+        83
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "vi"
+      ],
+      [
+       "F♯°",
+       [
+        78,
+        81,
+        84
+       ],
+       [
+        1,
+        3,
+        5
+       ],
+       "vii°"
+      ]
+     ]
+    },
+    {
+     "p": "Repara: o Fá♯ da escala de Sol aparece nos acordes Bm, D e F♯°. Os acordes mudam de nome, mas o padrão maior–menor–menor–maior–maior–menor–diminuto mantém-se."
+    },
+    {
+     "h": "Casa, passeio e tensão"
+    },
+    {
+     "p": "Cada acorde tem um <b>papel</b> (uma <b>função</b>). Imagina uma viagem:"
+    },
+    {
+     "list": [
+      "<b>Tónica — a casa</b> (I; também vi e iii): estável, de descanso. As canções costumam começar e acabar aqui.",
+      "<b>Subdominante — o passeio</b> (IV; também ii): saímos de casa, a música avança.",
+      "<b>Dominante — a tensão</b> (V; também vii°): vontade forte de voltar a casa. Como uma pergunta à espera da resposta."
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 41,
+     "to": 72,
+     "ev": [
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        60,
+        65,
+        69
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "l": [
+        53
+       ],
+       "fl": [
+        2
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        59,
+        62,
+        67
+       ],
+       "fr": [
+        1,
+        2,
+        5
+       ],
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "d": 3
+      }
+     ],
+     "bpm": 70,
+     "label": "ouvir I – IV – V – I",
+     "cap": "Casa (C) → passeio (F) → tensão (G) → casa (C). Ouve como o G “pede” para voltar ao C."
+    },
+    {
+     "p": "Porque é que o V puxa tanto? Porque tem a <b>sensível</b> (em Dó, o Si), a meio-tom da tónica. O Si quer subir ao Dó."
+    },
+    {
+     "h": "Progressões que vais ouvir em todo o lado"
+    },
+    {
+     "list": [
+      "<b>I – IV – V – I</b> (C – F – G – C): a mais clássica; rock’n’roll, música popular, hinos.",
+      "<b>I – V – vi – IV</b> (C – G – Am – F): centenas de canções pop.",
+      "<b>I – vi – IV – V</b> (C – Am – F – G): as baladas dos anos 50.",
+      "<b>ii – V – I</b> (Dm – G – C): a base do jazz."
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 41,
+     "to": 72,
+     "ev": [
+      {
+       "r": [
+        62,
+        65,
+        69
+       ],
+       "fr": [
+        1,
+        2,
+        4
+       ],
+       "l": [
+        50
+       ],
+       "fl": [
+        5
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        62,
+        67,
+        71
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        60,
+        64,
+        67
+       ],
+       "fr": [
+        1,
+        2,
+        4
+       ],
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "d": 4
+      }
+     ],
+     "bpm": 70,
+     "label": "ouvir ii – V – I",
+     "cap": "Dm – G – C, com inversões na mão direita para os dedos quase não saírem do sítio."
+    },
+    {
+     "tip": "Ao ouvir uma canção, tenta sentir quando a música está “em casa” e quando está “a pedir para voltar”. É o primeiro passo para tirar canções de ouvido."
+    },
+    {
+     "h": "E nas tonalidades menores?"
+    },
+    {
+     "p": "Em Lá menor (natural) os acordes são os mesmos de Dó maior, a começar no Lá: <b>Am (i), B° (ii°), C (III), Dm (iv), Em (v), F (VI), G (VII)</b>. Muitas vezes o v passa a <b>E</b> maior (com o Sol♯ da harmónica), para ter mais tensão."
+    },
+    {
+     "sum": [
+      "Campo harmónico: os 7 acordes que se constroem só com as notas de uma escala.",
+      "Numa tonalidade maior o padrão é sempre: maior, menor, menor, maior, maior, menor, diminuto.",
+      "Números romanos: maiúsculas = maior (I, IV, V); minúsculas = menor (ii, iii, vi).",
+      "Funções: I = casa, IV = passeio, V = tensão que quer voltar a casa.",
+      "I – IV – V – I, I – V – vi – IV e ii – V – I são as progressões mais usadas."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Qual é o padrão de acordes de uma tonalidade maior?",
+     "o": [
+      "maior, maior, menor, menor, maior, menor, maior",
+      "maior, menor, menor, maior, maior, menor, diminuto",
+      "todos maiores"
+     ],
+     "a": 1,
+     "why": "I ii iii IV V vi vii°."
+    },
+    {
+     "q": "Em Dó maior, qual é o acorde V?",
+     "o": [
+      "G",
+      "F",
+      "Am"
+     ],
+     "a": 0,
+     "why": "O 5.º degrau é Sol: G."
+    },
+    {
+     "q": "Em Sol maior, qual é o acorde IV?",
+     "o": [
+      "D",
+      "Am",
+      "C"
+     ],
+     "a": 2,
+     "why": "Sol, Lá, Si, Dó: o 4.º degrau é Dó."
+    },
+    {
+     "q": "Um número romano em minúsculas (ii, vi) quer dizer…",
+     "o": [
+      "acorde maior",
+      "acorde menor",
+      "acorde com sétima"
+     ],
+     "a": 1,
+     "why": "Maiúsculas = maior; minúsculas = menor."
+    },
+    {
+     "q": "Que função tem o acorde V?",
+     "o": [
+      "Tensão: quer voltar à tónica",
+      "Casa",
+      "Nenhuma"
+     ],
+     "a": 0,
+     "why": "É a dominante."
+    },
+    {
+     "q": "Porque é que o acorde vii° de Dó maior (Si–Ré–Fá) é diminuto?",
+     "o": [
+      "Porque tem uma tecla preta",
+      "Porque é o mais agudo",
+      "Porque tem 3 + 3 meios-tons"
+     ],
+     "a": 2,
+     "why": "Si → Ré: 3; Ré → Fá: 3."
+    },
+    {
+     "q": "I – V – vi – IV em Sol maior é…",
+     "o": [
+      "G – D – Em – C",
+      "C – G – Am – F",
+      "G – C – D – G"
+     ],
+     "a": 0,
+     "why": "I = G, V = D, vi = Em, IV = C."
+    },
+    {
+     "q": "As três teclas marcadas formam que acorde de Dó maior?",
+     "o": [
+      "ii (Dm)",
+      "vi (Am)",
+      "IV (F)"
+     ],
+     "a": 1,
+     "why": "Lá – Dó – Mi = Am, o 6.º degrau.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 77,
+      "labels": "none",
+      "marks": [
+       [
+        69,
+        "?",
+        "g"
+       ],
+       [
+        72,
+        "?",
+        "g"
+       ],
+       [
+        76,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar os 7 acordes de Dó maior a subir e as progressões I – IV – V – I e ii – V – I com baixo.",
+    "steps": [
+     "Mão direita: C Dm Em F G Am B° a subir, dizendo o número romano de cada um.",
+     "O mesmo em Sol maior (lembra-te do Fá♯).",
+     "I – IV – V – I em Dó, com baixo na mão esquerda.",
+     "ii – V – I em Dó."
+    ],
+    "video": [
+     "Os 7 acordes de Dó maior, a dizer o nome e o número.",
+     "I – IV – V – I e ii – V – I."
+    ],
+    "tips": [
+     "Diz “casa, passeio, tensão, casa” enquanto tocas I – IV – V – I.",
+     "Se o V–I não soar a “chegar a casa”, toca mais devagar e ouve o Si a subir ao Dó."
+    ]
+   }
+  },
+  {
+   "id": "acordes-setima-piano",
+   "title": "Acordes de sétima",
+   "short": "Juntar uma quarta nota: maj7, 7, m7, meio-diminuto e diminuto. E porque é que o V7 puxa para casa.",
+   "img": "",
+   "minutes": 40,
+   "intro": "Os acordes de três notas são o pão; os de quatro dão o tempero. Com mais uma terceira por cima, nascem os acordes de sétima — o som do jazz, do soul e de muita pop.",
+   "theory": [
+    {
+     "h": "Mais um degrau na pilha"
+    },
+    {
+     "p": "Um acorde de <b>sétima</b> é uma tríade com <b>mais uma terceira por cima</b>. A nova nota fica a uma 7.ª da fundamental — daí o nome. Dó – Mi – Sol + <b>Si</b> (ou <b>Si♭</b>)."
+    },
+    {
+     "p": "Como a pilha agora tem três degraus (cada um de 3 ou 4 meios-tons), saem cinco tipos principais. Ouve-os todos a partir de Dó:"
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "Cmaj7",
+       [
+        60,
+        64,
+        67,
+        71
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "4 + 3 + 4 · sonhador"
+      ],
+      [
+       "C7",
+       [
+        60,
+        64,
+        67,
+        70
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "4 + 3 + 3 · blues, tensão"
+      ],
+      [
+       "Cm7",
+       [
+        60,
+        63,
+        67,
+        70
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "3 + 4 + 3 · suave, jazz"
+      ],
+      [
+       "Cm7♭5",
+       [
+        60,
+        63,
+        66,
+        70
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "3 + 3 + 4 · meio-diminuto"
+      ],
+      [
+       "C°7",
+       [
+        60,
+        63,
+        66,
+        69
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "3 + 3 + 3 · diminuto, suspense"
+      ]
+     ]
+    },
+    {
+     "list": [
+      "<b>Sétima maior (maj7)</b>: acorde maior + 7.ª maior (Si). Calmo, sonhador.",
+      "<b>Sétima de dominante (7)</b>: acorde maior + 7.ª menor (Si♭). Escreve-se só com “7”: <b>C7</b>. Tenso, cheio de vontade de resolver; é o som do blues.",
+      "<b>Menor com sétima (m7)</b>: acorde menor + 7.ª menor. Suave, melancólico.",
+      "<b>Meio-diminuto (m7♭5)</b>: acorde diminuto + 7.ª menor. Escuro, inquieto.",
+      "<b>Diminuto (°7)</b>: só terceiras menores, 3 + 3 + 3. Suspense de filme."
+     ]
+    },
+    {
+     "tip": "Não confundas: “C7” (7.ª menor, Si♭) e “Cmaj7” (7.ª maior, Si). O “maj” refere-se à sétima, não ao acorde."
+    },
+    {
+     "h": "Os acordes de sétima de Dó maior"
+    },
+    {
+     "p": "Se empilhares quatro notas em cada degrau da escala de Dó (só teclas brancas), sai sempre este padrão — em qualquer tonalidade maior:"
+    },
+    {
+     "fig": "acordes-piano",
+     "chords": [
+      [
+       "Cmaj7",
+       [
+        60,
+        64,
+        67,
+        71
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "Imaj7"
+      ],
+      [
+       "Dm7",
+       [
+        62,
+        65,
+        69,
+        72
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "ii7"
+      ],
+      [
+       "Em7",
+       [
+        64,
+        67,
+        71,
+        74
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "iii7"
+      ],
+      [
+       "Fmaj7",
+       [
+        65,
+        69,
+        72,
+        76
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "IVmaj7"
+      ],
+      [
+       "G7",
+       [
+        67,
+        71,
+        74,
+        77
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "V7"
+      ],
+      [
+       "Am7",
+       [
+        69,
+        72,
+        76,
+        79
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "vi7"
+      ],
+      [
+       "Bm7♭5",
+       [
+        71,
+        74,
+        77,
+        81
+       ],
+       [
+        1,
+        2,
+        3,
+        5
+       ],
+       "vii (m7♭5)"
+      ]
+     ]
+    },
+    {
+     "p": "Só há <b>um</b> acorde de sétima de dominante em cada tonalidade maior: o do 5.º grau (<b>G7</b> em Dó). Por isso, quando ouves um G7, o ouvido já adivinha que vem Dó."
+    },
+    {
+     "h": "Porque é que o V7 puxa para casa"
+    },
+    {
+     "p": "O G7 tem <b>Si</b> e <b>Fá</b>. Entre eles há um <b>trítono</b> — o intervalo mais instável (lembras-te da aula de intervalos?). Para se resolver, cada um anda <b>meio-tom</b>: o Si <b>sobe</b> para Dó e o Fá <b>desce</b> para Mi. Dó e Mi são notas do acorde de Dó. A tensão desfaz-se e chegámos a casa."
+    },
+    {
+     "fig": "teclado",
+     "from": 43,
+     "to": 72,
+     "ev": [
+      {
+       "r": [
+        59,
+        65
+       ],
+       "fr": [
+        1,
+        4
+       ],
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        60,
+        64
+       ],
+       "fr": [
+        1,
+        3
+       ],
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "d": 3
+      }
+     ],
+     "bpm": 60,
+     "arcs": [
+      [
+       59,
+       60,
+       "sobe",
+       "g"
+      ],
+      [
+       65,
+       64,
+       "desce",
+       "r"
+      ]
+     ],
+     "label": "ouvir G7 → C",
+     "cap": "Si → Dó e Fá → Mi: o trítono resolve-se."
+    },
+    {
+     "fig": "teclado",
+     "from": 41,
+     "to": 76,
+     "ev": [
+      {
+       "r": [
+        62,
+        65,
+        69,
+        72
+       ],
+       "fr": [
+        1,
+        2,
+        3,
+        5
+       ],
+       "l": [
+        50
+       ],
+       "fl": [
+        5
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        62,
+        65,
+        67,
+        71
+       ],
+       "fr": [
+        1,
+        2,
+        3,
+        5
+       ],
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "d": 2
+      },
+      {
+       "r": [
+        60,
+        64,
+        67,
+        71
+       ],
+       "fr": [
+        1,
+        2,
+        3,
+        5
+       ],
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "d": 4
+      }
+     ],
+     "bpm": 66,
+     "label": "ouvir Dm7 – G7 – Cmaj7",
+     "cap": "ii7 – V7 – Imaj7: a progressão mais usada no jazz. Com inversões, a mão direita quase não se mexe."
+    },
+    {
+     "h": "Como tocar acordes de 4 notas"
+    },
+    {
+     "p": "Na mão direita usa os dedos <b>1 – 2 – 3 – 5</b>. Se a mão for pequena, podes deixar de fora a 5.ª (a nota do meio de cima): o acorde continua a ser reconhecido, porque o que lhe dá a cor é a <b>3.ª</b> e a <b>7.ª</b>."
+    },
+    {
+     "sum": [
+      "Acorde de sétima = tríade + mais uma terceira por cima (4 notas).",
+      "maj7 = maior + 7.ª maior; 7 = maior + 7.ª menor; m7 = menor + 7.ª menor.",
+      "m7♭5 (meio-diminuto) e °7 (diminuto) são os mais escuros.",
+      "Em cada tonalidade maior há só um acorde “7”: o V7 (G7 em Dó).",
+      "O V7 tem um trítono que se resolve meio-tom para cada lado, e por isso puxa para a tónica."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Que notas tem C7?",
+     "o": [
+      "Dó Mi Sol Si",
+      "Dó Mi Sol Si♭",
+      "Dó Mi♭ Sol Si♭"
+     ],
+     "a": 1,
+     "why": "Acorde maior + 7.ª menor (Si♭)."
+    },
+    {
+     "q": "Que notas tem Cmaj7?",
+     "o": [
+      "Dó Mi Sol Si",
+      "Dó Mi Sol Lá",
+      "Dó Mi♭ Sol Si♭"
+     ],
+     "a": 0,
+     "why": "Acorde maior + 7.ª maior (Si)."
+    },
+    {
+     "q": "Qual é o único acorde “7” (dominante) de Dó maior?",
+     "o": [
+      "C7",
+      "F7",
+      "G7"
+     ],
+     "a": 2,
+     "why": "O V7: Sol Si Ré Fá."
+    },
+    {
+     "q": "No G7 → C, para onde vai o Si?",
+     "o": [
+      "Sobe para Dó",
+      "Desce para Lá",
+      "Fica"
+     ],
+     "a": 0,
+     "why": "A sensível sobe meio-tom."
+    },
+    {
+     "q": "Am7 tem que notas?",
+     "o": [
+      "Lá Dó♯ Mi Sol",
+      "Lá Dó Mi Sol",
+      "Lá Dó Mi Sol♯"
+     ],
+     "a": 1,
+     "why": "Lá menor + 7.ª menor (Sol)."
+    },
+    {
+     "q": "Um acorde com 3 + 3 + 3 meios-tons é…",
+     "o": [
+      "m7",
+      "meio-diminuto",
+      "diminuto (°7)"
+     ],
+     "a": 2,
+     "why": "Só terceiras menores."
+    },
+    {
+     "q": "Que intervalo instável existe dentro do G7?",
+     "o": [
+      "Uma oitava",
+      "Um trítono (Si–Fá)",
+      "Uma 5.ª perfeita"
+     ],
+     "a": 1,
+     "why": "Si → Fá: 6 meios-tons."
+    },
+    {
+     "q": "As quatro teclas marcadas formam que acorde?",
+     "o": [
+      "Dm7",
+      "G7",
+      "Fmaj7"
+     ],
+     "a": 1,
+     "why": "Sol – Si – Ré – Fá = G7.",
+     "fig": {
+      "fig": "teclado",
+      "from": 65,
+      "to": 79,
+      "labels": "none",
+      "marks": [
+       [
+        67,
+        "?",
+        "g"
+       ],
+       [
+        71,
+        "?",
+        "g"
+       ],
+       [
+        74,
+        "?",
+        "g"
+       ],
+       [
+        77,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar os cinco tipos de acorde de sétima a partir de Dó e a progressão Dm7 – G7 – Cmaj7.",
+    "steps": [
+     "Cmaj7, C7, Cm7, Cm7♭5, C°7 — devagar, dizendo o nome.",
+     "Os 7 acordes de sétima de Dó maior a subir.",
+     "G7 → C, a ouvir o Si subir e o Fá descer.",
+     "Dm7 – G7 – Cmaj7 com baixo na mão esquerda."
+    ],
+    "video": [
+     "Os cinco tipos de sétima a partir de Dó.",
+     "Dm7 – G7 – Cmaj7, duas vezes."
+    ],
+    "tips": [
+     "Toca primeiro a tríade e depois acrescenta a 7.ª: ouves exatamente a cor que ela traz."
+    ]
+   }
+  },
+  {
+   "id": "arpejos-piano",
+   "title": "Arpejos e acompanhamentos partidos",
+   "short": "Tocar as notas do acorde uma a uma: arpejos, baixo de Alberti e padrões de balada.",
+   "img": "",
+   "minutes": 35,
+   "intro": "Um acorde não tem de soar sempre “em bloco”. Tocar as notas uma de cada vez dá movimento e beleza — é o som de muitas baladas e da música clássica.",
+   "theory": [
+    {
+     "h": "O que é um arpejo"
+    },
+    {
+     "p": "Um <b>arpejo</b> é um acorde tocado <b>nota a nota</b>, como quem sobe uma escada saltando degraus. As notas são as do acorde: em Dó maior, <b>Dó – Mi – Sol – Dó</b>."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "seq": [
+      [
+       60,
+       1,
+       1
+      ],
+      [
+       64,
+       2,
+       1
+      ],
+      [
+       67,
+       3,
+       1
+      ],
+      [
+       72,
+       5,
+       1
+      ],
+      [
+       67,
+       3,
+       1
+      ],
+      [
+       64,
+       2,
+       1
+      ],
+      [
+       60,
+       1,
+       2
+      ]
+     ],
+     "bpm": 88,
+     "label": "ouvir o arpejo de Dó",
+     "cap": "Mão direita, uma oitava: Dó (1), Mi (2), Sol (3), Dó (5)."
+    },
+    {
+     "h": "Duas oitavas: o polegar passa outra vez"
+    },
+    {
+     "p": "Como na escala, o <b>polegar passa por baixo</b> — agora depois do Sol, num salto maior. A mão abre-se, o pulso fica solto e desliza para a direita."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 84,
+     "labels": "c",
+     "arcs": [
+      [
+       67,
+       72,
+       "polegar por baixo",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       60,
+       1,
+       1
+      ],
+      [
+       64,
+       2,
+       1
+      ],
+      [
+       67,
+       3,
+       1
+      ],
+      [
+       72,
+       1,
+       1
+      ],
+      [
+       76,
+       2,
+       1
+      ],
+      [
+       79,
+       3,
+       1
+      ],
+      [
+       84,
+       5,
+       1
+      ],
+      [
+       79,
+       3,
+       1
+      ],
+      [
+       76,
+       2,
+       1
+      ],
+      [
+       72,
+       1,
+       1
+      ],
+      [
+       67,
+       3,
+       1
+      ],
+      [
+       64,
+       2,
+       1
+      ],
+      [
+       60,
+       1,
+       2
+      ]
+     ],
+     "bpm": 96,
+     "ww": 30,
+     "label": "ouvir duas oitavas"
+    },
+    {
+     "p": "Na mão esquerda, uma oitava: <b>5 – 4 – 2 – 1</b> (Dó com o 5, Mi com o 4, Sol com o 2, Dó com o polegar)."
+    },
+    {
+     "fig": "teclado",
+     "from": 48,
+     "to": 60,
+     "labels": "all",
+     "hand": "l",
+     "seq": [
+      [
+       48,
+       5,
+       1
+      ],
+      [
+       52,
+       4,
+       1
+      ],
+      [
+       55,
+       2,
+       1
+      ],
+      [
+       60,
+       1,
+       1
+      ],
+      [
+       55,
+       2,
+       1
+      ],
+      [
+       52,
+       4,
+       1
+      ],
+      [
+       48,
+       5,
+       2
+      ]
+     ],
+     "bpm": 88,
+     "label": "ouvir mão esquerda"
+    },
+    {
+     "h": "Acordes partidos para acompanhar"
+    },
+    {
+     "p": "Na mão esquerda, em vez de tocar o acorde de uma vez, podes “parti-lo”. O padrão mais simples para baladas: <b>fundamental – quinta – oitava</b> (dedos 5 – 2 – 1). Dá uma base calma e cheia."
+    },
+    {
+     "fig": "teclado",
+     "from": 41,
+     "to": 72,
+     "ev": [
+      {
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "r": [
+        64,
+        67,
+        72
+       ],
+       "fr": [
+        1,
+        2,
+        5
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        55
+       ],
+       "fl": [
+        2
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        60
+       ],
+       "fl": [
+        1
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        55
+       ],
+       "fl": [
+        2
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "r": [
+        62,
+        67,
+        71
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        50
+       ],
+       "fl": [
+        2
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        55
+       ],
+       "fl": [
+        1
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        50
+       ],
+       "fl": [
+        2
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        45
+       ],
+       "fl": [
+        5
+       ],
+       "r": [
+        64,
+        69,
+        72
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        52
+       ],
+       "fl": [
+        2
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        57
+       ],
+       "fl": [
+        1
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        52
+       ],
+       "fl": [
+        2
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        41
+       ],
+       "fl": [
+        5
+       ],
+       "r": [
+        65,
+        69,
+        72
+       ],
+       "fr": [
+        1,
+        3,
+        5
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        48
+       ],
+       "fl": [
+        2
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        53
+       ],
+       "fl": [
+        1
+       ],
+       "d": 1
+      },
+      {
+       "l": [
+        48
+       ],
+       "fl": [
+        2
+       ],
+       "d": 2
+      }
+     ],
+     "bpm": 84,
+     "label": "ouvir C – G – Am – F partidos",
+     "cap": "Esquerda: fundamental – quinta – oitava – quinta. Direita: o acorde no 1.º tempo de cada compasso."
+    },
+    {
+     "h": "O baixo de Alberti"
+    },
+    {
+     "p": "Na música clássica (Mozart, Haydn) usa-se muito o <b>baixo de Alberti</b>: a mão esquerda toca o acorde pela ordem <b>baixo – cima – meio – cima</b>. Em Dó: <b>Dó – Sol – Mi – Sol</b>. Soa leve e saltitante."
+    },
+    {
+     "fig": "teclado",
+     "from": 43,
+     "to": 60,
+     "labels": "all",
+     "hand": "l",
+     "seq": [
+      [
+       48,
+       5,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       52,
+       3,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       48,
+       5,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       52,
+       3,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       47,
+       5,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       53,
+       2,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       47,
+       5,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       53,
+       2,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       48,
+       5,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       52,
+       3,
+       0.5
+      ],
+      [
+       55,
+       1,
+       0.5
+      ],
+      [
+       48,
+       5,
+       2
+      ]
+     ],
+     "bpm": 84,
+     "label": "ouvir o baixo de Alberti",
+     "cap": "Dó – Sol – Mi – Sol (acorde de C) e Si – Sol – Fá – Sol (G7 com o Si em baixo), em colcheias."
+    },
+    {
+     "tip": "Num arpejo partido, a primeira nota de cada grupo (o baixo) pode soar um pouco mais forte; as outras mais leves. Assim a melodia da mão direita fica por cima."
+    },
+    {
+     "sum": [
+      "Arpejo = as notas do acorde tocadas uma a uma.",
+      "Arpejo de Dó, mão direita: 1-2-3-5 numa oitava; em duas oitavas, o polegar passa depois do Sol.",
+      "Mão esquerda: 5-4-2-1.",
+      "Fundamental – quinta – oitava é o acompanhamento partido mais simples para baladas.",
+      "Baixo de Alberti: baixo – cima – meio – cima (Dó – Sol – Mi – Sol)."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "O que é um arpejo?",
+     "o": [
+      "Um acorde tocado nota a nota",
+      "Uma escala rápida",
+      "Um acorde com 4 notas"
+     ],
+     "a": 0,
+     "why": "As notas do acorde, uma de cada vez."
+    },
+    {
+     "q": "Que notas tem o arpejo de Dó maior?",
+     "o": [
+      "Dó Ré Mi Fá",
+      "Dó Mi Sol Dó",
+      "Dó Fá Lá Dó"
+     ],
+     "a": 1,
+     "why": "As notas do acorde de Dó: Dó, Mi, Sol."
+    },
+    {
+     "q": "Dedilhação da mão direita, uma oitava, no arpejo de Dó:",
+     "o": [
+      "1 2 3 4",
+      "1 3 5 5",
+      "1 2 3 5"
+     ],
+     "a": 2,
+     "why": "O 5 fica para o Dó de cima."
+    },
+    {
+     "q": "Qual é a ordem do baixo de Alberti?",
+     "o": [
+      "baixo – meio – cima – meio",
+      "baixo – cima – meio – cima",
+      "cima – meio – baixo"
+     ],
+     "a": 1,
+     "why": "Dó – Sol – Mi – Sol."
+    },
+    {
+     "q": "O padrão “fundamental – quinta – oitava” em Sol é…",
+     "o": [
+      "Sol – Ré – Sol",
+      "Sol – Si – Ré",
+      "Sol – Dó – Sol"
+     ],
+     "a": 0,
+     "why": "Sol + 5.ª = Ré, + oitava = Sol."
+    },
+    {
+     "q": "Na mão esquerda, que dedo toca o Mi no arpejo de Dó?",
+     "o": [
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "why": "5 – 4 – 2 – 1."
+    },
+    {
+     "q": "Que arpejo é este (as teclas marcadas, de baixo para cima)?",
+     "o": [
+      "Fá maior",
+      "Lá menor",
+      "Ré menor"
+     ],
+     "a": 1,
+     "why": "Lá – Dó – Mi: Lá menor.",
+     "fig": {
+      "fig": "teclado",
+      "from": 57,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        57,
+        "1",
+        "g"
+       ],
+       [
+        60,
+        "2",
+        "g"
+       ],
+       [
+        64,
+        "3",
+        "g"
+       ],
+       [
+        69,
+        "4",
+        "g"
+       ]
+      ]
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar o arpejo de Dó com cada mão e acompanhar C – G – Am – F com acordes partidos na esquerda.",
+    "steps": [
+     "Arpejo de Dó, mão direita, uma oitava e depois duas.",
+     "Arpejo de Dó, mão esquerda, uma oitava.",
+     "C – G – Am – F com “fundamental – quinta – oitava – quinta” na esquerda.",
+     "Bónus: baixo de Alberti em Dó e em Sol."
+    ],
+    "video": [
+     "Os arpejos de Dó com cada mão.",
+     "C – G – Am – F com acompanhamento partido."
+    ],
+    "tips": [
+     "Deixa o pulso acompanhar o movimento — não o prendas.",
+     "Começa devagar: a passagem do polegar no arpejo é mais longa do que na escala."
+    ]
+   }
+  },
+  {
+   "id": "pentatonica-blues-piano",
+   "title": "Pentatónica, blues e improvisar",
+   "short": "Escalas de cinco notas, o truque das teclas pretas, a escala de blues e o blues de 12 compassos.",
+   "img": "",
+   "minutes": 40,
+   "intro": "Improvisar parece magia, mas começa com uma escala onde é difícil errar. A pentatónica tem só cinco notas — e no piano há uma escondida nas teclas pretas.",
+   "theory": [
+    {
+     "h": "Pentatónica: cinco notas"
+    },
+    {
+     "p": "“Penta” quer dizer <b>cinco</b>. A <b>pentatónica</b> é uma escala maior a que se tiram as duas notas que fazem meio-tom (a 4.ª e a 7.ª). Sem meios-tons, quase nada choca — por isso soa bem em qualquer ordem."
+    },
+    {
+     "p": "<b>Dó pentatónica maior</b>: Dó Ré Mi <s>Fá</s> Sol Lá <s>Si</s> → <b>Dó – Ré – Mi – Sol – Lá</b>. Receita: T T T½ T T½ (graus 1 2 3 5 6)."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "seq": [
+      [
+       60,
+       1,
+       1
+      ],
+      [
+       62,
+       2,
+       1
+      ],
+      [
+       64,
+       3,
+       1
+      ],
+      [
+       67,
+       1,
+       1
+      ],
+      [
+       69,
+       2,
+       1
+      ],
+      [
+       72,
+       3,
+       1
+      ],
+      [
+       69,
+       2,
+       1
+      ],
+      [
+       67,
+       1,
+       1
+      ],
+      [
+       64,
+       3,
+       1
+      ],
+      [
+       62,
+       2,
+       1
+      ],
+      [
+       60,
+       1,
+       2
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Dó pentatónica maior"
+    },
+    {
+     "h": "O truque das teclas pretas"
+    },
+    {
+     "p": "As <b>5 teclas pretas</b> de cada oitava formam uma pentatónica completa: <b>Fá♯ – Sol♯ – Lá♯ – Dó♯ – Ré♯</b>. Toca só teclas pretas, em qualquer ordem — soa sempre bem. Experimenta já!"
+    },
+    {
+     "fig": "teclado",
+     "from": 65,
+     "to": 79,
+     "labels": "all",
+     "marks": [
+      [
+       66,
+       "1",
+       "r"
+      ],
+      [
+       68,
+       "2",
+       "g"
+      ],
+      [
+       70,
+       "3",
+       "g"
+      ],
+      [
+       73,
+       "4",
+       "g"
+      ],
+      [
+       75,
+       "5",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       66
+      ],
+      [
+       68
+      ],
+      [
+       70
+      ],
+      [
+       73
+      ],
+      [
+       75
+      ],
+      [
+       78
+      ],
+      [
+       75
+      ],
+      [
+       73
+      ],
+      [
+       70
+      ],
+      [
+       68
+      ],
+      [
+       66,
+       null,
+       2
+      ]
+     ],
+     "bpm": 100,
+     "label": "ouvir só teclas pretas",
+     "cap": "As cinco pretas = Fá♯ pentatónica maior (ou Ré♯ pentatónica menor, se a “casa” for o Ré♯)."
+    },
+    {
+     "h": "A pentatónica menor"
+    },
+    {
+     "p": "Começando a mesma pentatónica noutra nota, obténs a <b>pentatónica menor</b>. As notas de Dó pentatónica maior, a começar em Lá, dão <b>Lá pentatónica menor</b>: <b>Lá – Dó – Ré – Mi – Sol</b> (graus 1 ♭3 4 5 ♭7). Receita: T½ T T T½ T."
+    },
+    {
+     "fig": "teclado",
+     "from": 57,
+     "to": 69,
+     "labels": "all",
+     "marks": [
+      [
+       57,
+       "1",
+       "r"
+      ],
+      [
+       69,
+       "1",
+       "r"
+      ]
+     ],
+     "seq": [
+      [
+       57,
+       1,
+       1
+      ],
+      [
+       60,
+       2,
+       1
+      ],
+      [
+       62,
+       3,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       67,
+       2,
+       1
+      ],
+      [
+       69,
+       3,
+       1
+      ],
+      [
+       67,
+       2,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       62,
+       3,
+       1
+      ],
+      [
+       60,
+       2,
+       1
+      ],
+      [
+       57,
+       1,
+       2
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Lá pentatónica menor"
+    },
+    {
+     "p": "É a mesma relação da escala maior e da sua relativa menor: mesmas notas, outra “casa”."
+    },
+    {
+     "h": "A escala de blues"
+    },
+    {
+     "p": "Junta à pentatónica menor uma nota “suja”: a <b>♭5</b> (a 5.ª baixada meio-tom), a <b>blue note</b>. Lá blues: <b>Lá – Dó – Ré – Ré♯ – Mi – Sol</b>. Usa a ♭5 de passagem, a deslizar para o Mi — é ela que dá o sabor do blues."
+    },
+    {
+     "fig": "teclado",
+     "from": 57,
+     "to": 69,
+     "labels": "all",
+     "marks": [
+      [
+       63,
+       "♭5",
+       "l"
+      ]
+     ],
+     "seq": [
+      [
+       57,
+       1,
+       1
+      ],
+      [
+       60,
+       2,
+       1
+      ],
+      [
+       62,
+       3,
+       1
+      ],
+      [
+       63,
+       4,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       67,
+       2,
+       1
+      ],
+      [
+       69,
+       3,
+       1
+      ],
+      [
+       67,
+       2,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       63,
+       4,
+       1
+      ],
+      [
+       62,
+       3,
+       1
+      ],
+      [
+       60,
+       2,
+       1
+      ],
+      [
+       57,
+       1,
+       2
+      ]
+     ],
+     "bpm": 100,
+     "label": "ouvir Lá blues"
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       63,
+       "♭3",
+       "l"
+      ],
+      [
+       66,
+       "♭5",
+       "l"
+      ],
+      [
+       70,
+       "♭7",
+       "l"
+      ]
+     ],
+     "seq": [
+      [
+       60
+      ],
+      [
+       63
+      ],
+      [
+       65
+      ],
+      [
+       66
+      ],
+      [
+       67
+      ],
+      [
+       70
+      ],
+      [
+       72
+      ],
+      [
+       70
+      ],
+      [
+       67
+      ],
+      [
+       66
+      ],
+      [
+       65
+      ],
+      [
+       63
+      ],
+      [
+       60,
+       null,
+       2
+      ]
+     ],
+     "bpm": 100,
+     "label": "ouvir Dó blues",
+     "cap": "Dó blues: Dó – Mi♭ – Fá – Fá♯ – Sol – Si♭ – Dó. A mesma receita, noutra tecla."
+    },
+    {
+     "h": "O blues de 12 compassos"
+    },
+    {
+     "p": "O <b>blues</b> tem uma forma fixa de <b>12 compassos</b> com três acordes de sétima — o I7, o IV7 e o V7. Em Dó:"
+    },
+    {
+     "list": [
+      "Compassos 1–4: <b>C7 C7 C7 C7</b>",
+      "Compassos 5–8: <b>F7 F7 C7 C7</b>",
+      "Compassos 9–12: <b>G7 F7 C7 G7</b> (e volta ao início)"
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 36,
+     "to": 72,
+     "ww": 24,
+     "labels": "c",
+     "ev": [
+      {
+       "l": [
+        48
+       ],
+       "fl": [
+        5
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "fr": [
+        1,
+        2,
+        3,
+        5
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        41
+       ],
+       "fl": [
+        5
+       ],
+       "r": [
+        60,
+        63,
+        65,
+        69
+       ],
+       "fr": [
+        1,
+        2,
+        3,
+        5
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        41
+       ],
+       "r": [
+        60,
+        63,
+        65,
+        69
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        41
+       ],
+       "r": [
+        60,
+        63,
+        65,
+        69
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        41
+       ],
+       "r": [
+        60,
+        63,
+        65,
+        69
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        43
+       ],
+       "fl": [
+        5
+       ],
+       "r": [
+        59,
+        62,
+        65,
+        67
+       ],
+       "fr": [
+        1,
+        2,
+        3,
+        5
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        43
+       ],
+       "r": [
+        59,
+        62,
+        65,
+        67
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        41
+       ],
+       "r": [
+        60,
+        63,
+        65,
+        69
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        41
+       ],
+       "r": [
+        60,
+        63,
+        65,
+        69
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        48
+       ],
+       "r": [
+        60,
+        64,
+        67,
+        70
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        43
+       ],
+       "r": [
+        59,
+        62,
+        65,
+        67
+       ],
+       "d": 2
+      },
+      {
+       "l": [
+        43
+       ],
+       "r": [
+        59,
+        62,
+        65,
+        67
+       ],
+       "d": 2
+      }
+     ],
+     "bpm": 132,
+     "label": "ouvir os 12 compassos",
+     "cap": "C7 = Dó Mi Sol Si♭. F7 em inversão = Dó Mi♭ Fá Lá. G7 em inversão = Si Ré Fá Sol. Repara que a mão direita quase não sai do sítio."
+    },
+    {
+     "h": "Improvisar: o método"
+    },
+    {
+     "steps": [
+      "A mão esquerda toca o baixo dos 12 compassos (Dó, Fá, Sol) — ou pede a alguém, ou usa uma gravação de “blues em Dó”.",
+      "A mão direita usa só a escala de Dó blues.",
+      "Começa com frases de 3 ou 4 notas e deixa silêncio entre elas, como quem fala.",
+      "Repete uma frase de que gostes e muda só o fim.",
+      "Acaba as frases numa nota do acorde — o Dó é sempre seguro."
+     ]
+    },
+    {
+     "tip": "Não há notas “erradas” a improvisar, só notas que ficam pouco tempo. Se uma soar estranha, anda meio-tom para o lado: chegaste a uma boa."
+    },
+    {
+     "sum": [
+      "Pentatónica = escala de 5 notas, sem meios-tons; quase não choca.",
+      "As 5 teclas pretas formam uma pentatónica completa.",
+      "Pentatónica maior: 1 2 3 5 6; menor: 1 ♭3 4 5 ♭7.",
+      "Escala de blues = pentatónica menor + ♭5 (a blue note).",
+      "Blues de 12 compassos: I7 (4) · IV7 (2) I7 (2) · V7 IV7 I7 V7."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantas notas tem uma escala pentatónica?",
+     "o": [
+      "7",
+      "5",
+      "6"
+     ],
+     "a": 1,
+     "why": "“Penta” = cinco."
+    },
+    {
+     "q": "Que notas tem Dó pentatónica maior?",
+     "o": [
+      "Dó Ré Mi Sol Lá",
+      "Dó Mi Fá Sol Si",
+      "Dó Ré Fá Sol Si"
+     ],
+     "a": 0,
+     "why": "Tira-se Fá e Si (as notas do meio-tom)."
+    },
+    {
+     "q": "Que notas tem Lá pentatónica menor?",
+     "o": [
+      "Lá Si Dó Mi Fá",
+      "Lá Dó♯ Mi Fá♯ Sol",
+      "Lá Dó Ré Mi Sol"
+     ],
+     "a": 2,
+     "why": "As mesmas notas de Dó pentatónica maior, a começar em Lá."
+    },
+    {
+     "q": "Que nota se junta à pentatónica menor para fazer a escala de blues?",
+     "o": [
+      "A ♭5 (blue note)",
+      "A 7.ª maior",
+      "A 2.ª menor"
+     ],
+     "a": 0,
+     "why": "Em Lá: Ré♯ (ou Mi♭)."
+    },
+    {
+     "q": "Tocar só as teclas pretas dá…",
+     "o": [
+      "uma escala cromática",
+      "uma escala maior",
+      "uma pentatónica"
+     ],
+     "a": 2,
+     "why": "Fá♯ Sol♯ Lá♯ Dó♯ Ré♯."
+    },
+    {
+     "q": "No blues de 12 compassos em Dó, qual é o acorde do compasso 5?",
+     "o": [
+      "C7",
+      "F7",
+      "G7"
+     ],
+     "a": 1,
+     "why": "4 compassos de C7 e depois F7."
+    },
+    {
+     "q": "Que nota está assinalada (a blue note de Dó blues)?",
+     "o": [
+      "Fá",
+      "Fá♯ / Sol♭",
+      "Sol"
+     ],
+     "a": 1,
+     "why": "A 5.ª de Dó é Sol; a ♭5 é Fá♯ / Sol♭.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        66,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    },
+    {
+     "q": "Quais são os três acordes do blues em Dó?",
+     "o": [
+      "C, Dm, Em",
+      "C7, F7, G7",
+      "Cm, Fm, Gm"
+     ],
+     "a": 1,
+     "why": "I7, IV7 e V7."
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a escala de Dó blues e improvisar 12 compassos sobre o blues em Dó.",
+    "steps": [
+     "Improvisa 1 minuto só nas teclas pretas, para perder o medo.",
+     "Dó blues, mão direita, a subir e a descer.",
+     "Toca os 12 compassos com os acordes de sétima (ou o baixo) na mão esquerda.",
+     "Improvisa na direita com a escala de Dó blues, frases curtas com silêncio entre elas."
+    ],
+    "video": [
+     "A escala de Dó blues.",
+     "Uma volta de 12 compassos a improvisar (com acompanhamento teu ou gravado)."
+    ],
+    "tips": [
+     "Menos é mais: três notas bem tocadas valem mais do que vinte à pressa."
+    ]
+   }
+  },
+  {
+   "id": "modos-piano",
+   "title": "Os modos: a mesma escada, outra casa",
+   "short": "Jónio, dórico, frígio, lídio, mixolídio, eólio e lócrio: o que são, como soam e para que servem.",
+   "img": "",
+   "minutes": 40,
+   "intro": "Os modos têm fama de difíceis, mas a ideia é simples: as mesmas sete teclas brancas, começando e acabando noutra nota. Cada “casa” dá uma cor diferente.",
+   "theory": [
+    {
+     "h": "A ideia: mudar a casa"
+    },
+    {
+     "p": "Já sabes que <b>Dó maior</b> (brancas de Dó a Dó) e <b>Lá menor</b> (brancas de Lá a Lá) têm as mesmas notas, mas soam diferentes. Isso acontece porque muda a <b>casa</b> — a nota onde a música descansa."
+    },
+    {
+     "p": "Se as brancas podem ter casa no Dó e no Lá, porque não no Ré, no Mi, no Fá…? Cada uma dessas casas é um <b>modo</b>. São 7, um por cada tecla branca."
+    },
+    {
+     "list": [
+      "<b>Dó → jónio</b> = a escala maior que já conheces (T T M T T T M)",
+      "<b>Ré → dórico</b> (T M T T T M T)",
+      "<b>Mi → frígio</b> (M T T T M T T)",
+      "<b>Fá → lídio</b> (T T T M T T M)",
+      "<b>Sol → mixolídio</b> (T T M T T M T)",
+      "<b>Lá → eólio</b> = a escala menor natural (T M T T M T T)",
+      "<b>Si → lócrio</b> (M T T M T T T)"
+     ]
+    },
+    {
+     "p": "Repara: em cada modo os dois meios-tons (Mi–Fá e Si–Dó) caem em sítios diferentes da escada. É isso que muda o som."
+    },
+    {
+     "h": "Os modos maiores e menores"
+    },
+    {
+     "p": "Olha para a <b>3.ª</b> de cada modo (lembra-te: é ela que decide maior ou menor). Jónio, lídio e mixolídio têm 3.ª maior: são <b>modos maiores</b>. Dórico, frígio, eólio e lócrio têm 3.ª menor: são <b>modos menores</b>."
+    },
+    {
+     "p": "Cada modo é parecido com a escala maior ou menor, mas com <b>uma nota diferente</b> — a nota característica:"
+    },
+    {
+     "list": [
+      "<b>Lídio</b> = maior com a <b>4.ª subida</b> (♯4). Som de sonho, de filme de fantasia.",
+      "<b>Mixolídio</b> = maior com a <b>7.ª baixada</b> (♭7). Som de rock e de música celta.",
+      "<b>Dórico</b> = menor com a <b>6.ª maior</b> (6 natural). Menor mas luminoso; funk, jazz e música celta.",
+      "<b>Frígio</b> = menor com a <b>2.ª baixada</b> (♭2). Som espanhol, de flamenco.",
+      "<b>Lócrio</b> = menor com ♭2 e <b>♭5</b>. Tão instável que quase não se usa."
+     ]
+    },
+    {
+     "h": "Ouvir os modos nas teclas brancas"
+    },
+    {
+     "fig": "teclado",
+     "from": 62,
+     "to": 74,
+     "labels": "all",
+     "marks": [
+      [
+       62,
+       "1",
+       "r"
+      ],
+      [
+       71,
+       "6",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       62
+      ],
+      [
+       64
+      ],
+      [
+       65
+      ],
+      [
+       67
+      ],
+      [
+       69
+      ],
+      [
+       71
+      ],
+      [
+       72
+      ],
+      [
+       74,
+       null,
+       2
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Ré dórico",
+     "cap": "Ré dórico: as brancas de Ré a Ré. O Si (6.ª maior) é a nota que o distingue de Ré menor (que teria Si♭). A canção tradicional “Scarborough Fair” está em dórico."
+    },
+    {
+     "fig": "teclado",
+     "from": 64,
+     "to": 76,
+     "labels": "all",
+     "marks": [
+      [
+       64,
+       "1",
+       "r"
+      ],
+      [
+       65,
+       "♭2",
+       "l"
+      ]
+     ],
+     "seq": [
+      [
+       64
+      ],
+      [
+       65
+      ],
+      [
+       67
+      ],
+      [
+       69
+      ],
+      [
+       71
+      ],
+      [
+       72
+      ],
+      [
+       74
+      ],
+      [
+       76,
+       null,
+       2
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Mi frígio",
+     "cap": "Mi frígio: o Fá, logo a meio-tom do Mi, dá o sabor espanhol."
+    },
+    {
+     "fig": "teclado",
+     "from": 65,
+     "to": 77,
+     "labels": "all",
+     "marks": [
+      [
+       65,
+       "1",
+       "r"
+      ],
+      [
+       71,
+       "♯4",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       65
+      ],
+      [
+       67
+      ],
+      [
+       69
+      ],
+      [
+       71
+      ],
+      [
+       72
+      ],
+      [
+       74
+      ],
+      [
+       76
+      ],
+      [
+       77,
+       null,
+       2
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Fá lídio",
+     "cap": "Fá lídio: o Si (4.ª aumentada) faz o som “a flutuar”. O genérico dos Simpsons usa este som."
+    },
+    {
+     "fig": "teclado",
+     "from": 67,
+     "to": 79,
+     "labels": "all",
+     "marks": [
+      [
+       67,
+       "1",
+       "r"
+      ],
+      [
+       77,
+       "♭7",
+       "l"
+      ]
+     ],
+     "seq": [
+      [
+       67
+      ],
+      [
+       69
+      ],
+      [
+       71
+      ],
+      [
+       72
+      ],
+      [
+       74
+      ],
+      [
+       76
+      ],
+      [
+       77
+      ],
+      [
+       79,
+       null,
+       2
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Sol mixolídio",
+     "cap": "Sol mixolídio: maior, mas com Fá (♭7) em vez de Fá♯. Ouve-se em muito rock — por exemplo, os acordes Ré – Dó – Sol de “Sweet Home Alabama”."
+    },
+    {
+     "h": "Do mais claro ao mais escuro"
+    },
+    {
+     "p": "Se puseres todos os modos a começar no <b>mesmo Dó</b> e os ordenares pela luz, cada passo baixa <b>uma só nota</b>:"
+    },
+    {
+     "list": [
+      "<b>Lídio</b> (o mais luminoso): Dó Ré Mi <b>Fá♯</b> Sol Lá Si",
+      "<b>Jónio</b> (maior): Dó Ré Mi Fá Sol Lá Si",
+      "<b>Mixolídio</b>: … Lá <b>Si♭</b>",
+      "<b>Dórico</b>: … <b>Mi♭</b> … Lá Si♭",
+      "<b>Eólio</b> (menor): … Mi♭ … <b>Lá♭</b> Si♭",
+      "<b>Frígio</b>: <b>Ré♭</b> Mi♭ … Lá♭ Si♭",
+      "<b>Lócrio</b> (o mais escuro): Ré♭ Mi♭ Fá <b>Sol♭</b> Lá♭ Si♭"
+     ]
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       60,
+       "1",
+       "r"
+      ],
+      [
+       63,
+       "♭3",
+       "l"
+      ],
+      [
+       70,
+       "♭7",
+       "l"
+      ]
+     ],
+     "seq": [
+      [
+       60
+      ],
+      [
+       62
+      ],
+      [
+       63
+      ],
+      [
+       65
+      ],
+      [
+       67
+      ],
+      [
+       69
+      ],
+      [
+       70
+      ],
+      [
+       72,
+       null,
+       2
+      ]
+     ],
+     "bpm": 96,
+     "label": "ouvir Dó dórico",
+     "cap": "Dó dórico: Dó Ré Mi♭ Fá Sol Lá Si♭. É Dó menor natural com o Lá♭ subido para Lá."
+    },
+    {
+     "h": "Para que servem"
+    },
+    {
+     "p": "No dia a dia vais usar sobretudo o <b>jónio</b> (maior) e o <b>eólio</b> (menor). Os outros são cores especiais: quando uma canção “maior” tem um acorde com ♭7, ou uma canção “menor” soa mais luminosa, é muitas vezes um modo. Saber o nome ajuda-te a perceber e a improvisar."
+    },
+    {
+     "sum": [
+      "Um modo é a escala maior a começar e a acabar noutra nota (outra “casa”).",
+      "Nas brancas: Dó jónio, Ré dórico, Mi frígio, Fá lídio, Sol mixolídio, Lá eólio, Si lócrio.",
+      "Jónio = maior; eólio = menor natural.",
+      "Cada modo tem uma nota característica: lídio ♯4, mixolídio ♭7, dórico 6 maior, frígio ♭2.",
+      "Do mais claro ao mais escuro: lídio, jónio, mixolídio, dórico, eólio, frígio, lócrio."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "O que é um modo?",
+     "o": [
+      "Uma escala com notas novas",
+      "As mesmas notas da escala maior com outra nota como casa",
+      "Um tipo de acorde"
+     ],
+     "a": 1,
+     "why": "Mesma escada, outra casa."
+    },
+    {
+     "q": "Que modo começa no Ré, só com teclas brancas?",
+     "o": [
+      "Dórico",
+      "Frígio",
+      "Lídio"
+     ],
+     "a": 0,
+     "why": "Ré dórico."
+    },
+    {
+     "q": "O modo jónio é o mesmo que…",
+     "o": [
+      "a escala menor",
+      "a pentatónica",
+      "a escala maior"
+     ],
+     "a": 2,
+     "why": "Jónio = maior."
+    },
+    {
+     "q": "O eólio é o mesmo que…",
+     "o": [
+      "a escala menor natural",
+      "a escala de blues",
+      "a escala maior"
+     ],
+     "a": 0,
+     "why": "Lá eólio = Lá menor natural."
+    },
+    {
+     "q": "Qual é a nota característica do lídio?",
+     "o": [
+      "♭7",
+      "♯4",
+      "♭2"
+     ],
+     "a": 1,
+     "why": "A 4.ª aumentada."
+    },
+    {
+     "q": "O mixolídio é uma escala maior com…",
+     "o": [
+      "a 7.ª baixada",
+      "a 3.ª baixada",
+      "a 4.ª subida"
+     ],
+     "a": 0,
+     "why": "Em Sol: Fá em vez de Fá♯."
+    },
+    {
+     "q": "Qual é o modo mais luminoso?",
+     "o": [
+      "Frígio",
+      "Lídio",
+      "Lócrio"
+     ],
+     "a": 1,
+     "why": "Lídio, com a 4.ª aumentada."
+    },
+    {
+     "q": "Começando na tecla marcada e tocando só brancas, que modo obténs?",
+     "o": [
+      "Mixolídio",
+      "Frígio",
+      "Eólio"
+     ],
+     "a": 1,
+     "why": "É o Mi: Mi frígio.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 77,
+      "labels": "none",
+      "marks": [
+       [
+        64,
+        "?",
+        "g"
+       ]
+      ]
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar Ré dórico, Mi frígio, Fá lídio e Sol mixolídio, e Dó jónio vs Dó mixolídio.",
+    "steps": [
+     "Toca as brancas de Ré a Ré, de Mi a Mi, de Fá a Fá e de Sol a Sol, dizendo o nome do modo.",
+     "Em cada um, segura o baixo (a casa) com a mão esquerda enquanto a direita toca a escala — ouves a cor.",
+     "Toca Dó maior e depois Dó mixolídio (com Si♭).",
+     "Bónus: improvisa em Ré dórico com Ré na mão esquerda."
+    ],
+    "video": [
+     "Quatro modos nas teclas brancas, com o baixo na esquerda.",
+     "Dó maior e Dó mixolídio, seguidos."
+    ],
+    "tips": [
+     "O segredo é segurar o baixo: sem a casa a soar, o ouvido pensa que estás em Dó maior."
+    ]
+   }
+  },
+  {
+   "id": "mapa-escalas-piano",
+   "title": "O mapa de todas as escalas",
+   "short": "Todas as escalas num só sítio: as receitas, como soam e quando se usam.",
+   "img": "",
+   "minutes": 35,
+   "intro": "Já conheces muitas escalas. Nesta aula arrumas todas num mapa, juntas as três que faltam (cromática, tons inteiros e diminuta) e ficas com uma “cábula” para a vida.",
+   "theory": [
+    {
+     "h": "Uma escala é uma receita de passos"
+    },
+    {
+     "p": "Qualquer escala é uma <b>sequência de passos</b> (meio-tom, tom, tom e meio) a partir de uma nota. Se souberes a receita, tocas a escala a partir de <b>qualquer tecla</b>. Abreviaturas: <b>M</b> = meio-tom (1), <b>T</b> = tom (2), <b>T½</b> = tom e meio (3)."
+    },
+    {
+     "h": "As escalas de 7 notas"
+    },
+    {
+     "list": [
+      "<b>Maior</b> (jónio): T T M T T T M — alegre, a base de tudo.",
+      "<b>Menor natural</b> (eólio): T M T T M T T — triste.",
+      "<b>Menor harmónica</b>: T M T T M T½ M — menor com sensível; som “oriental”.",
+      "<b>Menor melódica</b>: T M T T T T M (a subir) — menor com melodia suave.",
+      "<b>Os outros modos</b>: dórico, frígio, lídio, mixolídio, lócrio — a escala maior com outra casa."
+     ]
+    },
+    {
+     "h": "As escalas de 5 e 6 notas"
+    },
+    {
+     "list": [
+      "<b>Pentatónica maior</b>: T T T½ T T½ (1 2 3 5 6) — simples, folk, pop.",
+      "<b>Pentatónica menor</b>: T½ T T T½ T (1 ♭3 4 5 ♭7) — rock, blues.",
+      "<b>Blues</b>: T½ T M M T½ T (1 ♭3 4 ♭5 5 ♭7) — o som do blues."
+     ]
+    },
+    {
+     "h": "As escalas “simétricas”"
+    },
+    {
+     "p": "Há três escalas que repetem sempre o mesmo passo. São usadas para efeitos especiais."
+    },
+    {
+     "p": "<b>Cromática</b>: <b>todas as 12 teclas</b> seguidas, só meios-tons. Não tem casa: serve para passagens e para ir de uma nota a outra a deslizar."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "seq": [
+      [
+       60,
+       1,
+       1
+      ],
+      [
+       61,
+       3,
+       1
+      ],
+      [
+       62,
+       1,
+       1
+      ],
+      [
+       63,
+       3,
+       1
+      ],
+      [
+       64,
+       1,
+       1
+      ],
+      [
+       65,
+       2,
+       1
+      ],
+      [
+       66,
+       3,
+       1
+      ],
+      [
+       67,
+       1,
+       1
+      ],
+      [
+       68,
+       3,
+       1
+      ],
+      [
+       69,
+       1,
+       1
+      ],
+      [
+       70,
+       3,
+       1
+      ],
+      [
+       71,
+       1,
+       1
+      ],
+      [
+       72,
+       2,
+       1
+      ]
+     ],
+     "bpm": 120,
+     "label": "ouvir a cromática",
+     "cap": "Dedilhação da cromática (mão direita): o 3 em todas as pretas e o 1 nas brancas; quando há duas brancas seguidas (Mi–Fá, Si–Dó), a segunda toca-se com o 2."
+    },
+    {
+     "p": "<b>Tons inteiros</b>: só tons — T T T T T T. Tem <b>6 notas</b>: Dó Ré Mi Fá♯ Sol♯ Lá♯. Soa a sonho, a “flashback” nos filmes. Debussy usava-a muito."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "marks": [
+      [
+       66,
+       "♯",
+       "g"
+      ],
+      [
+       68,
+       "♯",
+       "g"
+      ],
+      [
+       70,
+       "♯",
+       "g"
+      ]
+     ],
+     "seq": [
+      [
+       60
+      ],
+      [
+       62
+      ],
+      [
+       64
+      ],
+      [
+       66
+      ],
+      [
+       68
+      ],
+      [
+       70
+      ],
+      [
+       72,
+       null,
+       2
+      ]
+     ],
+     "bpm": 100,
+     "label": "ouvir tons inteiros"
+    },
+    {
+     "p": "<b>Diminuta</b>: alterna tom e meio-tom — T M T M T M T M. Tem <b>8 notas</b>: Dó Ré Mi♭ Fá Fá♯ Sol♯ Lá Si. Soa a suspense; encaixa no acorde diminuto (°7)."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "seq": [
+      [
+       60
+      ],
+      [
+       62
+      ],
+      [
+       63
+      ],
+      [
+       65
+      ],
+      [
+       66
+      ],
+      [
+       68
+      ],
+      [
+       69
+      ],
+      [
+       71
+      ],
+      [
+       72,
+       null,
+       2
+      ]
+     ],
+     "bpm": 100,
+     "label": "ouvir a diminuta"
+    },
+    {
+     "h": "Qual uso?"
+    },
+    {
+     "list": [
+      "Canção alegre, pop, clássica → <b>maior</b>.",
+      "Canção triste → <b>menor natural</b>; para acabar com força → <b>harmónica</b>.",
+      "Improvisar em blues, rock → <b>pentatónica menor</b> e <b>blues</b>.",
+      "Improvisar numa canção pop simples → <b>pentatónica maior</b>.",
+      "Ligar duas notas a deslizar → <b>cromática</b>.",
+      "Efeito de sonho ou suspense → <b>tons inteiros</b> ou <b>diminuta</b>."
+     ]
+    },
+    {
+     "h": "Todas a partir do mesmo Dó"
+    },
+    {
+     "p": "Ouve, uma a seguir à outra, a maior, a menor natural e a pentatónica menor — todas a partir de Dó. A primeira nota é igual; o caminho muda tudo."
+    },
+    {
+     "fig": "teclado",
+     "from": 60,
+     "to": 72,
+     "labels": "all",
+     "seq": [
+      [
+       60
+      ],
+      [
+       62
+      ],
+      [
+       64
+      ],
+      [
+       65
+      ],
+      [
+       67
+      ],
+      [
+       69
+      ],
+      [
+       71
+      ],
+      [
+       72,
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       62
+      ],
+      [
+       63
+      ],
+      [
+       65
+      ],
+      [
+       67
+      ],
+      [
+       68
+      ],
+      [
+       70
+      ],
+      [
+       72,
+       null,
+       2
+      ],
+      [
+       60
+      ],
+      [
+       63
+      ],
+      [
+       65
+      ],
+      [
+       67
+      ],
+      [
+       70
+      ],
+      [
+       72,
+       null,
+       2
+      ]
+     ],
+     "bpm": 110,
+     "label": "ouvir maior, menor e pentatónica menor"
+    },
+    {
+     "sum": [
+      "Qualquer escala é uma receita de passos (M, T, T½) — funciona a partir de qualquer tecla.",
+      "Escalas de 7 notas: maior, as três menores e os modos.",
+      "Pentatónicas (5 notas) e blues (6) são as mais usadas para improvisar.",
+      "Cromática = 12 meios-tons; tons inteiros = só tons (6 notas); diminuta = T M alternados (8 notas).",
+      "A escolha da escala depende do sentimento: alegre, triste, blues, sonho, suspense."
+     ]
+    }
+   ],
+   "quiz": [
+    {
+     "q": "Quantas notas tem a escala cromática?",
+     "o": [
+      "12",
+      "7",
+      "8"
+     ],
+     "a": 0,
+     "why": "Todas as teclas de uma oitava."
+    },
+    {
+     "q": "Qual é a receita da escala de tons inteiros?",
+     "o": [
+      "T M T M T M",
+      "T T M T T T M",
+      "Só tons: T T T T T T"
+     ],
+     "a": 2,
+     "why": "Seis tons até à oitava."
+    },
+    {
+     "q": "Que escala alterna tom e meio-tom?",
+     "o": [
+      "A diminuta",
+      "A pentatónica",
+      "A menor melódica"
+     ],
+     "a": 0,
+     "why": "T M T M… com 8 notas."
+    },
+    {
+     "q": "Qual é a receita da escala maior?",
+     "o": [
+      "T M T T M T T",
+      "T T M T T T M",
+      "T T T M T T M"
+     ],
+     "a": 1,
+     "why": "Tom, tom, meio-tom, tom, tom, tom, meio-tom."
+    },
+    {
+     "q": "Para improvisar num blues, que escala escolhes?",
+     "o": [
+      "Tons inteiros",
+      "Cromática",
+      "Blues (ou pentatónica menor)"
+     ],
+     "a": 2,
+     "why": "Feita para isso."
+    },
+    {
+     "q": "Quantas notas tem a escala de tons inteiros?",
+     "o": [
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 1,
+     "why": "Dó Ré Mi Fá♯ Sol♯ Lá♯."
+    },
+    {
+     "q": "Que escala tem a receita T M T T M T½ M?",
+     "o": [
+      "Menor harmónica",
+      "Menor natural",
+      "Maior"
+     ],
+     "a": 0,
+     "why": "O tom e meio entre a 6.ª e a 7.ª."
+    },
+    {
+     "q": "As teclas marcadas, a partir do Dó, formam que escala?",
+     "o": [
+      "Diminuta",
+      "Tons inteiros",
+      "Pentatónica maior"
+     ],
+     "a": 1,
+     "why": "Dó Ré Mi Fá♯ Sol♯ Lá♯: só tons.",
+     "fig": {
+      "fig": "teclado",
+      "from": 60,
+      "to": 72,
+      "labels": "none",
+      "marks": [
+       [
+        60,
+        "1",
+        "g"
+       ],
+       [
+        62,
+        "2",
+        "g"
+       ],
+       [
+        64,
+        "3",
+        "g"
+       ],
+       [
+        66,
+        "4",
+        "g"
+       ],
+       [
+        68,
+        "5",
+        "g"
+       ],
+       [
+        70,
+        "6",
+        "g"
+       ]
+      ]
+     }
+    }
+   ],
+   "practice": {
+    "goal": "Tocar a partir de Dó: maior, menor natural, menor harmónica, pentatónica maior, blues, cromática e tons inteiros.",
+    "steps": [
+     "Escreve num papel a receita de cada escala.",
+     "Toca cada escala a partir de Dó, devagar, a dizer o nome.",
+     "Escolhe três e toca-as também a partir de Sol, só a seguir a receita."
+    ],
+    "video": [
+     "As sete escalas a partir de Dó, a dizer o nome de cada uma.",
+     "Três delas a partir de Sol."
+    ],
+    "tips": [
+     "Não decores teclas, decora receitas: com elas tocas qualquer escala em qualquer tecla."
     ]
    }
   },
@@ -4555,6 +10994,14 @@
     },
     {
      "tip": "Muitas canções usam esta progressão — de “Let It Be” (Beatles) a “Someone Like You” (Adele). Procura uma de que gostes em Dó maior e acompanha-a."
+    },
+    {
+     "sum": [
+      "Inversão = mesmo acorde, notas por outra ordem, para a mão quase não saltar.",
+      "Esquerda no baixo (fundamental), direita nos acordes.",
+      "Um ritmo simples na direita dá vida ao acompanhamento.",
+      "O pedal levanta-se e volta a carregar-se a cada mudança de acorde."
+     ]
     }
    ],
    "quiz": [

@@ -48,11 +48,13 @@ function pubProg(p) {
   if (p.video) o.video = { t: p.video.t, size: p.video.size, type: p.video.type, status: p.video.status, note: p.video.note || "", reviewed: p.video.reviewed || "" };
   return o;
 }
-// uma aula está aberta se todas as anteriores (do mesmo curso) já têm vídeo enviado
+// uma aula está aberta se todas as anteriores (do mesmo curso) já têm vídeo enviado;
+// quem já tinha avançado não fica bloqueado por aulas novas inseridas antes (abre até à seguinte à última com vídeo)
 function openUpTo(C, prog) {
   const ls = C.lessons;
   let i = 0;
   while (i < ls.length - 1 && prog[ls[i].id] && prog[ls[i].id].video) i++;
+  for (let k = ls.length - 1; k > i; k--) if (prog[ls[k].id] && prog[ls[k].id].video) { i = Math.min(k + 1, ls.length - 1); break; }
   return i;
 }
 const outline = (C) => C.lessons.map(({ id, title, short, img, minutes }) => ({ id, title, short, img, minutes }));
@@ -67,7 +69,7 @@ function summaryOf(C, prog) { // resumo do progresso de uma pessoa num curso
   const sent = ls.filter((l) => prog[l.id] && prog[l.id].video).length;
   const approved = ls.filter((l) => prog[l.id] && prog[l.id].video && prog[l.id].video.status === "approved").length;
   const started = ls.some((l) => prog[l.id]);
-  return { id: C.id, title: C.title, total: ls.length, sent, approved, open, started, pct: pctOf(C, prog), next: ls[Math.min(open, ls.length - 1)].id };
+  return { id: C.id, title: C.title, total: ls.length, sent, approved, open, started, pct: pctOf(C, prog), next: (ls.find((l, i) => i <= open && !(prog[l.id] && prog[l.id].video)) || ls[Math.min(open, ls.length - 1)]).id };
 }
 const publicLesson = (l) => ({ ...l, quiz: l.quiz.map(({ q, o, fig }) => (fig ? { q, o, fig } : { q, o })) });
 
