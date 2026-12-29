@@ -4,7 +4,7 @@
    Carregado antes do curso.js; usa o som do teoria.js (window.guitarKit). */
 (function(){
 const K=window.guitarKit;
-const INK='#3a1a12',GOLD='#8a5106',ROSE='#a3222f',TEAL='#4a641a',PAPER='#fff1d3',DIM='#74493a',LINE='#d9ab6c';
+const INK='#33241b',GOLD='#7a5a26',ROSE='#8f3230',TEAL='#556233',PAPER='#f6ecd8',DIM='#604b3b',LINE='#bda581';
 const TUNING=[40,45,50,55,59,64];                 // 6.ª … 1.ª corda (MIDI)
 const NOTE=['Dó','Dó#','Ré','Ré#','Mi','Fá','Fá#','Sol','Sol#','Lá','Lá#','Si'];
 const LET=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -53,7 +53,7 @@ const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <radialGradient id="cfBody" gradientUnits="userSpaceOnUse" cx="760" cy="160" r="260"><stop offset="0" stop-color="#e9bb72"/><stop offset=".7" stop-color="#c98d45"/><stop offset="1" stop-color="#9a5f26"/></radialGradient>
 <linearGradient id="cfNeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3b24"/><stop offset="1" stop-color="#3b2615"/></linearGradient>
 <linearGradient id="cfSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3cfae"/><stop offset="1" stop-color="#d9a27c"/></linearGradient>
-<linearGradient id="cfPick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eda22a"/><stop offset=".5" stop-color="#a5651d"/><stop offset="1" stop-color="#6e3a10"/></linearGradient>
+<linearGradient id="cfPick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9974a"/><stop offset=".5" stop-color="#a5651d"/><stop offset="1" stop-color="#6e3a10"/></linearGradient>
 <marker id="cfArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${GOLD}"/></marker>
 <marker id="cfArrI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${INK}"/></marker>
 </defs></svg>`;
@@ -63,9 +63,9 @@ function board({from=1,to=5,x0=96,fw=78,top=30,gap=33,names=true,nums=true}={}){
   const n=to-from+1,W=x0+n*fw+20,yS=s=>top+(s-1)*gap,H=top+5*gap+(nums?46:22);
   let g=`<rect x="${x0}" y="${top-14}" width="${n*fw}" height="${5*gap+28}" rx="3" fill="url(#cfBoard)"/>`;
   for(let f=from;f<=to;f++){const cx=x0+(f-from+.5)*fw,my=top+2.5*gap;  // marcadores
-    if([3,5,7,9,15,17].includes(f))g+=`<circle cx="${cx}" cy="${my}" r="7" fill="#f3d9a4" opacity=".85"/>`;
-    if(f===12)g+=`<circle cx="${cx}" cy="${my-gap}" r="7" fill="#f3d9a4" opacity=".85"/><circle cx="${cx}" cy="${my+gap}" r="7" fill="#f3d9a4" opacity=".85"/>`}
-  for(let k=0;k<=n;k++){const x=x0+k*fw;g+=k===0&&from===1?`<rect x="${x-7}" y="${top-16}" width="9" height="${5*gap+32}" rx="2" fill="#f7e2b6" stroke="#d4ab72"/>`
+    if([3,5,7,9,15,17].includes(f))g+=`<circle cx="${cx}" cy="${my}" r="7" fill="#dccaa6" opacity=".85"/>`;
+    if(f===12)g+=`<circle cx="${cx}" cy="${my-gap}" r="7" fill="#dccaa6" opacity=".85"/><circle cx="${cx}" cy="${my+gap}" r="7" fill="#dccaa6" opacity=".85"/>`}
+  for(let k=0;k<=n;k++){const x=x0+k*fw;g+=k===0&&from===1?`<rect x="${x-7}" y="${top-16}" width="9" height="${5*gap+32}" rx="2" fill="#e6d7ba" stroke="#b9a280"/>`
     :`<rect x="${x-2.5}" y="${top-14}" width="5" height="${5*gap+28}" fill="url(#cfFret)"/>`}
   for(let s=1;s<=6;s++){g+=`<rect x="${x0-24}" y="${yS(s)-strW(s)/2}" width="${n*fw+40}" height="${strW(s)}" fill="${strC(s)}"/>`;
     if(names)g+=t(x0-40,yS(s)+5,`${s}.ª ${SNAME[s]} ${SLET[s]}`,`font-size="13" text-anchor="end" fill="${DIM}" font-family="EB Garamond,serif"`)}
@@ -88,17 +88,17 @@ function dual(root){if(!root)return;const ns=[],w=document.createTreeWalker(root
   root.querySelectorAll('.cf-chord>b,.cf-pc>b').forEach(b=>{if(b.nextElementSibling&&b.nextElementSibling.className==='cf-pt')return;const p=cpt(b.textContent);if(p){const e=document.createElement('small');e.className='cf-pt';e.textContent=p;b.after(e)}})}
 // bola com o nome de uma nota: os dois nomes, um por cima do outro
 const dot=(x,y,txt='',fill=INK,r=12,cls='')=>{const q=r>11&&/^([A-G])([#♯♭]?)$/.exec(txt);if(!q)return dot1(x,y,txt,fill,r,cls);const sh=q[2].replace('#','♯');
-  return `<g class="${cls}" transform="translate(${x} ${y})"><circle r="${Math.max(r,15.5)}" fill="${fill}" stroke="#fff1d3" stroke-width="2"/><text y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="EB Garamond,serif">${L2P[q[1]]}${sh}</text><text y="11" text-anchor="middle" font-size="11" fill="#fff" font-family="EB Garamond,serif">${q[1]}${sh}</text></g>`};
-const dot1=(x,y,txt='',fill=INK,r=12,cls='')=>`<g class="${cls}" transform="translate(${x} ${y})"><circle r="${r}" fill="${fill}" stroke="#fff1d3" stroke-width="2"/>${txt!==''?`<text y="5" text-anchor="middle" font-size="${r>11?14:12}" font-weight="700" fill="#fff" font-family="EB Garamond,serif">${txt}</text>`:''}</g>`;
+  return `<g class="${cls}" transform="translate(${x} ${y})"><circle r="${Math.max(r,15.5)}" fill="${fill}" stroke="#f6ecd8" stroke-width="2"/><text y="0" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="EB Garamond,serif">${L2P[q[1]]}${sh}</text><text y="11" text-anchor="middle" font-size="11" fill="#fff" font-family="EB Garamond,serif">${q[1]}${sh}</text></g>`};
+const dot1=(x,y,txt='',fill=INK,r=12,cls='')=>`<g class="${cls}" transform="translate(${x} ${y})"><circle r="${r}" fill="${fill}" stroke="#f6ecd8" stroke-width="2"/>${txt!==''?`<text y="5" text-anchor="middle" font-size="${r>11?14:12}" font-weight="700" fill="#fff" font-family="EB Garamond,serif">${txt}</text>`:''}</g>`;
 const ring=(x,y,r=10,c=INK)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
 
 /* ---------- diagrama de acorde grande, com o número de cada dedo ---------- */
 function chordGeo(){const sx=36,sw=30,top=56,fh=46;return{sx,sw,top,fh,xs:i=>sx+i*sw,yf:f=>top+(f-.5)*fh}}
 function chordBase(notes=true){const G=chordGeo();let g='';
-  g+=`<rect x="${G.sx-6}" y="${G.top}" width="${G.sw*5+12}" height="${G.fh*4}" fill="#fcf0d6"/>`;
+  g+=`<rect x="${G.sx-6}" y="${G.top}" width="${G.sw*5+12}" height="${G.fh*4}" fill="#f3e9d5"/>`;
   g+=`<rect x="${G.sx-3}" y="${G.top-7}" width="${G.sw*5+6}" height="8" rx="2" fill="${INK}"/>`;
-  for(let k=1;k<=4;k++)g+=`<line x1="${G.sx}" x2="${G.sx+G.sw*5}" y1="${G.top+k*G.fh}" y2="${G.top+k*G.fh}" stroke="#a57b55" stroke-width="2"/>`;
-  for(let i=0;i<6;i++)g+=`<line x1="${G.xs(i)}" x2="${G.xs(i)}" y1="${G.top}" y2="${G.top+4*G.fh}" stroke="#74493a" stroke-width="${1+(5-i)*.35}"/>`;
+  for(let k=1;k<=4;k++)g+=`<line x1="${G.sx}" x2="${G.sx+G.sw*5}" y1="${G.top+k*G.fh}" y2="${G.top+k*G.fh}" stroke="#8f7559" stroke-width="2"/>`;
+  for(let i=0;i<6;i++)g+=`<line x1="${G.xs(i)}" x2="${G.xs(i)}" y1="${G.top}" y2="${G.top+4*G.fh}" stroke="#604b3b" stroke-width="${1+(5-i)*.35}"/>`;
   for(let k=1;k<=4;k++)g+=t(G.sx-20,G.yf(k)+5,k,`font-size="13" fill="${DIM}" text-anchor="middle" font-family="EB Garamond,serif"`);
   return g}
 function chordMarks(f,notes=true){const G=chordGeo();let g='';
@@ -109,10 +109,10 @@ function chordMarks(f,notes=true){const G=chordGeo();let g='';
   return g}
 function chordSVG(name,{hl=null,notes=true}={}){const c=CH[name];if(!c)return '';const G=chordGeo(),P=c.p||1,bar=c.b;
   let g=chordBase()+chordMarks(c.f,notes);
-  if(P>1){g+=`<rect x="${G.sx-3}" y="${G.top-7}" width="${G.sw*5+6}" height="8" fill="#fcf0d6"/><line x1="${G.sx}" x2="${G.sx+G.sw*5}" y1="${G.top}" y2="${G.top}" stroke="#a57b55" stroke-width="2"/>`;
-    for(let k=1;k<=4;k++)g+=`<rect x="${G.sx-30}" y="${G.yf(k)-9}" width="20" height="18" fill="#fcf0d6"/>`+t(G.sx-20,G.yf(k)+5,P+k-1,`font-size="13" fill="${k===1?GOLD:DIM}" font-weight="${k===1?700:400}" text-anchor="middle" font-family="EB Garamond,serif"`);
+  if(P>1){g+=`<rect x="${G.sx-3}" y="${G.top-7}" width="${G.sw*5+6}" height="8" fill="#f3e9d5"/><line x1="${G.sx}" x2="${G.sx+G.sw*5}" y1="${G.top}" y2="${G.top}" stroke="#8f7559" stroke-width="2"/>`;
+    for(let k=1;k<=4;k++)g+=`<rect x="${G.sx-30}" y="${G.yf(k)-9}" width="20" height="18" fill="#f3e9d5"/>`+t(G.sx-20,G.yf(k)+5,P+k-1,`font-size="13" fill="${k===1?GOLD:DIM}" font-weight="${k===1?700:400}" text-anchor="middle" font-family="EB Garamond,serif"`);
     g+=t(G.sx+G.sw*5+12,G.yf(1)+5,`casa ${P}`,`font-size="13" fill="${GOLD}" font-family="EB Garamond,serif" font-weight="700"`)}
-  if(bar){const y=G.yf(bar[0]-P+1),x1=G.xs(bar[1]),x2=G.xs(bar[2]);g+=`<rect x="${x1-14}" y="${y-14}" width="${x2-x1+28}" height="28" rx="14" fill="${INK}" stroke="#fff1d3" stroke-width="2"/>`+t((x1+x2)/2,y+5,'1 — pestana',`font-size="13" text-anchor="middle" fill="#fff" font-weight="700" font-family="EB Garamond,serif"`)}
+  if(bar){const y=G.yf(bar[0]-P+1),x1=G.xs(bar[1]),x2=G.xs(bar[2]);g+=`<rect x="${x1-14}" y="${y-14}" width="${x2-x1+28}" height="28" rx="14" fill="${INK}" stroke="#f6ecd8" stroke-width="2"/>`+t((x1+x2)/2,y+5,'1 — pestana',`font-size="13" text-anchor="middle" fill="#fff" font-weight="700" font-family="EB Garamond,serif"`)}
   c.f.forEach((x,i)=>{if(x>0&&!(bar&&x===bar[0]&&i>=bar[1]&&i<=bar[2])){const cx=G.xs(i),cy=G.yf(x-P+1);if(hl!=null&&hl===i)g+=`<circle cx="${cx}" cy="${cy}" r="19" fill="none" stroke="${ROSE}" stroke-width="3" class="cf-pulse"/>`;
     g+=dot(cx,cy,c.d[i]||'',hl===i?ROSE:INK,14)}});
   return `<svg viewBox="0 0 216 290" role="img" aria-label="Acorde ${c.n||name}">${g}</svg>`}
@@ -157,8 +157,8 @@ function guitar(labels=true){
   const BODY='M505 190 C505 118 556 74 625 74 C672 74 692 98 716 100 C748 102 762 36 832 36 C922 36 962 110 962 190 C962 270 922 344 832 344 C762 344 748 278 716 280 C692 282 672 306 625 306 C556 306 505 262 505 190Z';
   g+=`<path d="${BODY}" fill="url(#cfBody)" stroke="#5a3416" stroke-width="6"/><path d="${BODY}" fill="none" stroke="#e7cf9c" stroke-width="2" transform="translate(733 190) scale(.975) translate(-733 -190)"/>`;
   g+=`<circle cx="655" cy="190" r="56" fill="none" stroke="#5a3416" stroke-width="6"/><circle cx="655" cy="190" r="50" fill="none" stroke="#e7cf9c" stroke-width="3"/><circle cx="655" cy="190" r="44" fill="#1b120b"/>`;
-  g+=`<rect x="822" y="128" width="30" height="124" rx="8" fill="#3b2416"/><rect x="830" y="150" width="4" height="80" fill="#fff1d3"/>`;
-  for(let i=0;i<6;i++)g+=`<circle cx="843" cy="${165+i*10}" r="2.6" fill="#f3d9a4"/>`;
+  g+=`<rect x="822" y="128" width="30" height="124" rx="8" fill="#3b2416"/><rect x="830" y="150" width="4" height="80" fill="#f6ecd8"/>`;
+  for(let i=0;i<6;i++)g+=`<circle cx="843" cy="${165+i*10}" r="2.6" fill="#dccaa6"/>`;
   // cabeça e tarraxas
   g+=`<path d="M22 150 L150 160 L150 220 L22 230 Q12 190 22 150Z" fill="url(#cfNeck)" stroke="#2a1a0e" stroke-width="2"/>`;
   [45,85,125].forEach(x=>{g+=`<rect x="${x-5}" y="118" width="10" height="38" fill="#b8b8b8"/><ellipse cx="${x}" cy="114" rx="13" ry="8" fill="#d8d8d8" stroke="#8b8b8b"/>
@@ -166,10 +166,10 @@ function guitar(labels=true){
     <circle cx="${x}" cy="170" r="4" fill="#ddd"/><circle cx="${x}" cy="210" r="4" fill="#ddd"/>`});
   // braço
   g+=`<rect x="150" y="162" width="${fx(19)-150}" height="56" fill="url(#cfBoard)"/>`;
-  [3,5,7,9,15,17].forEach(n=>g+=`<circle cx="${(fx(n)+fx(n-1))/2}" cy="190" r="4.5" fill="#f3d9a4"/>`);
-  g+=`<circle cx="${(fx(12)+fx(11))/2}" cy="178" r="4.5" fill="#f3d9a4"/><circle cx="${(fx(12)+fx(11))/2}" cy="202" r="4.5" fill="#f3d9a4"/>`;
+  [3,5,7,9,15,17].forEach(n=>g+=`<circle cx="${(fx(n)+fx(n-1))/2}" cy="190" r="4.5" fill="#dccaa6"/>`);
+  g+=`<circle cx="${(fx(12)+fx(11))/2}" cy="178" r="4.5" fill="#dccaa6"/><circle cx="${(fx(12)+fx(11))/2}" cy="202" r="4.5" fill="#dccaa6"/>`;
   for(let n=1;n<=19;n++)g+=`<rect x="${fx(n)-1.5}" y="162" width="3" height="56" fill="url(#cfFret)"/>`;
-  g+=`<rect x="146" y="160" width="7" height="60" fill="#f7e2b6" stroke="#d4ab72"/>`;
+  g+=`<rect x="146" y="160" width="7" height="60" fill="#e6d7ba" stroke="#b9a280"/>`;
   // cordas (da tarraxa ao cavalete)
   for(let i=0;i<6;i++){const y=167+i*9.2,s=6-i,px=[45,85,125][i%3],py=i<3?170:210;
     g+=`<line x1="${px}" y1="${py}" x2="150" y2="${y}" stroke="${s<=2?'#ddd':'#d8b47a'}" stroke-width="${strW(s)*.55}"/><line x1="150" y1="${y}" x2="843" y2="${165+i*10}" stroke="${s<=2?'#e9e9e9':'#e0bd84'}" stroke-width="${strW(s)*.55}"/>`}
@@ -188,7 +188,7 @@ F.guitarraV=()=>`<svg viewBox="0 0 380 980" role="img" aria-label="Guitarra"><g 
 F.cordas=b=>{let g='';const y=s=>30+(6-s)*44;
   g+=`<rect x="130" y="8" width="560" height="264" rx="4" fill="url(#cfBoard)"/>`;
   [210,330,450,570].forEach(x=>g+=`<rect x="${x}" y="8" width="5" height="264" fill="url(#cfFret)"/>`);
-  g+=`<rect x="124" y="4" width="10" height="272" rx="2" fill="#f7e2b6" stroke="#d4ab72"/>`;
+  g+=`<rect x="124" y="4" width="10" height="272" rx="2" fill="#e6d7ba" stroke="#b9a280"/>`;
   for(let s=6;s>=1;s--){g+=`<g data-cfstr="${s}" style="cursor:pointer"><rect x="0" y="${y(s)-20}" width="900" height="40" fill="transparent"/>
     <rect class="cfs${s}" x="120" y="${y(s)-strW(s)/2-.5}" width="600" height="${strW(s)+1}" fill="${strC(s)}"/>
     ${t(20,y(s)+7,`${s}.ª`,`font-size="22" fill="${GOLD}" font-family="EB Garamond,serif" font-weight="600"`)}
@@ -221,11 +221,11 @@ F.maos=b=>{let g=hand(190,170,true,['1','2','3','4','P'],'Mão esquerda — carr
 
 /* --- afinador (animado, sem som) --- */
 F.afinador=b=>{let g='';
-  g+=`<rect x="20" y="20" width="420" height="250" rx="22" fill="#2c130c"/><rect x="34" y="34" width="392" height="222" rx="14" fill="#2a231c"/>`;
+  g+=`<rect x="20" y="20" width="420" height="250" rx="22" fill="#241811"/><rect x="34" y="34" width="392" height="222" rx="14" fill="#2a231c"/>`;
   for(let a=-50;a<=50;a+=5){const r=a*Math.PI/180,l=a%25===0?22:12,x1=230+Math.sin(r)*150,y1=230-Math.cos(r)*150,x2=230+Math.sin(r)*(150-l),y2=230-Math.cos(r)*(150-l);
-    g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a===0?'#6fd38f':'#dcb886'}" stroke-width="${a===0?4:2}"/>`}
+    g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${a===0?'#6fd38f':'#c9b594'}" stroke-width="${a===0?4:2}"/>`}
   g+=t(108,150,'♭',`font-size="34" fill="#e0a85a" text-anchor="middle" font-family="serif"`)+t(352,150,'♯',`font-size="34" fill="#e0a85a" text-anchor="middle" font-family="serif"`);
-  g+=`<g class="cf-needle"><line x1="230" y1="230" x2="230" y2="92" stroke="#f05a4a" stroke-width="4" stroke-linecap="round"/></g><circle cx="230" cy="230" r="10" fill="#dcb886"/>`;
+  g+=`<g class="cf-needle"><line x1="230" y1="230" x2="230" y2="92" stroke="#f05a4a" stroke-width="4" stroke-linecap="round"/></g><circle cx="230" cy="230" r="10" fill="#c9b594"/>`;
   g+=`<text class="cf-note" x="230" y="200" text-anchor="middle" font-size="40" font-family="EB Garamond,serif" font-weight="700">E</text>`;
   g+=`<text class="cf-ok" x="230" y="250" text-anchor="middle" font-size="17" fill="#6fd38f" font-family="EB Garamond,serif" letter-spacing="3">AFINADO</text>`;
   // tarraxa a rodar
@@ -255,7 +255,7 @@ F.palhetada=b=>{let g='';
   g+=t(30,98,'5.ª',`font-size="16" text-anchor="end" fill="${GOLD}" font-family="EB Garamond,serif" font-weight="700"`);
   g+=`<g class="cf-pk" transform="translate(350 70)"><path d="M0 -26 C 18 -26 23 -15 18 -3 C 13 8 5 19 0 25 C -5 19 -13 8 -18 -3 C -23 -15 -18 -26 0 -26Z" fill="url(#cfPick)" stroke="#5a2d0b" stroke-width="1.5" transform="rotate(180)"/></g>`;
   g+=`<text class="cf-dir" x="460" y="112" font-size="46" fill="${ROSE}" font-family="EB Garamond,serif">↓</text>`;
-  g+=`<g class="cf-cnt">${['1','e','2','e','3','e','4','e'].map((c,i)=>`<g transform="translate(${120+i*62} 272)"><rect x="-24" y="-22" width="48" height="44" rx="4" fill="#fcf0d6" stroke="${LINE}"/>${t(0,-4,i%2?'↑':'↓','font-size="18" text-anchor="middle" font-family="EB Garamond,serif"')}${t(0,16,c,`font-size="14" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`).join('')}</g>`;
+  g+=`<g class="cf-cnt">${['1','e','2','e','3','e','4','e'].map((c,i)=>`<g transform="translate(${120+i*62} 272)"><rect x="-24" y="-22" width="48" height="44" rx="4" fill="#f3e9d5" stroke="${LINE}"/>${t(0,-4,i%2?'↑':'↓','font-size="18" text-anchor="middle" font-family="EB Garamond,serif"')}${t(0,16,c,`font-size="14" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`).join('')}</g>`;
   return figure(`<svg viewBox="0 0 700 310" role="img" aria-label="Palhetada alternada">${g}</svg>`,{cap:b.cap||'Palhetada alternada na 5.ª corda: para baixo (↓) nos números, para cima (↑) nos “e”. Movimento pequeno, do pulso.',anim:'palhetada',play:true,label:'ouvir a 70 bpm'})};
 ANIM.palhetada=(el,sound,p,done)=>{const pk=el.querySelector('.cf-pk'),dir=el.querySelector('.cf-dir'),cells=el.querySelectorAll('.cf-cnt>g'),st=el.querySelector('.cfs5');
   const dt=60000/70/2;
@@ -265,11 +265,11 @@ ANIM.palhetada=(el,sound,p,done)=>{const pk=el.querySelector('.cf-pk'),dir=el.qu
 
 /* --- metrónomo (animado) --- */
 F.metronomo=b=>{const bpm=b.bpm||60;let g='';
-  g+=`<path d="M150 30 L210 30 L250 300 L110 300Z" fill="#6b4425" stroke="#3b2616" stroke-width="3"/><path d="M160 46 L200 46 L232 286 L128 286Z" fill="#fff1d3"/>`;
+  g+=`<path d="M150 30 L210 30 L250 300 L110 300Z" fill="#6b4425" stroke="#3b2616" stroke-width="3"/><path d="M160 46 L200 46 L232 286 L128 286Z" fill="#f6ecd8"/>`;
   for(let k=0;k<9;k++)g+=`<line x1="${170-k*2}" x2="${190+k*2}" y1="${80+k*22}" y2="${80+k*22}" stroke="${LINE}"/>`;
   g+=`<g class="cf-pend" style="transform-origin:180px 268px"><line x1="180" y1="268" x2="180" y2="64" stroke="${INK}" stroke-width="4"/><rect x="168" y="120" width="24" height="30" rx="3" fill="${GOLD}"/></g><circle cx="180" cy="268" r="8" fill="${INK}"/>`;
   g+=t(180,330,`${bpm} bpm`,`font-size="20" text-anchor="middle" fill="${INK}" font-family="EB Garamond,serif" font-weight="600"`);
-  g+=`<g class="cf-beats">${[1,2,3,4].map((n,i)=>`<g transform="translate(${360+i*82} 170)"><circle r="${i?26:32}" fill="#fcf0d6" stroke="${i?LINE:GOLD}" stroke-width="${i?2:3}"/>${t(0,9,n,`font-size="26" text-anchor="middle" font-family="EB Garamond,serif" font-weight="700" fill="${INK}"`)}</g>`).join('')}</g>`;
+  g+=`<g class="cf-beats">${[1,2,3,4].map((n,i)=>`<g transform="translate(${360+i*82} 170)"><circle r="${i?26:32}" fill="#f3e9d5" stroke="${i?LINE:GOLD}" stroke-width="${i?2:3}"/>${t(0,9,n,`font-size="26" text-anchor="middle" font-family="EB Garamond,serif" font-weight="700" fill="${INK}"`)}</g>`).join('')}</g>`;
   g+=t(483,250,'o 1 é o tempo forte de cada compasso',`font-size="16" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif" font-style="italic"`);
   return figure(`<svg viewBox="0 0 700 345" role="img" aria-label="Metrónomo">${g}</svg>`,{cap:b.cap||`${bpm} bpm = ${bpm===60?'um clique por segundo':Math.round(bpm/60*10)/10+' cliques por segundo'}. Conta 1 2 3 4 com ele.`,anim:'metronomo',p:{bpm},play:true,label:`ouvir ${bpm} bpm`})};
 ANIM.metronomo=(el,sound,p,done)=>{const pd=el.querySelector('.cf-pend'),bs=el.querySelectorAll('.cf-beats>g'),dt=60000/p.bpm;pd.style.transition=`transform ${dt}ms ease-in-out`;
@@ -278,7 +278,7 @@ ANIM.metronomo=(el,sound,p,done)=>{const pd=el.querySelector('.cf-pend'),bs=el.q
 /* --- onde carregar: junto ao traste --- */
 F.traste=b=>{let g='';
   g+=`<rect x="40" y="40" width="820" height="170" rx="4" fill="url(#cfBoard)"/>`;
-  [40,320,600,860].forEach((x,i)=>g+=i===0?`<rect x="34" y="34" width="12" height="182" fill="#f7e2b6" stroke="#d4ab72"/>`:`<rect x="${x-4}" y="40" width="8" height="170" fill="url(#cfFret)"/>`);
+  [40,320,600,860].forEach((x,i)=>g+=i===0?`<rect x="34" y="34" width="12" height="182" fill="#e6d7ba" stroke="#b9a280"/>`:`<rect x="${x-4}" y="40" width="8" height="170" fill="url(#cfFret)"/>`);
   [1,2,3,4,5,6].forEach(s=>g+=`<rect x="40" y="${58+(s-1)*27-strW(s)/2}" width="820" height="${strW(s)}" fill="${strC(s)}" opacity=".9"/>`);
   const tip=(x,y,ok,txt,sub,lx)=>`<g transform="translate(${x} ${y})"><ellipse rx="34" ry="24" fill="url(#cfSkin)" stroke="#9a6a4a" stroke-width="2" opacity=".96"/><ellipse cx="-14" rx="12" ry="13" fill="#f6dcc8" opacity=".9"/></g>`
     +`<g transform="translate(${lx} 268)">${t(0,0,`${ok?'✓':'✗'} ${txt}`,`font-size="20" text-anchor="middle" fill="${ok?TEAL:ROSE}" font-family="EB Garamond,serif" font-weight="700"`)}${t(0,24,sub,`font-size="15" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`
@@ -309,7 +309,7 @@ F['maior-menor']=b=>{const pair=(a,bb,i,na,nb)=>`<div class="cf-pair">${chordCar
 /* --- troca de acordes (animada: os dedos mudam de sítio) --- */
 F.troca=b=>{const A=CH[b.a],B=CH[b.b],G=chordGeo();
   let g=chordBase(false)+`<g class="cf-marks">${chordMarks(A.f,false)}</g>`;const P0={};A.d.forEach((d,i)=>{if(d)P0[d]=[G.xs(i),G.yf(A.f[i])]});
-  for(let k=1;k<=4;k++)g+=`<g class="cf-f cf-f${k}" style="transform:translate(${P0[k]?P0[k][0]:108}px,${P0[k]?P0[k][1]:150}px);opacity:${P0[k]?1:0}">${`<circle r="19" fill="none" stroke="${TEAL}" stroke-width="3" class="cf-anchor" style="opacity:0"/>`}<circle r="14" fill="${INK}" stroke="#fff1d3" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="EB Garamond,serif">${k}</text></g>`;
+  for(let k=1;k<=4;k++)g+=`<g class="cf-f cf-f${k}" style="transform:translate(${P0[k]?P0[k][0]:108}px,${P0[k]?P0[k][1]:150}px);opacity:${P0[k]?1:0}">${`<circle r="19" fill="none" stroke="${TEAL}" stroke-width="3" class="cf-anchor" style="opacity:0"/>`}<circle r="14" fill="${INK}" stroke="#f6ecd8" stroke-width="2"/><text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="EB Garamond,serif">${k}</text></g>`;
   const names=`<text class="cf-tname" x="108" y="-4" text-anchor="middle" font-size="26" font-family="Cormorant Garamond,serif" font-weight="700" fill="${INK}">${b.a}</text>`;
   const legend=`<div class="cf-seq"><span class="a">${b.a}</span><i>⇄</i><span class="b">${b.b}</span></div>`;
   return figure(`<div class="cf-troca"><svg viewBox="0 -34 216 300" role="img" aria-label="Troca ${b.a} para ${b.b}">${names}${g}</svg>${legend}</div>`,
@@ -337,7 +337,7 @@ ANIM.prog=(el,sound,p,done)=>{const cs=el.querySelectorAll('.cf-pc'),ms=(sound?p
 F.ritmo=b=>{const pat=b.strum.map(a=>a==='↓'?'d':a==='↑'?'u':'-');let g='';
   for(let s=6;s>=1;s--){const y=40+(6-s)*20;g+=`<rect class="cf-st" x="60" y="${y-strW(s)/2}" width="380" height="${strW(s)}" fill="${strC(s)}"/>`}
   g+=`<g class="cf-pk2" style="transform:translate(250px,20px)"><path d="M0 -18 C 13 -18 16 -10 13 -2 C 9 6 4 13 0 17 C -4 13 -9 6 -13 -2 C -16 -10 -13 -18 0 -18Z" fill="url(#cfPick)" stroke="#5a2d0b" stroke-width="1.5"/></g>`;
-  g+=`<g class="cf-cnt">${b.strum.map((a,i)=>`<g transform="translate(${80+i*50} 200)"><rect x="-21" y="-26" width="42" height="52" rx="4" fill="${a?'#fcf0d6':'none'}" stroke="${a?LINE:'#d8cbb0'}" stroke-dasharray="${a?'':'4 3'}"/>${t(0,-2,a||'·',`font-size="22" text-anchor="middle" font-family="EB Garamond,serif" fill="${a?INK:'#a57b55'}"`)}${t(0,19,b.count[i],`font-size="14" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`).join('')}</g>`;
+  g+=`<g class="cf-cnt">${b.strum.map((a,i)=>`<g transform="translate(${80+i*50} 200)"><rect x="-21" y="-26" width="42" height="52" rx="4" fill="${a?'#f3e9d5':'none'}" stroke="${a?LINE:'#d8cbb0'}" stroke-dasharray="${a?'':'4 3'}"/>${t(0,-2,a||'·',`font-size="22" text-anchor="middle" font-family="EB Garamond,serif" fill="${a?INK:'#8f7559'}"`)}${t(0,19,b.count[i],`font-size="14" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`).join('')}</g>`;
   g+=`<text class="cf-miss" x="470" y="100" font-size="15" fill="${DIM}" font-family="EB Garamond,serif" font-style="italic" opacity="0">a mão passa</text><text class="cf-miss2" x="470" y="118" font-size="15" fill="${DIM}" font-family="EB Garamond,serif" font-style="italic" opacity="0">sem tocar</text>`;
   return figure(`<svg viewBox="0 0 560 240" role="img" aria-label="Padrão de ritmo">${g}</svg>`,{cap:b.label||'',anim:'ritmo',p:{pat},play:true,label:'ouvir o padrão em Em'})};
 ANIM.ritmo=(el,sound,p,done)=>{const pk=el.querySelector('.cf-pk2'),cells=el.querySelectorAll('.cf-cnt>g'),sts=el.querySelectorAll('.cf-st'),m1=el.querySelector('.cf-miss'),m2=el.querySelector('.cf-miss2'),dt=60000/80/2;
@@ -358,8 +358,8 @@ F.tab=b=>{const {ev,head,cap}=parseTab(b.tab);if(!ev.length)return `<div class="
   const finger=f=>f===0?'':Math.min(4,Math.max(1,f-pos+1));
   // tablatura desenhada (os números acendem)
   const cw=34,tw=60+ev.length*cw+20,yS=s=>24+(s-1)*22;let tg='';
-  for(let s=1;s<=6;s++){tg+=`<line x1="40" x2="${tw-10}" y1="${yS(s)}" y2="${yS(s)}" stroke="#a57b55" stroke-width="1.2"/>`+t(33,yS(s)+5,`<tspan font-weight="400" font-size="12">${SNAME[s]}</tspan> ${SLET[s]}`,`font-size="15" text-anchor="end" fill="${DIM}" font-family="EB Garamond,serif" font-weight="600"`)}
-  tg+=`<line x1="40" x2="40" y1="${yS(1)}" y2="${yS(6)}" stroke="#a57b55" stroke-width="2"/>`;
+  for(let s=1;s<=6;s++){tg+=`<line x1="40" x2="${tw-10}" y1="${yS(s)}" y2="${yS(s)}" stroke="#8f7559" stroke-width="1.2"/>`+t(33,yS(s)+5,`<tspan font-weight="400" font-size="12">${SNAME[s]}</tspan> ${SLET[s]}`,`font-size="15" text-anchor="end" fill="${DIM}" font-family="EB Garamond,serif" font-weight="600"`)}
+  tg+=`<line x1="40" x2="40" y1="${yS(1)}" y2="${yS(6)}" stroke="#8f7559" stroke-width="2"/>`;
   ev.forEach((e,i)=>{const x=60+i*cw+cw/2;tg+=`<g class="cf-tn" data-i="${i}"><rect x="${x-12}" y="${yS(e.s)-11}" width="24" height="22" rx="4" fill="${PAPER}"/>${t(x,yS(e.s)+6,e.f,`font-size="17" text-anchor="middle" font-family="EB Garamond,serif" font-weight="700" fill="${INK}"`)}</g>`});
   const B=board({from,to,fw:to-from>5?62:78});let bg=B.g;
   bg+=`<g class="cf-dots"></g>`;
@@ -437,9 +437,9 @@ ANIM.braco=(el,sound,p,done)=>{const ds=el.querySelectorAll('.cf-bn'),n=ds.lengt
 
 /* --- as 5 formas da pentatónica de Lá menor no braço inteiro --- */
 const PSH=[
- {n:1,c:'#8a5106',fr:[[6,[5,8]],[5,[5,7]],[4,[5,7]],[3,[5,7]],[2,[5,8]],[1,[5,8]]]},
- {n:2,c:'#4a641a',fr:[[6,[8,10]],[5,[7,10]],[4,[7,10]],[3,[7,9]],[2,[8,10]],[1,[8,10]]]},
- {n:3,c:'#a3222f',fr:[[6,[10,12]],[5,[10,12]],[4,[10,12]],[3,[9,12]],[2,[10,13]],[1,[10,12]]]},
+ {n:1,c:'#7a5a26',fr:[[6,[5,8]],[5,[5,7]],[4,[5,7]],[3,[5,7]],[2,[5,8]],[1,[5,8]]]},
+ {n:2,c:'#556233',fr:[[6,[8,10]],[5,[7,10]],[4,[7,10]],[3,[7,9]],[2,[8,10]],[1,[8,10]]]},
+ {n:3,c:'#8f3230',fr:[[6,[10,12]],[5,[10,12]],[4,[10,12]],[3,[9,12]],[2,[10,13]],[1,[10,12]]]},
  {n:4,c:'#35577a',fr:[[6,[12,15]],[5,[12,15]],[4,[12,14]],[3,[12,14]],[2,[13,15]],[1,[12,15]]]},
  {n:5,c:'#6b4a7a',fr:[[6,[15,17]],[5,[15,17]],[4,[14,17]],[3,[14,17]],[2,[15,17]],[1,[15,17]]]},
  {n:5,c:'#6b4a7a',fr:[[6,[3]],[5,[3]],[4,[2]],[3,[2]],[2,[3]],[1,[3]]],low:true}];
@@ -459,7 +459,7 @@ ANIM['pformas']=(el,sound,p,done)=>{const bx=el.querySelectorAll('.cf-ps');
 /* --- tons e meios-tons numa corda (escala maior) --- */
 F.tons=b=>{const fr=[3,5,7,8,10,12,14,15],nm=['Dó','Ré','Mi','Fá','Sol','Lá','Si','Dó'],x0=40,fw=56,y=90;let g='';
   g+=`<rect x="${x0}" y="${y-26}" width="${fw*16}" height="52" rx="3" fill="url(#cfBoard)"/>`;
-  for(let f=0;f<=16;f++)g+=f===0?`<rect x="${x0-6}" y="${y-28}" width="8" height="56" fill="#f7e2b6" stroke="#d4ab72"/>`:`<rect x="${x0+f*fw-2}" y="${y-26}" width="4" height="52" fill="url(#cfFret)"/>`;
+  for(let f=0;f<=16;f++)g+=f===0?`<rect x="${x0-6}" y="${y-28}" width="8" height="56" fill="#e6d7ba" stroke="#b9a280"/>`:`<rect x="${x0+f*fw-2}" y="${y-26}" width="4" height="52" fill="url(#cfFret)"/>`;
   g+=`<rect x="${x0-10}" y="${y-1.6}" width="${fw*16+20}" height="3.2" fill="url(#cfBronze)"/>`;
   for(let f=1;f<=16;f++)g+=t(x0+(f-.5)*fw,y+48,f,`font-size="13" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`);
   fr.forEach((f,i)=>{const x=x0+(f-.5)*fw;if(i){const px=x0+(fr[i-1]-.5)*fw,half=f-fr[i-1]===1;
@@ -474,7 +474,7 @@ ANIM.tons=(el,sound,p,done)=>{const ds=el.querySelectorAll('.cf-tn2');
 /* --- forma móvel (power chord / pestana) a deslizar pelo braço --- */
 F.deslizar=b=>{const B=board({from:1,to:b.to||10,fw:62,nums:true});let g=B.g;
   const shape=b.shape,r0=b.roots[0][0],strs=shape.map(x=>x[0]);
-  let grp='';if(b.barre){const [x,y1]=B.pos(b.barre[0],r0),[,y2]=B.pos(b.barre[1],r0);grp+=`<rect x="${x-13}" y="${y2-14}" width="26" height="${y1-y2+28}" rx="13" fill="${INK}" stroke="#fff1d3" stroke-width="2"/>`+t(x,y2-20,'1',`font-size="14" text-anchor="middle" fill="${INK}" font-weight="700" font-family="EB Garamond,serif"`)}
+  let grp='';if(b.barre){const [x,y1]=B.pos(b.barre[0],r0),[,y2]=B.pos(b.barre[1],r0);grp+=`<rect x="${x-13}" y="${y2-14}" width="26" height="${y1-y2+28}" rx="13" fill="${INK}" stroke="#f6ecd8" stroke-width="2"/>`+t(x,y2-20,'1',`font-size="14" text-anchor="middle" fill="${INK}" font-weight="700" font-family="EB Garamond,serif"`)}
   shape.forEach(([s,rel,fi])=>{if(b.barre&&rel===0)return;const [x,y]=B.pos(s,r0+rel);grp+=dot(x,y,fi,s===b.rootString?ROSE:INK,14)});
   g+=`<g class="cf-mv" style="transition:transform .6s cubic-bezier(.5,0,.3,1)">${grp}</g>`;
   g+=`<text class="cf-mvn" x="${B.W/2}" y="${B.top-26}" text-anchor="middle" font-size="26" font-family="Cormorant Garamond,serif" font-weight="700" fill="${INK}">${esc(b.roots[0][1])}</text>`;
@@ -516,7 +516,7 @@ const RH={B:'p',3:'i',2:'m',1:'a'};
 F.dedilhado=b=>{const pat=b.pat,bass=b.bass||{};let g='';const ys=s=>36+(s-1)*24;
   for(let s=1;s<=6;s++)g+=`<rect class="cf-ds cfs${s}" x="70" y="${ys(s)-strW(s)/2}" width="430" height="${strW(s)}" fill="${strC(s)}"/>`+t(58,ys(s)+5,`${s}.ª`,`font-size="14" text-anchor="end" fill="${DIM}" font-family="EB Garamond,serif"`);
   g+=`<g class="cf-dpk"></g>`;
-  g+=`<g class="cf-cnt">${pat.map((x,i)=>`<g transform="translate(${96+i*50} 226)"><rect x="-21" y="-22" width="42" height="44" rx="4" fill="#fcf0d6" stroke="${LINE}"/>${t(0,0,RH[x],'font-size="20" text-anchor="middle" font-family="EB Garamond,serif" font-weight="700"')}${t(0,16,x==='B'?'baixo':`${x}.ª`,`font-size="11" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`).join('')}</g>`;
+  g+=`<g class="cf-cnt">${pat.map((x,i)=>`<g transform="translate(${96+i*50} 226)"><rect x="-21" y="-22" width="42" height="44" rx="4" fill="#f3e9d5" stroke="${LINE}"/>${t(0,0,RH[x],'font-size="20" text-anchor="middle" font-family="EB Garamond,serif" font-weight="700"')}${t(0,16,x==='B'?'baixo':`${x}.ª`,`font-size="11" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)}</g>`).join('')}</g>`;
   g+=`<g class="cf-dch" transform="translate(520 0) scale(.62)"></g>`;
   return figure(`<svg viewBox="0 0 660 260" role="img" aria-label="Padrão de dedilhado">${g}</svg>`,
     {cap:b.cap||'p (polegar) toca a corda do baixo do acorde; i, m e a tocam a 3.ª, 2.ª e 1.ª cordas. A mão esquerda mantém o acorde inteiro.',anim:'dedilhado',p:{pat,chords:b.chords,bass,bpm:b.bpm||84},play:true,label:b.label||'ouvir'})};
@@ -546,13 +546,13 @@ F.onda=b=>{const W=250,H=92,path=(fn)=>{let d='';for(let x=0;x<=W;x+=2)d+=(x?'L'
 document.addEventListener('click',e=>{const o=e.target.closest('[data-onda]');if(!o)return;K.stop();K.play([+o.dataset.onda],{vol:+o.dataset.v});if(o.dataset.mute)setTimeout(()=>K.stop(),110)});
 
 /* --- como te enquadrares no vídeo --- */
-F['enquadrar-piano']=b=>{const kb=(x,y,k)=>{const K2=kbd({from:48,to:83,labels:'none',ww:14,wh:52,x0:0,y0:0});return `<g transform="translate(${x} ${y}) scale(${k})">${K2.g}</g>`},arm=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#4a641a" stroke-width="20" stroke-linecap="round"/><ellipse cx="${x2}" cy="${y2-10}" rx="15" ry="13" fill="url(#cfSkin)" stroke="#9a6a4a" stroke-width="1.5"/>`;
-  const box=(x,w,h,ok,txt,inner,id)=>`<g transform="translate(${x} ${20+(170-h)/2})"><clipPath id="cfp${id}"><rect width="${w}" height="${h}" rx="6"/></clipPath><g clip-path="url(#cfp${id})"><rect width="${w}" height="${h}" fill="#f3d9a4"/>${inner}</g><rect width="${w}" height="${h}" rx="6" fill="none" stroke="${ok?TEAL:ROSE}" stroke-width="4"/></g>`+txt.map((l,i)=>t(x+w/2,220+i*22,l,`font-size="${i?15:18}" text-anchor="middle" fill="${i?DIM:ok?TEAL:ROSE}" font-weight="${i?400:700}" ${serif}`)).join('');
+F['enquadrar-piano']=b=>{const kb=(x,y,k)=>{const K2=kbd({from:48,to:83,labels:'none',ww:14,wh:52,x0:0,y0:0});return `<g transform="translate(${x} ${y}) scale(${k})">${K2.g}</g>`},arm=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#556233" stroke-width="20" stroke-linecap="round"/><ellipse cx="${x2}" cy="${y2-10}" rx="15" ry="13" fill="url(#cfSkin)" stroke="#9a6a4a" stroke-width="1.5"/>`;
+  const box=(x,w,h,ok,txt,inner,id)=>`<g transform="translate(${x} ${20+(170-h)/2})"><clipPath id="cfp${id}"><rect width="${w}" height="${h}" rx="6"/></clipPath><g clip-path="url(#cfp${id})"><rect width="${w}" height="${h}" fill="#dccaa6"/>${inner}</g><rect width="${w}" height="${h}" rx="6" fill="none" stroke="${ok?TEAL:ROSE}" stroke-width="4"/></g>`+txt.map((l,i)=>t(x+w/2,220+i*22,l,`font-size="${i?15:18}" text-anchor="middle" fill="${i?DIM:ok?TEAL:ROSE}" font-weight="${i?400:700}" ${serif}`)).join('');
   return figure(`<svg viewBox="0 0 860 260" role="img" aria-label="Como enquadrar o piano no vídeo">${box(20,310,170,true,['✓ de cima ou de lado','as teclas e as duas mãos à vista'],kb(12,40,.97)+arm(80,190,108,98)+arm(235,190,205,98),1)}${box(400,110,170,false,['✗ na vertical','só cabe uma das mãos'],kb(-90,40,.97)+arm(20,190,25,98),2)}${box(590,250,150,false,['✗ demasiado longe','não se veem os dedos'],kb(95,60,.2)+arm(110,90,112,82).replace('stroke-width="20"','stroke-width="4"').replace('rx="15" ry="13"','rx="3" ry="3"'),3)}</svg>`,{cap:b.cap||'Pousa o telemóvel de lado, um pouco acima das teclas (em cima de uma pilha de livros, por exemplo), com a luz à tua frente e não atrás.',min:560})};
-F.enquadrar=b=>{if(b.pn)return F['enquadrar-piano'](b);const person=(x,y,k,cut)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle cx="0" cy="-78" r="22" fill="url(#cfSkin)" stroke="#9a6a4a" stroke-width="2"/><path d="M-44 60 Q-50 -40 0 -50 Q50 -40 44 60Z" fill="#4a641a"/>
+F.enquadrar=b=>{if(b.pn)return F['enquadrar-piano'](b);const person=(x,y,k,cut)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle cx="0" cy="-78" r="22" fill="url(#cfSkin)" stroke="#9a6a4a" stroke-width="2"/><path d="M-44 60 Q-50 -40 0 -50 Q50 -40 44 60Z" fill="#556233"/>
     <g transform="rotate(-14)"><rect x="-128" y="-6" width="110" height="12" fill="#3a2618"/><rect x="-150" y="-9" width="24" height="18" rx="3" fill="#5a3b24"/><ellipse cx="6" cy="4" rx="30" ry="26" fill="#c98d45" stroke="#5a3416" stroke-width="2"/><ellipse cx="46" cy="8" rx="38" ry="34" fill="#c98d45" stroke="#5a3416" stroke-width="2"/><circle cx="16" cy="3" r="10" fill="#1b120b"/></g>
-    <path d="M40 -20 Q66 0 30 8" fill="none" stroke="#4a641a" stroke-width="16" stroke-linecap="round"/><circle cx="26" cy="6" r="10" fill="url(#cfSkin)"/><path d="M-38 -20 Q-74 4 -84 22" fill="none" stroke="#4a641a" stroke-width="16" stroke-linecap="round"/><circle cx="-86" cy="20" r="10" fill="url(#cfSkin)"/></g>`;
-  const box=(x,w,h,ok,txt,inner,id)=>`<g transform="translate(${x} ${20+(170-h)/2})"><clipPath id="cfq${id}"><rect width="${w}" height="${h}" rx="6"/></clipPath><g clip-path="url(#cfq${id})"><rect width="${w}" height="${h}" fill="#f3d9a4"/>${inner}</g><rect width="${w}" height="${h}" rx="6" fill="none" stroke="${ok?TEAL:ROSE}" stroke-width="4"/></g>`+txt.map((l,i)=>t(x+w/2,220+i*22,l,`font-size="${i?15:18}" text-anchor="middle" fill="${i?DIM:ok?TEAL:ROSE}" font-weight="${i?400:700}" ${serif}`)).join('');
+    <path d="M40 -20 Q66 0 30 8" fill="none" stroke="#556233" stroke-width="16" stroke-linecap="round"/><circle cx="26" cy="6" r="10" fill="url(#cfSkin)"/><path d="M-38 -20 Q-74 4 -84 22" fill="none" stroke="#556233" stroke-width="16" stroke-linecap="round"/><circle cx="-86" cy="20" r="10" fill="url(#cfSkin)"/></g>`;
+  const box=(x,w,h,ok,txt,inner,id)=>`<g transform="translate(${x} ${20+(170-h)/2})"><clipPath id="cfq${id}"><rect width="${w}" height="${h}" rx="6"/></clipPath><g clip-path="url(#cfq${id})"><rect width="${w}" height="${h}" fill="#dccaa6"/>${inner}</g><rect width="${w}" height="${h}" rx="6" fill="none" stroke="${ok?TEAL:ROSE}" stroke-width="4"/></g>`+txt.map((l,i)=>t(x+w/2,220+i*22,l,`font-size="${i?15:18}" text-anchor="middle" fill="${i?DIM:ok?TEAL:ROSE}" font-weight="${i?400:700}" ${serif}`)).join('');
   return figure(`<svg viewBox="0 0 860 260" role="img" aria-label="Como te enquadrares no vídeo">${box(20,300,170,true,['✓ na horizontal','as duas mãos e o braço todo à vista'],person(165,118,.95),1)}${box(400,110,170,false,['✗ na vertical','o braço fica cortado'],person(60,110,.95),2)}${box(590,250,150,false,['✗ demasiado perto','não se vê a mão esquerda'],person(60,100,2.1),3)}</svg>`,{cap:b.cap||'Pousa o telemóvel ou o computador à altura da guitarra, a um metro e meio, com a luz à tua frente e não atrás de ti.',min:560})};
 
 /* --- capotraste: a mesma forma, outro som --- */
@@ -572,9 +572,9 @@ F.palmmute=b=>{const pane=(x,ok,ti,sub)=>`<g transform="translate(${x} 0)"><rect
 /* --- círculo de quintas (carrega para ouvir) --- */
 F.circulo=b=>{const M=['C','G','D','A','E','B','F#','D♭','A♭','E♭','B♭','F'],m=['Am','Em','Bm','F#m','C#m','G#m','D#m','B♭m','Fm','Cm','Gm','Dm'],sg=['0','1♯','2♯','3♯','4♯','5♯','6♯','5♭','4♭','3♭','2♭','1♭'],on=b.on||0;let g='';
   const P=(r,a)=>[230+r*Math.sin(a),230-r*Math.cos(a)],st=Math.PI/6;
-  M.forEach((n,i)=>{const a=(i-.5)*st,z=(i+.5)*st,arc=(R,r,c,cls)=>{const [x1,y1]=P(R,a),[x2,y2]=P(R,z),[x3,y3]=P(r,z),[x4,y4]=P(r,a);return `<path class="${cls}" d="M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 0 0 ${x4} ${y4}Z" fill="${c}" stroke="#d9ab6c" stroke-width="1.5"/>`};
+  M.forEach((n,i)=>{const a=(i-.5)*st,z=(i+.5)*st,arc=(R,r,c,cls)=>{const [x1,y1]=P(R,a),[x2,y2]=P(R,z),[x3,y3]=P(r,z),[x4,y4]=P(r,a);return `<path class="${cls}" d="M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 0 0 ${x4} ${y4}Z" fill="${c}" stroke="#bda581" stroke-width="1.5"/>`};
     const [tx,ty]=P(182,i*st),[ux,uy]=P(122,i*st),[vx,vy]=P(82,i*st);
-    g+=`<g class="cf-ck" data-i="${i}" data-ck="${i}" style="cursor:pointer">${arc(214,150,'#fcf0d6','o')}${arc(150,96,'#efe2c4','n')}${t(tx,ty+9,n,`font-size="28" text-anchor="middle" font-weight="700" font-family="Cormorant Garamond,serif"`)}${t(ux,uy+6,m[i],`font-size="17" text-anchor="middle" ${serif}`)}${t(vx,vy+5,sg[i],`font-size="13" text-anchor="middle" ${serif}`)}</g>`});
+    g+=`<g class="cf-ck" data-i="${i}" data-ck="${i}" style="cursor:pointer">${arc(214,150,'#f3e9d5','o')}${arc(150,96,'#efe2c4','n')}${t(tx,ty+9,n,`font-size="28" text-anchor="middle" font-weight="700" font-family="Cormorant Garamond,serif"`)}${t(ux,uy+6,m[i],`font-size="17" text-anchor="middle" ${serif}`)}${t(vx,vy+5,sg[i],`font-size="13" text-anchor="middle" ${serif}`)}</g>`});
   return figure(`<svg class="cf-circ" viewBox="0 0 460 460" role="img" aria-label="Círculo de quintas">${g}<text class="cf-ckt" x="230" y="236" text-anchor="middle" font-size="19" font-style="italic" ${serif}></text></svg>`,{cap:b.cap||'Por fora os acordes maiores, por dentro as relativas menores, ao centro os sustenidos ou bemóis. Uma tonalidade e as vizinhas dos dois lados dão os seis acordes que combinam com ela. Carrega numa hora do relógio.',anim:'circulo',p:{on},play:true,label:'ouvir as quintas'})};
 const ckOn=(el,i)=>{el.querySelectorAll('.cf-ck').forEach((c,j)=>{c.classList.toggle('on',j===i);c.classList.toggle('nb',j===(i+1)%12||j===(i+11)%12)});el.querySelector('.cf-ckt').textContent=`em ${NOTE[(i*7)%12].replace('#','♯')} (${lt(i*7)})`};
 ANIM.circulo=(el,sound,p,done)=>steps(12,sound?900:1500,i=>{ckOn(el,(p.on+i)%12);if(sound){const r=(p.on+i)*7%12,b=48+r-(r>7?12:0);K.play([b,b+7,b+12,b+16])}},{reps:1,loop:!sound,done});
@@ -589,7 +589,7 @@ function kbd({from=48,to=72,x0=12,y0=14,ww=40,wh=170,labels='all',en=labels!=='n
   if(isB(from))from--;if(isB(to))to++;  // começa e acaba sempre numa branca
   const wh2=[];for(let m=from;m<=to;m++)if(!isB(m))wh2.push(m);
   const bw=ww*.6,bh=wh*.62,X={};wh2.forEach((m,i)=>X[m]=x0+i*ww+ww/2);for(let m=from;m<=to;m++)if(isB(m))X[m]=X[m-1]+ww/2;
-  let g=`<rect x="${x0-5}" y="${y0-8}" width="${wh2.length*ww+10}" height="${wh+14}" rx="5" fill="#2c130c"/><rect x="${x0-5}" y="${y0-8}" width="${wh2.length*ww+10}" height="6" fill="${ROSE}" opacity=".55"/>`;
+  let g=`<rect x="${x0-5}" y="${y0-8}" width="${wh2.length*ww+10}" height="${wh+14}" rx="5" fill="#241811"/><rect x="${x0-5}" y="${y0-8}" width="${wh2.length*ww+10}" height="6" fill="${ROSE}" opacity=".55"/>`;
   wh2.forEach((m,i)=>{g+=`<rect class="pk w pk${m}" x="${x0+i*ww+1}" y="${y0}" width="${ww-2}" height="${wh}" rx="3"/>`;
     if(labels==='all'||(labels==='c'&&m%12===0))g+=t(X[m],y0+wh-12,SOL[m%12],`font-size="${ww<34?11:14}" text-anchor="middle" fill="${m%12===0?ROSE:DIM}" font-weight="${m%12===0?700:400}" font-family="EB Garamond,serif" pointer-events="none"`);
     if(en&&(labels==='all'||m%12===0))g+=t(X[m],y0+wh+19,LET[m%12],`font-size="13" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`)});
@@ -672,7 +672,7 @@ F.figuras=b=>{const rows=[['Semibreve',4,'4 tempos'],['Mínima',2,'2 tempos'],['
     if(d<4)s+=`<line x1="${x+9}" x2="${x+9}" y1="${y-2}" y2="${y-52}" stroke="${INK}" stroke-width="2"/>`;
     if(d===.5)s+=`<path d="M${x+9} ${y-52} q2 13 13 20 q7 7 1 20" fill="none" stroke="${INK}" stroke-width="2.2"/>`;
     s+=t(104,y-6,n,`font-size="22" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)+t(104,y+16,tx,`font-size="15" fill="${DIM}" font-family="EB Garamond,serif"`);
-    for(let k=0;k<4;k++)s+=`<rect x="${250+k*92}" y="${y-22}" width="88" height="40" fill="#fcf0d6" stroke="${LINE}"/>`+t(250+k*92+44,y+5,k+1,`font-size="15" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`);
+    for(let k=0;k<4;k++)s+=`<rect x="${250+k*92}" y="${y-22}" width="88" height="40" fill="#f3e9d5" stroke="${LINE}"/>`+t(250+k*92+44,y+5,k+1,`font-size="15" text-anchor="middle" fill="${DIM}" font-family="EB Garamond,serif"`);
     const per=d,cnt=4/d;for(let k=0;k<cnt;k++)s+=`<rect class="cf-fb" x="${250+k*per*92+3}" y="${y-18}" width="${per*92-6}" height="32" rx="${per<1?10:4}" fill="${GOLD}" opacity=".18"/>`;
     g+=`<g class="cf-fr" data-d="${d}">${s}</g>`});
   return figure(`<svg viewBox="0 0 640 380" role="img" aria-label="Figuras rítmicas">${g}</svg>`,
@@ -717,7 +717,7 @@ F['maos-piano']=b=>{let g=hand(190,170,true,['2','3','4','5','1'],'Mão esquerda
 F['postura-piano']=b=>{const S='#6b5340',lab=(x,y,tx,ty,s,a='start')=>`<line x1="${x}" y1="${y}" x2="${tx}" y2="${ty-5}" stroke="${GOLD}" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="3.5" fill="${GOLD}"/>`+t(tx+(a==='end'?-4:4),ty,s,`font-size="15.5" text-anchor="${a}" fill="${INK}" font-family="EB Garamond,serif"`);
   let g=`<line x1="20" y1="392" x2="640" y2="392" stroke="${LINE}" stroke-width="2"/>`;
   g+=`<rect x="70" y="262" width="160" height="16" rx="3" fill="#3b2616"/><rect x="82" y="278" width="10" height="114" fill="#3b2616"/><rect x="208" y="278" width="10" height="114" fill="#3b2616"/>`;
-  g+=`<rect x="440" y="120" width="190" height="272" rx="4" fill="#2c130c"/><rect x="392" y="236" width="70" height="20" rx="2" fill="#fcf0d6" stroke="#2c130c" stroke-width="2"/><rect x="392" y="230" width="58" height="8" fill="#2c130c"/>`;
+  g+=`<rect x="440" y="120" width="190" height="272" rx="4" fill="#241811"/><rect x="392" y="236" width="70" height="20" rx="2" fill="#f3e9d5" stroke="#241811" stroke-width="2"/><rect x="392" y="230" width="58" height="8" fill="#241811"/>`;
   g+=`<g stroke="${S}" stroke-linecap="round" fill="none"><line x1="160" y1="252" x2="185" y2="140" stroke-width="40"/><line x1="160" y1="262" x2="290" y2="262" stroke-width="32"/>
      <line x1="290" y1="262" x2="306" y2="378" stroke-width="26"/><line x1="300" y1="384" x2="342" y2="384" stroke-width="14"/></g>`;
   g+=`<circle cx="196" cy="92" r="32" fill="${S}"/>`;
@@ -726,8 +726,8 @@ F['postura-piano']=b=>{const S='#6b5340',lab=(x,y,tx,ty,s,a='start')=>`<line x1=
   g+=lab(232,238,120,330,'cotovelo à altura do teclado','end')+lab(300,232,300,180,'antebraço paralelo ao chão')+lab(408,232,470,90,'pulso solto, nem caído nem levantado')
     +lab(175,190,40,160,'costas direitas,','start')+t(44,178,'um pouco para a frente',`font-size="15.5" fill="${INK}" font-family="EB Garamond,serif"`)
     +lab(120,262,30,240,'metade da frente do banco')+lab(330,384,360,350,'pés assentes no chão');
-  g+=`<g transform="translate(660 120)"><rect x="0" y="0" width="230" height="250" rx="6" fill="#fcf0d6" stroke="${LINE}"/>
-     <rect x="20" y="186" width="190" height="20" fill="#fcf0d6" stroke="#d4ab72"/><rect x="20" y="178" width="190" height="8" fill="#2c130c"/>
+  g+=`<g transform="translate(660 120)"><rect x="0" y="0" width="230" height="250" rx="6" fill="#f3e9d5" stroke="${LINE}"/>
+     <rect x="20" y="186" width="190" height="20" fill="#f3e9d5" stroke="#b9a280"/><rect x="20" y="178" width="190" height="8" fill="#241811"/>
      <circle cx="112" cy="132" r="40" fill="none" stroke="${GOLD}" stroke-width="2" stroke-dasharray="6 5"/>
      <path d="M30 96 Q60 70 110 78 Q160 88 170 132 Q174 160 166 184" fill="none" stroke="url(#cfSkin)" stroke-width="22" stroke-linecap="round"/>
      <path d="M30 96 Q60 70 110 78 Q160 88 170 132 Q174 160 166 184" fill="none" stroke="#9a6a4a" stroke-width="1.5" stroke-dasharray="0" opacity=".5"/>
@@ -741,38 +741,38 @@ function grand(){  // piano de cauda visto de cima: caixa, tampo harmónico, cor
   const body='M30 560 L330 560 L330 430 C330 350 230 320 205 240 C190 190 200 70 140 40 C100 22 46 30 36 62 Z';
   const inner='M48 548 L314 548 L314 436 C314 366 222 334 194 256 C178 208 188 92 136 60 C104 44 62 50 54 76 Z';let g='';
   g+=`<defs><linearGradient id="cfSb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0b66a"/><stop offset="1" stop-color="#b07a35"/></linearGradient></defs>`;
-  g+=`<path d="${body}" fill="#2c130c" stroke="#0c0906" stroke-width="4"/><path d="${inner}" fill="url(#cfSb)"/><path d="${inner}" fill="none" stroke="#3a2a1a" stroke-width="2"/>`;
+  g+=`<path d="${body}" fill="#241811" stroke="#0c0906" stroke-width="4"/><path d="${inner}" fill="url(#cfSb)"/><path d="${inner}" fill="none" stroke="#3a2a1a" stroke-width="2"/>`;
   for(let i=0;i<16;i++){const x=64+i*15.5;g+=`<line x1="${x}" y1="500" x2="${x*0.55+40}" y2="${82+i*13}" stroke="#f3e7c9" stroke-width="${i<5?1.6:1.1}" opacity=".85"/>`}
   g+=`<path d="M86 468 C150 420 200 400 296 404" fill="none" stroke="#6b3f18" stroke-width="5" stroke-linecap="round"/>`;  // ponte
   g+=`<path d="M74 120 C66 200 70 300 110 380" fill="none" stroke="#6b3f18" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
-  g+=`<path d="M50 548 L314 548 L314 492 C250 480 140 478 50 492 Z" fill="#c9a24a" stroke="#8a5106" stroke-width="2"/>`;  // harpa (ferro dourado)
-  for(let i=0;i<9;i++)g+=`<circle cx="${76+i*28}" cy="514" r="7" fill="#8a5106" opacity=".75"/>`;
+  g+=`<path d="M50 548 L314 548 L314 492 C250 480 140 478 50 492 Z" fill="#c9a24a" stroke="#7a5a26" stroke-width="2"/>`;  // harpa (ferro dourado)
+  for(let i=0;i<9;i++)g+=`<circle cx="${76+i*28}" cy="514" r="7" fill="#7a5a26" opacity=".75"/>`;
   g+=`<rect x="92" y="528" width="180" height="14" rx="3" fill="#0c0906"/>`;  // estante
   g+=`<rect x="30" y="560" width="300" height="46" fill="#0c0906"/>`;
-  for(let i=0;i<20;i++)g+=`<rect x="${36+i*14.4}" y="566" width="13" height="36" rx="1.5" fill="#fcf0d6"/>`;
+  for(let i=0;i<20;i++)g+=`<rect x="${36+i*14.4}" y="566" width="13" height="36" rx="1.5" fill="#f3e9d5"/>`;
   for(let i=0;i<20;i++)if([0,1,3,4,5].includes(i%7))g+=`<rect x="${36+i*14.4+9.5}" y="566" width="8" height="22" fill="#0c0906"/>`;
   return `<svg viewBox="0 0 360 620" role="img" aria-label="Piano">${g}</svg>`}
 
 /* ---------- capas das aulas ---------- */
-const covCh=(...N)=>N.map((c,i)=>{const w=118,x=210-(N.length*(w+14)-14)/2+i*(w+14);return `<rect x="${x}" y="14" width="${w}" height="152" rx="4" fill="#fcf0d6"/>`+chordSVG(c,{notes:false}).replace('<svg ',`<svg x="${x+4}" y="18" width="${w-8}" height="144" `)}).join('');
+const covCh=(...N)=>N.map((c,i)=>{const w=118,x=210-(N.length*(w+14)-14)/2+i*(w+14);return `<rect x="${x}" y="14" width="${w}" height="152" rx="4" fill="#f3e9d5"/>`+chordSVG(c,{notes:false}).replace('<svg ',`<svg x="${x+4}" y="18" width="${w-8}" height="144" `)}).join('');
 const COV={
  'primeiros-passos':()=>`<g transform="translate(18 8) scale(.42)">${guitar(false)}</g>`,
- 'postura':()=>`<g transform="translate(205 85)"><path d="M0 -58 C 40 -58 52 -34 40 -6 C 30 18 12 44 0 56 C -12 44 -30 18 -40 -6 C -52 -34 -40 -58 0 -58Z" fill="url(#cfPick)" stroke="#5a2d0b" stroke-width="2"/></g>${t(90,110,'↓',`font-size="64" fill="#fff1d3" text-anchor="middle" font-family="EB Garamond,serif"`)}${t(320,110,'↑',`font-size="64" fill="#fff1d3" text-anchor="middle" font-family="EB Garamond,serif"`)}`,
+ 'postura':()=>`<g transform="translate(205 85)"><path d="M0 -58 C 40 -58 52 -34 40 -6 C 30 18 12 44 0 56 C -12 44 -30 18 -40 -6 C -52 -34 -40 -58 0 -58Z" fill="url(#cfPick)" stroke="#5a2d0b" stroke-width="2"/></g>${t(90,110,'↓',`font-size="64" fill="#f6ecd8" text-anchor="middle" font-family="EB Garamond,serif"`)}${t(320,110,'↑',`font-size="64" fill="#f6ecd8" text-anchor="middle" font-family="EB Garamond,serif"`)}`,
  'mao-esquerda':()=>{const B=board({from:1,to:4,fw:70,x0:40,top:28,gap:20,names:false,nums:false});let g=B.g;[[6,1],[5,2],[4,3],[3,4]].forEach(([s,f],i)=>{const [x,y]=B.pos(s,f);g+=dot(x,y,f,ROSE,10)});return `<g transform="translate(40 18)">${g}</g>`},
  'primeiros-acordes':()=>covCh('Em','Am'),
  'acordes-maiores':()=>covCh('D','A','E'),
- 'ritmo':()=>['↓','·','↓','↑','·','↑','↓','↑'].map((a,i)=>`<g transform="translate(${50+i*42} 90)"><rect x="-17" y="-30" width="34" height="52" rx="4" fill="${a==='·'?'none':'#fff1d3'}" stroke="#fff1d3" stroke-opacity=".6"/>${t(0,4,a,`font-size="24" text-anchor="middle" fill="${a==='·'?'#fff1d3':INK}" font-family="EB Garamond,serif"`)}</g>`).join(''),
+ 'ritmo':()=>['↓','·','↓','↑','·','↑','↓','↑'].map((a,i)=>`<g transform="translate(${50+i*42} 90)"><rect x="-17" y="-30" width="34" height="52" rx="4" fill="${a==='·'?'none':'#f6ecd8'}" stroke="#f6ecd8" stroke-opacity=".6"/>${t(0,4,a,`font-size="24" text-anchor="middle" fill="${a==='·'?'#f6ecd8':INK}" font-family="EB Garamond,serif"`)}</g>`).join(''),
  'sol-e-do':()=>covCh('G','C'),
- 'primeira-cancao':()=>['I','V','vi','IV'].map((r,i)=>`<g transform="translate(${70+i*90} 92)"><circle r="34" fill="#fff1d3"/>${t(0,10,r,`font-size="30" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)}</g>`).join(''),
- 'pentatonica':()=>{const B=board({from:4,to:8,fw:62,x0:40,top:28,gap:20,names:false,nums:false});let g=B.g;[[6,5],[6,8],[5,5],[5,7],[4,5],[4,7],[3,5],[3,7],[2,5],[2,8],[1,5],[1,8]].forEach(([s,f])=>{const[x,y]=B.pos(s,f);g+=dot(x,y,'',LET[midiOf(s,f)%12]==='A'?ROSE:'#fff1d3',8)});return `<g transform="translate(40 18)">${g}</g>`},
+ 'primeira-cancao':()=>['I','V','vi','IV'].map((r,i)=>`<g transform="translate(${70+i*90} 92)"><circle r="34" fill="#f6ecd8"/>${t(0,10,r,`font-size="30" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)}</g>`).join(''),
+ 'pentatonica':()=>{const B=board({from:4,to:8,fw:62,x0:40,top:28,gap:20,names:false,nums:false});let g=B.g;[[6,5],[6,8],[5,5],[5,7],[4,5],[4,7],[3,5],[3,7],[2,5],[2,8],[1,5],[1,8]].forEach(([s,f])=>{const[x,y]=B.pos(s,f);g+=dot(x,y,'',LET[midiOf(s,f)%12]==='A'?ROSE:'#f6ecd8',8)});return `<g transform="translate(40 18)">${g}</g>`},
  'dedilhado':()=>{let g='';for(let s=1;s<=6;s++)g+=`<rect x="40" y="${36+(s-1)*20}" width="340" height="${strW(s)}" fill="${strC(s)}"/>`;
    [['p',6,90],['i',3,160],['m',2,230],['a',1,300]].forEach(([l,s,x])=>g+=dot(x,36+(s-1)*20,l,l==='p'?GOLD:ROSE,13));return g},
  'power-chords':()=>covCh('G5','C5'),
  'pestana':()=>covCh('F','Bm'),
- 'escala-maior':()=>{let g='';['T','T','M','T','T','T','M'].forEach((x,i)=>g+=`<g transform="translate(${54+i*52} 90)"><circle r="22" fill="${x==='M'?ROSE:'#fff1d3'}"/>${t(0,8,x,`font-size="22" text-anchor="middle" fill="${x==='M'?'#fff':INK}" font-family="EB Garamond,serif" font-weight="700"`)}</g>`);return g},
- 'pentatonica-formas':()=>{let g='';PSH.slice(0,5).forEach((sh,k)=>g+=`<rect x="${30+k*72}" y="40" width="84" height="100" rx="8" fill="${sh.c}" opacity=".75" stroke="#fff1d3" stroke-opacity=".5"/>`+t(72+k*72,100,sh.n,`font-size="30" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond,serif" font-weight="700"`));return g},
- 'tecnicas-solo':()=>['5h7','7p5','5/7','7b9'].map((x,i)=>`<g transform="translate(${62+i*98} 90)"><rect x="-42" y="-26" width="84" height="52" rx="4" fill="#fff1d3"/>${t(0,9,x,`font-size="24" text-anchor="middle" fill="${INK}" font-family="ui-monospace,Consolas,monospace" font-weight="700"`)}</g>`).join(''),
- 'projeto-final':()=>{let g='';PSH.slice(0,3).forEach((sh,k)=>g+=`<rect x="${60+k*40}" y="${30+k*14}" width="150" height="110" rx="8" fill="${sh.c}" opacity=".7"/>`);return g+t(330,110,'12',`font-size="64" text-anchor="middle" fill="#fff1d3" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)},
+ 'escala-maior':()=>{let g='';['T','T','M','T','T','T','M'].forEach((x,i)=>g+=`<g transform="translate(${54+i*52} 90)"><circle r="22" fill="${x==='M'?ROSE:'#f6ecd8'}"/>${t(0,8,x,`font-size="22" text-anchor="middle" fill="${x==='M'?'#fff':INK}" font-family="EB Garamond,serif" font-weight="700"`)}</g>`);return g},
+ 'pentatonica-formas':()=>{let g='';PSH.slice(0,5).forEach((sh,k)=>g+=`<rect x="${30+k*72}" y="40" width="84" height="100" rx="8" fill="${sh.c}" opacity=".75" stroke="#f6ecd8" stroke-opacity=".5"/>`+t(72+k*72,100,sh.n,`font-size="30" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond,serif" font-weight="700"`));return g},
+ 'tecnicas-solo':()=>['5h7','7p5','5/7','7b9'].map((x,i)=>`<g transform="translate(${62+i*98} 90)"><rect x="-42" y="-26" width="84" height="52" rx="4" fill="#f6ecd8"/>${t(0,9,x,`font-size="24" text-anchor="middle" fill="${INK}" font-family="ui-monospace,Consolas,monospace" font-weight="700"`)}</g>`).join(''),
+ 'projeto-final':()=>{let g='';PSH.slice(0,3).forEach((sh,k)=>g+=`<rect x="${60+k*40}" y="${30+k*14}" width="150" height="110" rx="8" fill="${sh.c}" opacity=".7"/>`);return g+t(330,110,'12',`font-size="64" text-anchor="middle" fill="#f6ecd8" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)},
  'o-teclado':()=>{const K2=kbd({from:48,to:71,labels:'none',ww:24,wh:110,x0:42,y0:40});let g=K2.g;[48,60].forEach(m=>g+=pdot(K2,m,'',ROSE));return g},
  'postura-piano':()=>{const K2=kbd({from:60,to:76,labels:'none',ww:30,wh:110,x0:60,y0:40});let g=K2.g;[60,62,64,65,67].forEach((m,i)=>g+=pdot(K2,m,i+1,ROSE));return g},
  'posicao-de-do':()=>{const K2=kbd({from:60,to:71,labels:'none',ww:40,wh:120,x0:70,y0:30});let g=K2.g;[60,62,64,65,67].forEach((m,i)=>g=g.replace(`pk w pk${m}"`,`pk w pk${m} on on-r"`)+pdot(K2,m,i+1,ROSE));return g},
@@ -783,33 +783,33 @@ const COV={
  'maos-juntas':()=>{const K2=kbd({from:48,to:71,labels:'none',ww:24,wh:110,x0:42,y0:40});let g=K2.g;[48,52,55].forEach(m=>g=g.replace(`pk w pk${m}"`,`pk w pk${m} on on-l"`));[64,65,67].forEach(m=>g=g.replace(`pk w pk${m}"`,`pk w pk${m} on on-r"`));return g},
  'escala-de-do':()=>{const K2=kbd({from:60,to:72,labels:'none',ww:36,wh:110,x0:52,y0:20});let g=K2.g;[60,62,64,65,67,69,71,72].forEach((m,i)=>g+=pdot(K2,m,[1,2,3,1,2,3,4,5][i],i===3?GOLD:ROSE));return g+arcs(K2,[[64,65,'',GOLD]],142)},
  'notas-braco':()=>{const B=board({from:1,to:5,fw:68,x0:40,top:28,gap:20,names:false,nums:false});let g=B.g;[[6,1,'F'],[6,3,'G'],[5,3,'C'],[5,5,'D'],[4,2,'E']].forEach(([s,f,l])=>{const [x,y]=B.pos(s,f);g+=dot(x,y,l,s===6?ROSE:INK,10)});return `<g transform="translate(40 18)">${g}</g>`},
- 'escala-menor':()=>['Lá','Si','Dó','Ré','Mi','Fá','Sol','Lá'].map((n,i)=>`<g transform="translate(${50+i*46} ${120-i*10})"><circle r="17" fill="${i%7===0?ROSE:'#fff1d3'}"/>${t(0,5,n,`font-size="13" text-anchor="middle" fill="${i%7===0?'#fff':INK}" font-family="EB Garamond,serif" font-weight="700"`)}</g>`).join(''),
- 'campo-harmonico':()=>['I','ii','iii','IV','V','vi','vii°'].map((r,i)=>`<g transform="translate(${46+i*55} 90)"><rect x="-24" y="-30" width="48" height="60" rx="5" fill="${[0,3,4].includes(i)?'#fff1d3':'#cdbb94'}"/>${t(0,9,r,`font-size="22" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
- 'capotraste':()=>{const B=board({from:1,to:5,fw:68,x0:40,top:28,gap:20,names:false,nums:false});return `<g transform="translate(40 18)">${B.g}<rect x="${B.pos(6,2)[0]-9}" y="20" width="18" height="${5*20+16}" rx="7" fill="#2c130c" stroke="#c9a24a" stroke-width="2"/></g>`},
+ 'escala-menor':()=>['Lá','Si','Dó','Ré','Mi','Fá','Sol','Lá'].map((n,i)=>`<g transform="translate(${50+i*46} ${120-i*10})"><circle r="17" fill="${i%7===0?ROSE:'#f6ecd8'}"/>${t(0,5,n,`font-size="13" text-anchor="middle" fill="${i%7===0?'#fff':INK}" font-family="EB Garamond,serif" font-weight="700"`)}</g>`).join(''),
+ 'campo-harmonico':()=>['I','ii','iii','IV','V','vi','vii°'].map((r,i)=>`<g transform="translate(${46+i*55} 90)"><rect x="-24" y="-30" width="48" height="60" rx="5" fill="${[0,3,4].includes(i)?'#f6ecd8':'#cdbb94'}"/>${t(0,9,r,`font-size="22" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
+ 'capotraste':()=>{const B=board({from:1,to:5,fw:68,x0:40,top:28,gap:20,names:false,nums:false});return `<g transform="translate(40 18)">${B.g}<rect x="${B.pos(6,2)[0]-9}" y="20" width="18" height="${5*20+16}" rx="7" fill="#241811" stroke="#c9a24a" stroke-width="2"/></g>`},
  'ritmo-pausas':()=>{const S=staffSVG([[60,1],[null,1],[64,2],[67,3]],{names:false,meter:3});return `<g transform="translate(40 10) scale(1.1)" class="cf-inv">${S.g}</g>`},
- 'sustenidos-bemois':()=>t(140,122,'♯',`font-size="110" text-anchor="middle" fill="#fff1d3" font-family="Segoe UI Symbol,serif"`)+t(280,122,'♭',`font-size="110" text-anchor="middle" fill="#c9a24a" font-family="Segoe UI Symbol,serif"`),
- 'dinamicas':()=>['pp','p','mf','f','ff'].map((d,i)=>t(60+i*75,110,d,`font-size="${26+i*9}" text-anchor="middle" fill="#fff1d3" font-style="italic" font-weight="700" font-family="Cormorant Garamond,serif"`)).join(''),
+ 'sustenidos-bemois':()=>t(140,122,'♯',`font-size="110" text-anchor="middle" fill="#f6ecd8" font-family="Segoe UI Symbol,serif"`)+t(280,122,'♭',`font-size="110" text-anchor="middle" fill="#c9a24a" font-family="Segoe UI Symbol,serif"`),
+ 'dinamicas':()=>['pp','p','mf','f','ff'].map((d,i)=>t(60+i*75,110,d,`font-size="${26+i*9}" text-anchor="middle" fill="#f6ecd8" font-style="italic" font-weight="700" font-family="Cormorant Garamond,serif"`)).join(''),
  'escala-menor-piano':()=>{const K2=kbd({from:57,to:71,labels:'none',ww:28,wh:120,x0:0,y0:0});let g=K2.g;[57,59,60,62,64,65,67,69].forEach(m=>{g=g.replace(`class="pk w pk${m}"`,`class="pk w pk${m} on on-r"`)});return `<g transform="translate(${(420-K2.W)/2} 26)">${g}</g>`},
- 'acompanhar':()=>['C','G','Am','F'].map((r,i)=>`<g transform="translate(${70+i*92} 92)"><rect x="-38" y="-32" width="76" height="64" rx="6" fill="#fff1d3"/>${t(0,11,r,`font-size="30" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
- 'blues':()=>{let g='';['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'].forEach((c,i)=>{const x=40+(i%4)*84,y=22+Math.floor(i/4)*46;g+=`<rect x="${x}" y="${y}" width="78" height="40" rx="3" fill="#fff1d3" opacity="${c==='A7'?1:.75}"/>`+t(x+39,y+27,c,`font-size="19" text-anchor="middle" fill="${INK}" font-family="EB Garamond,serif" font-weight="700"`)});return g}};
+ 'acompanhar':()=>['C','G','Am','F'].map((r,i)=>`<g transform="translate(${70+i*92} 92)"><rect x="-38" y="-32" width="76" height="64" rx="6" fill="#f6ecd8"/>${t(0,11,r,`font-size="30" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
+ 'blues':()=>{let g='';['A7','A7','A7','A7','D7','D7','A7','A7','E7','D7','A7','E7'].forEach((c,i)=>{const x=40+(i%4)*84,y=22+Math.floor(i/4)*46;g+=`<rect x="${x}" y="${y}" width="78" height="40" rx="3" fill="#f6ecd8" opacity="${c==='A7'?1:.75}"/>`+t(x+39,y+27,c,`font-size="19" text-anchor="middle" fill="${INK}" font-family="EB Garamond,serif" font-weight="700"`)});return g}};
 /* capas das aulas de teoria (iguais nos dois cursos) */
 const CT={
- tons:()=>{const nm=['Dó','','Ré','','Mi','Fá','','Sol','','Lá','','Si','Dó'];let g=`<line x1="30" x2="390" y1="100" y2="100" stroke="#fff1d3" stroke-width="2"/>`;
-   nm.forEach((n,i)=>{const x=30+i*30;g+=`<line x1="${x}" x2="${x}" y1="${n?84:92}" y2="100" stroke="#fff1d3" stroke-width="${n?2.4:1.4}"/>`+(n?t(x,130,n,`font-size="14" text-anchor="middle" fill="${[4,5,11,12].includes(i)?'#c9a24a':'#fff1d3'}" font-family="EB Garamond,serif" font-weight="700"`):'')});
-   return g+t(210,60,'meio-tom · tom',`font-size="26" text-anchor="middle" fill="#fff1d3" font-style="italic" font-family="Cormorant Garamond,serif" font-weight="700"`)},
- int:()=>{let g='';[['2ª',2],['3ª',4],['5ª',7],['8ª',12]].forEach(([l,n],i)=>{const x=40+i*95,w=Math.min(80,n*7);g+=`<circle cx="${x}" cy="120" r="9" fill="#fff1d3"/><circle cx="${x+w}" cy="${120-n*5}" r="9" fill="${ROSE}" stroke="#fff1d3"/><path d="M${x} 108 Q${x+w/2} ${70-n*4} ${x+w} ${108-n*5}" fill="none" stroke="#c9a24a" stroke-width="2"/>`+t(x+w/2,160,l,`font-size="22" text-anchor="middle" fill="#fff1d3" font-family="Cormorant Garamond,serif" font-weight="700"`)});return g},
- tri:()=>{let g='';[['5','#fff1d3',40],['3','#c9a24a',90],['1',ROSE,140]].forEach(([n,c,y])=>g+=`<g transform="translate(210 ${y})"><circle r="22" fill="${c}"/>${t(0,8,n,`font-size="24" text-anchor="middle" fill="${c===ROSE?'#fff':INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`);
-   return g+t(100,100,'maior',`font-size="22" text-anchor="middle" fill="#fff1d3" font-style="italic" font-family="Cormorant Garamond,serif"`)+t(320,100,'menor',`font-size="22" text-anchor="middle" fill="#c9a24a" font-style="italic" font-family="Cormorant Garamond,serif"`)},
- set:()=>['7','maj7','m7','m7♭5','°7'].map((x,i)=>`<g transform="translate(${50+i*80} ${90+(i%2?16:-16)})"><rect x="-34" y="-24" width="68" height="48" rx="5" fill="${i===0?'#c9a24a':'#fff1d3'}"/>${t(0,8,x,`font-size="22" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
+ tons:()=>{const nm=['Dó','','Ré','','Mi','Fá','','Sol','','Lá','','Si','Dó'];let g=`<line x1="30" x2="390" y1="100" y2="100" stroke="#f6ecd8" stroke-width="2"/>`;
+   nm.forEach((n,i)=>{const x=30+i*30;g+=`<line x1="${x}" x2="${x}" y1="${n?84:92}" y2="100" stroke="#f6ecd8" stroke-width="${n?2.4:1.4}"/>`+(n?t(x,130,n,`font-size="14" text-anchor="middle" fill="${[4,5,11,12].includes(i)?'#c9a24a':'#f6ecd8'}" font-family="EB Garamond,serif" font-weight="700"`):'')});
+   return g+t(210,60,'meio-tom · tom',`font-size="26" text-anchor="middle" fill="#f6ecd8" font-style="italic" font-family="Cormorant Garamond,serif" font-weight="700"`)},
+ int:()=>{let g='';[['2ª',2],['3ª',4],['5ª',7],['8ª',12]].forEach(([l,n],i)=>{const x=40+i*95,w=Math.min(80,n*7);g+=`<circle cx="${x}" cy="120" r="9" fill="#f6ecd8"/><circle cx="${x+w}" cy="${120-n*5}" r="9" fill="${ROSE}" stroke="#f6ecd8"/><path d="M${x} 108 Q${x+w/2} ${70-n*4} ${x+w} ${108-n*5}" fill="none" stroke="#c9a24a" stroke-width="2"/>`+t(x+w/2,160,l,`font-size="22" text-anchor="middle" fill="#f6ecd8" font-family="Cormorant Garamond,serif" font-weight="700"`)});return g},
+ tri:()=>{let g='';[['5','#f6ecd8',40],['3','#c9a24a',90],['1',ROSE,140]].forEach(([n,c,y])=>g+=`<g transform="translate(210 ${y})"><circle r="22" fill="${c}"/>${t(0,8,n,`font-size="24" text-anchor="middle" fill="${c===ROSE?'#fff':INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`);
+   return g+t(100,100,'maior',`font-size="22" text-anchor="middle" fill="#f6ecd8" font-style="italic" font-family="Cormorant Garamond,serif"`)+t(320,100,'menor',`font-size="22" text-anchor="middle" fill="#c9a24a" font-style="italic" font-family="Cormorant Garamond,serif"`)},
+ set:()=>['7','maj7','m7','m7♭5','°7'].map((x,i)=>`<g transform="translate(${50+i*80} ${90+(i%2?16:-16)})"><rect x="-34" y="-24" width="68" height="48" rx="5" fill="${i===0?'#c9a24a':'#f6ecd8'}"/>${t(0,8,x,`font-size="22" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700"`)}</g>`).join(''),
  cir:()=>{const ks=['C','G','D','A','E','B','F♯','D♭','A♭','E♭','B♭','F'];let g=`<circle cx="210" cy="90" r="70" fill="none" stroke="#c9a24a" stroke-width="1.5"/>`;
-   ks.forEach((k,i)=>{const a=(i/12)*2*Math.PI-Math.PI/2,x=210+70*Math.cos(a),y=90+70*Math.sin(a);g+=`<circle cx="${x}" cy="${y}" r="14" fill="${i===0?ROSE:'#fff1d3'}"/>`+t(x,y+5,k,`font-size="13" text-anchor="middle" fill="${i===0?'#fff':INK}" font-family="EB Garamond,serif" font-weight="700"`)});return g},
- men:()=>['natural','harmónica','melódica'].map((n,i)=>`<g transform="translate(0 ${42+i*48})"><rect x="60" y="-20" width="300" height="36" rx="5" fill="${i===1?'#c9a24a':'#fff1d3'}" opacity="${1-i*.12}"/>${t(210,6,'Lá menor '+n,`font-size="20" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)}</g>`).join(''),
- mod:()=>['lídio','jónio','mixolídio','dórico','eólio','frígio','lócrio'].map((n,i)=>{const c=Math.round(243-i*26);return `<g transform="translate(${42+i*56} 90)"><rect x="-25" y="-56" width="50" height="112" rx="4" fill="rgb(${c},${Math.round(c*.96)},${Math.round(c*.89)})"/>${t(0,4,n,`font-size="12" text-anchor="middle" fill="${i<4?INK:'#fff1d3'}" font-family="EB Garamond,serif" font-weight="700" transform="rotate(-90)"`)}</g>`}).join(''),
+   ks.forEach((k,i)=>{const a=(i/12)*2*Math.PI-Math.PI/2,x=210+70*Math.cos(a),y=90+70*Math.sin(a);g+=`<circle cx="${x}" cy="${y}" r="14" fill="${i===0?ROSE:'#f6ecd8'}"/>`+t(x,y+5,k,`font-size="13" text-anchor="middle" fill="${i===0?'#fff':INK}" font-family="EB Garamond,serif" font-weight="700"`)});return g},
+ men:()=>['natural','harmónica','melódica'].map((n,i)=>`<g transform="translate(0 ${42+i*48})"><rect x="60" y="-20" width="300" height="36" rx="5" fill="${i===1?'#c9a24a':'#f6ecd8'}" opacity="${1-i*.12}"/>${t(210,6,'Lá menor '+n,`font-size="20" text-anchor="middle" fill="${INK}" font-family="Cormorant Garamond,serif" font-weight="700" font-style="italic"`)}</g>`).join(''),
+ mod:()=>['lídio','jónio','mixolídio','dórico','eólio','frígio','lócrio'].map((n,i)=>{const c=Math.round(243-i*26);return `<g transform="translate(${42+i*56} 90)"><rect x="-25" y="-56" width="50" height="112" rx="4" fill="rgb(${c},${Math.round(c*.96)},${Math.round(c*.89)})"/>${t(0,4,n,`font-size="12" text-anchor="middle" fill="${i<4?INK:'#f6ecd8'}" font-family="EB Garamond,serif" font-weight="700" transform="rotate(-90)"`)}</g>`}).join(''),
  mapa:()=>{const rows=[[0,2,4,5,7,9,11],[0,2,3,5,7,8,10],[0,3,5,7,10],[0,3,5,6,7,10],[0,2,4,6,8,10]];let g='';
-   rows.forEach((r,j)=>{for(let k=0;k<12;k++)g+=`<circle cx="${60+k*27}" cy="${32+j*29}" r="${r.includes(k)?9:3}" fill="${r.includes(k)?(k===0?ROSE:'#fff1d3'):'#8a7658'}"/>`});return g},
- arp:()=>[0,1,2,3,2,1,0,1,2,3].map((h,i)=>`<circle cx="${50+i*36}" cy="${140-h*30}" r="13" fill="${h===0?ROSE:h===3?'#c9a24a':'#fff1d3'}"/>`).join('')+`<path d="M50 140 ${[0,1,2,3,2,1,0,1,2,3].map((h,i)=>`L${50+i*36} ${140-h*30}`).join(' ')}" fill="none" stroke="#fff1d3" stroke-opacity=".4" stroke-width="2"/>`,
- rit:()=>{let g='';for(let i=0;i<4;i++){const x=70+i*34;g+=`<ellipse cx="${x}" cy="120" rx="10" ry="7" transform="rotate(-22 ${x} 120)" fill="#fff1d3"/><line x1="${x+9}" x2="${x+9}" y1="118" y2="60" stroke="#fff1d3" stroke-width="2.4"/>`}
-   g+=`<rect x="79" y="58" width="102" height="7" fill="#fff1d3"/><rect x="79" y="72" width="102" height="7" fill="#fff1d3"/>`;
+   rows.forEach((r,j)=>{for(let k=0;k<12;k++)g+=`<circle cx="${60+k*27}" cy="${32+j*29}" r="${r.includes(k)?9:3}" fill="${r.includes(k)?(k===0?ROSE:'#f6ecd8'):'#8a7658'}"/>`});return g},
+ arp:()=>[0,1,2,3,2,1,0,1,2,3].map((h,i)=>`<circle cx="${50+i*36}" cy="${140-h*30}" r="13" fill="${h===0?ROSE:h===3?'#c9a24a':'#f6ecd8'}"/>`).join('')+`<path d="M50 140 ${[0,1,2,3,2,1,0,1,2,3].map((h,i)=>`L${50+i*36} ${140-h*30}`).join(' ')}" fill="none" stroke="#f6ecd8" stroke-opacity=".4" stroke-width="2"/>`,
+ rit:()=>{let g='';for(let i=0;i<4;i++){const x=70+i*34;g+=`<ellipse cx="${x}" cy="120" rx="10" ry="7" transform="rotate(-22 ${x} 120)" fill="#f6ecd8"/><line x1="${x+9}" x2="${x+9}" y1="118" y2="60" stroke="#f6ecd8" stroke-width="2.4"/>`}
+   g+=`<rect x="79" y="58" width="102" height="7" fill="#f6ecd8"/><rect x="79" y="72" width="102" height="7" fill="#f6ecd8"/>`;
    for(let i=0;i<3;i++){const x=250+i*40;g+=`<ellipse cx="${x}" cy="120" rx="10" ry="7" transform="rotate(-22 ${x} 120)" fill="#c9a24a"/><line x1="${x+9}" x2="${x+9}" y1="118" y2="64" stroke="#c9a24a" stroke-width="2.4"/>`}
    return g+`<rect x="259" y="62" width="80" height="7" fill="#c9a24a"/>`+t(299,48,'3',`font-size="24" text-anchor="middle" fill="#c9a24a" font-style="italic" font-family="Cormorant Garamond,serif" font-weight="700"`)},
  penta:()=>{const K2=kbd({from:60,to:83,labels:'none',ww:22,wh:120,x0:0,y0:0});let g=K2.g;[61,63,66,68,70,73,75,78,80,82].forEach(m=>{g=g.replace(`class="pk b pk${m}"`,`class="pk b pk${m} on on-r"`)});return `<g transform="translate(${(420-K2.W)/2} 30)">${g}</g>`},
@@ -822,30 +822,30 @@ function cover(id,big){const f=COV[id];if(!f)return '';return `<svg class="cf-co
 
 /* ---------- estilo ---------- */
 const CSS=`
-.nl{font-size:.66em;color:var(--gold);font-weight:600;font-style:normal;margin-left:.12em;vertical-align:.42em;line-height:0;letter-spacing:0;text-transform:none}.cz .cf-pt{color:var(--dim);font-size:14px;margin:2px 0 4px;display:block;text-align:center}.pl .nl,.on .nl,.cz-btn .nl{color:inherit}
-.cf-ondas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cf-ondas button{background:#fcf0d6;border:1px solid var(--line);padding:10px 14px;cursor:pointer;font:inherit;color:inherit;text-align:center}.cf-ondas button:hover{border-color:var(--gold)}.cf-ondas b{font-family:var(--disp);font-size:22px}.cf-ondas small{display:block;color:var(--dim);font-size:14.5px;line-height:1.4}
-.cf-capot{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:8px;text-align:center}.cf-capot small{display:block;color:var(--dim);font-size:14px}.cf-capot b{font-family:var(--disp);font-size:32px;min-height:1.3em;display:block}.cf-capot i{color:var(--gold);font-size:26px;font-style:normal}
-.cf .cf-circ{max-width:430px;margin:0 auto}.cf-ck path{transition:fill .25s}.cf-ck text{fill:${INK}}.cf-ck.nb path{fill:#f5cf7a}.cf-ck.on path{fill:${GOLD}}.cf-ck.on text{fill:#fff}
-.pk.w{fill:#fcf0d6;stroke:#d4ab72;transition:fill .12s}.pk.b{fill:#2c130c;stroke:#000;transition:fill .12s}
-.pk.w.on{fill:#f1d28f}.pk.b.on{fill:#a07a35}.pk.w.on-r{fill:#efc2ba}.pk.b.on-r{fill:#a3222f}.pk.w.on-l{fill:#bcd6c4}.pk.b.on-l{fill:#4a641a}
-.cf-inv line,.cf-inv ellipse{stroke:#fff1d3}.cf-inv ellipse{fill:#fff1d3}.cf-inv text{fill:#fff1d3}.cf-inv path{stroke:#fff1d3}
+.nl{font-size:.66em;color:var(--gold);font-weight:600;font-style:normal;margin-left:.12em;vertical-align:.42em;line-height:0;letter-spacing:0;text-transform:none}.cz .cf-pt{color:var(--dim);font-size:16px;margin:2px 0 4px;display:block;text-align:center}.pl .nl,.on .nl,.cz-btn .nl{color:inherit}
+.cf-ondas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cf-ondas button{background:#f3e9d5;border:1px solid var(--line);padding:10px 14px;cursor:pointer;font:inherit;color:inherit;text-align:center}.cf-ondas button:hover{border-color:var(--gold)}.cf-ondas b{font-family:var(--disp);font-size:22px}.cf-ondas small{display:block;color:var(--dim);font-size:16px;line-height:1.4}
+.cf-capot{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:8px;text-align:center}.cf-capot small{display:block;color:var(--dim);font-size:16px}.cf-capot b{font-family:var(--disp);font-size:32px;min-height:1.3em;display:block}.cf-capot i{color:var(--gold);font-size:26px;font-style:normal}
+.cf .cf-circ{max-width:430px;margin:0 auto}.cf-ck path{transition:fill .25s}.cf-ck text{fill:${INK}}.cf-ck.nb path{fill:#e3c88a}.cf-ck.on path{fill:${GOLD}}.cf-ck.on text{fill:#fff}
+.pk.w{fill:#f3e9d5;stroke:#b9a280;transition:fill .12s}.pk.b{fill:#241811;stroke:#000;transition:fill .12s}
+.pk.w.on{fill:#f1d28f}.pk.b.on{fill:#a07a35}.pk.w.on-r{fill:#efc2ba}.pk.b.on-r{fill:#8f3230}.pk.w.on-l{fill:#bcd6c4}.pk.b.on-l{fill:#556233}
+.cf-inv line,.cf-inv ellipse{stroke:#f6ecd8}.cf-inv ellipse{fill:#f6ecd8}.cf-inv text{fill:#f6ecd8}.cf-inv path{stroke:#f6ecd8}
 .cf-nt.on ellipse{fill:${ROSE};stroke:${ROSE}}.cf-nt.on line,.cf-nt.on path{stroke:${ROSE}}.cf-nt.on text{fill:${ROSE};font-weight:700}
 .cf-pautafig .cf-kb{max-width:620px;margin:10px auto 0;display:block}
 .cf-tri{margin-bottom:10px}
 .cf-fr{opacity:.5;transition:opacity .3s}.cf-fr.act{opacity:1}.cf-fb{transition:opacity .15s}.cf-fb.on{opacity:.95}
 .cf-bn.on circle,.cf-tn2.on circle{fill:${GOLD}}
 .cf-ps{opacity:.45;transition:opacity .4s}.cf-ps.on{opacity:1}.cf-ps.on rect{opacity:.32}
-.cf-tqs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cf-tq{border:1px solid var(--line);background:#fcf0d6;padding:10px;text-align:center;transition:border-color .2s,box-shadow .2s}
-.cf-tq.on{border-color:var(--gold);box-shadow:0 6px 14px rgba(74,28,12,.15)}.cf-tq b{font-family:var(--disp);font-size:22px;display:block}.cf-tq code{font:700 18px ui-monospace,Consolas,monospace;color:${ROSE}}.cf-tq small{display:block;font-size:14px;line-height:1.4;color:var(--dim);margin-top:4px}
+.cf-tqs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cf-tq{border:1px solid var(--line);background:#f3e9d5;padding:10px;text-align:center;transition:border-color .2s,box-shadow .2s}
+.cf-tq.on{border-color:var(--gold);box-shadow:0 6px 14px rgba(74,28,12,.15)}.cf-tq b{font-family:var(--disp);font-size:22px;display:block}.cf-tq code{font:700 18px ui-monospace,Consolas,monospace;color:${ROSE}}.cf-tq small{display:block;font-size:16px;line-height:1.4;color:var(--dim);margin-top:4px}
 .cf-pchords{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.cf-pc2 svg{max-width:200px}
 @media(max-width:700px){.cf-tqs{grid-template-columns:1fr 1fr}}
-.cf{margin:20px 0 30px;padding:18px;background:linear-gradient(170deg,#fcf0d6,#f3d9a4);border:1px solid var(--line);box-shadow:0 6px 18px rgba(74,28,12,.08)}
+.cf{margin:20px 0 30px;padding:18px;background:linear-gradient(170deg,#f3e9d5,#dccaa6);border:1px solid var(--line);box-shadow:0 6px 18px rgba(74,28,12,.08)}
 .cf .cf-svg,.cf .cf-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .cf svg{display:block;width:100%;height:auto}
 .cf figcaption{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--dim);font-size:16px;line-height:1.5;font-style:italic}
 .cf figcaption .pl{font-style:normal;flex:none}.cf .pl svg,.cf-play svg{width:15px!important;height:15px!important;display:inline-block!important}
-.cf .cf-head{font:600 15px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
-.cf.cf-on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,63,18,.18),0 6px 18px rgba(74,28,12,.08)}
+.cf .cf-head{font:600 15px var(--sans);letter-spacing:0;text-transform:none;color:var(--gold);margin:0 0 8px}
+.cf.cf-on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(125,74,43,.18),0 6px 18px rgba(74,28,12,.08)}
 .cf .vib{animation:cfvib .09s linear 10}
 @keyframes cfvib{0%{transform:translateY(0)}25%{transform:translateY(-1.6px)}75%{transform:translateY(1.6px)}100%{transform:translateY(0)}}
 .cf-pk,.cf-pk2{transition:transform .32s ease-in-out}
@@ -861,38 +861,38 @@ const CSS=`
 .cf-pulse{animation:cfpulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes cfpulse{50%{opacity:.25;transform:scale(1.18)}}
 .cf-chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin:16px 0 26px}
-.cf-chord{display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#fcf0d6,#f3d9a4);border:1px solid var(--line);padding:14px 12px 12px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
+.cf-chord{display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,#f3e9d5,#dccaa6);border:1px solid var(--line);padding:14px 12px 12px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,transform .2s,box-shadow .2s}
 .cf-chord:hover,.cf-chord.hit{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 18px rgba(74,28,12,.15)}
 .cf-chord>b{font-family:var(--disp);font-size:34px;font-weight:600;line-height:1}
 .cf-chord svg{width:100%;max-width:220px;height:auto}
-.cf-chord small{display:block;font-size:14px;line-height:1.45;color:var(--dim);margin-top:4px;text-align:center}
-.cf-hint{display:flex;align-items:center;gap:6px;margin-top:8px;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.cf-hint svg{width:13px!important}
+.cf-chord small{display:block;font-size:16px;line-height:1.45;color:var(--dim);margin-top:4px;text-align:center}
+.cf-hint{display:flex;align-items:center;gap:6px;margin-top:8px;font:600 11px var(--sans);letter-spacing:0;text-transform:none;color:var(--gold)}.cf-hint svg{width:13px!important}
 .cf-pairs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .cf-pair{display:flex;align-items:center;gap:8px}.cf-pair .cf-chord{flex:1;min-width:0}.cf-vs{font-size:30px;color:var(--gold)}
 .cf-troca{display:flex;flex-direction:column;align-items:center}.cf-troca svg{max-width:250px}
 .cf-f{transition:transform .7s cubic-bezier(.5,0,.3,1),opacity .4s}.cf-anchor{transition:opacity .3s}
-.cf-seq{display:flex;gap:14px;align-items:center;font-family:var(--disp);font-size:26px;margin-top:4px}.cf-seq span{padding:0 14px;border:1px solid var(--line);color:var(--dim)}.cf-seq span.on{background:var(--ink);color:#fff1d3;border-color:var(--ink)}.cf-seq i{color:var(--gold);font-style:normal}
+.cf-seq{display:flex;gap:14px;align-items:center;font-family:var(--disp);font-size:26px;margin-top:4px}.cf-seq span{padding:0 14px;border:1px solid var(--line);color:var(--dim)}.cf-seq span.on{background:var(--ink);color:#f6ecd8;border-color:var(--ink)}.cf-seq i{color:var(--gold);font-style:normal}
 .cf-prog{display:flex;align-items:center;gap:6px;overflow-x:auto;padding-bottom:4px}
-.cf-pc{flex:1;min-width:120px;text-align:center;border:1px solid var(--line);background:#fcf0d6;padding:8px 4px 2px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.cf-pc{flex:1;min-width:120px;text-align:center;border:1px solid var(--line);background:#f3e9d5;padding:8px 4px 2px;transition:transform .25s,border-color .25s,box-shadow .25s}
 .cf-pc b{font-family:var(--disp);font-size:26px;font-weight:600}.cf-pc svg{max-width:150px;margin:0 auto}
-.cf-pc.on{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 10px 20px rgba(74,28,12,.18);background:#fcf0d6}
+.cf-pc.on{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 10px 20px rgba(74,28,12,.18);background:#f3e9d5}
 .cf-arr{color:var(--gold);font-size:22px;flex:none}
 .cf-tn rect{transition:fill .15s}.cf-tn.on rect{fill:${ROSE}}.cf-tn.on text{fill:#fff}
 .cf-pop{animation:cfpop .25s ease-out;transform-box:fill-box;transform-origin:center}@keyframes cfpop{from{transform:scale(.4)}}
 .cf-pn{transition:opacity .2s}.cf-pn.on circle{fill:var(--gold)}
 .cf-graus{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.cf-g{border:1px solid var(--line);background:#fcf0d6;text-align:center;padding:10px 4px 8px;opacity:.55;transition:transform .25s,background .25s,opacity .25s}
+.cf-g{border:1px solid var(--line);background:#f3e9d5;text-align:center;padding:10px 4px 8px;opacity:.55;transition:transform .25s,background .25s,opacity .25s}
 .cf-g.use{opacity:1;border-color:var(--gold)}.cf-g i{display:block;font-family:var(--disp);font-size:22px;font-weight:700;color:var(--gold)}.cf-g b{display:block;font-family:var(--disp);font-size:26px;font-weight:600}
-.cf-g small{display:block;font:600 11px var(--sans);letter-spacing:.12em;color:var(--dim)}
-.cf-g.on{background:var(--ink);transform:translateY(-4px)}.cf-g.on i,.cf-g.on b,.cf-g.on small{color:#fff1d3}
-.cf-struct{display:flex;gap:4px}.cf-struct>div{padding:14px 12px;color:#fff1d3;min-width:0}.cf-struct b{display:block;font-family:var(--disp);font-size:22px;font-style:italic;font-weight:600}
-.cf-struct span{display:block;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.85}.cf-struct small{display:block;font-size:14px;opacity:.85}
-.cf-struct .s0{background:#8a5106}.cf-struct .s1{background:#4a641a}.cf-struct .s2{background:#a3222f}.cf-struct .s3{background:#3a1a12}
+.cf-g small{display:block;font:600 11px var(--sans);letter-spacing:0;color:var(--dim)}
+.cf-g.on{background:var(--ink);transform:translateY(-4px)}.cf-g.on i,.cf-g.on b,.cf-g.on small{color:#f6ecd8}
+.cf-struct{display:flex;gap:4px}.cf-struct>div{padding:14px 12px;color:#f6ecd8;min-width:0}.cf-struct b{display:block;font-family:var(--disp);font-size:22px;font-style:italic;font-weight:600}
+.cf-struct span{display:block;font:600 12px var(--sans);letter-spacing:0;text-transform:none;opacity:.85}.cf-struct small{display:block;font-size:16px;opacity:.85}
+.cf-struct .s0{background:#7a5a26}.cf-struct .s1{background:#556233}.cf-struct .s2{background:#8f3230}.cf-struct .s3{background:#33241b}
 .cf-blues{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:640px}
-.cf-bar{position:relative;border:1px solid var(--line);background:#fcf0d6;padding:8px 10px 10px;transition:background .2s}
+.cf-bar{position:relative;border:1px solid var(--line);background:#f3e9d5;padding:8px 10px 10px;transition:background .2s}
 .cf-bar small{position:absolute;top:4px;left:8px;font:600 11px var(--sans);color:var(--dim)}.cf-bar b{display:block;text-align:center;font-family:var(--disp);font-size:28px;font-weight:600;margin:6px 0 6px}
-.cf-bar i{display:inline-block;width:calc(25% - 4px);height:5px;margin:0 2px;background:#f9e6bf}.cf-bar i.on{background:var(--gold)}
-.cf-bar.on{background:#fcf0d6;border-color:var(--gold);box-shadow:0 0 0 2px rgba(166,63,18,.25)}
+.cf-bar i{display:inline-block;width:calc(25% - 4px);height:5px;margin:0 2px;background:#eaddc2}.cf-bar i.on{background:var(--gold)}
+.cf-bar.on{background:#f3e9d5;border-color:var(--gold);box-shadow:0 0 0 2px rgba(125,74,43,.25)}
 .cf .r1,.cf .r2{opacity:.45;transition:opacity .3s}.cf .r1.act,.cf .r2.act{opacity:1}.cf-sn circle{transition:transform .15s}.cf-sn.on circle{fill:${ROSE}}
 .cf-cover{display:block;width:100%;height:100%}
 @media(max-width:700px){.cf{padding:12px;margin:16px -4px 24px}.cf-pairs{grid-template-columns:1fr}.cf-graus{grid-template-columns:repeat(4,1fr)}.cf-struct{flex-direction:column}.cf-struct>div{flex:none!important}.cf-chords{grid-template-columns:1fr 1fr}}
