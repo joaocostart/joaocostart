@@ -140,9 +140,8 @@
      "Faz o caminho de volta, da 1.ª até à 6.ª."
     ],
     "video": [
-     "Mostra o afinador (o do curso serve) a confirmar que pelo menos uma corda está afinada.",
-     "Toca as seis cordas, da 6.ª para a 1.ª e de volta, dizendo o nome de cada uma.",
-     "A guitarra e as tuas mãos têm de se ver bem."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Basta um vídeo curto: 30 segundos a 1 minuto.",
@@ -265,9 +264,272 @@
        ]
       ],
       "bpm": 50
+     },
+     {
+      "k": "notas",
+      "t": "Saltar cordas",
+      "lv": 2,
+      "d": "Uma corda sim, uma não. A tempo com o metrónomo.",
+      "seq": [
+       [
+        6,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "bpm": 66,
+      "tempo": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "A nota subiu ou desceu?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "subiu",
+        [
+         [
+          0,
+          1
+         ],
+         [
+          0,
+          2
+         ],
+         [
+          0,
+          4
+         ],
+         [
+          0,
+          7
+         ]
+        ]
+       ],
+       [
+        "desceu",
+        [
+         [
+          0,
+          -1
+         ],
+         [
+          0,
+          -2
+         ],
+         [
+          0,
+          -4
+         ],
+         [
+          0,
+          -7
+         ]
+        ]
+       ],
+       [
+        "ficou igual",
+        [
+         [
+          0,
+          0
+         ]
+        ]
+       ]
+      ],
+      "q": "A segunda nota subiu ou desceu?",
+      "n": 8
+     },
+     {
+      "k": "notas",
+      "t": "Os pares da afinação",
+      "lv": 3,
+      "d": "Cada par tem de soar igual. Se não soa, afina.",
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "bpm": 60,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Repete de ouvido: cordas soltas",
+      "lv": 3,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "seq": [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "bpm": 60,
+      "eco": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Afinar de ouvido, sem afinador",
+     "b": [
+      {
+       "p": "Podes afinar a guitarra toda a partir de uma só corda. A ideia: carregas numa casa da corda grave e ela dá o mesmo som da corda seguinte solta."
+      },
+      {
+       "list": [
+        "6.ª corda, casa 5 = 5.ª corda solta (Lá)",
+        "5.ª corda, casa 5 = 4.ª corda solta (Ré)",
+        "4.ª corda, casa 5 = 3.ª corda solta (Sol)",
+        "3.ª corda, <b>casa 4</b> = 2.ª corda solta (Si) — a única exceção",
+        "2.ª corda, casa 5 = 1.ª corda solta (Mi)"
+       ]
+      },
+      {
+       "p": "Toca as duas ao mesmo tempo. Se ouvires o som a “ondular” (uá-uá-uá), ainda não estão iguais. Quanto mais lenta a onda, mais perto estás."
+      }
+     ]
+    },
+    {
+     "t": "O que são os Hz e os cents",
+     "b": [
+      {
+       "p": "A corda vibra muitas vezes por segundo. Esse número mede-se em <b>Hz</b>. A 5.ª corda solta vibra 110 vezes por segundo: 110 Hz. Quando o número dobra, a nota sobe uma oitava: 220 Hz e 440 Hz também são Lá."
+      },
+      {
+       "p": "Os <b>cents</b> medem distâncias pequenas: 100 cents são meio-tom, ou seja, uma casa. Até cerca de 5 cents de erro quase ninguém nota."
+      }
+     ]
+    },
+    {
+     "t": "Porque é que a guitarra desafina",
+     "b": [
+      {
+       "list": [
+        "Cordas novas ainda estão a esticar: afina várias vezes nos primeiros dias.",
+        "Mudanças de temperatura e humidade.",
+        "Afinaste “a descer”: passa sempre um pouco abaixo da nota e sobe até ela, para a tarraxa ficar com a corda esticada."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Em que casa da 3.ª corda encontras o som da 2.ª corda solta?",
+     "o": [
+      "Casa 4",
+      "Casa 7",
+      "Casa 5",
+      "Casa 3"
+     ],
+     "a": 0,
+     "why": "De Sol a Si são 4 meios-tons. Entre as outras cordas vizinhas são 5."
+    },
+    {
+     "q": "A 5.ª corda solta vibra a 110 Hz. A quantos Hz está o Lá uma oitava acima?",
+     "o": [
+      "120 Hz",
+      "165 Hz",
+      "220 Hz",
+      "440 Hz"
+     ],
+     "a": 2,
+     "why": "Uma oitava acima é o dobro das vibrações."
+    },
+    {
+     "q": "Quantos meios-tons separam a 6.ª corda solta da 1.ª corda solta?",
+     "o": [
+      "20",
+      "12",
+      "30",
+      "24"
+     ],
+     "a": 3,
+     "why": "5 + 5 + 5 + 4 + 5 = 24: são duas oitavas exatas, de Mi a Mi."
+    }
+   ]
   },
   {
    "id": "postura",
@@ -430,10 +692,8 @@
      "Mantém a postura: costas direitas, ombros em baixo."
     ],
     "video": [
-     "Tem de se ouvir o metrónomo (ou ver o clique a piscar).",
-     "Mostra o exercício completo das quatro ↓ por corda.",
-     "Mostra a palhetada alternada em pelo menos duas cordas.",
-     "Que se veja a tua postura e como seguras a palheta."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se te perderes, não pares: entra no clique seguinte.",
@@ -614,9 +874,287 @@
        "Em"
       ],
       "d": "Rasga o Em: para baixo nos números, para cima nos “e”."
+     },
+     {
+      "k": "notas",
+      "t": "Alternada: duas notas por clique",
+      "lv": 2,
+      "d": "↓ no clique e ↑ no “e”.",
+      "seq": [
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "bpm": 56,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "O contratempo",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "↓",
+       "",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 72,
+      "bars": 4,
+      "per": 2
+     },
+     {
+      "k": "notas",
+      "t": "Mudar de corda a cada nota",
+      "lv": 3,
+      "d": "Palhetada alternada sem parar: ↓ ↑ ↓ ↑.",
+      "seq": [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "bpm": 60,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Só os “e”",
+      "lv": 3,
+      "d": "A mão desce em silêncio no número e só toca ao subir.",
+      "strum": [
+       "",
+       "↑",
+       "",
+       "↑",
+       "",
+       "↑",
+       "",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 70,
+      "bars": 4,
+      "per": 2
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "A palhetada económica de movimento",
+     "b": [
+      {
+       "p": "A palheta só precisa de passar a corda <b>2 a 3 milímetros</b>. Quando a mão faz um arco grande, perde tempo a voltar. Treina em frente a um espelho: se vês a palheta afastar-se muito, encolhe o gesto."
+      }
+     ]
+    },
+    {
+     "t": "Dentro e fora das cordas",
+     "b": [
+      {
+       "p": "Ao mudar de corda com palhetada alternada, a palheta pode passar <b>por fora</b> do par de cordas ou <b>por dentro</b> dele, entre as duas."
+      },
+      {
+       "list": [
+        "Por fora: ↓ na 6.ª e ↑ na 5.ª.",
+        "Por dentro: ↑ na 6.ª e ↓ na 5.ª. É mais difícil e merece treino à parte."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Usar o metrónomo a sério",
+     "b": [
+      {
+       "list": [
+        "Se falhas mais de uma nota em cada dez, baixa 10 bpm.",
+        "Só sobes 4 bpm depois de três vezes seguidas sem erros.",
+        "Desafio: imagina o clique só nos tempos 2 e 4, como a tarola de uma bateria."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Palhetada alternada, ↓ na 6.ª e ↑ na 5.ª: a palheta passa…",
+     "o": [
+      "Por dentro, entre as duas",
+      "Por fora das duas cordas",
+      "Sem mudar de corda",
+      "Sempre por cima da 6.ª"
+     ],
+     "a": 1,
+     "why": "Desce pela 6.ª, passa para o outro lado da 5.ª e sobe por ela: dá a volta por fora do par."
+    },
+    {
+     "q": "A 90 bpm, com duas notas por clique, quantas notas tocas por minuto?",
+     "o": [
+      "90",
+      "360",
+      "45",
+      "180"
+     ],
+     "a": 3,
+     "why": "90 cliques × 2 notas = 180."
+    },
+    {
+     "q": "Falhas uma nota em cada cinco a 80 bpm. O que deves fazer?",
+     "o": [
+      "Subir para 90 para habituar",
+      "Desligar o metrónomo",
+      "Tocar com mais força",
+      "Baixar a velocidade até sair limpo"
+     ],
+     "a": 3,
+     "why": "A mão aprende o que repete: se repetires erros, aprendes os erros."
+    }
+   ]
   },
   {
    "id": "mao-esquerda",
@@ -763,9 +1301,8 @@
      "Usa palhetada alternada."
     ],
     "video": [
-     "Mostra o exercício completo, a subir e a descer, sem parar.",
-     "Enquadra a mão esquerda (o braço da guitarra) para se ver um dedo por casa.",
-     "Deve ouvir-se o metrónomo ou ver-se a contagem."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se for difícil, grava só a subir e a descer nas três cordas graves e depois nas três agudas.",
@@ -1087,9 +1624,386 @@
        ]
       ],
       "bpm": 60
+     },
+     {
+      "k": "notas",
+      "t": "1-3-2-4 em quatro cordas",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "bpm": 52,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "A aranha",
+      "lv": 2,
+      "d": "Um dedo por casa, a alternar entre duas cordas.",
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        8
+       ]
+      ],
+      "bpm": 66,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "1-4-2-3 a subir e a descer",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        8
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 66,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Subir pelo braço",
+      "lv": 3,
+      "d": "A mão avança uma casa em cada corda: sobe, desce, sobe, desce.",
+      "seq": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        2
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        4
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "bpm": 66,
+      "per": 2,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Todas as ordens dos dedos",
+     "b": [
+      {
+       "p": "O 1-2-3-4 é só uma das <b>24 ordens</b> possíveis de quatro dedos. As mais úteis são as que obrigam os dedos fracos a trabalhar."
+      },
+      {
+       "list": [
+        "1-3-2-4: independência entre o 2 e o 3",
+        "1-4-2-3: abre e fecha a mão",
+        "4-2-3-1: começar pelo dedo mindinho"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "A força certa",
+     "b": [
+      {
+       "p": "Carrega numa nota e vai aliviando o dedo até começar a zumbir. Agora aperta só <b>um bocadinho</b> mais. Essa é a força de que precisas. Quase toda a gente usa o dobro."
+      }
+     ]
+    },
+    {
+     "t": "Dedos que esperam",
+     "b": [
+      {
+       "p": "Quando tocas o dedo 2, o dedo 1 não precisa de levantar. Deixa-o pousado enquanto sobes. A descer, põe primeiro os dedos todos e vai tirando um a um. Poupa movimento e liga o som."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "De quantas maneiras diferentes podes ordenar os dedos 1, 2, 3 e 4, sem repetir?",
+     "o": [
+      "12",
+      "16",
+      "24",
+      "4"
+     ],
+     "a": 2,
+     "why": "4 × 3 × 2 × 1 = 24."
+    },
+    {
+     "q": "Com o dedo 1 na casa 5 e “um dedo por casa”, que dedo toca a casa 8?",
+     "o": [
+      "O dedo 4",
+      "O dedo 2",
+      "O dedo 3",
+      "O dedo 1, a deslizar"
+     ],
+     "a": 0,
+     "why": "5, 6, 7 e 8 são os dedos 1, 2, 3 e 4."
+    },
+    {
+     "q": "O que torna as notas mais ligadas quando sobes 1-2-3-4 na mesma corda?",
+     "o": [
+      "Deixar pousados os dedos que já tocaram",
+      "Carregar mesmo em cima do traste",
+      "Levantar cada dedo bem alto",
+      "Palhetar com mais força"
+     ],
+     "a": 0,
+     "why": "Quem fica pousado não faz barulho a sair e está pronto para a descida."
+    }
+   ]
   },
   {
    "id": "notas-braco",
@@ -1396,8 +2310,8 @@
      "Pede a alguém que diga uma nota e encontra-a na 6.ª corda."
     ],
     "video": [
-     "As notas da 6.ª e da 5.ª corda, ditas em voz alta.",
-     "Os Lás que encontraste."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se te enganares, volta à nota solta e conta as casas."
@@ -1605,7 +2519,7 @@
      {
       "k": "procura",
       "t": "Encontra os Lás",
-      "d": "Há Lás com três alturas diferentes até à casa 12. O mesmo som pode estar em duas cordas: conta logo os dois.",
+      "d": "Há Lás com três alturas diferentes até à casa 12. O mesmo som pode estar em duas cordas: conta logo os dois. Abafa as cordas antes de cada nota.",
       "todos": true,
       "seq": [
        [
@@ -1622,9 +2536,238 @@
        ]
       ],
       "to": 12
+     },
+     {
+      "k": "procura",
+      "t": "Notas na 4.ª e na 3.ª corda",
+      "lv": 2,
+      "seq": [
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        9
+       ]
+      ]
+     },
+     {
+      "k": "notas",
+      "t": "As oitavas, a tempo",
+      "lv": 2,
+      "d": "Toca a nota grave e logo a sua oitava.",
+      "seq": [
+       [
+        6,
+        3
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        3,
+        7
+       ]
+      ],
+      "bpm": 56,
+      "tempo": 1
+     },
+     {
+      "k": "procura",
+      "t": "As seis cordas baralhadas",
+      "lv": 3,
+      "d": "Inclui sustenidos.",
+      "seq": [
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        9
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        3,
+        6
+       ]
+      ]
+     },
+     {
+      "k": "procura",
+      "t": "Três Dós de alturas diferentes",
+      "lv": 3,
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        1,
+        8
+       ]
+      ],
+      "todos": 1,
+      "d": "Abafa as cordas antes de cada nota: um Dó grave ainda a soar tapa o Dó agudo."
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "O atalho das oitavas",
+     "b": [
+      {
+       "p": "Se já sabes as notas da 6.ª e da 5.ª corda, ganhas as outras de graça."
+      },
+      {
+       "list": [
+        "Da 6.ª para a 4.ª corda: <b>duas casas à frente</b>. Sol na 6.ª, casa 3 → Sol na 4.ª, casa 5.",
+        "Da 5.ª para a 3.ª corda: também duas casas à frente. Dó na 5.ª, casa 3 → Dó na 3.ª, casa 5.",
+        "Da 4.ª para a 2.ª e da 3.ª para a 1.ª: <b>três casas à frente</b>, por causa da afinação da 2.ª corda."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "A mesma nota em vários sítios",
+     "b": [
+      {
+       "p": "O Mi da 1.ª corda solta existe também na 2.ª corda, casa 5, na 3.ª, casa 9, e na 4.ª, casa 14. O som é o mesmo, mas a cor muda: nas cordas mais grossas fica mais redondo."
+      }
+     ]
+    },
+    {
+     "t": "Um plano de duas semanas",
+     "b": [
+      {
+       "list": [
+        "Todos os dias escolhes uma nota e encontra-la nas seis cordas, até à casa 12.",
+        "Dizes o nome em voz alta antes de tocar.",
+        "Começas por Mi, Fá, Sol, Lá, Si, Dó e Ré. Só depois os sustenidos."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que nota é a 4.ª corda, casa 7?",
+     "o": [
+      "Mi",
+      "Si",
+      "Sol",
+      "Lá"
+     ],
+     "a": 3,
+     "why": "Ré (solta) + 7 meios-tons = Lá."
+    },
+    {
+     "q": "O Dó da 5.ª corda, casa 3, repete-se uma oitava acima em…",
+     "o": [
+      "2.ª corda, casa 3",
+      "3.ª corda, casa 5",
+      "4.ª corda, casa 5",
+      "3.ª corda, casa 3"
+     ],
+     "a": 1,
+     "why": "Duas cordas acima e duas casas à frente."
+    },
+    {
+     "q": "Onde está o mesmo som da 1.ª corda solta?",
+     "o": [
+      "3.ª corda, casa 5",
+      "2.ª corda, casa 5",
+      "2.ª corda, casa 4",
+      "4.ª corda, casa 9"
+     ],
+     "a": 1,
+     "why": "A 2.ª corda (Si) + 5 meios-tons = Mi."
+    },
+    {
+     "q": "Qual destas NÃO é um Ré?",
+     "o": [
+      "2.ª corda, casa 3",
+      "3.ª corda, casa 7",
+      "5.ª corda, casa 5",
+      "6.ª corda, casa 8"
+     ],
+     "a": 3,
+     "why": "A 6.ª corda, casa 8, é Dó. O Ré está na casa 10."
+    }
+   ]
   },
   {
    "id": "meios-tons",
@@ -1980,7 +3123,8 @@
      "Bónus: toca Dó (5.ª corda, casa 3) e conta 4 casas até ao Mi."
     ],
     "video": [
-     "A escala cromática numa corda, com os nomes ditos em voz alta."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se te perderes, volta à corda solta e conta outra vez. Contar devagar é o método certo."
@@ -2305,9 +3449,259 @@
        ]
       ],
       "bpm": 50
+     },
+     {
+      "k": "notas",
+      "t": "Tom, tom, meio-tom",
+      "lv": 2,
+      "d": "Duas casas, duas casas, uma casa. Ouve a diferença.",
+      "seq": [
+       [
+        6,
+        1
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        6
+       ],
+       [
+        5,
+        1
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        6
+       ]
+      ],
+      "bpm": 66,
+      "tempo": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Meio-tom ou tom?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "2.ª menor",
+        [
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       [
+        "2.ª maior",
+        [
+         [
+          0,
+          2
+         ]
+        ]
+       ]
+      ],
+      "q": "Que intervalo ouviste?",
+      "n": 8
+     },
+     {
+      "k": "notas",
+      "t": "Cromática em três cordas, rápida",
+      "lv": 3,
+      "d": "De Dó a Dó: as 12 notas.",
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        3,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ],
+      "bpm": 66,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Repete de ouvido: passos pequenos",
+      "lv": 3,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        2
+       ]
+      ],
+      "bpm": 60,
+      "eco": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "O mesmo som, dois nomes",
+     "b": [
+      {
+       "p": "Fá♯ e Sol♭ são a mesma casa. O nome depende da escala: numa escala cada letra aparece <b>uma só vez</b>. Em Sol maior há Sol, Lá, Si, Dó, Ré, Mi e Fá♯. Se escrevesses Sol♭, ficavas sem Fá e com dois Sóis."
+      }
+     ]
+    },
+    {
+     "t": "Contar depressa",
+     "b": [
+      {
+       "p": "Decora três distâncias e tiras delas as outras."
+      },
+      {
+       "list": [
+        "Quinta (Dó → Sol): 7 meios-tons",
+        "Quarta (Dó → Fá): 5 meios-tons",
+        "Terceira maior (Dó → Mi): 4 meios-tons"
+       ]
+      },
+      {
+       "p": "Quarta + quinta = 12: uma oitava."
+      }
+     ]
+    },
+    {
+     "t": "Porque são 12 notas",
+     "b": [
+      {
+       "p": "Cada casa multiplica as vibrações por cerca de 1,0595. Doze casas seguidas dão exatamente o dobro. É por isso que a casa 12 fica a meio da corda."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quantos meios-tons há de Mi até Dó, a subir?",
+     "o": [
+      "6",
+      "9",
+      "7",
+      "8"
+     ],
+     "a": 3,
+     "why": "Mi–Fá 1, Fá–Sol 2, Sol–Lá 2, Lá–Si 2, Si–Dó 1: 8."
+    },
+    {
+     "q": "Si♯ é o mesmo som que…",
+     "o": [
+      "Dó♯",
+      "Si♭",
+      "Dó",
+      "Lá♯"
+     ],
+     "a": 2,
+     "why": "De Si a Dó há só meio-tom."
+    },
+    {
+     "q": "Sobes 3 tons a partir de Ré. Onde chegas?",
+     "o": [
+      "Sol",
+      "Lá",
+      "Sol♯",
+      "Fá♯"
+     ],
+     "a": 2,
+     "why": "3 tons são 6 meios-tons: Ré → Sol♯."
+    }
+   ]
   },
   {
    "id": "primeiros-acordes",
@@ -2507,9 +3901,8 @@
      "Tenta que a troca aconteça sem parar o ritmo."
     ],
     "video": [
-     "Mostra cada acorde tocado corda a corda (para se ouvir que está limpo).",
-     "Depois mostra a sequência Em – Am pelo menos quatro vezes seguidas, a tempo.",
-     "Enquadra bem a mão esquerda."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se a troca atrasar, toca só a última batida de cada acorde com as cordas soltas enquanto mudas — é um truque que até os profissionais usam."
@@ -2629,9 +4022,209 @@
        "Am"
       ],
       "bpm": 60
+     },
+     {
+      "k": "acordes",
+      "t": "Trocar de 2 em 2 tempos",
+      "lv": 2,
+      "seq": [
+       "Em",
+       "Am",
+       "Em",
+       "Am",
+       "Em",
+       "Am",
+       "Em",
+       "Am"
+      ],
+      "bpm": 66,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Em e Am com batida",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 72,
+      "bars": 4,
+      "per": 2,
+      "chords": [
+       "Em",
+       "Am"
+      ]
+     },
+     {
+      "k": "acordes",
+      "t": "Troca rápida",
+      "lv": 3,
+      "d": "A mão tem de estar no sítio antes do clique.",
+      "seq": [
+       "Em",
+       "Am",
+       "Em",
+       "Am",
+       "Em",
+       "Em",
+       "Am",
+       "Am",
+       "Em",
+       "Am",
+       "Em"
+      ],
+      "bpm": 84,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Os dois acordes, nota a nota",
+      "lv": 3,
+      "d": "Monta o acorde inteiro e palheta corda a corda.",
+      "seq": [
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "bpm": 66,
+      "per": 2,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Porque soam tristes",
+     "b": [
+      {
+       "p": "Um acorde menor tem três notas: a fundamental, a <b>3.ª menor</b> (3 casas acima) e a 5.ª (7 casas acima). Em Em são Mi, Sol e Si. É aquele Sol que dá a cor triste. Se subir uma casa, para Sol♯, o acorde fica maior."
+      }
+     ]
+    },
+    {
+     "t": "Trocar sem buraco",
+     "b": [
+      {
+       "p": "O segredo é a mão chegar ao acorde <b>antes</b> do tempo 1."
+      },
+      {
+       "list": [
+        "Toca o acorde nos tempos 1, 2 e 3.",
+        "No tempo 4 deixa de tocar e troca.",
+        "Quando já sai, encurta: troca só no “e” do 4."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Som limpo, corda a corda",
+     "b": [
+      {
+       "list": [
+        "Unhas da mão esquerda curtas.",
+        "Dedos bem em pé: a ponta carrega, a polpa não toca na corda do lado.",
+        "Pulso ligeiramente para fora.",
+        "No Am, o dedo 1 não pode tocar na 1.ª corda."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que notas formam o acorde Am?",
+     "o": [
+      "Lá, Dó e Fá",
+      "Lá, Dó♯ e Mi",
+      "Lá, Ré e Mi",
+      "Lá, Dó e Mi"
+     ],
+     "a": 3,
+     "why": "Fundamental, 3.ª menor e 5.ª."
+    },
+    {
+     "q": "No Em, quantas vezes aparece a nota Mi?",
+     "o": [
+      "1",
+      "3",
+      "2",
+      "4"
+     ],
+     "a": 1,
+     "why": "6.ª solta, 4.ª na casa 2 e 1.ª solta."
+    },
+    {
+     "q": "Em que corda e casa está a nota que torna o Am menor?",
+     "o": [
+      "4.ª corda, casa 2 (Mi)",
+      "3.ª corda, casa 2 (Lá)",
+      "2.ª corda, casa 1 (Dó)",
+      "1.ª corda solta (Mi)"
+     ],
+     "a": 2,
+     "why": "O Dó é a 3.ª menor de Lá."
+    }
+   ]
   },
   {
    "id": "acordes-maiores",
@@ -2824,9 +4417,8 @@
      "Bónus: toca E e depois Em para ouvires a diferença."
     ],
     "video": [
-     "Cada acorde (D, A, E) tocado corda a corda.",
-     "A sequência D – A – E – A pelo menos quatro vezes seguidas, a tempo.",
-     "Que se veja a mão esquerda."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Quando um dedo é comum a dois acordes, ou fica no sítio ou desliza — não o levantes sem necessidade."
@@ -2907,9 +4499,175 @@
        "Em"
       ],
       "bpm": 50
+     },
+     {
+      "k": "ouvido",
+      "t": "Maior ou menor?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          4,
+          7
+         ]
+        ]
+       ],
+       [
+        "menor",
+        [
+         [
+          0,
+          3,
+          7
+         ]
+        ]
+       ]
+      ],
+      "q": "Que acorde ouviste?",
+      "n": 8,
+      "harm": 1
+     },
+     {
+      "k": "acordes",
+      "t": "De 2 em 2 tempos",
+      "lv": 2,
+      "seq": [
+       "D",
+       "A",
+       "E",
+       "A",
+       "D",
+       "A",
+       "E",
+       "A"
+      ],
+      "bpm": 66,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Maiores e menores misturados",
+      "lv": 3,
+      "seq": [
+       "E",
+       "Em",
+       "A",
+       "Am",
+       "D",
+       "Dm",
+       "A",
+       "E"
+      ],
+      "bpm": 80,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "I – IV – V com batida",
+      "lv": 3,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "per": 2,
+      "chords": [
+       "A",
+       "D",
+       "E",
+       "A"
+      ]
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Uma casa muda tudo",
+     "b": [
+      {
+       "p": "Em E, o dedo 1 está na 3.ª corda, casa 1: é Sol♯, a <b>3.ª maior</b>. Tira esse dedo e fica Sol: Em. Em D e Dm acontece o mesmo na 1.ª corda: Fá♯ (casa 2) ou Fá (casa 1)."
+      }
+     ]
+    },
+    {
+     "t": "Os três acordes de Lá maior",
+     "b": [
+      {
+       "p": "A, D e E são o I, o IV e o V da tonalidade de Lá maior. Com estes três tocas centenas de canções."
+      }
+     ]
+    },
+    {
+     "t": "Dedos que ficam no sítio",
+     "b": [
+      {
+       "list": [
+        "De D para A: o dedo 1 passa da 3.ª para a 4.ª corda, sem sair da casa 2.",
+        "De A para E: levanta tudo junto e pousa tudo junto, em bloco.",
+        "Treina a forma no ar: levanta a mão um centímetro e volta a pousar os três dedos ao mesmo tempo."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que nota tens de baixar uma casa para passar de D a Dm?",
+     "o": [
+      "O Ré da 2.ª corda",
+      "O Lá da 3.ª corda",
+      "O Ré da 4.ª corda solta",
+      "O Fá♯ da 1.ª corda"
+     ],
+     "a": 3,
+     "why": "Fá♯ passa a Fá: a 3.ª maior passa a 3.ª menor."
+    },
+    {
+     "q": "Que notas tem o acorde de Lá maior (A)?",
+     "o": [
+      "Lá, Dó♯ e Mi",
+      "Lá, Ré e Mi",
+      "Lá, Dó e Mi",
+      "Lá, Dó♯ e Fá"
+     ],
+     "a": 0,
+     "why": "Fundamental, 3.ª maior (4 casas) e 5.ª (7 casas)."
+    },
+    {
+     "q": "Na tonalidade de Lá maior, que acorde é o V?",
+     "o": [
+      "A",
+      "E",
+      "G",
+      "D"
+     ],
+     "a": 1,
+     "why": "I = A, IV = D, V = E."
+    }
+   ]
   },
   {
    "id": "ritmo",
@@ -3083,9 +4841,8 @@
      "Oito compassos alternando Em e Am (um compasso cada)."
     ],
     "video": [
-     "Tem de se ouvir o metrónomo ou a tua contagem.",
-     "Mostra os compassos com as cordas abafadas e depois os oito compassos com Em – Am.",
-     "Enquadra as duas mãos."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se perderes o padrão, volta a ↓ ↓ ↓ ↓ até ao compasso seguinte e retoma."
@@ -3222,9 +4979,206 @@
        "Em",
        "Am"
       ]
+     },
+     {
+      "k": "ritmo",
+      "t": "Folk mais rápido, com trocas",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 92,
+      "bars": 4,
+      "per": 2,
+      "chords": [
+       "Em",
+       "Am"
+      ]
+     },
+     {
+      "k": "ritmo",
+      "t": "Com o 3 em silêncio",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "per": 2,
+      "chords": [
+       "Am",
+       "Em"
+      ]
+     },
+     {
+      "k": "ritmo",
+      "t": "Quase tudo para cima",
+      "lv": 3,
+      "d": "O 2 e o 3 passam em silêncio.",
+      "strum": [
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 88,
+      "bars": 4,
+      "per": 2,
+      "chords": [
+       "Em",
+       "Am"
+      ]
+     },
+     {
+      "k": "ritmo",
+      "t": "Folk a 110",
+      "lv": 3,
+      "d": "Oito compassos sem falhar.",
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 110,
+      "bars": 8,
+      "per": 2,
+      "chords": [
+       "Em",
+       "Am",
+       "D",
+       "A"
+      ]
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Acentos: o que faz um ritmo dançar",
+     "b": [
+      {
+       "p": "Dois guitarristas podem tocar as mesmas setas e soar de forma muito diferente. O que muda são os <b>acentos</b>. No pop e no rock, os tempos 2 e 4 são mais fortes. Toca 1 e 3 só nas cordas graves e 2 e 4 em todas."
+      }
+     ]
+    },
+    {
+     "t": "Silêncios que contam",
+     "b": [
+      {
+       "p": "Uma pausa também é ritmo. Para calar as cordas, pousa a palma da mão direita ou alivia a pressão da esquerda. O corte tem de cair <b>a tempo</b>, tal como a batida."
+      }
+     ]
+    },
+    {
+     "t": "Ler qualquer padrão",
+     "b": [
+      {
+       "list": [
+        "Conta “1 e 2 e 3 e 4 e” em voz alta.",
+        "A mão desce em todos os números e sobe em todos os “e”, mesmo quando não toca.",
+        "Só depois decides em que passagens a palheta toca nas cordas."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "No padrão ↓ · ↓ ↑ · ↑ ↓ ↑, quantas vezes a palheta toca nas cordas por compasso?",
+     "o": [
+      "5",
+      "8",
+      "4",
+      "6"
+     ],
+     "a": 3,
+     "why": "São 8 passagens da mão, e 2 ficam em silêncio."
+    },
+    {
+     "q": "A 120 bpm em 4/4, quanto dura um compasso?",
+     "o": [
+      "2 segundos",
+      "4 segundos",
+      "8 segundos",
+      "1 segundo"
+     ],
+     "a": 0,
+     "why": "120 bpm são 2 tempos por segundo: 4 tempos = 2 segundos."
+    },
+    {
+     "q": "No pop e no rock, que tempos costumam levar o acento da tarola?",
+     "o": [
+      "Só o 4",
+      "Só o 1",
+      "1 e 3",
+      "2 e 4"
+     ],
+     "a": 3,
+     "why": "Chama-se “backbeat”."
+    }
+   ]
   },
   {
    "id": "sol-e-do",
@@ -3409,9 +5363,8 @@
      "Repete G – C – D – G quatro vezes."
     ],
     "video": [
-     "G e C tocados corda a corda.",
-     "A sequência G – C – D – G quatro vezes seguidas com o padrão de batida.",
-     "Que se veja a mão esquerda nas trocas."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se o padrão ainda for difícil com estas trocas, usa ↓ ↓ ↓ ↓ — o importante é não parar."
@@ -3581,9 +5534,179 @@
        "D",
        "G"
       ]
+     },
+     {
+      "k": "acordes",
+      "t": "Trocas de 2 tempos",
+      "lv": 2,
+      "seq": [
+       "G",
+       "C",
+       "G",
+       "C",
+       "D",
+       "G",
+       "C",
+       "G"
+      ],
+      "bpm": 66,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "C – Am – D – G com batida",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 80,
+      "bars": 4,
+      "per": 2,
+      "chords": [
+       "C",
+       "Am",
+       "D",
+       "G"
+      ]
+     },
+     {
+      "k": "acordes",
+      "t": "Cinco acordes seguidos",
+      "lv": 3,
+      "seq": [
+       "G",
+       "Em",
+       "C",
+       "Am",
+       "D",
+       "G",
+       "C",
+       "D",
+       "G"
+      ],
+      "bpm": 84,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Verso a 104",
+      "lv": 3,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 104,
+      "bars": 8,
+      "per": 2,
+      "chords": [
+       "G",
+       "D",
+       "Em",
+       "C"
+      ]
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Outra maneira de fazer o G",
+     "b": [
+      {
+       "p": "Experimenta G com o dedo 3 na 6.ª corda, casa 3, o dedo 2 na 5.ª, casa 2, e o dedo 4 na 1.ª, casa 3. Para C, os dedos 3 e 2 descem juntos uma corda, sem mudar de casa. A troca fica curta."
+      }
+     ]
+    },
+    {
+     "t": "Cadd9: o vizinho fácil",
+     "b": [
+      {
+       "p": "No C, põe a 2.ª e a 1.ª corda na casa 3 em vez da casa 1 e da corda solta: passa a <b>Cadd9</b>. Tem mais uma nota, o Ré. Soa aberto e aparece em muitas canções ao lado do G."
+      }
+     ]
+    },
+    {
+     "t": "O caminho mais curto entre acordes",
+     "b": [
+      {
+       "list": [
+        "C → Am: só muda o dedo 3, que vai da 5.ª corda para a 3.ª, casa 2.",
+        "G → D: pensa primeiro no dedo que vai para a 3.ª corda.",
+        "Treina um par de acordes de cada vez, 60 segundos, a contar as trocas limpas. Aponta o número e tenta batê-lo amanhã."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que nota é que o Cadd9 tem a mais do que o C?",
+     "o": [
+      "Fá",
+      "Lá",
+      "Si♭",
+      "Ré"
+     ],
+     "a": 3,
+     "why": "A 9.ª de Dó é Ré, a mesma nota que a 2.ª."
+    },
+    {
+     "q": "Que notas tem o acorde de G?",
+     "o": [
+      "Sol, Dó e Mi",
+      "Sol, Si e Ré",
+      "Sol, Si♭ e Ré",
+      "Sol, Lá e Ré"
+     ],
+     "a": 1,
+     "why": "Fundamental, 3.ª maior e 5.ª."
+    },
+    {
+     "q": "Que duas notas têm em comum C e Am?",
+     "o": [
+      "Dó e Mi",
+      "Sol e Si",
+      "Ré e Mi",
+      "Lá e Dó"
+     ],
+     "a": 0,
+     "why": "C = Dó, Mi, Sol. Am = Lá, Dó, Mi. Por isso a troca é tão curta."
+    }
+   ]
   },
   {
    "id": "primeira-cancao",
@@ -3757,9 +5880,8 @@
      "Final: um G tocado uma vez e deixado a soar."
     ],
     "video": [
-     "A canção completa do início ao fim, sem cortes.",
-     "Que se ouçam bem os acordes e se veja a diferença de intensidade no refrão.",
-     "Cantar é opcional."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Tempo sugerido: 70–80 bpm.",
@@ -3868,9 +5990,188 @@
        "Em",
        "C"
       ]
+     },
+     {
+      "k": "acordes",
+      "t": "Começar no vi",
+      "lv": 2,
+      "seq": [
+       "Em",
+       "C",
+       "G",
+       "D",
+       "Em",
+       "C",
+       "G",
+       "D"
+      ],
+      "bpm": 70,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "A balada: I – vi – IV – V",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "↓",
+       "",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 84,
+      "bars": 8,
+      "per": 2,
+      "chords": [
+       "G",
+       "Em",
+       "C",
+       "D"
+      ]
+     },
+     {
+      "k": "ritmo",
+      "t": "A canção completa a 104",
+      "lv": 3,
+      "d": "Doze compassos: três voltas sem parar.",
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 104,
+      "bars": 12,
+      "per": 2,
+      "chords": [
+       "G",
+       "D",
+       "Em",
+       "C"
+      ]
+     },
+     {
+      "k": "acordes",
+      "t": "Um acorde por cada 2 tempos, a 90",
+      "lv": 3,
+      "seq": [
+       "G",
+       "D",
+       "Em",
+       "C",
+       "G",
+       "D",
+       "Em",
+       "C",
+       "G"
+      ],
+      "bpm": 90,
+      "beats": 2,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Tensão e descanso",
+     "b": [
+      {
+       "p": "O I é a casa. O IV sai de casa sem grande pressa. O <b>V pede para voltar</b>. O vi é uma casa mais escura. Ouve uma canção de que gostes e tenta sentir em que momentos ela “chega a casa”."
+      }
+     ]
+    },
+    {
+     "t": "Os mesmos quatro acordes noutra ordem",
+     "b": [
+      {
+       "list": [
+        "I – V – vi – IV: G – D – Em – C",
+        "vi – IV – I – V: Em – C – G – D, mais sombria",
+        "I – vi – IV – V: G – Em – C – D, a balada dos anos 50"
+       ]
+      },
+      {
+       "p": "São os mesmos acordes, mas começar num sítio diferente muda o sentimento."
+      }
+     ]
+    },
+    {
+     "t": "Dar forma à canção",
+     "b": [
+      {
+       "list": [
+        "Verso: mais suave, só as cordas graves ou dedilhado.",
+        "Refrão: batida completa e mais forte.",
+        "Ponte: muda alguma coisa, como o ritmo, a ordem ou o silêncio.",
+        "Último acorde: um só ↓, e deixa soar."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Em Dó maior, I – V – vi – IV são…",
+     "o": [
+      "G – D – Em – C",
+      "C – F – Am – G",
+      "C – G – Am – F",
+      "C – G – Em – F"
+     ],
+     "a": 2,
+     "why": "I = C, V = G, vi = Am, IV = F."
+    },
+    {
+     "q": "A progressão Em – C – G – D em Sol maior é…",
+     "o": [
+      "ii – V – I – IV",
+      "vi – V – I – IV",
+      "vi – IV – I – V",
+      "I – V – vi – IV"
+     ],
+     "a": 2,
+     "why": "Em é o vi, C o IV, G o I e D o V."
+    },
+    {
+     "q": "Uma canção com 16 compassos em 4/4 a 80 bpm dura…",
+     "o": [
+      "64 segundos",
+      "80 segundos",
+      "48 segundos",
+      "32 segundos"
+     ],
+     "a": 2,
+     "why": "16 × 4 = 64 tempos. Cada tempo dura 0,75 s: 48 segundos."
+    }
+   ]
   },
   {
    "id": "pentatonica",
@@ -4046,9 +6347,8 @@
      "Improvisa cerca de 30 segundos (sobre um acompanhamento em Lá menor — procura “A minor backing track” — ou sem acompanhamento)."
     ],
     "video": [
-     "A escala completa a subir e a descer.",
-     "O lick.",
-     "O teu improviso de cerca de 30 segundos."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Não há improvisos errados nesta aula — o objetivo é perderes o medo."
@@ -4275,9 +6575,468 @@
       "from": 5,
       "to": 8,
       "secs": 30
+     },
+     {
+      "k": "notas",
+      "t": "De três em três",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        8
+       ]
+      ],
+      "bpm": 72,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Repete o lick",
+      "lv": 2,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "seq": [
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        5
+       ]
+      ],
+      "bpm": 60,
+      "eco": 1
+     },
+     {
+      "k": "notas",
+      "t": "Grupos de quatro",
+      "lv": 3,
+      "d": "Quatro notas, volta atrás três, quatro notas…",
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "bpm": 66,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Subir e descer a 100",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 100,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "livre",
+      "t": "Improvisa um minuto",
+      "lv": 3,
+      "d": "Deixa silêncios e acaba no Lá.",
+      "pcs": [
+       "A",
+       "C",
+       "D",
+       "E",
+       "G"
+      ],
+      "root": "A",
+      "secs": 60,
+      "from": 5,
+      "to": 8
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Notas-casa e notas de passagem",
+     "b": [
+      {
+       "p": "Sobre um acorde Am, as notas Lá, Dó e Mi soam a descanso. Ré e Sol soam a movimento. Usa Ré e Sol para passar e <b>pousa em Lá, Dó ou Mi</b>."
+      }
+     ]
+    },
+    {
+     "t": "Sequências: a escala deixa de soar a exercício",
+     "b": [
+      {
+       "list": [
+        "De três em três: 1-2-3, 2-3-4, 3-4-5…",
+        "Terceiras: toca uma nota, salta a seguinte, volta atrás.",
+        "Grupos de quatro, para ganhar velocidade."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "A frase respira",
+     "b": [
+      {
+       "p": "Um bom solo tem silêncios. Canta a frase antes de a tocar: onde precisares de respirar, para. Começa com ideias de 3 ou 4 notas e repete-as com uma pequena mudança."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Queres tocar a pentatónica de Dó menor com a forma 1. Em que casa começa?",
+     "o": [
+      "Casa 8",
+      "Casa 5",
+      "Casa 10",
+      "Casa 3"
+     ],
+     "a": 0,
+     "why": "A tónica está na 6.ª corda: Dó é a casa 8."
+    },
+    {
+     "q": "Sobre um acorde Am, em qual destas notas é melhor acabar uma frase?",
+     "o": [
+      "Dó",
+      "Ré",
+      "Sol",
+      "Fá♯"
+     ],
+     "a": 0,
+     "why": "Dó faz parte do acorde (Lá, Dó, Mi)."
+    },
+    {
+     "q": "Que notas da escala de Lá menor natural faltam na pentatónica?",
+     "o": [
+      "Si e Sol",
+      "Ré e Mi",
+      "Si e Fá",
+      "Dó e Sol"
+     ],
+     "a": 2,
+     "why": "Pentatónica: Lá, Dó, Ré, Mi, Sol. São as duas notas que criam choque."
+    }
+   ]
   },
   {
    "id": "blues",
@@ -4503,9 +7262,8 @@
      "Termina com um A7."
     ],
     "video": [
-     "As duas voltas completas de acompanhamento, sem parar.",
-     "A volta de solo.",
-     "Este é o teu projeto final — capricha no enquadramento e no som!"
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se quiseres, grava primeiro o acompanhamento no telemóvel e sola por cima dele enquanto filmas com outro aparelho."
@@ -4593,9 +7351,174 @@
       "from": 5,
       "to": 8,
       "secs": 36
+     },
+     {
+      "k": "acordes",
+      "t": "Quick change: os primeiros 8",
+      "lv": 2,
+      "seq": [
+       "A7",
+       "D7",
+       "A7",
+       "A7",
+       "D7",
+       "D7",
+       "A7",
+       "A7"
+      ],
+      "bpm": 84,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Colcheias sem parar em A7 e D7",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "↑",
+       "↓",
+       "↑",
+       "↓",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 84,
+      "bars": 4,
+      "per": 2,
+      "chords": [
+       "A7",
+       "D7"
+      ]
+     },
+     {
+      "k": "acordes",
+      "t": "12 compassos com turnaround, a 104",
+      "lv": 3,
+      "seq": [
+       "A7",
+       "D7",
+       "A7",
+       "A7",
+       "D7",
+       "D7",
+       "A7",
+       "A7",
+       "E7",
+       "D7",
+       "A7",
+       "E7"
+      ],
+      "bpm": 104,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "livre",
+      "t": "Duas voltas a solar",
+      "lv": 3,
+      "d": "Agora com a blue note (Ré♯), só de passagem.",
+      "pcs": [
+       "A",
+       "C",
+       "D",
+       "D#",
+       "E",
+       "G"
+      ],
+      "root": "A",
+      "secs": 70,
+      "from": 5,
+      "to": 8
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Porque é que o blues quebra as regras",
+     "b": [
+      {
+       "p": "Numa tonalidade maior só o V seria um acorde 7. No blues são <b>os três</b>: A7, D7 e E7. O choque entre o Dó♯ do A7 e o Dó da pentatónica menor é o som do blues."
+      }
+     ]
+    },
+    {
+     "t": "Variações da forma",
+     "b": [
+      {
+       "list": [
+        "<b>Quick change</b>: o D7 aparece logo no compasso 2.",
+        "<b>Blues menor</b>: Am, Dm e E7.",
+        "<b>Turnaround</b>: nos dois últimos compassos, A7 e E7, que atiram para o início."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Seguir os acordes a solar",
+     "b": [
+      {
+       "p": "A nota que mais muda de um acorde para o outro é a 3.ª."
+      },
+      {
+       "list": [
+        "Sobre A7, aponta para Dó♯.",
+        "Sobre D7, aponta para Fá♯.",
+        "Sobre E7, aponta para Sol♯."
+       ]
+      },
+      {
+       "p": "Basta tocares uma delas quando o acorde muda para parecer que conheces o blues há anos."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Num blues em Mi, quais são os três acordes?",
+     "o": [
+      "E7, G7 e B7",
+      "E7, A7 e D7",
+      "E7, F7 e B7",
+      "E7, A7 e B7"
+     ],
+     "a": 3,
+     "why": "I, IV e V de Mi: Mi, Lá e Si."
+    },
+    {
+     "q": "No “quick change”, o que muda?",
+     "o": [
+      "O IV aparece já no compasso 2",
+      "Só há 8 compassos",
+      "O I passa a menor",
+      "O V aparece no compasso 1"
+     ],
+     "a": 0,
+     "why": "Compasso 1: I. Compasso 2: IV. Compasso 3: volta ao I."
+    },
+    {
+     "q": "Qual é a 3.ª do acorde D7, boa nota-alvo?",
+     "o": [
+      "Dó",
+      "Fá",
+      "Lá",
+      "Fá♯"
+     ],
+     "a": 3,
+     "why": "D7 = Ré, Fá♯, Lá, Dó."
+    }
+   ]
   },
   {
    "id": "dedilhado",
@@ -4765,8 +7688,8 @@
      "Se as trocas forem difíceis, faz dois padrões por acorde."
     ],
     "video": [
-     "A mão direita a dedilhar (de preferência com as duas mãos no vídeo).",
-     "A sequência duas vezes, com o polegar no baixo certo de cada acorde."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Na mão direita, um pouco de unha ajuda o som, mas não é obrigatório."
@@ -5041,9 +7964,402 @@
       ],
       "bpm": 60,
       "per": 2
+     },
+     {
+      "k": "notas",
+      "t": "Baixo alternado em C e Am",
+      "lv": 2,
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ],
+      "bpm": 60,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Só para cima: p-i-m-a",
+      "lv": 2,
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "bpm": 66,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "A sequência completa a 80",
+      "lv": 3,
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        5,
+        0
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      "bpm": 80,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Travis em C – G",
+      "lv": 3,
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      "bpm": 72,
+      "per": 2,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Travis picking: o polegar alterna",
+     "b": [
+      {
+       "p": "No <i>Travis picking</i> o polegar toca duas cordas graves à vez, uma por tempo, como um baixista. Os outros dedos encaixam por cima. Em C o polegar faz 5.ª – 4.ª – 5.ª – 4.ª."
+      }
+     ]
+    },
+    {
+     "t": "Unhas ou pontas dos dedos?",
+     "b": [
+      {
+       "p": "Com as pontas, o som é redondo e quente. Com unhas, é mais brilhante e forte. Um pouco de unha, 1 a 2 mm, dá as duas coisas. O importante é o som ser <b>igual</b> em todos os dedos."
+      }
+     ]
+    },
+    {
+     "t": "Equilíbrio entre os dedos",
+     "b": [
+      {
+       "list": [
+        "O anelar costuma tocar mais fraco: treina-o sozinho.",
+        "O polegar não deve abafar os outros: toca-o a metade da força.",
+        "Grava-te e ouve só a melodia das cordas agudas."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "No Travis picking, o que faz o polegar?",
+     "o": [
+      "Toca a melodia aguda",
+      "Fica parado na 6.ª corda",
+      "Alterna entre duas cordas graves, uma por tempo",
+      "Toca só no tempo 1"
+     ],
+     "a": 2,
+     "why": "É essa alternância que dá o balanço."
+    },
+    {
+     "q": "Num acorde de D aberto, em que corda está o baixo?",
+     "o": [
+      "4.ª corda",
+      "5.ª corda",
+      "3.ª corda",
+      "6.ª corda"
+     ],
+     "a": 0,
+     "why": "A fundamental Ré é a 4.ª corda solta."
+    },
+    {
+     "q": "O padrão p-i-m-a-m-i tem 6 notas. Num compasso de 6/8, quantas vezes cabe?",
+     "o": [
+      "1",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 0,
+     "why": "6/8 tem 6 colcheias."
+    }
+   ]
   },
   {
    "id": "ritmo-avancado",
@@ -5300,8 +8616,8 @@
      "Dedilhado Em – C – G – D em 6/8, um compasso por acorde, a contar 1 a 6."
     ],
     "video": [
-     "Semicolcheias e o galope, com a contagem em voz alta.",
-     "O dedilhado em 6/8."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Começa muito devagar. As semicolcheias a 60 bpm já são rápidas para a mão."
@@ -5594,9 +8910,176 @@
       ],
       "bpm": 50,
       "per": 2
+     },
+     {
+      "k": "ritmo",
+      "t": "Tercinas",
+      "lv": 2,
+      "d": "Três por tempo: ↓↑↓ ↑↓↑.",
+      "strum": [
+       "↓",
+       "↑",
+       "↓",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "na",
+       "na",
+       "2",
+       "na",
+       "na"
+      ],
+      "bpm": 60,
+      "bars": 4,
+      "per": 3
+     },
+     {
+      "k": "ritmo",
+      "t": "Galope ao contrário",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "↑",
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "↓",
+       ""
+      ],
+      "count": [
+       "1",
+       "ta",
+       "e",
+       "ta",
+       "2",
+       "ta",
+       "e",
+       "ta"
+      ],
+      "bpm": 56,
+      "bars": 4,
+      "per": 4
+     },
+     {
+      "k": "ritmo",
+      "t": "Síncopa de semicolcheias",
+      "lv": 3,
+      "d": "Conta em voz alta “1 ta e ta”.",
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       ""
+      ],
+      "count": [
+       "1",
+       "ta",
+       "e",
+       "ta",
+       "2",
+       "ta",
+       "e",
+       "ta"
+      ],
+      "bpm": 62,
+      "bars": 6,
+      "per": 4
+     },
+     {
+      "k": "ritmo",
+      "t": "Shuffle: tercina sem a nota do meio",
+      "lv": 3,
+      "strum": [
+       "↓",
+       "",
+       "↑",
+       "↓",
+       "",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "na",
+       "na",
+       "2",
+       "na",
+       "na"
+      ],
+      "bpm": 88,
+      "bars": 6,
+      "per": 3
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Contar semicolcheias",
+     "b": [
+      {
+       "p": "“1 ta e ta 2 ta e ta”. Toca primeiro as quatro, depois tira uma de cada vez. Há 15 desenhos possíveis num só tempo. Os mais usados: galope (1, e, ta), galope ao contrário (1, ta, e) e a síncopa (1, ta, ta)."
+      }
+     ]
+    },
+    {
+     "t": "Do quadrado ao shuffle",
+     "b": [
+      {
+       "p": "No tempo quadrado, as duas colcheias duram o mesmo: 50 e 50. No shuffle, a primeira dura <b>dois terços</b> e a segunda um terço, como uma tercina sem a nota do meio."
+      }
+     ]
+    },
+    {
+     "t": "Três contra dois",
+     "b": [
+      {
+       "p": "Bate dois com o pé e três com a mão no mesmo espaço de tempo. A ordem dos ataques é: juntos, mão, pé, mão. É a base de muita música africana, do jazz e do tango."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quantas notas tocas num compasso de 4/4 só com tercinas de colcheia?",
+     "o": [
+      "8",
+      "16",
+      "6",
+      "12"
+     ],
+     "a": 3,
+     "why": "3 por tempo × 4 tempos."
+    },
+    {
+     "q": "No shuffle, quanto dura a primeira de duas colcheias?",
+     "o": [
+      "Dois terços do tempo",
+      "Um terço do tempo",
+      "Metade do tempo",
+      "Três quartos do tempo"
+     ],
+     "a": 0,
+     "why": "É a tercina com as duas primeiras notas ligadas."
+    },
+    {
+     "q": "Em “três contra dois”, quantos ataques coincidem em cada volta?",
+     "o": [
+      "3",
+      "1",
+      "Nenhum",
+      "2"
+     ],
+     "a": 1,
+     "why": "Só o primeiro é junto."
+    }
+   ]
   },
   {
    "id": "power-chords",
@@ -5809,9 +9292,8 @@
      "No fim, um G5 sem palm mute, a soar."
     ],
     "video": [
-     "As duas mãos: a forma a deslizar e a palma junto ao cavalete.",
-     "O riff duas vezes, a tempo.",
-     "O acorde final a soar."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se tiveres guitarra elétrica, experimenta com um pouco de distorção — é para isto que o power chord existe."
@@ -5915,9 +9397,177 @@
        "C5",
        "A5"
       ]
+     },
+     {
+      "k": "acordes",
+      "t": "E5 – G5 – A5",
+      "lv": 2,
+      "seq": [
+       "E5",
+       "G5",
+       "A5",
+       "G5",
+       "E5",
+       "G5",
+       "A5",
+       "E5"
+      ],
+      "bpm": 76,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Colcheias sempre para baixo",
+      "lv": 2,
+      "strum": [
+       "↓",
+       "↓",
+       "↓",
+       "↓",
+       "↓",
+       "↓",
+       "↓",
+       "↓"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 72,
+      "bars": 4,
+      "per": 2,
+      "chords": [
+       "G5",
+       "C5"
+      ]
+     },
+     {
+      "k": "acordes",
+      "t": "Oito trocas, de 2 em 2 tempos",
+      "lv": 3,
+      "seq": [
+       "G5",
+       "C5",
+       "D5",
+       "C5",
+       "G5",
+       "A5",
+       "C5",
+       "D5",
+       "G5"
+      ],
+      "bpm": 92,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Punk: tudo ↓ a 100",
+      "lv": 3,
+      "strum": [
+       "↓",
+       "↓",
+       "↓",
+       "↓",
+       "↓",
+       "↓",
+       "↓",
+       "↓"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 100,
+      "bars": 8,
+      "per": 2,
+      "chords": [
+       "G5",
+       "A5",
+       "C5",
+       "D5"
+      ]
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Porque funcionam com distorção",
+     "b": [
+      {
+       "p": "A distorção cria sons novos entre as notas do acorde. Com a 3.ª, esses sons chocam. Só com fundamental, 5.ª e oitava tudo encaixa. Por isso o power chord soa enorme e limpo."
+      }
+     ]
+    },
+    {
+     "t": "Abafar o que não se toca",
+     "b": [
+      {
+       "list": [
+        "A ponta do dedo 1 toca de leve na corda grave acima, quando a fundamental está na 5.ª.",
+        "A parte de baixo do dedo 1 deita-se nas cordas agudas.",
+        "A palma direita controla as graves."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Drop D: power chords com um dedo",
+     "b": [
+      {
+       "p": "Se baixares a 6.ª corda de Mi para Ré, as três cordas graves ficam Ré–Lá–Ré. Um só dedo deitado faz um power chord em qualquer casa. É o som de muito rock pesado."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Fundamental na 5.ª corda, casa 7. Que power chord é?",
+     "o": [
+      "D5",
+      "A5",
+      "E5",
+      "B5"
+     ],
+     "a": 2,
+     "why": "Lá (solta) + 7 meios-tons = Mi."
+    },
+    {
+     "q": "Em drop D, a 6.ª corda passa a ser…",
+     "o": [
+      "Lá",
+      "Ré",
+      "Dó",
+      "Mi♭"
+     ],
+     "a": 1,
+     "why": "Desce um tom, de Mi para Ré."
+    },
+    {
+     "q": "Porque é que G5 encaixa tanto sobre G como sobre Gm?",
+     "o": [
+      "Não tem a 3.ª",
+      "É mais grave",
+      "Tem as duas terceiras",
+      "Tem a 7.ª"
+     ],
+     "a": 0,
+     "why": "Sem 3.ª não é maior nem menor."
+    }
+   ]
   },
   {
    "id": "pestana",
@@ -6157,9 +9807,8 @@
      "Repete as duas sequências duas vezes."
     ],
     "video": [
-     "O F tocado corda a corda (para se ouvir que soa limpo).",
-     "As duas sequências a tempo.",
-     "A mão esquerda visível."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "A pestana custa a toda a gente. Se ao fim de alguns dias ainda zumbir uma corda, envia o vídeo na mesma e continua a praticar."
@@ -6318,9 +9967,170 @@
        "D"
       ],
       "bpm": 60
+     },
+     {
+      "k": "acordes",
+      "t": "As formas móveis",
+      "lv": 2,
+      "seq": [
+       "G·3",
+       "C·3",
+       "G·3",
+       "F",
+       "G·3",
+       "C·3"
+      ],
+      "bpm": 60,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "F e Fm",
+      "lv": 2,
+      "seq": [
+       "F",
+       "Fm",
+       "F",
+       "Fm",
+       "C",
+       "F"
+      ],
+      "bpm": 60,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Tudo com pestana, 2 tempos",
+      "lv": 3,
+      "seq": [
+       "F",
+       "G·3",
+       "C·3",
+       "F",
+       "Bm",
+       "G·3",
+       "C·3",
+       "F"
+      ],
+      "bpm": 66,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Batida com pestana",
+      "lv": 3,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 80,
+      "bars": 8,
+      "per": 2,
+      "chords": [
+       "G·3",
+       "Bm",
+       "C·3",
+       "F"
+      ]
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Não é força, é ângulo",
+     "b": [
+      {
+       "p": "Roda o dedo 1 um pouco para o lado do polegar: a parte lateral é mais dura e tem menos pregas. Puxa com o <b>peso do braço</b> para trás, em vez de apertar com o polegar."
+      }
+     ]
+    },
+    {
+     "t": "Um acorde, doze acordes",
+     "b": [
+      {
+       "p": "A forma de Mi com pestana dá qualquer acorde maior. O nome está na 6.ª corda."
+      },
+      {
+       "list": [
+        "Casa 1: F",
+        "Casa 3: G",
+        "Casa 5: A",
+        "Casa 8: C"
+       ]
+      },
+      {
+       "p": "A forma de Lá faz o mesmo com o nome na 5.ª corda. Tira o dedo da 3.ª e ficam menores."
+      }
+     ]
+    },
+    {
+     "t": "Plano para a primeira semana",
+     "b": [
+      {
+       "list": [
+        "Dias 1 e 2: só a pestana, sem outros dedos, na casa 5. É mais fácil do que na 1.",
+        "Dias 3 e 4: forma completa na casa 5.",
+        "Dias 5 e 6: desce para a casa 3 e depois para a 1.",
+        "Nunca mais de 5 minutos seguidos. Se doer o pulso, para."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Forma de Lá menor com pestana na casa 5. Que acorde é?",
+     "o": [
+      "Em",
+      "Cm",
+      "Dm",
+      "Am"
+     ],
+     "a": 2,
+     "why": "Fundamental na 5.ª corda, casa 5: Ré."
+    },
+    {
+     "q": "Em que casa fazes B♭ com a forma de Mi?",
+     "o": [
+      "Casa 8",
+      "Casa 6",
+      "Casa 5",
+      "Casa 1"
+     ],
+     "a": 1,
+     "why": "Na 6.ª corda, Si♭ é a casa 6."
+    },
+    {
+     "q": "Que dedo tiras da forma maior de Mi com pestana para o acorde ficar menor?",
+     "o": [
+      "O que está na 5.ª corda",
+      "O que está na 3.ª corda",
+      "A pestana",
+      "O que está na 4.ª corda"
+     ],
+     "a": 1,
+     "why": "Na 3.ª corda está a 3.ª maior. Sem o dedo, fica a 3.ª menor, segura pela pestana."
+    }
+   ]
   },
   {
    "id": "capotraste",
@@ -6466,8 +10276,8 @@
      "Bónus: canta uma canção e escolhe a casa do capo que te fica melhor."
     ],
     "video": [
-     "As três versões da progressão.",
-     "Os nomes dos acordes que soam, ditos em voz alta."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se não tens capotraste, faz a parte de transpor por escrito e toca as novas formas."
@@ -6545,9 +10355,167 @@
       ],
       "bpm": 60,
       "d": "Põe o capo na casa 2 e toca as formas G – C – D – G. O microfone vai ouvir A – D – E – A! (Sem capo, toca os acordes do diagrama.)"
+     },
+     {
+      "k": "acordes",
+      "t": "A progressão em Dó",
+      "lv": 2,
+      "seq": [
+       "C",
+       "G",
+       "Am",
+       "F",
+       "C",
+       "G",
+       "Am",
+       "F"
+      ],
+      "bpm": 70,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "A mesma em Sol",
+      "lv": 2,
+      "seq": [
+       "G",
+       "D",
+       "Em",
+       "C",
+       "G",
+       "D",
+       "Em",
+       "C"
+      ],
+      "bpm": 76,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Muda de tom a meio",
+      "lv": 3,
+      "d": "I – V – vi – IV em Dó, em Sol e em Ré, sem parar.",
+      "seq": [
+       "C",
+       "G",
+       "Am",
+       "F",
+       "G",
+       "D",
+       "Em",
+       "C",
+       "D",
+       "A",
+       "Bm",
+       "G"
+      ],
+      "bpm": 80,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Em Ré, com batida",
+      "lv": 3,
+      "strum": [
+       "↓",
+       "",
+       "↓",
+       "↑",
+       "",
+       "↑",
+       "↓",
+       "↑"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 92,
+      "bars": 8,
+      "per": 2,
+      "chords": [
+       "D",
+       "A",
+       "Bm",
+       "G"
+      ]
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Transpor de cabeça com números",
+     "b": [
+      {
+       "p": "Em vez de decorar letras, pensa em graus. G – D – Em – C é I – V – vi – IV. Em Lá maior, os mesmos graus são A – E – F♯m – D."
+      }
+     ]
+    },
+    {
+     "t": "Capo para dois guitarristas",
+     "b": [
+      {
+       "p": "Uma guitarra toca G – C – D aberto. A outra põe o capo na casa 5 e usa as formas D – G – A. Soam <b>os mesmos acordes</b>, mas em zonas diferentes. O som fica cheio."
+      }
+     ]
+    },
+    {
+     "t": "Que capo para que tom?",
+     "b": [
+      {
+       "list": [
+        "Formas de G: casa 2 dá A, casa 3 dá B♭, casa 5 dá C.",
+        "Formas de C: casa 2 dá D, casa 4 dá E, casa 5 dá F.",
+        "Formas de Em: casa 2 dá F♯m, casa 3 dá Gm, casa 5 dá Am."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Queres que soe B♭ com a forma de G. Onde pões o capo?",
+     "o": [
+      "Casa 1",
+      "Casa 4",
+      "Casa 2",
+      "Casa 3"
+     ],
+     "a": 3,
+     "why": "De Sol a Si♭ são 3 meios-tons."
+    },
+    {
+     "q": "Capo na casa 5 e forma de D. Que acorde soa?",
+     "o": [
+      "F",
+      "A",
+      "C",
+      "G"
+     ],
+     "a": 3,
+     "why": "Ré + 5 meios-tons = Sol."
+    },
+    {
+     "q": "I – V – vi – IV em Lá maior é…",
+     "o": [
+      "A – D – F♯m – E",
+      "A – E – F♯m – D",
+      "A – E – Fm – D",
+      "A – E – C♯m – D"
+     ],
+     "a": 1,
+     "why": "O vi de Lá maior é F♯m."
+    }
+   ]
   },
   {
    "id": "escala-maior",
@@ -6737,8 +10705,8 @@
      "Se conseguires, sobe para 80 bpm."
     ],
     "video": [
-     "A escala completa a subir e a descer, duas vezes.",
-     "A mão esquerda visível (um dedo por casa)."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Devagar e limpo vale mais do que rápido e sujo."
@@ -7041,9 +11009,444 @@
       "from": 2,
       "to": 5,
       "secs": 30
+     },
+     {
+      "k": "notas",
+      "t": "Em terceiras",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        3
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        5
+       ]
+      ],
+      "bpm": 63,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Repete de ouvido em Sol",
+      "lv": 2,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "seq": [
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        3
+       ]
+      ],
+      "bpm": 60,
+      "eco": 1
+     },
+     {
+      "k": "notas",
+      "t": "Duas oitavas a 88",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        3
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        3
+       ]
+      ],
+      "bpm": 88,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Grupos de quatro",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        3
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ]
+      ],
+      "bpm": 76,
+      "per": 2,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Cada grau tem uma personalidade",
+     "b": [
+      {
+       "list": [
+        "1: casa.",
+        "3: alegre e estável.",
+        "4: quer descer para o 3.",
+        "5: forte e aberto.",
+        "6: doce.",
+        "7: puxa para o 1 (é a <b>sensível</b>)."
+       ]
+      },
+      {
+       "p": "Toca o acorde G e experimenta cada nota por cima. Sentes quais descansam e quais pedem para andar."
+      }
+     ]
+    },
+    {
+     "t": "Terceiras e sequências",
+     "b": [
+      {
+       "p": "Tocar a escala em terceiras (1-3, 2-4, 3-5…) treina os saltos que as melodias a sério têm. É mais difícil do que subir a direito, mas é onde a escala começa a soar a música."
+      }
+     ]
+    },
+    {
+     "t": "A escala num só sítio ou pelo braço todo",
+     "b": [
+      {
+       "p": "Aprende primeiro numa posição. Depois toca-a <b>numa só corda</b>: vês os tons e meios-tons a passar. Por fim liga as duas ideias."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que notas alteradas tem a escala de Ré maior?",
+     "o": [
+      "Fá♯ e Sol♯",
+      "Si♭",
+      "Fá♯ e Dó♯",
+      "Só Fá♯"
+     ],
+     "a": 2,
+     "why": "Ré, Mi, Fá♯, Sol, Lá, Si, Dó♯."
+    },
+    {
+     "q": "Que grau da escala maior se chama “sensível”?",
+     "o": [
+      "O 4.º",
+      "O 2.º",
+      "O 7.º",
+      "O 5.º"
+     ],
+     "a": 2,
+     "why": "Está a meio-tom da tónica e puxa para ela."
+    },
+    {
+     "q": "Qual é o 6.º grau de Sol maior?",
+     "o": [
+      "Mi",
+      "Dó",
+      "Fá♯",
+      "Ré"
+     ],
+     "a": 0,
+     "why": "Sol 1, Lá 2, Si 3, Dó 4, Ré 5, Mi 6."
+    }
+   ]
   },
   {
    "id": "intervalos",
@@ -7470,8 +11873,8 @@
      "Bónus: canta a melodia de cada intervalo da lista enquanto tocas."
     ],
     "video": [
-     "Os 12 intervalos numa corda, com os nomes ditos.",
-     "3.ª menor, 3.ª maior, 5.ª e oitava em duas cordas."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Não tentes decorar tudo de uma vez. Começa pela 3.ª maior, a 3.ª menor, a 5.ª e a oitava — são as mais usadas."
@@ -7700,9 +12103,336 @@
        ]
       ],
       "bpm": 50
+     },
+     {
+      "k": "ouvido",
+      "t": "Terceiras, quartas e quintas",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "3.ª menor",
+        [
+         [
+          0,
+          3
+         ]
+        ]
+       ],
+       [
+        "3.ª maior",
+        [
+         [
+          0,
+          4
+         ]
+        ]
+       ],
+       [
+        "4.ª perfeita",
+        [
+         [
+          0,
+          5
+         ]
+        ]
+       ],
+       [
+        "5.ª perfeita",
+        [
+         [
+          0,
+          7
+         ]
+        ]
+       ]
+      ],
+      "q": "Que intervalo ouviste?",
+      "n": 8
+     },
+     {
+      "k": "notas",
+      "t": "3.ªs maiores e menores, a tempo",
+      "lv": 2,
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        3
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        4,
+        9
+       ]
+      ],
+      "bpm": 66,
+      "tempo": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Os doze intervalos",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "2.ª menor",
+        [
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       [
+        "2.ª maior",
+        [
+         [
+          0,
+          2
+         ]
+        ]
+       ],
+       [
+        "3.ª menor",
+        [
+         [
+          0,
+          3
+         ]
+        ]
+       ],
+       [
+        "3.ª maior",
+        [
+         [
+          0,
+          4
+         ]
+        ]
+       ],
+       [
+        "4.ª perfeita",
+        [
+         [
+          0,
+          5
+         ]
+        ]
+       ],
+       [
+        "trítono",
+        [
+         [
+          0,
+          6
+         ]
+        ]
+       ],
+       [
+        "5.ª perfeita",
+        [
+         [
+          0,
+          7
+         ]
+        ]
+       ],
+       [
+        "6.ª menor",
+        [
+         [
+          0,
+          8
+         ]
+        ]
+       ],
+       [
+        "6.ª maior",
+        [
+         [
+          0,
+          9
+         ]
+        ]
+       ],
+       [
+        "7.ª menor",
+        [
+         [
+          0,
+          10
+         ]
+        ]
+       ],
+       [
+        "7.ª maior",
+        [
+         [
+          0,
+          11
+         ]
+        ]
+       ],
+       [
+        "oitava",
+        [
+         [
+          0,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que intervalo ouviste?",
+      "n": 12
+     },
+     {
+      "k": "notas",
+      "t": "Repete os saltos",
+      "lv": 3,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        5,
+        3
+       ]
+      ],
+      "bpm": 60,
+      "eco": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Virar um intervalo ao contrário",
+     "b": [
+      {
+       "p": "Dó → Mi é uma 3.ª maior. Mi → Dó, a subir, é uma 6.ª menor. Os dois números somam sempre <b>9</b>, e maior passa a menor."
+      },
+      {
+       "list": [
+        "2.ª ↔ 7.ª",
+        "3.ª ↔ 6.ª",
+        "4.ª ↔ 5.ª",
+        "O trítono vira-se e continua trítono."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Intervalos compostos",
+     "b": [
+      {
+       "p": "Depois da oitava os números continuam: a 9.ª é uma 2.ª uma oitava acima, a 11.ª é uma 4.ª e a 13.ª é uma 6.ª. Por isso um acorde “add9” tem a 2.ª nota da escala."
+      }
+     ]
+    },
+    {
+     "t": "Treinar o ouvido",
+     "b": [
+      {
+       "list": [
+        "Dois minutos por dia valem mais do que meia hora ao domingo.",
+        "Canta o intervalo antes de ver a resposta.",
+        "Começa por pares muito diferentes, como 3.ª e oitava, e só depois passa para os parecidos."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Se inverteres uma 3.ª menor, obténs…",
+     "o": [
+      "Uma 6.ª maior",
+      "Uma 6.ª menor",
+      "Uma 5.ª",
+      "Uma 7.ª menor"
+     ],
+     "a": 0,
+     "why": "3 + 6 = 9, e menor passa a maior."
+    },
+    {
+     "q": "De Fá a Si, a subir, que intervalo é?",
+     "o": [
+      "6.ª menor",
+      "5.ª perfeita",
+      "4.ª perfeita",
+      "Trítono (4.ª aumentada)"
+     ],
+     "a": 3,
+     "why": "São 6 meios-tons."
+    },
+    {
+     "q": "A 9.ª é igual a que intervalo, mais uma oitava?",
+     "o": [
+      "7.ª",
+      "4.ª",
+      "2.ª",
+      "3.ª"
+     ],
+     "a": 2,
+     "why": "9 − 7 = 2."
+    },
+    {
+     "q": "Quantos meios-tons tem uma 6.ª maior?",
+     "o": [
+      "8",
+      "10",
+      "7",
+      "9"
+     ],
+     "a": 3,
+     "why": "Uma 5.ª (7) + um tom (2)."
+    }
+   ]
   },
   {
    "id": "escala-menor",
@@ -7946,8 +12676,8 @@
      "Bónus: improvisa uma frase curta com a escala e acaba no Lá."
     ],
     "video": [
-     "A escala completa, a subir e a descer.",
-     "A sequência de acordes."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "A escala menor e a pentatónica usam a mesma posição — aproveita para as comparar."
@@ -8235,9 +12965,303 @@
       "from": 5,
       "to": 8,
       "secs": 30
+     },
+     {
+      "k": "notas",
+      "t": "Em terceiras",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        7
+       ]
+      ],
+      "bpm": 63,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Am – F – C – G",
+      "lv": 2,
+      "seq": [
+       "Am",
+       "F",
+       "C",
+       "G",
+       "Am",
+       "F",
+       "C",
+       "G"
+      ],
+      "bpm": 72,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Duas oitavas a 88",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 88,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "livre",
+      "t": "Improvisa com a escala inteira",
+      "lv": 3,
+      "d": "Usa o Fá e o Si com intenção. Acaba no Lá.",
+      "pcs": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "root": "A",
+      "secs": 60,
+      "from": 5,
+      "to": 8
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Relativa ou paralela?",
+     "b": [
+      {
+       "p": "A <b>relativa</b> usa as mesmas notas com outra casa: Dó maior e Lá menor. A <b>paralela</b> mantém a casa e muda as notas: Lá maior e Lá menor. A paralela baixa três notas: a 3.ª, a 6.ª e a 7.ª."
+      }
+     ]
+    },
+    {
+     "t": "As cores da escala",
+     "b": [
+      {
+       "list": [
+        "♭3: decide que é menor.",
+        "♭6: a nota mais dramática, como o Fá em Lá menor.",
+        "♭7: som antigo e aberto, sem pressa de voltar."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Progressões em menor",
+     "b": [
+      {
+       "list": [
+        "i – VII – VI – VII: Am – G – F – G, rock épico",
+        "i – iv – v: Am – Dm – Em",
+        "i – VI – III – VII: Am – F – C – G, pop moderno"
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que notas mudam de Lá maior para Lá menor natural?",
+     "o": [
+      "A 3.ª, a 6.ª e a 7.ª descem meio-tom",
+      "Só a 3.ª desce",
+      "A 3.ª e a 5.ª descem",
+      "A 2.ª e a 5.ª descem"
+     ],
+     "a": 0,
+     "why": "Dó♯→Dó, Fá♯→Fá e Sol♯→Sol."
+    },
+    {
+     "q": "Qual é a relativa menor de Fá maior?",
+     "o": [
+      "Ré menor",
+      "Dó menor",
+      "Lá menor",
+      "Fá menor"
+     ],
+     "a": 0,
+     "why": "Desce 3 meios-tons, ou conta até ao 6.º grau: Ré."
+    },
+    {
+     "q": "Am – F – C – G em Lá menor é…",
+     "o": [
+      "i – VI – III – VII",
+      "vi – IV – I – IV",
+      "i – VI – VII – III",
+      "i – iv – v – VII"
+     ],
+     "a": 0,
+     "why": "Fá é o VI, Dó o III e Sol o VII."
+    }
+   ]
   },
   {
    "id": "escalas-menores",
@@ -8594,8 +13618,8 @@
      "Bónus: toca a harmónica a descer e ouve o som “espanhol”."
     ],
     "video": [
-     "As três escalas, uma a seguir à outra.",
-     "A sequência Am – Dm – E7 – Am."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Na harmónica, o salto de Fá (5.ª corda, casa 8) para Sol♯ (4.ª corda, casa 6) parece estranho ao início — é mesmo assim que deve soar."
@@ -8889,9 +13913,516 @@
        "Am"
       ],
       "bpm": 60
+     },
+     {
+      "k": "ouvido",
+      "t": "Natural ou harmónica?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "menor natural",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor harmónica",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          11,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8
+     },
+     {
+      "k": "notas",
+      "t": "Harmónica em grupos de três",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        4
+       ]
+      ],
+      "bpm": 63,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "As três menores",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "menor natural",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor harmónica",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor melódica",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8
+     },
+     {
+      "k": "notas",
+      "t": "Harmónica a subir e a descer a 84",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 84,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Melódica a subir, natural a descer",
+      "lv": 3,
+      "d": "Como na música clássica.",
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        6
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        7
+       ],
+       [
+        1,
+        4
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        6
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        8
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 72,
+      "per": 2,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "O salto que dá o tempero",
+     "b": [
+      {
+       "p": "Na menor harmónica, entre o Fá e o Sol♯ há <b>três casas</b>. Esse salto grande dá o som oriental ou espanhol. Na melódica o Fá sobe para Fá♯ e o salto desaparece: por isso soa mais suave."
+      }
+     ]
+    },
+    {
+     "t": "Que escala em que momento",
+     "b": [
+      {
+       "list": [
+        "Sobre Am: natural ou pentatónica.",
+        "Sobre E7: harmónica, porque o Sol♯ faz parte do acorde.",
+        "A subir para a tónica com suavidade: melódica."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Frígio dominante",
+     "b": [
+      {
+       "p": "Toca a menor harmónica de Lá, mas começa e acaba em <b>Mi</b>: Mi, Fá, Sol♯, Lá, Si, Dó, Ré. É o som do flamenco. Experimenta sobre E – F – E."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quantas casas há entre o 6.º e o 7.º grau da menor harmónica?",
+     "o": [
+      "2",
+      "1",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "why": "Fá → Sol♯: tom e meio."
+    },
+    {
+     "q": "Que notas tem Ré menor harmónica?",
+     "o": [
+      "Ré, Mi, Fá, Sol, Lá, Si♭, Dó",
+      "Ré, Mi, Fá♯, Sol, Lá, Si, Dó♯",
+      "Ré, Mi, Fá, Sol, Lá, Si, Dó♯",
+      "Ré, Mi, Fá, Sol, Lá, Si♭, Dó♯"
+     ],
+     "a": 3,
+     "why": "Ré menor natural com a 7.ª subida."
+    },
+    {
+     "q": "O modo frígio dominante de Mi vem de que escala?",
+     "o": [
+      "Lá menor natural",
+      "Dó maior",
+      "Lá menor harmónica",
+      "Mi menor melódica"
+     ],
+     "a": 2,
+     "why": "São as mesmas notas, a começar em Mi."
+    }
+   ]
   },
   {
    "id": "construir-acordes",
@@ -9281,8 +14812,8 @@
      "Toca D – Dsus4 – D – Dsus2 – D, quatro ↓ por acorde."
     ],
     "video": [
-     "O C nota a nota, com os números ditos.",
-     "Em → E e a sequência com Dsus4 e Dsus2."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Não precisas de saber tudo de cor: basta lembrares-te de que o acorde é a escala “de dois em dois”."
@@ -9425,9 +14956,249 @@
        "D"
       ],
       "bpm": 60
+     },
+     {
+      "k": "ouvido",
+      "t": "Maior, menor ou suspenso?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          4,
+          7
+         ]
+        ]
+       ],
+       [
+        "menor",
+        [
+         [
+          0,
+          3,
+          7
+         ]
+        ]
+       ],
+       [
+        "sus4",
+        [
+         [
+          0,
+          5,
+          7
+         ]
+        ]
+       ]
+      ],
+      "q": "Que acorde ouviste?",
+      "n": 8,
+      "harm": 1
+     },
+     {
+      "k": "notas",
+      "t": "G nota a nota, a tempo",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        3
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        3
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        6,
+        3
+       ]
+      ],
+      "bpm": 63,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Quatro tipos de acorde",
+      "lv": 3,
+      "seq": [
+       "C",
+       "Caug",
+       "C",
+       "Bdim",
+       "Am",
+       "Dsus4",
+       "D",
+       "G"
+      ],
+      "bpm": 63,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Quatro tríades",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          4,
+          7
+         ]
+        ]
+       ],
+       [
+        "menor",
+        [
+         [
+          0,
+          3,
+          7
+         ]
+        ]
+       ],
+       [
+        "diminuto",
+        [
+         [
+          0,
+          3,
+          6
+         ]
+        ]
+       ],
+       [
+        "aumentado",
+        [
+         [
+          0,
+          4,
+          8
+         ]
+        ]
+       ]
+      ],
+      "q": "Que acorde ouviste?",
+      "n": 10,
+      "harm": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Inversões",
+     "b": [
+      {
+       "p": "Um acorde não tem de começar na fundamental."
+      },
+      {
+       "list": [
+        "Posição fundamental: Dó no baixo.",
+        "1.ª inversão: Mi no baixo, escreve-se C/E.",
+        "2.ª inversão: Sol no baixo, escreve-se C/G."
+       ]
+      },
+      {
+       "p": "O baixo muda o peso do acorde e ajuda a ligar um acorde ao seguinte."
+      }
+     ]
+    },
+    {
+     "t": "Voicings: a mesma receita, outra ordem",
+     "b": [
+      {
+       "p": "Na guitarra quase nunca tens as notas por ordem. O C aberto é Dó–Mi–Sol–Dó–Mi. Podes repetir notas, mas a <b>3.ª</b> convém aparecer só uma ou duas vezes, porque pesa muito."
+      }
+     ]
+    },
+    {
+     "t": "Ler símbolos difíceis",
+     "b": [
+      {
+       "list": [
+        "C/G: C com Sol no baixo.",
+        "Cadd9: C com a 9.ª, sem 7.ª.",
+        "C6: C com a 6.ª (Lá).",
+        "C° ou Cdim: diminuto. C+ ou Caug: aumentado."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "O que quer dizer D/F♯?",
+     "o": [
+      "Acorde de Fá♯ com Ré no baixo",
+      "Ré ou Fá♯, à escolha",
+      "Acorde de Ré com Fá♯ no baixo",
+      "Ré menor com Fá♯"
+     ],
+     "a": 2,
+     "why": "Depois da barra vem a nota do baixo."
+    },
+    {
+     "q": "Que notas tem o acorde Mi aumentado (E+)?",
+     "o": [
+      "Mi, Lá e Si",
+      "Mi, Sol♯ e Si",
+      "Mi, Sol♯ e Si♯ (Dó)",
+      "Mi, Sol e Si♭"
+     ],
+     "a": 2,
+     "why": "4 + 4 meios-tons."
+    },
+    {
+     "q": "C6 (Dó, Mi, Sol, Lá) tem as mesmas notas que…",
+     "o": [
+      "G7",
+      "Am7",
+      "Fmaj7",
+      "Em7"
+     ],
+     "a": 1,
+     "why": "Am7 = Lá, Dó, Mi, Sol."
+    }
+   ]
   },
   {
    "id": "campo-harmonico",
@@ -9608,8 +15379,8 @@
      "Escolhe uma canção que conheças e diz em que tonalidade está."
     ],
     "video": [
-     "As progressões nas duas tonalidades.",
-     "A canção que escolheste e a tonalidade dela."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "O F com pestana ainda custa? Usa o “F pequeno” (só as cordas 1 a 4) até à aula da pestana."
@@ -9703,9 +15474,152 @@
        "C"
       ],
       "bpm": 60
+     },
+     {
+      "k": "acordes",
+      "t": "ii – V – I em Dó e em Sol",
+      "lv": 2,
+      "seq": [
+       "Dm",
+       "G",
+       "C",
+       "C",
+       "Am",
+       "D",
+       "G",
+       "G"
+      ],
+      "bpm": 72,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Os seis de Sol, sem o vii°",
+      "lv": 2,
+      "seq": [
+       "G",
+       "Am",
+       "Bm",
+       "C",
+       "D",
+       "Em",
+       "D",
+       "G"
+      ],
+      "bpm": 66,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Com dominantes secundárias",
+      "lv": 3,
+      "seq": [
+       "C",
+       "E7",
+       "Am",
+       "D7",
+       "G7",
+       "C",
+       "A7",
+       "Dm",
+       "G7",
+       "C"
+      ],
+      "bpm": 80,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "O iv menor",
+      "lv": 3,
+      "seq": [
+       "C",
+       "G",
+       "Am",
+       "F",
+       "Fm",
+       "C",
+       "F",
+       "Fm",
+       "C"
+      ],
+      "bpm": 84,
+      "beats": 2,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Três famílias",
+     "b": [
+      {
+       "list": [
+        "<b>Casa</b> (tónica): I, vi e iii.",
+        "<b>Passeio</b> (subdominante): IV e ii.",
+        "<b>Tensão</b> (dominante): V e vii°."
+       ]
+      },
+      {
+       "p": "Podes trocar um acorde por outro da mesma família. C – F – G – C passa a Am – Dm – G – C e a melodia continua a caber."
+      }
+     ]
+    },
+    {
+     "t": "Acordes emprestados",
+     "b": [
+      {
+       "p": "Às vezes uma canção em Dó maior usa Fm ou B♭. Vêm da tonalidade paralela, Dó menor. O <b>iv menor</b> (Fm → C) é um dos sons mais nostálgicos da pop."
+      }
+     ]
+    },
+    {
+     "t": "Dominantes secundárias",
+     "b": [
+      {
+       "p": "Qualquer acorde pode ter o seu próprio V. Em Dó, se queres chegar a Am com mais força, põe antes um E7. Para chegar a G, põe D7. O acorde “de fora” explica-se pelo sítio para onde vai."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Em Dó maior, aparece um D7 antes do G. O que é?",
+     "o": [
+      "Um erro",
+      "O ii normal da tonalidade",
+      "O V7 do V (dominante secundária)",
+      "O IV emprestado"
+     ],
+     "a": 2,
+     "why": "D7 resolve em G: é o V7 de Sol."
+    },
+    {
+     "q": "Em Dó maior, o Fm é emprestado de…",
+     "o": [
+      "Fá maior",
+      "Dó menor",
+      "Lá menor",
+      "Sol maior"
+     ],
+     "a": 1,
+     "why": "É o iv da tonalidade paralela."
+    },
+    {
+     "q": "Que acorde pode substituir o I sem sair da mesma família?",
+     "o": [
+      "vi",
+      "vii°",
+      "V",
+      "IV"
+     ],
+     "a": 0,
+     "why": "C e Am partilham duas notas."
+    }
+   ]
   },
   {
    "id": "acordes-setima",
@@ -10095,8 +16009,8 @@
      "Bónus: toca a sequência Cmaj7 – Am7 – Dm7 – G7 – Cmaj7."
     ],
     "video": [
-     "As três resoluções.",
-     "C → Cmaj7 e Am → Am7."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "No Cmaj7 basta tirar o dedo 1 do C. No Am7 basta tirar o dedo 3 do Am. Muitos acordes de sétima são “o acorde que já sabes com um dedo a menos”."
@@ -10220,9 +16134,176 @@
        "Cmaj7"
       ],
       "bpm": 60
+     },
+     {
+      "k": "ouvido",
+      "t": "maj7, 7 ou m7?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maj7",
+        [
+         [
+          0,
+          4,
+          7,
+          11
+         ]
+        ]
+       ],
+       [
+        "7 (dominante)",
+        [
+         [
+          0,
+          4,
+          7,
+          10
+         ]
+        ]
+       ],
+       [
+        "m7",
+        [
+         [
+          0,
+          3,
+          7,
+          10
+         ]
+        ]
+       ]
+      ],
+      "q": "Que acorde ouviste?",
+      "n": 8,
+      "harm": 1
+     },
+     {
+      "k": "acordes",
+      "t": "ii – V – I com calma",
+      "lv": 2,
+      "seq": [
+       "Dm7",
+       "G7",
+       "Cmaj7",
+       "Cmaj7",
+       "Dm7",
+       "G7",
+       "Cmaj7",
+       "Cmaj7"
+      ],
+      "bpm": 66,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "A volta em sétimas, 2 tempos",
+      "lv": 3,
+      "seq": [
+       "Cmaj7",
+       "Am7",
+       "Dm7",
+       "G7",
+       "Cmaj7",
+       "Am7",
+       "Dm7",
+       "G7",
+       "Cmaj7"
+      ],
+      "bpm": 80,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "ii – V – i em menor",
+      "lv": 3,
+      "seq": [
+       "Bm7b5",
+       "E7",
+       "Am7",
+       "Am7",
+       "Dm7",
+       "G7",
+       "Cmaj7",
+       "Fmaj7"
+      ],
+      "bpm": 63,
+      "beats": 4,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "3.ª e 7.ª: as notas que mandam",
+     "b": [
+      {
+       "p": "Num acorde de sétima, a 5.ª quase não faz falta. A 3.ª e a 7.ª dizem tudo. De G7 para C, o Si sobe para Dó e o Fá desce para Mi: <b>um movimento de meio-tom cada</b>."
+      }
+     ]
+    },
+    {
+     "t": "ii – V – I",
+     "b": [
+      {
+       "p": "Dm7 – G7 – Cmaj7 é a frase mais usada do jazz. Passeio, tensão, casa. Em menor: Bm7♭5 – E7 – Am7."
+      }
+     ]
+    },
+    {
+     "t": "Mais andares na pilha",
+     "b": [
+      {
+       "list": [
+        "9.ª: mais doce (C9).",
+        "11.ª: suspenso e aberto.",
+        "13.ª: rica e elegante (G13)."
+       ]
+      },
+      {
+       "p": "Só se juntam depois da 7.ª. Sem 7.ª escreve-se “add”."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "De G7 para C, para onde vai a nota Fá?",
+     "o": [
+      "Sobe para Sol",
+      "Desce para Mi",
+      "Fica em Fá",
+      "Desce para Ré"
+     ],
+     "a": 1,
+     "why": "A 7.ª de G7 desce meio-tom para a 3.ª de C."
+    },
+    {
+     "q": "O ii – V – I em Sol maior é…",
+     "o": [
+      "Em7 – A7 – Dmaj7",
+      "Am7 – D7 – Gmaj7",
+      "Bm7 – E7 – Amaj7",
+      "Dm7 – G7 – Cmaj7"
+     ],
+     "a": 1,
+     "why": "O ii de Sol é Lá menor e o V é Ré."
+    },
+    {
+     "q": "O ii – V – i em Lá menor usa…",
+     "o": [
+      "Bm7♭5 – E7 – Am7",
+      "Bm7 – E7 – Amaj7",
+      "Bdim – Em7 – Am7",
+      "Dm7 – G7 – Am7"
+     ],
+     "a": 0,
+     "why": "Si, Ré, Fá, Lá é meio-diminuto."
+    }
+   ]
   },
   {
    "id": "circulo-quintas",
@@ -10534,8 +16615,8 @@
      "Toca E7 – A7 – D7 – G e ouve o “caminho de casa”."
     ],
     "video": [
-     "As notas em quintas.",
-     "Os seis acordes de Dó ou de Sol."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Desenha o relógio numa folha e cola-a na parede. Ao fim de uma semana sabes de cor."
@@ -10708,9 +16789,157 @@
        "G"
       ],
       "bpm": 60
+     },
+     {
+      "k": "acordes",
+      "t": "Cair de quinta em quinta",
+      "lv": 2,
+      "seq": [
+       "Em",
+       "Am",
+       "D",
+       "G",
+       "C",
+       "F",
+       "G",
+       "C"
+      ],
+      "bpm": 66,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "procura",
+      "t": "Encontra a quinta: Dó, Sol, Ré, Lá, Mi, Si",
+      "lv": 2,
+      "seq": [
+       [
+        5,
+        3
+       ],
+       [
+        6,
+        3
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        7
+       ]
+      ]
+     },
+     {
+      "k": "acordes",
+      "t": "Dominantes em cadeia, 2 tempos",
+      "lv": 3,
+      "seq": [
+       "B7",
+       "E7",
+       "A7",
+       "D7",
+       "G7",
+       "C7",
+       "F",
+       "F"
+      ],
+      "bpm": 76,
+      "beats": 2,
+      "tempo": 1
+     },
+     {
+      "k": "acordes",
+      "t": "De Dó para Sol, com ponte",
+      "lv": 3,
+      "seq": [
+       "C",
+       "F",
+       "G",
+       "C",
+       "Am",
+       "D7",
+       "G",
+       "C",
+       "D7",
+       "G"
+      ],
+      "bpm": 80,
+      "beats": 2,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Mudar de tom sem se notar",
+     "b": [
+      {
+       "p": "Dois tons vizinhos no círculo partilham seis das sete notas. Para ir de Dó para Sol, usa um acorde que exista nos dois, como Am ou Em, e depois D7. Chama-se <b>acorde-ponte</b>."
+      }
+     ]
+    },
+    {
+     "t": "Os enarmónicos",
+     "b": [
+      {
+       "p": "Em baixo no círculo, Fá♯ maior (6♯) e Sol♭ maior (6♭) são os mesmos sons. Escolhe-se o nome mais fácil de ler."
+      }
+     ]
+    },
+    {
+     "t": "Progressões que andam no círculo",
+     "b": [
+      {
+       "p": "Em – A – D – G – C: cada acorde cai uma 5.ª. É a força mais natural da harmonia. Ouve-se no jazz, na bossa nova e em Bach."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quantas notas partilham Dó maior e Sol maior?",
+     "o": [
+      "5",
+      "4",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "why": "Só muda Fá para Fá♯."
+    },
+    {
+     "q": "Quantos sustenidos tem Si maior?",
+     "o": [
+      "4",
+      "3",
+      "5",
+      "6"
+     ],
+     "a": 2,
+     "why": "Sol 1, Ré 2, Lá 3, Mi 4, Si 5."
+    },
+    {
+     "q": "Que acorde NÃO serve de ponte entre Dó e Sol maior?",
+     "o": [
+      "Em",
+      "F",
+      "Am",
+      "G"
+     ],
+     "a": 1,
+     "why": "F tem Fá natural, que não existe em Sol maior."
+    }
+   ]
   },
   {
    "id": "pentatonica-formas",
@@ -11080,8 +17309,8 @@
      "Improvisa 30 segundos sobre um backing track em Lá menor, a usar as duas formas."
     ],
     "video": [
-     "As formas 1 e 2 a subir e a descer.",
-     "O improviso de 30 segundos a passar de uma forma para a outra."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Bónus: se já souberes as formas 3, 4 e 5, mostra-as também."
@@ -11527,9 +17756,488 @@
       "from": 5,
       "to": 10,
       "secs": 30
+     },
+     {
+      "k": "notas",
+      "t": "Forma 2 de três em três",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        10
+       ]
+      ],
+      "bpm": 69,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "A diagonal",
+      "lv": 2,
+      "d": "Da casa 5 à 13 em três saltos.",
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        3,
+        12
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        2,
+        13
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        1,
+        12
+       ]
+      ],
+      "bpm": 60,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "A diagonal, ida e volta",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        3,
+        12
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        2,
+        13
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        1,
+        12
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        2,
+        13
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        3,
+        12
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 72,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Forma 1 a subir, forma 2 a descer, a 88",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
+        10
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        2,
+        10
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        3,
+        9
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        4,
+        10
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        6,
+        10
+       ],
+       [
+        6,
+        8
+       ]
+      ],
+      "bpm": 88,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "livre",
+      "t": "Improvisa da casa 5 à 12",
+      "lv": 3,
+      "pcs": [
+       "A",
+       "C",
+       "D",
+       "E",
+       "G"
+      ],
+      "root": "A",
+      "secs": 60,
+      "from": 5,
+      "to": 12
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Três notas por corda, na diagonal",
+     "b": [
+      {
+       "p": "Em vez de ficar numa forma, sobe na diagonal: na 5.ª corda toca casas 5, 7 e <b>10</b> e já estás na forma 2. Um slide do 7 para o 10 faz a mudança sem se notar."
+      }
+     ]
+    },
+    {
+     "t": "Onde estão as tónicas",
+     "b": [
+      {
+       "p": "Em cada forma marca os Lás. São a tua rede de segurança. Se te perderes, vai ao Lá mais perto."
+      },
+      {
+       "list": [
+        "Forma 1: 6.ª casa 5, 4.ª casa 7, 1.ª casa 5",
+        "Forma 2: 4.ª casa 7, 2.ª casa 10"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "A mesma escala é maior e menor",
+     "b": [
+      {
+       "p": "Lá menor pentatónica e Dó maior pentatónica têm as mesmas cinco notas. Sobre um acorde C, acaba as frases em Dó. Sobre Am, em Lá. <b>O desenho não muda, muda o descanso.</b>"
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Em que casa da 2.ª corda há um Lá, na forma 2?",
+     "o": [
+      "Casa 8",
+      "Casa 5",
+      "Casa 10",
+      "Casa 12"
+     ],
+     "a": 2,
+     "why": "Si + 10 meios-tons = Lá."
+    },
+    {
+     "q": "A pentatónica de Mi menor tem as mesmas notas que a pentatónica maior de…",
+     "o": [
+      "Ré",
+      "Dó",
+      "Lá",
+      "Sol"
+     ],
+     "a": 3,
+     "why": "A relativa maior está 3 meios-tons acima."
+    },
+    {
+     "q": "Para tocar em Si menor, a forma 1 começa em que casa?",
+     "o": [
+      "Casa 7",
+      "Casa 3",
+      "Casa 5",
+      "Casa 9"
+     ],
+     "a": 0,
+     "why": "Na 6.ª corda, o Si está na casa 7."
+    }
+   ]
   },
   {
    "id": "arpejos",
@@ -11899,8 +18607,8 @@
      "Bónus: sobre o blues em Lá, acaba cada frase na 3.ª do acorde."
     ],
     "video": [
-     "Arpejo de Am aberto.",
-     "Os arpejos móveis de Lá maior, Lá menor e A7."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Uma nota de cada vez e sem pressa: o objetivo é ouvires o acorde a aparecer."
@@ -12293,9 +19001,278 @@
        ]
       ],
       "bpm": 60
+     },
+     {
+      "k": "notas",
+      "t": "Am – C – Em em arpejo",
+      "lv": 2,
+      "seq": [
+       [
+        5,
+        0
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        3,
+        2
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        5,
+        3
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        1
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        6,
+        0
+       ],
+       [
+        5,
+        2
+       ],
+       [
+        4,
+        2
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        2,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "bpm": 63,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Repete o arpejo",
+      "lv": 2,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        7
+       ]
+      ],
+      "bpm": 60,
+      "eco": 1
+     },
+     {
+      "k": "notas",
+      "t": "A7 – D7 a tempo",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        10
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ]
+      ],
+      "bpm": 72,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Que acorde se esconde no arpejo?",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maj7",
+        [
+         [
+          0,
+          4,
+          7,
+          11
+         ]
+        ]
+       ],
+       [
+        "7 (dominante)",
+        [
+         [
+          0,
+          4,
+          7,
+          10
+         ]
+        ]
+       ],
+       [
+        "m7",
+        [
+         [
+          0,
+          3,
+          7,
+          10
+         ]
+        ]
+       ],
+       [
+        "menor",
+        [
+         [
+          0,
+          3,
+          7
+         ]
+        ]
+       ]
+      ],
+      "q": "Que acorde ouviste?",
+      "n": 10
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Apontar às mudanças",
+     "b": [
+      {
+       "p": "Num blues, quando o A7 passa a D7, toca a 3.ª do D7 (<b>Fá♯</b>) no tempo 1. Quem ouve sente o acorde mudar mesmo sem acompanhamento."
+      }
+     ]
+    },
+    {
+     "t": "Arpejos de sétima: quatro cores",
+     "b": [
+      {
+       "list": [
+        "maj7: 1 3 5 7, luminoso",
+        "7: 1 3 5 ♭7, com atitude",
+        "m7: 1 ♭3 5 ♭7, suave",
+        "m7♭5: 1 ♭3 ♭5 ♭7, instável"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Misturar arpejo e escala",
+     "b": [
+      {
+       "p": "Usa o arpejo nos tempos fortes e a escala para ligar. Por exemplo, sobre Am: Lá – Si – Dó – Ré – Mi. As notas do acorde caem no 1 e no 2."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que notas tem o arpejo de Dm7?",
+     "o": [
+      "Ré, Sol, Lá e Dó",
+      "Ré, Fá, Lá e Dó♯",
+      "Ré, Fá♯, Lá e Dó",
+      "Ré, Fá, Lá e Dó"
+     ],
+     "a": 3,
+     "why": "1, ♭3, 5 e ♭7."
+    },
+    {
+     "q": "No blues em Lá, que nota-alvo anuncia o E7?",
+     "o": [
+      "Sol",
+      "Sol♯",
+      "Dó♯",
+      "Fá♯"
+     ],
+     "a": 1,
+     "why": "É a 3.ª de Mi maior."
+    },
+    {
+     "q": "Que intervalo separa a 3.ª e a 7.ª de um acorde dominante?",
+     "o": [
+      "5.ª perfeita",
+      "Trítono",
+      "4.ª perfeita",
+      "3.ª maior"
+     ],
+     "a": 1,
+     "why": "Em A7: Dó♯ e Sol, 6 meios-tons."
+    }
+   ]
   },
   {
    "id": "modos",
@@ -12765,8 +19742,8 @@
      "Bónus: Mi frígio com cordas soltas, a insistir no Fá."
     ],
     "video": [
-     "Lá dórico e Lá mixolídio.",
-     "Um pequeno improviso sobre Am7 – D."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Não te preocupes com os sete. Se perceberes o dórico e o mixolídio, já sabes o que interessa."
@@ -13124,9 +20101,356 @@
       "from": 5,
       "to": 9,
       "secs": 30
+     },
+     {
+      "k": "ouvido",
+      "t": "Dórico ou mixolídio?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "dórico",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "mixolídio",
+        [
+         [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8
+     },
+     {
+      "k": "notas",
+      "t": "Lá dórico em terceiras",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        7
+       ]
+      ],
+      "bpm": 63,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Quatro modos",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "dórico",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "frígio",
+        [
+         [
+          0,
+          1,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "lídio",
+        [
+         [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "mixolídio",
+        [
+         [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8
+     },
+     {
+      "k": "notas",
+      "t": "Dórico e mixolídio seguidos",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 72,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "livre",
+      "t": "Um minuto em Lá mixolídio",
+      "lv": 3,
+      "pcs": [
+       "A",
+       "B",
+       "C#",
+       "D",
+       "E",
+       "F#",
+       "G"
+      ],
+      "root": "A",
+      "secs": 60,
+      "from": 4,
+      "to": 8
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Pensar no modo a partir do maior ou do menor",
+     "b": [
+      {
+       "list": [
+        "Lídio = maior com ♯4",
+        "Mixolídio = maior com ♭7",
+        "Dórico = menor com 6.ª maior",
+        "Frígio = menor com ♭2",
+        "Lócrio = menor com ♭2 e ♭5"
+       ]
+      },
+      {
+       "p": "Assim só decoras <b>uma nota diferente</b> por modo."
+      }
+     ]
+    },
+    {
+     "t": "Um modo precisa de acompanhamento parado",
+     "b": [
+      {
+       "p": "Se os acordes andarem muito, o ouvido volta à tonalidade maior. Usa um ou dois acordes."
+      },
+      {
+       "list": [
+        "Dórico: Am7 – D",
+        "Mixolídio: A – G",
+        "Frígio: Em – F",
+        "Lídio: C – D"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Exemplos para ouvir",
+     "b": [
+      {
+       "list": [
+        "Dórico: “Scarborough Fair”",
+        "Mixolídio: muito rock clássico e música tradicional irlandesa",
+        "Frígio: flamenco",
+        "Lídio: bandas sonoras de aventura"
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que notas tem Ré mixolídio?",
+     "o": [
+      "Ré, Mi, Fá♯, Sol, Lá, Si, Dó♯",
+      "Ré, Mi, Fá♯, Sol, Lá, Si, Dó",
+      "Ré, Mi, Fá♯, Sol♯, Lá, Si, Dó♯",
+      "Ré, Mi, Fá, Sol, Lá, Si, Dó"
+     ],
+     "a": 1,
+     "why": "Ré maior com a 7.ª descida."
+    },
+    {
+     "q": "Fá lídio usa as mesmas notas que…",
+     "o": [
+      "Dó maior",
+      "Sol maior",
+      "Si♭ maior",
+      "Fá maior"
+     ],
+     "a": 0,
+     "why": "Fá é o 4.º grau de Dó."
+    },
+    {
+     "q": "Que par de acordes mostra bem o som frígio de Mi?",
+     "o": [
+      "Em – A",
+      "Em – D",
+      "Em – F",
+      "Em – B7"
+     ],
+     "a": 2,
+     "why": "O F traz o Fá natural, a ♭2."
+    }
+   ]
   },
   {
    "id": "mapa-escalas",
@@ -13456,8 +20780,8 @@
      "A escala de tons inteiros a partir de Dó."
     ],
     "video": [
-     "A escala de blues de Lá.",
-     "A pentatónica maior de Sol e a de tons inteiros."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Faz uma tabela tua com as receitas. Escrever à mão ajuda a memorizar."
@@ -13791,9 +21115,429 @@
       "from": 5,
       "to": 8,
       "secs": 30
+     },
+     {
+      "k": "ouvido",
+      "t": "Maior, menor ou blues?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor natural",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "blues",
+        [
+         [
+          0,
+          3,
+          5,
+          6,
+          7,
+          10,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8
+     },
+     {
+      "k": "notas",
+      "t": "Blues a 76",
+      "lv": 2,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        8
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        8
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 76,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Blues e pentatónica maior, seguidas",
+      "lv": 3,
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        6
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        6
+       ],
+       [
+        3,
+        4
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        4
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        5,
+        4
+       ],
+       [
+        6,
+        7
+       ],
+       [
+        6,
+        5
+       ]
+      ],
+      "bpm": 69,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Seis escalas",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor harmónica",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "pentatónica menor",
+        [
+         [
+          0,
+          3,
+          5,
+          7,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "blues",
+        [
+         [
+          0,
+          3,
+          5,
+          6,
+          7,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "tons inteiros",
+        [
+         [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "cromática",
+        [
+         [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 10
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Escolher em três perguntas",
+     "b": [
+      {
+       "list": [
+        "O acorde é maior, menor ou de sétima?",
+        "Que notas tem a melodia? Alguma fora do tom?",
+        "Que cor quero: segura (pentatónica), rica (sete notas) ou estranha (simétrica)?"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Escala diminuta e tons inteiros",
+     "b": [
+      {
+       "p": "São simétricas: o mesmo desenho repete-se. A de <b>tons inteiros</b> repete de 2 em 2 casas, e só há duas diferentes. A <b>diminuta</b> (tom, meio-tom) repete de 3 em 3, e só há três."
+      }
+     ]
+    },
+    {
+     "t": "Misturar pentatónica maior e menor",
+     "b": [
+      {
+       "p": "No blues, os grandes solistas saltam entre as duas. Sobre o I soa bem a maior (com Dó♯). Sobre o IV, a menor (com Dó). O mesmo braço, dois humores."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quantas escalas de tons inteiros diferentes existem?",
+     "o": [
+      "2",
+      "12",
+      "3",
+      "6"
+     ],
+     "a": 0,
+     "why": "Cada uma usa 6 das 12 notas."
+    },
+    {
+     "q": "Que notas tem a pentatónica maior de Lá?",
+     "o": [
+      "Lá, Dó, Ré, Mi e Sol",
+      "Lá, Si, Dó, Mi e Fá",
+      "Lá, Si, Dó♯, Mi e Fá♯",
+      "Lá, Dó♯, Ré, Mi e Sol♯"
+     ],
+     "a": 2,
+     "why": "Graus 1, 2, 3, 5 e 6."
+    },
+    {
+     "q": "A escala diminuta repete o seu desenho de quantas em quantas casas?",
+     "o": [
+      "2",
+      "5",
+      "3",
+      "4"
+     ],
+     "a": 2,
+     "why": "Tom + meio-tom = 3 casas."
+    }
+   ]
   },
   {
    "id": "tecnicas-solo",
@@ -13928,9 +21672,8 @@
      "O lick completo, devagar, duas vezes."
     ],
     "video": [
-     "Cada técnica isolada.",
-     "O bend comparado com a nota de destino.",
-     "O lick duas vezes."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Nos bends das cordas 1 a 3, empurra a corda para cima, em direção ao teto."
@@ -14109,9 +21852,257 @@
        ]
       ],
       "bpm": 50
+     },
+     {
+      "k": "notas",
+      "t": "Hammer-ons em todas as cordas",
+      "lv": 2,
+      "d": "Palheta a primeira de cada par e martela a segunda.",
+      "seq": [
+       [
+        6,
+        5
+       ],
+       [
+        6,
+        8
+       ],
+       [
+        5,
+        5
+       ],
+       [
+        5,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        2,
+        8
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        8
+       ]
+      ],
+      "bpm": 72,
+      "per": 2,
+      "tempo": 1
+     },
+     {
+      "k": "bend",
+      "t": "Bends de um tom seguidos",
+      "lv": 2,
+      "seq": [
+       [
+        2,
+        8,
+        10
+       ],
+       [
+        3,
+        7,
+        9
+       ],
+       [
+        2,
+        8,
+        10
+       ]
+      ]
+     },
+     {
+      "k": "bend",
+      "t": "Meio-tom, tom, meio-tom",
+      "lv": 3,
+      "d": "Muda a medida e acerta sempre na nota.",
+      "seq": [
+       [
+        2,
+        8,
+        9
+       ],
+       [
+        2,
+        8,
+        10
+       ],
+       [
+        3,
+        7,
+        8
+       ],
+       [
+        3,
+        7,
+        9
+       ]
+      ]
+     },
+     {
+      "k": "notas",
+      "t": "Lick em tercinas",
+      "lv": 3,
+      "seq": [
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        7
+       ],
+       [
+        4,
+        5
+       ],
+       [
+        5,
+        7
+       ]
+      ],
+      "bpm": 60,
+      "per": 3,
+      "tempo": 1
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Vibrato: a tua assinatura",
+     "b": [
+      {
+       "p": "Pequenos bends repetidos, sempre a voltar à nota. O movimento vem do <b>pulso a rodar</b>, como quem abre uma porta. Treina com metrónomo: 60 bpm, primeiro 2 ondas por clique, depois 3 e depois 4."
+      }
+     ]
+    },
+    {
+     "t": "Bends de várias medidas",
+     "b": [
+      {
+       "list": [
+        "Meio-tom: uma casa. Suave.",
+        "Tom: duas casas. O clássico.",
+        "Tom e meio: três casas. Dramático.",
+        "<b>Pre-bend</b>: sobes a corda antes de tocar e só depois a soltas."
+       ]
+      },
+      {
+       "p": "Empurra com três dedos juntos, não com um."
+      }
+     ]
+    },
+    {
+     "t": "Ligar técnicas numa frase",
+     "b": [
+      {
+       "p": "Um truque simples: slide para entrar, hammer-on no meio, bend no ponto alto e vibrato no fim. Quatro notas, quatro técnicas, uma frase completa."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "O que é um pre-bend?",
+     "o": [
+      "Tocar e depois esticar",
+      "Um bend com slide",
+      "Esticar a corda antes de a tocar",
+      "Esticar duas cordas ao mesmo tempo"
+     ],
+     "a": 2,
+     "why": "Só se ouve a descida."
+    },
+    {
+     "q": "2.ª corda, casa 8, com um bend de um tom. Que nota soa?",
+     "o": [
+      "Si",
+      "Sol♯",
+      "Lá",
+      "Sol"
+     ],
+     "a": 2,
+     "why": "Casa 8 é Sol. Mais um tom, Lá."
+    },
+    {
+     "q": "De onde deve vir o movimento do vibrato?",
+     "o": [
+      "Da mão direita",
+      "Do ombro",
+      "Da rotação do pulso",
+      "Só da ponta do dedo"
+     ],
+     "a": 2,
+     "why": "O dedo segura, o pulso roda."
+    }
+   ]
   },
   {
    "id": "projeto-final",
@@ -14125,7 +22116,7 @@
      "h": "O plano"
     },
     {
-     "p": "Vais gravar duas voltas da forma do blues em Lá: na <b>1.ª volta</b> fazes o acompanhamento (A7, D7, E7, em shuffle); na <b>2.ª volta</b> solas sobre um backing track — ou sobre uma gravação tua da 1.ª volta."
+     "p": "O projeto são duas voltas da forma do blues em Lá: na <b>1.ª volta</b> fazes o acompanhamento (A7, D7, E7, em shuffle); na <b>2.ª volta</b> solas sobre um backing track — ou sobre uma gravação tua da 1.ª volta. No vídeo basta uma delas, a que preferires."
     },
     {
      "fig": "blues",
@@ -14238,7 +22229,7 @@
     }
    ],
    "practice": {
-    "goal": "Gravar uma volta de acompanhamento e uma volta de solo sobre o blues em Lá.",
+    "goal": "Tocar uma volta de acompanhamento e uma volta de solo sobre o blues em Lá.",
     "steps": [
      "Escolhe um backing track de blues em Lá (70–90 bpm) ou grava-te a acompanhar.",
      "1.ª volta: acompanhamento A7 – D7 – E7 com shuffle.",
@@ -14246,9 +22237,8 @@
      "Acaba o solo na tónica, com vibrato."
     ],
     "video": [
-     "Uma volta completa de acompanhamento.",
-     "Uma volta completa de solo, a seguir a forma.",
-     "Pelo menos duas técnicas de solo e o final na tónica."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "O instrumento e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "É o teu vídeo de fim de curso — não tem de ser perfeito, tem de ser teu."
@@ -14392,10 +22382,250 @@
       "from": 5,
       "to": 10,
       "secs": 40
+     },
+     {
+      "k": "acordes",
+      "t": "Acompanhamento a 96",
+      "lv": 2,
+      "seq": [
+       "A7",
+       "A7",
+       "A7",
+       "A7",
+       "D7",
+       "D7",
+       "A7",
+       "A7",
+       "E7",
+       "D7",
+       "A7",
+       "E7"
+      ],
+      "bpm": 96,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "notas",
+      "t": "Pergunta e resposta",
+      "lv": 2,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "seq": [
+       [
+        2,
+        8
+       ],
+       [
+        2,
+        5
+       ],
+       [
+        3,
+        7
+       ],
+       [
+        3,
+        5
+       ],
+       [
+        4,
+        7
+       ]
+      ],
+      "bpm": 60,
+      "eco": 1
+     },
+     {
+      "k": "acordes",
+      "t": "A 120, com quick change",
+      "lv": 3,
+      "seq": [
+       "A7",
+       "D7",
+       "A7",
+       "A7",
+       "D7",
+       "D7",
+       "A7",
+       "A7",
+       "E7",
+       "D7",
+       "A7",
+       "E7",
+       "A7"
+      ],
+      "bpm": 120,
+      "beats": 4,
+      "tempo": 1
+     },
+     {
+      "k": "livre",
+      "t": "Três voltas a solar",
+      "lv": 3,
+      "d": "Junta o Dó♯ sobre o A7 e a blue note de passagem.",
+      "pcs": [
+       "A",
+       "C",
+       "C#",
+       "D",
+       "D#",
+       "E",
+       "G"
+      ],
+      "root": "A",
+      "secs": 90,
+      "from": 5,
+      "to": 8
      }
     ]
-   }
+   },
+   "deep": [
+    {
+     "t": "Contar uma história em 12 compassos",
+     "b": [
+      {
+       "list": [
+        "1 a 4: uma ideia simples, repetida.",
+        "5 a 8: a mesma ideia noutro registo.",
+        "9 e 10: o ponto mais alto, com um bend.",
+        "11 e 12: desce e volta a casa."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Lidar com os nervos ao gravar",
+     "b": [
+      {
+       "p": "A primeira gravação sai sempre pior. Grava três seguidas sem ouvir. Depois escolhe. O ouvido de quem escuta perdoa uma nota errada, mas nota logo uma paragem: <b>nunca pares</b>."
+      }
+     ]
+    },
+    {
+     "t": "E agora?",
+     "b": [
+      {
+       "list": [
+        "Aprende um solo de que gostes, nota a nota, de ouvido.",
+        "Toca com outras pessoas, mesmo que saibas pouco.",
+        "Muda de tom: faz este blues em Mi, em Sol e em Dó.",
+        "Escreve um tema teu com o que aprendeste."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Em que compassos costuma estar o ponto mais alto de um solo de 12 compassos?",
+     "o": [
+      "12",
+      "9 e 10",
+      "1 e 2",
+      "5 e 6"
+     ],
+     "a": 1,
+     "why": "É onde a harmonia tem mais tensão: V e IV."
+    },
+    {
+     "q": "Queres o mesmo blues em Sol. Quais são os acordes?",
+     "o": [
+      "G7, C7 e E7",
+      "G7, C7 e D7",
+      "G7, B7 e D7",
+      "G7, A7 e D7"
+     ],
+     "a": 1,
+     "why": "I, IV e V de Sol."
+    },
+    {
+     "q": "Falhas uma nota a meio da gravação. O que é melhor?",
+     "o": [
+      "Tocar mais depressa para compensar",
+      "Continuar sem perder o tempo",
+      "Parar e recomeçar logo",
+      "Repetir o compasso"
+     ],
+     "a": 1,
+     "why": "O tempo é o que mais se ouve."
+    }
+   ]
   }
  ],
- "id": "guitarra"
+ "id": "guitarra",
+ "modules": [
+  {
+   "t": "Primeiros passos",
+   "d": "Afinar, segurar a guitarra e conhecer o braço",
+   "ids": [
+    "primeiros-passos",
+    "postura",
+    "mao-esquerda",
+    "notas-braco",
+    "meios-tons"
+   ]
+  },
+  {
+   "t": "Acordes e canções",
+   "d": "Os primeiros acordes, a batida e uma canção inteira",
+   "ids": [
+    "primeiros-acordes",
+    "acordes-maiores",
+    "ritmo",
+    "sol-e-do",
+    "primeira-cancao"
+   ]
+  },
+  {
+   "t": "Blues e dedos",
+   "d": "Improvisar, o blues, o dedilhado e ritmos novos",
+   "ids": [
+    "pentatonica",
+    "blues",
+    "dedilhado",
+    "ritmo-avancado"
+   ]
+  },
+  {
+   "t": "Rock e pestanas",
+   "d": "Power chords, pestanas e mudar de tom",
+   "ids": [
+    "power-chords",
+    "pestana",
+    "capotraste"
+   ]
+  },
+  {
+   "t": "Escalas",
+   "d": "A maior, os intervalos e as três menores",
+   "ids": [
+    "escala-maior",
+    "intervalos",
+    "escala-menor",
+    "escalas-menores"
+   ]
+  },
+  {
+   "t": "Harmonia",
+   "d": "Como se constroem e se ligam os acordes",
+   "ids": [
+    "construir-acordes",
+    "campo-harmonico",
+    "acordes-setima",
+    "circulo-quintas"
+   ]
+  },
+  {
+   "t": "Solista",
+   "d": "Formas, arpejos, modos, técnicas e o projeto final",
+   "ids": [
+    "pentatonica-formas",
+    "arpejos",
+    "modos",
+    "mapa-escalas",
+    "tecnicas-solo",
+    "projeto-final"
+   ]
+  }
+ ]
 }

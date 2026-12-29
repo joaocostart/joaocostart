@@ -253,9 +253,8 @@
      "Toca todos os Fás (a branca logo à esquerda do grupo de 3 pretas)."
     ],
     "video": [
-     "Todos os Dós do teclado.",
-     "A oitava do Dó central com os nomes ditos em voz alta.",
-     "Todos os Fás."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Não precisas de pressa — esta aula é sobre orientação."
@@ -348,6 +347,131 @@
       "any": 1,
       "from": 48,
       "to": 83
+     },
+     {
+      "k": "procura",
+      "t": "Baralhadas: todas as brancas",
+      "lv": 2,
+      "seq": [
+       64,
+       71,
+       65,
+       69,
+       62,
+       67,
+       60
+      ],
+      "any": 1,
+      "from": 48,
+      "to": 84,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Saltos de olhos no nome",
+      "lv": 2,
+      "d": "A tempo. Uma nota por clique.",
+      "notes": [
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        71,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        72,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 58,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "procura",
+      "t": "Agora com as pretas",
+      "lv": 3,
+      "seq": [
+       66,
+       70,
+       61,
+       68,
+       64,
+       63,
+       71,
+       65
+      ],
+      "any": 1,
+      "from": 48,
+      "to": 84,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Repete de ouvido",
+      "lv": 3,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "notes": [
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ]
+      ],
+      "bpm": 66,
+      "eco": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -415,7 +539,68 @@
       ]
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Porque é que o teclado tem este desenho",
+     "b": [
+      {
+       "p": "As teclas pretas em grupos de 2 e 3 servem para os teus dedos se orientarem sem olhar. Fecha os olhos, passa a mão e sente: duas pretas, depois três. O Dó está sempre à esquerda das duas. O Fá, à esquerda das três."
+      }
+     ]
+    },
+    {
+     "t": "As oitavas têm número",
+     "b": [
+      {
+       "p": "O Dó central chama-se <b>Dó 4</b> (C4). O seguinte é o Dó 5. Um piano completo tem 88 teclas: vai do Lá 0 ao Dó 8. Um teclado de 61 vai normalmente do Dó 2 ao Dó 7."
+      }
+     ]
+    },
+    {
+     "t": "O que se passa dentro do piano",
+     "b": [
+      {
+       "p": "Ao carregar numa tecla, um martelo de feltro bate nas cordas e volta logo atrás. Quando largas, um abafador cala a corda. Por isso, carregar com mais força depois da nota soar <b>já não muda nada</b>: só conta a velocidade com que a tecla desce."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quantas teclas pretas há numa oitava?",
+     "o": [
+      "6",
+      "5",
+      "12",
+      "7"
+     ],
+     "a": 1,
+     "why": "2 + 3 = 5."
+    },
+    {
+     "q": "Que nota está quatro teclas brancas à direita do Dó, sem contar o Dó?",
+     "o": [
+      "Fá",
+      "Sol",
+      "Lá",
+      "Mi"
+     ],
+     "a": 1,
+     "why": "Ré, Mi, Fá, Sol."
+    },
+    {
+     "q": "Quantos meios-tons há entre o Dó central e o Dó 6?",
+     "o": [
+      "12",
+      "16",
+      "14",
+      "24"
+     ],
+     "a": 3,
+     "why": "São duas oitavas: 2 × 12."
+    }
+   ]
   },
   {
    "id": "postura-piano",
@@ -580,8 +765,8 @@
      "Metrónomo a 60 bpm, uma nota por clique."
     ],
     "video": [
-     "Grava de lado, para se ver a postura (costas, braço e pulso).",
-     "O exercício com cada mão."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Mais vale lento e igual do que rápido e aos solavancos."
@@ -919,6 +1104,271 @@
       "hand": "r",
       "bpm": 72,
       "d": "Três voltas seguidas, todas as notas com o mesmo peso."
+     },
+     {
+      "k": "notas",
+      "t": "Dedos salteados",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        60,
+        2,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 66,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "O mesmo na esquerda",
+      "lv": 2,
+      "notes": [
+       [
+        48,
+        0.5,
+        5
+       ],
+       [
+        52,
+        0.5,
+        3
+       ],
+       [
+        50,
+        0.5,
+        4
+       ],
+       [
+        53,
+        0.5,
+        2
+       ],
+       [
+        52,
+        0.5,
+        3
+       ],
+       [
+        55,
+        0.5,
+        1
+       ],
+       [
+        53,
+        0.5,
+        2
+       ],
+       [
+        50,
+        0.5,
+        4
+       ],
+       [
+        48,
+        2,
+        5
+       ]
+      ],
+      "hand": "l",
+      "bpm": 60,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Cinco dedos a 100",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        60,
+        2,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 100,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Só o 3, o 4 e o 5",
+      "lv": 3,
+      "d": "Os dedos mais difíceis, com o mesmo som.",
+      "notes": [
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        64,
+        2,
+        3
+       ]
+      ],
+      "hand": "r",
+      "bpm": 72,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -1030,7 +1480,75 @@
       "label": "metrónomo a 60"
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Peso, não força",
+     "b": [
+      {
+       "p": "Levanta o braço, relaxa-o e deixa-o cair no teclado com um dedo firme. Esse som cheio, sem esforço, é o <b>peso do braço</b>. Se a tua mão fica dura, estás a usar músculo onde devias usar peso."
+      }
+     ]
+    },
+    {
+     "t": "O 4 e o 5 precisam de carinho",
+     "b": [
+      {
+       "p": "O dedo 4 partilha tendões com o 3 e com o 5: nunca vai ser tão livre como o 2. Não o forces a levantar alto. Trabalha a <b>igualdade de som</b>, devagar."
+      }
+     ]
+    },
+    {
+     "t": "Sinais para parar",
+     "b": [
+      {
+       "list": [
+        "Dor no pulso ou no antebraço: para logo.",
+        "Ombros a subir: respira e larga os braços.",
+        "Dedo mindinho deitado: baixa a velocidade."
+       ]
+      },
+      {
+       "p": "Cinco minutos bem feitos valem mais do que uma hora tensa."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Depois de a nota já estar a soar, carregar mais na tecla…",
+     "o": [
+      "Muda a afinação",
+      "Aumenta o volume",
+      "Não muda o som",
+      "Prolonga a nota"
+     ],
+     "a": 2,
+     "why": "Só conta a velocidade com que a tecla desce."
+    },
+    {
+     "q": "Na mão esquerda em Dó–Ré–Mi–Fá–Sol, que dedo toca o Fá?",
+     "o": [
+      "3",
+      "4",
+      "1",
+      "2"
+     ],
+     "a": 3,
+     "why": "5 = Dó, 4 = Ré, 3 = Mi, 2 = Fá, 1 = Sol."
+    },
+    {
+     "q": "Porque é que o dedo 4 parece mais fraco?",
+     "o": [
+      "Partilha tendões com os dedos do lado",
+      "Fica sempre nas teclas pretas",
+      "É o mais curto",
+      "Não tem músculos"
+     ],
+     "a": 0,
+     "why": "Não se move com tanta independência."
+    }
+   ]
   },
   {
    "id": "posicao-de-do",
@@ -1312,8 +1830,8 @@
      "Toca-a duas vezes seguidas, com um tempo constante."
     ],
     "video": [
-     "A mão direita na posição de Dó.",
-     "A melodia duas vezes seguidas."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se te enganares, continua — o importante é manter o tempo."
@@ -1526,6 +2044,240 @@
       "any": 1,
       "from": 60,
       "to": 71
+     },
+     {
+      "k": "notas",
+      "t": "Mary na posição de Sol",
+      "lv": 2,
+      "notes": [
+       [
+        71,
+        1,
+        3
+       ],
+       [
+        69,
+        1,
+        2
+       ],
+       [
+        67,
+        1,
+        1
+       ],
+       [
+        69,
+        1,
+        2
+       ],
+       [
+        71,
+        1,
+        3
+       ],
+       [
+        71,
+        1,
+        3
+       ],
+       [
+        71,
+        2,
+        3
+       ],
+       [
+        69,
+        1,
+        2
+       ],
+       [
+        69,
+        1,
+        2
+       ],
+       [
+        69,
+        2,
+        2
+       ],
+       [
+        71,
+        1,
+        3
+       ],
+       [
+        74,
+        1,
+        5
+       ],
+       [
+        74,
+        2,
+        5
+       ]
+      ],
+      "hand": "r",
+      "bpm": 92,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Repete de ouvido",
+      "lv": 2,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "notes": [
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ]
+      ],
+      "bpm": 66,
+      "eco": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Saltos rápidos",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        65,
+        0.5,
+        4
+       ],
+       [
+        67,
+        0.5,
+        5
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        60,
+        2,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 76,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Uma frase mais longa",
+      "lv": 3,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "notes": [
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ]
+      ],
+      "bpm": 66,
+      "eco": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -1833,7 +2585,72 @@
       "label": "metrónomo a 80"
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Mudar a posição de sítio",
+     "b": [
+      {
+       "p": "Os mesmos cinco dedos servem noutros lugares. Põe o polegar no Sol: tens Sol, Lá, Si, Dó, Ré. Toca “Mary had a little lamb” aí e a melodia é a mesma, só mais aguda. Isto chama-se <b>transpor</b>."
+      }
+     ]
+    },
+    {
+     "t": "Memória dos dedos",
+     "b": [
+      {
+       "p": "Uma melodia aprende-se por distâncias: “passo, passo, salto”. Se só decorares os nomes, perdes-te quando mudares de posição."
+      }
+     ]
+    },
+    {
+     "t": "Olhar em frente",
+     "b": [
+      {
+       "list": [
+        "Olha para as teclas só antes de começar.",
+        "Depois olha para a pauta ou para a parede.",
+        "Se falhares, encontra a tecla pelo toque, com as pretas como guia."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Com o polegar da mão direita no Sol, que nota toca o dedo 5?",
+     "o": [
+      "Si",
+      "Ré",
+      "Mi",
+      "Dó"
+     ],
+     "a": 1,
+     "why": "Sol, Lá, Si, Dó, Ré."
+    },
+    {
+     "q": "Mi – Ré – Dó – Ré transposto para começar em Si é…",
+     "o": [
+      "Si – Dó – Ré – Dó",
+      "Si – Sol – Mi – Sol",
+      "Si – Lá – Fá – Lá",
+      "Si – Lá – Sol – Lá"
+     ],
+     "a": 3,
+     "why": "Desce passo, desce passo, sobe passo."
+    },
+    {
+     "q": "Que intervalo faz a mão entre o dedo 1 e o dedo 5, na posição de Dó?",
+     "o": [
+      "5.ª perfeita",
+      "4.ª perfeita",
+      "6.ª maior",
+      "Oitava"
+     ],
+     "a": 0,
+     "why": "De Dó a Sol."
+    }
+   ]
   },
   {
    "id": "ler-pauta",
@@ -2098,8 +2915,8 @@
      "Toca duas vezes sem parar."
     ],
     "video": [
-     "A contagem em voz alta enquanto tocas.",
-     "A linha completa, duas vezes."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "As mínimas e a semibreve têm de durar até ao fim — não largues a tecla antes do tempo."
@@ -2252,6 +3069,323 @@
       "staff": "sol",
       "hide": 1,
       "d": "Agora com as notas da oitava toda."
+     },
+     {
+      "k": "notas",
+      "t": "Lê com saltos",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ],
+       [
+        67,
+        2,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        72,
+        1,
+        null
+       ],
+       [
+        71,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 60,
+      "staff": "sol",
+      "hide": 1,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Ritmos misturados",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        69,
+        2,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        60,
+        2,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 66,
+      "staff": "sol",
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Até ao Fá de cima",
+      "lv": 3,
+      "d": "Sem nomes e a tempo.",
+      "notes": [
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        71,
+        1,
+        null
+       ],
+       [
+        74,
+        1,
+        null
+       ],
+       [
+        77,
+        1,
+        null
+       ],
+       [
+        76,
+        1,
+        null
+       ],
+       [
+        72,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        74,
+        1,
+        null
+       ],
+       [
+        71,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        60,
+        4,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 63,
+      "staff": "sol",
+      "hide": 1,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Leitura rápida",
+      "lv": 3,
+      "notes": [
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        72,
+        1,
+        null
+       ],
+       [
+        71,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        60,
+        2,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 66,
+      "staff": "sol",
+      "hide": 1,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -2384,7 +3518,75 @@
       "cap": "Semínimas, mínimas e uma semibreve no fim. Os números dourados são os dedos."
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Notas-farol",
+     "b": [
+      {
+       "p": "Não contes linha a linha. Decora três <b>faróis</b> e lê a partir deles:"
+      },
+      {
+       "list": [
+        "Dó central: linha suplementar por baixo",
+        "Sol: 2.ª linha, onde a clave se enrola",
+        "Dó agudo: 3.º espaço"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Ler por distâncias",
+     "b": [
+      {
+       "p": "De linha para espaço é um passo. De linha para linha é um salto de terceira. Quem lê bem não diz os nomes todos: vê <b>desenhos que sobem e descem</b>."
+      }
+     ]
+    },
+    {
+     "t": "Um tempo de avanço",
+     "b": [
+      {
+       "p": "Enquanto tocas uma nota, os olhos já devem estar na seguinte. Tapa com um cartão o compasso que estás a tocar e obriga-te a olhar para a frente."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Na clave de sol, que nota está no 4.º espaço (a contar de baixo)?",
+     "o": [
+      "Ré",
+      "Fá",
+      "Mi",
+      "Dó"
+     ],
+     "a": 2,
+     "why": "Espaços: Fá, Lá, Dó, Mi."
+    },
+    {
+     "q": "Entre duas notas em linhas vizinhas, o intervalo é…",
+     "o": [
+      "Uma 3.ª",
+      "Uma 2.ª",
+      "Uma 5.ª",
+      "Uma 4.ª"
+     ],
+     "a": 0,
+     "why": "Salta-se o espaço do meio."
+    },
+    {
+     "q": "Quantas colcheias duram o mesmo que uma semibreve?",
+     "o": [
+      "8",
+      "4",
+      "16",
+      "6"
+     ],
+     "a": 0,
+     "why": "Semibreve = 4 tempos, e cada tempo tem 2 colcheias."
+    }
+   ]
   },
   {
    "id": "ritmo-pausas",
@@ -2659,8 +3861,8 @@
      "Repete os dois sem parar."
     ],
     "video": [
-     "A contagem em voz alta.",
-     "Os dois exemplos tocados."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Nas pausas, levanta mesmo a mão — o silêncio tem de se ouvir."
@@ -2791,6 +3993,227 @@
       "bpm": 76,
       "staff": "sol",
       "meter": 3
+     },
+     {
+      "k": "notas",
+      "t": "Semínima com ponto",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        1.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        65,
+        1.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        62,
+        2,
+        null
+       ],
+       [
+        64,
+        1.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        60,
+        3,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 72,
+      "staff": "sol",
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Pausas nos tempos fortes",
+      "lv": 2,
+      "strum": [
+       "",
+       "●",
+       "●",
+       "",
+       "●",
+       "●",
+       "",
+       "●"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 72,
+      "bars": 4,
+      "per": 2,
+      "pn": 1,
+      "m": 60
+     },
+     {
+      "k": "notas",
+      "t": "Uma valsa com pausas",
+      "lv": 3,
+      "notes": [
+       [
+        67,
+        2,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        null,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        69,
+        1.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        64,
+        2,
+        null
+       ],
+       [
+        null,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        71,
+        1,
+        null
+       ],
+       [
+        72,
+        3,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 88,
+      "staff": "sol",
+      "tempo": 1,
+      "meter": 3,
+      "pn": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Só nos “e”",
+      "lv": 3,
+      "d": "O número é silêncio. Toca só no “e”.",
+      "strum": [
+       "",
+       "●",
+       "",
+       "●",
+       "",
+       "●",
+       "",
+       "●"
+      ],
+      "count": [
+       "1",
+       "e",
+       "2",
+       "e",
+       "3",
+       "e",
+       "4",
+       "e"
+      ],
+      "bpm": 76,
+      "bars": 4,
+      "per": 2,
+      "pn": 1,
+      "m": 60
      }
     ],
     "stepFigs": {
@@ -2913,7 +4336,78 @@
       "label": "metrónomo a 70"
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "O ponto, passo a passo",
+     "b": [
+      {
+       "p": "O ponto junta <b>metade</b> do valor da nota."
+      },
+      {
+       "list": [
+        "Semibreve com ponto: 4 + 2 = 6 tempos",
+        "Mínima com ponto: 2 + 1 = 3 tempos",
+        "Semínima com ponto: 1 + ½ = 1½ tempo"
+       ]
+      },
+      {
+       "p": "Depois de uma semínima com ponto vem quase sempre uma colcheia, para fechar os dois tempos."
+      }
+     ]
+    },
+    {
+     "t": "A anacrusa",
+     "b": [
+      {
+       "p": "Muitas melodias começam <b>antes</b> do tempo 1. “Parabéns a você” é assim: as primeiras sílabas são o fim de um compasso incompleto. Conta 1–2 em silêncio e entra no 3."
+      }
+     ]
+    },
+    {
+     "t": "Sentir a valsa",
+     "b": [
+      {
+       "p": "Em 3/4 o tempo 1 cai para o chão e o 2 e o 3 são leves. Na mão esquerda faz-se “baixo – acorde – acorde”: <b>pum</b>-chá-chá."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quanto dura uma semínima com ponto mais uma colcheia?",
+     "o": [
+      "2½ tempos",
+      "2 tempos",
+      "1½ tempo",
+      "3 tempos"
+     ],
+     "a": 1,
+     "why": "1½ + ½ = 2."
+    },
+    {
+     "q": "O que é uma anacrusa?",
+     "o": [
+      "Notas antes do primeiro tempo forte",
+      "Uma pausa no fim",
+      "Uma nota muito curta",
+      "Um compasso com três tempos"
+     ],
+     "a": 0,
+     "why": "“Parabéns a você” começa assim."
+    },
+    {
+     "q": "Num compasso 3/4 tens uma mínima. Que pausa falta para o encher?",
+     "o": [
+      "Pausa de colcheia",
+      "Pausa de semínima",
+      "Nenhuma",
+      "Pausa de mínima"
+     ],
+     "a": 1,
+     "why": "2 + 1 = 3."
+    }
+   ]
   },
   {
    "id": "primeira-melodia",
@@ -3280,8 +4774,8 @@
      "Se conseguires, sobe para 90 bpm."
     ],
     "video": [
-     "A peça completa, do início ao fim.",
-     "A mão direita visível."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Pequenos enganos não fazem mal; o importante é não parar."
@@ -3871,6 +5365,376 @@
       "hand": "r",
       "bpm": 70,
       "d": "Frases 1, 2, 3 e 2, sem parar."
+     },
+     {
+      "k": "notas",
+      "t": "Frases 1 e 2 a 96",
+      "lv": 2,
+      "notes": [
+       [
+        64,
+        1,
+        3
+       ],
+       [
+        64,
+        1,
+        3
+       ],
+       [
+        65,
+        1,
+        4
+       ],
+       [
+        67,
+        1,
+        5
+       ],
+       [
+        67,
+        1,
+        5
+       ],
+       [
+        65,
+        1,
+        4
+       ],
+       [
+        64,
+        1,
+        3
+       ],
+       [
+        62,
+        1,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ],
+       [
+        60,
+        1,
+        1
+       ],
+       [
+        62,
+        1,
+        2
+       ],
+       [
+        64,
+        1,
+        3
+       ],
+       [
+        64,
+        1.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        62,
+        2,
+        2
+       ],
+       [
+        64,
+        1,
+        3
+       ],
+       [
+        64,
+        1,
+        3
+       ],
+       [
+        65,
+        1,
+        4
+       ],
+       [
+        67,
+        1,
+        5
+       ],
+       [
+        67,
+        1,
+        5
+       ],
+       [
+        65,
+        1,
+        4
+       ],
+       [
+        64,
+        1,
+        3
+       ],
+       [
+        62,
+        1,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ],
+       [
+        60,
+        1,
+        1
+       ],
+       [
+        62,
+        1,
+        2
+       ],
+       [
+        64,
+        1,
+        3
+       ],
+       [
+        62,
+        1.5,
+        2
+       ],
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        60,
+        2,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 96,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "De ouvido: o início da frase 3",
+      "lv": 2,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "notes": [
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ]
+      ],
+      "bpm": 66,
+      "eco": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Em Sol maior",
+      "lv": 3,
+      "d": "A mesma melodia, com o polegar no Sol.",
+      "notes": [
+       [
+        71,
+        1,
+        3
+       ],
+       [
+        71,
+        1,
+        3
+       ],
+       [
+        72,
+        1,
+        4
+       ],
+       [
+        74,
+        1,
+        5
+       ],
+       [
+        74,
+        1,
+        5
+       ],
+       [
+        72,
+        1,
+        4
+       ],
+       [
+        71,
+        1,
+        3
+       ],
+       [
+        69,
+        1,
+        2
+       ],
+       [
+        67,
+        1,
+        1
+       ],
+       [
+        67,
+        1,
+        1
+       ],
+       [
+        69,
+        1,
+        2
+       ],
+       [
+        71,
+        1,
+        3
+       ],
+       [
+        71,
+        1.5,
+        3
+       ],
+       [
+        69,
+        0.5,
+        2
+       ],
+       [
+        69,
+        2,
+        2
+       ]
+      ],
+      "hand": "r",
+      "bpm": 84,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Com a mão esquerda",
+      "lv": 3,
+      "notes": [
+       [
+        52,
+        1,
+        3
+       ],
+       [
+        52,
+        1,
+        3
+       ],
+       [
+        53,
+        1,
+        2
+       ],
+       [
+        55,
+        1,
+        1
+       ],
+       [
+        55,
+        1,
+        1
+       ],
+       [
+        53,
+        1,
+        2
+       ],
+       [
+        52,
+        1,
+        3
+       ],
+       [
+        50,
+        1,
+        4
+       ],
+       [
+        48,
+        1,
+        5
+       ],
+       [
+        48,
+        1,
+        5
+       ],
+       [
+        50,
+        1,
+        4
+       ],
+       [
+        52,
+        1,
+        3
+       ],
+       [
+        50,
+        1.5,
+        4
+       ],
+       [
+        48,
+        0.5,
+        5
+       ],
+       [
+        48,
+        2,
+        5
+       ]
+      ],
+      "hand": "l",
+      "bpm": 80,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -4159,7 +6023,72 @@
       "label": "metrónomo a 90"
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Uma frase tem direção",
+     "b": [
+      {
+       "p": "Escolhe a nota mais importante de cada frase e caminha até ela. Na Ode, é o Sol da primeira descida. Antes dela cresce um pouco, depois descansa."
+      }
+     ]
+    },
+    {
+     "t": "Beethoven já não a ouviu",
+     "b": [
+      {
+       "p": "A “Ode à Alegria” é do último andamento da <b>9.ª Sinfonia</b>, estreada em 1824, em Viena. Beethoven estava quase totalmente surdo. Hoje é o hino da Europa."
+      }
+     ]
+    },
+    {
+     "t": "Decorar por partes",
+     "b": [
+      {
+       "list": [
+        "A – A’ – B – A’: só há três frases diferentes.",
+        "Estuda primeiro o fim, e assim vais sempre para o que já sabes.",
+        "Sabes de cor quando consegues começar em qualquer frase."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que forma tem a melodia da aula?",
+     "o": [
+      "A – B – C – D",
+      "A – B – A – B",
+      "A – A’ – B – A’",
+      "A – A – A – A"
+     ],
+     "a": 2,
+     "why": "A frase do meio (B) é a única muito diferente."
+    },
+    {
+     "q": "De que sinfonia vem a “Ode à Alegria”?",
+     "o": [
+      "6.ª",
+      "5.ª",
+      "9.ª",
+      "3.ª"
+     ],
+     "a": 2,
+     "why": "Último andamento, com coro."
+    },
+    {
+     "q": "A peça tem 16 compassos de 4/4. A 80 bpm dura cerca de…",
+     "o": [
+      "48 segundos",
+      "64 segundos",
+      "32 segundos",
+      "20 segundos"
+     ],
+     "a": 0,
+     "why": "64 tempos × 0,75 s = 48 s."
+    }
+   ]
   },
   {
    "id": "ritmo-avancado-piano",
@@ -4697,8 +6626,8 @@
      "Bónus: “Row, row, row your boat” em 6/8."
     ],
     "video": [
-     "As três divisões (2, 3 e 4 notas por tempo) seguidas, com o metrónomo a soar.",
-     "O exemplo de síncopa."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Diz as palavras em voz alta enquanto tocas — parece infantil, mas funciona mesmo.",
@@ -4880,6 +6809,169 @@
       ],
       "hand": "r",
       "bpm": 60
+     },
+     {
+      "k": "ritmo",
+      "t": "O galope",
+      "lv": 2,
+      "d": "Colcheia e duas semicolcheias.",
+      "strum": [
+       "●",
+       "",
+       "●",
+       "●"
+      ],
+      "count": [
+       "1",
+       "ta",
+       "e",
+       "ta"
+      ],
+      "bpm": 60,
+      "bars": 8,
+      "per": 4,
+      "pn": 1,
+      "m": 60
+     },
+     {
+      "k": "ritmo",
+      "t": "Ritmo de marcha",
+      "lv": 2,
+      "d": "Colcheia com ponto e semicolcheia.",
+      "strum": [
+       "●",
+       "",
+       "",
+       "●"
+      ],
+      "count": [
+       "1",
+       "ta",
+       "e",
+       "ta"
+      ],
+      "bpm": 60,
+      "bars": 8,
+      "per": 4,
+      "pn": 1,
+      "m": 60
+     },
+     {
+      "k": "ritmo",
+      "t": "Síncopa de semicolcheias",
+      "lv": 3,
+      "strum": [
+       "●",
+       "●",
+       "",
+       "●",
+       "●",
+       "",
+       "●",
+       "●"
+      ],
+      "count": [
+       "1",
+       "ta",
+       "e",
+       "ta",
+       "2",
+       "ta",
+       "e",
+       "ta"
+      ],
+      "bpm": 58,
+      "bars": 6,
+      "per": 4,
+      "pn": 1,
+      "m": 60
+     },
+     {
+      "k": "ritmo",
+      "t": "Swing em tercinas",
+      "lv": 3,
+      "strum": [
+       "●",
+       "",
+       "●",
+       "●",
+       "",
+       "●"
+      ],
+      "count": [
+       "1",
+       "na",
+       "na",
+       "2",
+       "na",
+       "na"
+      ],
+      "bpm": 92,
+      "bars": 6,
+      "per": 3,
+      "pn": 1,
+      "m": 60
+     },
+     {
+      "k": "notas",
+      "t": "Escala em semicolcheias",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.25,
+        1
+       ],
+       [
+        62,
+        0.25,
+        2
+       ],
+       [
+        64,
+        0.25,
+        3
+       ],
+       [
+        65,
+        0.25,
+        4
+       ],
+       [
+        67,
+        1,
+        5
+       ],
+       [
+        67,
+        0.25,
+        5
+       ],
+       [
+        65,
+        0.25,
+        4
+       ],
+       [
+        64,
+        0.25,
+        3
+       ],
+       [
+        62,
+        0.25,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 46,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -5271,7 +7363,76 @@
       "cap": "O início da canção tradicional “Row, row, row your boat”, em 6/8. Conta “1 2 3 4 5 6” e repara que o balanço tem dois apoios por compasso."
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Os desenhos da semicolcheia",
+     "b": [
+      {
+       "p": "Num tempo cabem quatro. Se juntares algumas, aparecem desenhos novos:"
+      },
+      {
+       "list": [
+        "Colcheia + 2 semicolcheias: galope",
+        "2 semicolcheias + colcheia: galope ao contrário",
+        "Semicolcheia + colcheia + semicolcheia: síncopa",
+        "Colcheia com ponto + semicolcheia: marcha"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Três contra dois",
+     "b": [
+      {
+       "p": "Uma mão faz tercinas e a outra colcheias. A ordem é: <b>juntas – três – dois – três</b>. Bate na mesa até sair sem pensar. Chopin e Brahms estão cheios disto."
+      }
+     ]
+    },
+    {
+     "t": "Swing",
+     "b": [
+      {
+       "p": "No jazz, duas colcheias escritas iguais tocam-se desiguais: a primeira dura cerca de dois terços do tempo. Escreve-se a direito e toca-se a balançar."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Colcheia com ponto + semicolcheia dura…",
+     "o": [
+      "¾ de tempo",
+      "1 tempo",
+      "1½ tempo",
+      "2 tempos"
+     ],
+     "a": 1,
+     "why": "¾ + ¼ = 1."
+    },
+    {
+     "q": "Em 6/8, quantas semicolcheias cabem num compasso?",
+     "o": [
+      "16",
+      "8",
+      "6",
+      "12"
+     ],
+     "a": 3,
+     "why": "6 colcheias × 2."
+    },
+    {
+     "q": "Em “três contra dois”, quantas vezes as mãos tocam juntas por tempo?",
+     "o": [
+      "2",
+      "0",
+      "3",
+      "1"
+     ],
+     "a": 3,
+     "why": "Só no início do tempo."
+    }
+   ]
   },
   {
    "id": "mao-esquerda-piano",
@@ -5547,8 +7708,8 @@
      "Repete os baixos duas vezes."
     ],
     "video": [
-     "O exercício com a mão esquerda.",
-     "A linha de baixos, a contar em voz alta."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Mantém a mão em concha também na esquerda."
@@ -5747,6 +7908,278 @@
       "staff": "fa",
       "hide": 1,
       "d": "Os nomes estão escondidos. Dica: a 4.ª linha, a que passa entre os dois pontinhos, é o Fá."
+     },
+     {
+      "k": "notas",
+      "t": "Lê a clave de fá com saltos",
+      "lv": 2,
+      "notes": [
+       [
+        48,
+        1,
+        null
+       ],
+       [
+        52,
+        1,
+        null
+       ],
+       [
+        55,
+        1,
+        null
+       ],
+       [
+        52,
+        1,
+        null
+       ],
+       [
+        53,
+        1,
+        null
+       ],
+       [
+        57,
+        1,
+        null
+       ],
+       [
+        55,
+        2,
+        null
+       ],
+       [
+        47,
+        1,
+        null
+       ],
+       [
+        50,
+        1,
+        null
+       ],
+       [
+        55,
+        1,
+        null
+       ],
+       [
+        53,
+        1,
+        null
+       ],
+       [
+        52,
+        1,
+        null
+       ],
+       [
+        50,
+        1,
+        null
+       ],
+       [
+        48,
+        2,
+        null
+       ]
+      ],
+      "hand": "l",
+      "bpm": 60,
+      "staff": "fa",
+      "hide": 1,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Baixo a andar",
+      "lv": 2,
+      "d": "Walking bass: uma nota por tempo.",
+      "notes": [
+       [
+        48,
+        1,
+        null
+       ],
+       [
+        52,
+        1,
+        null
+       ],
+       [
+        55,
+        1,
+        null
+       ],
+       [
+        57,
+        1,
+        null
+       ],
+       [
+        53,
+        1,
+        null
+       ],
+       [
+        57,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        57,
+        1,
+        null
+       ],
+       [
+        55,
+        1,
+        null
+       ],
+       [
+        53,
+        1,
+        null
+       ],
+       [
+        50,
+        1,
+        null
+       ],
+       [
+        47,
+        1,
+        null
+       ],
+       [
+        48,
+        4,
+        null
+       ]
+      ],
+      "hand": "l",
+      "bpm": 80,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Colcheias na esquerda",
+      "lv": 3,
+      "notes": [
+       [
+        48,
+        0.5,
+        5
+       ],
+       [
+        50,
+        0.5,
+        4
+       ],
+       [
+        52,
+        0.5,
+        3
+       ],
+       [
+        53,
+        0.5,
+        2
+       ],
+       [
+        55,
+        0.5,
+        1
+       ],
+       [
+        53,
+        0.5,
+        2
+       ],
+       [
+        52,
+        0.5,
+        3
+       ],
+       [
+        50,
+        0.5,
+        4
+       ],
+       [
+        52,
+        0.5,
+        3
+       ],
+       [
+        53,
+        0.5,
+        2
+       ],
+       [
+        55,
+        0.5,
+        1
+       ],
+       [
+        52,
+        0.5,
+        3
+       ],
+       [
+        48,
+        2,
+        5
+       ]
+      ],
+      "hand": "l",
+      "bpm": 88,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "De ouvido, nos graves",
+      "lv": 3,
+      "d": "Ouve a frase e repete-a de ouvido. Só te digo a primeira nota.",
+      "notes": [
+       [
+        48,
+        1,
+        null
+       ],
+       [
+        55,
+        1,
+        null
+       ],
+       [
+        52,
+        1,
+        null
+       ],
+       [
+        53,
+        1,
+        null
+       ],
+       [
+        50,
+        1,
+        null
+       ]
+      ],
+      "bpm": 66,
+      "eco": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -5861,7 +8294,80 @@
       "cap": "Semibreves: Dó – Fá – Sol – Dó, 4 tempos cada."
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Faróis da clave de fá",
+     "b": [
+      {
+       "list": [
+        "Fá: 4.ª linha, entre os dois pontos da clave",
+        "Dó central: linha suplementar por cima",
+        "Sol: 1.ª linha, em baixo",
+        "Dó: 2.º espaço"
+       ]
+      },
+      {
+       "p": "As linhas são Sol, Si, Ré, Fá e Lá. Os espaços são Lá, Dó, Mi e Sol."
+      }
+     ]
+    },
+    {
+     "t": "O baixo é o chão",
+     "b": [
+      {
+       "p": "A nota mais grave decide como o ouvido entende tudo o que está por cima. Se tocares Mi e Sol com Dó em baixo, é Dó maior. Com Mi em baixo, já parece <b>Mi menor incompleto</b>."
+      }
+     ]
+    },
+    {
+     "t": "Treinar a mão mais fraca",
+     "b": [
+      {
+       "list": [
+        "Aquece sempre com a esquerda primeiro.",
+        "Toca melodias da direita com a esquerda.",
+        "Usa-a em tarefas simples do dia a dia."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Na clave de fá, que nota está na 1.ª linha (em baixo)?",
+     "o": [
+      "Si",
+      "Lá",
+      "Sol",
+      "Fá"
+     ],
+     "a": 2,
+     "why": "Sol, Si, Ré, Fá, Lá."
+    },
+    {
+     "q": "Na clave de fá, que nota está no 2.º espaço?",
+     "o": [
+      "Dó",
+      "Si",
+      "Mi",
+      "Lá"
+     ],
+     "a": 0,
+     "why": "Espaços: Lá, Dó, Mi, Sol."
+    },
+    {
+     "q": "Dó – Fá – Sol – Dó como baixos correspondem a que graus?",
+     "o": [
+      "I – ii – V – I",
+      "I – V – IV – I",
+      "I – IV – V – I",
+      "I – iii – IV – I"
+     ],
+     "a": 2,
+     "why": "Dó 1, Fá 4, Sol 5."
+    }
+   ]
   },
   {
    "id": "sustenidos-bemois",
@@ -6191,8 +8697,8 @@
      "Bónus: a escala de Sol maior com a mão esquerda (5 4 3 2 1 · 3 2 1)."
     ],
     "video": [
-     "A escala de Sol maior.",
-     "Os nomes das teclas pretas."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "O Fá♯ toca-se com o dedo 4 — prepara-o antes de lá chegares."
@@ -6381,6 +8887,270 @@
       ],
       "hand": "l",
       "bpm": 60
+     },
+     {
+      "k": "procura",
+      "t": "As pretas pelos dois nomes",
+      "lv": 2,
+      "seq": [
+       61,
+       63,
+       66,
+       68,
+       70
+      ],
+      "any": 1,
+      "from": 48,
+      "to": 84,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Sol maior em colcheias",
+      "lv": 2,
+      "notes": [
+       [
+        67,
+        0.5,
+        1
+       ],
+       [
+        69,
+        0.5,
+        2
+       ],
+       [
+        71,
+        0.5,
+        3
+       ],
+       [
+        72,
+        0.5,
+        1
+       ],
+       [
+        74,
+        0.5,
+        2
+       ],
+       [
+        76,
+        0.5,
+        3
+       ],
+       [
+        78,
+        0.5,
+        4
+       ],
+       [
+        79,
+        0.5,
+        5
+       ],
+       [
+        78,
+        0.5,
+        4
+       ],
+       [
+        76,
+        0.5,
+        3
+       ],
+       [
+        74,
+        0.5,
+        2
+       ],
+       [
+        72,
+        0.5,
+        1
+       ],
+       [
+        71,
+        0.5,
+        3
+       ],
+       [
+        69,
+        0.5,
+        2
+       ],
+       [
+        67,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 66,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Sol maior em terceiras",
+      "lv": 3,
+      "notes": [
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        71,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        71,
+        0.5,
+        null
+       ],
+       [
+        74,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        76,
+        0.5,
+        null
+       ],
+       [
+        74,
+        0.5,
+        null
+       ],
+       [
+        78,
+        0.5,
+        null
+       ],
+       [
+        76,
+        0.5,
+        null
+       ],
+       [
+        79,
+        0.5,
+        null
+       ],
+       [
+        79,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 60,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Cromática de Dó a Sol e volta",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        61,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        63,
+        0.5,
+        3
+       ],
+       [
+        64,
+        0.5,
+        1
+       ],
+       [
+        65,
+        0.5,
+        2
+       ],
+       [
+        66,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        1
+       ],
+       [
+        66,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        1
+       ],
+       [
+        63,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        61,
+        0.5,
+        3
+       ],
+       [
+        60,
+        2,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 72,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -6582,7 +9352,72 @@
       "hand": "l"
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Porque Sol maior precisa do Fá♯",
+     "b": [
+      {
+       "p": "A escala maior pede tom, tom, meio-tom, tom, tom, tom, meio-tom. De Sol a Sol, o último passo tem de ser meio-tom. Fá–Sol é um tom, por isso o Fá sobe para <b>Fá♯</b>."
+      }
+     ]
+    },
+    {
+     "t": "O alcance de um acidente",
+     "b": [
+      {
+       "p": "Um ♯ escrito ao lado de uma nota vale até ao <b>fim do compasso</b> e só nessa altura. No compasso seguinte já não conta. O que está na armação vale para a peça toda."
+      }
+     ]
+    },
+    {
+     "t": "Tocar nas pretas",
+     "b": [
+      {
+       "list": [
+        "Avança a mão para dentro do teclado: o polegar também precisa de chegar.",
+        "Dedos um pouco mais esticados.",
+        "Sempre que possível, dedos longos nas pretas e polegar nas brancas."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Um ♯ escrito ao lado de uma nota vale até…",
+     "o": [
+      "Ao fim do compasso",
+      "Ao fim da peça",
+      "À nota seguinte",
+      "Ao fim da linha"
+     ],
+     "a": 0,
+     "why": "O que vale para toda a peça está na armação."
+    },
+    {
+     "q": "Que notas alteradas tem a escala de Lá maior?",
+     "o": [
+      "Si♭ e Mi♭",
+      "Fá♯ e Dó♯",
+      "Fá♯, Dó♯ e Sol♯",
+      "Só Sol♯"
+     ],
+     "a": 2,
+     "why": "Lá, Si, Dó♯, Ré, Mi, Fá♯, Sol♯."
+    },
+    {
+     "q": "Mi♯ é a mesma tecla que…",
+     "o": [
+      "Fá♯",
+      "Mi♭",
+      "Fá",
+      "Ré♯"
+     ],
+     "a": 2,
+     "why": "De Mi a Fá há só meio-tom."
+    }
+   ]
   },
   {
    "id": "intervalos-piano",
@@ -7351,8 +10186,8 @@
      "Bónus: faz o mesmo a partir do Sol, contando as teclas pretas."
     ],
     "video": [
-     "Os 12 intervalos a partir do Dó, a dizer o nome de cada um.",
-     "Três intervalos com a melodia que te ajuda a reconhecê-los."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Conta sempre os passos, nunca a tecla de partida.",
@@ -7555,6 +10390,309 @@
       "hand": "r",
       "bpm": 60,
       "d": "2.ª, 3.ª, 4.ª, 5.ª e oitava, agora com o Sol em baixo."
+     },
+     {
+      "k": "ouvido",
+      "t": "Terceiras, quintas e oitavas",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "3.ª menor",
+        [
+         [
+          0,
+          3
+         ]
+        ]
+       ],
+       [
+        "3.ª maior",
+        [
+         [
+          0,
+          4
+         ]
+        ]
+       ],
+       [
+        "5.ª perfeita",
+        [
+         [
+          0,
+          7
+         ]
+        ]
+       ],
+       [
+        "oitava",
+        [
+         [
+          0,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que intervalo ouviste?",
+      "n": 8,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "3.ª maior e 3.ª menor em cada tecla",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        71,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ],
+       [
+        72,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 72,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Os doze intervalos",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "2.ª menor",
+        [
+         [
+          0,
+          1
+         ]
+        ]
+       ],
+       [
+        "2.ª maior",
+        [
+         [
+          0,
+          2
+         ]
+        ]
+       ],
+       [
+        "3.ª menor",
+        [
+         [
+          0,
+          3
+         ]
+        ]
+       ],
+       [
+        "3.ª maior",
+        [
+         [
+          0,
+          4
+         ]
+        ]
+       ],
+       [
+        "4.ª perfeita",
+        [
+         [
+          0,
+          5
+         ]
+        ]
+       ],
+       [
+        "trítono",
+        [
+         [
+          0,
+          6
+         ]
+        ]
+       ],
+       [
+        "5.ª perfeita",
+        [
+         [
+          0,
+          7
+         ]
+        ]
+       ],
+       [
+        "6.ª menor",
+        [
+         [
+          0,
+          8
+         ]
+        ]
+       ],
+       [
+        "6.ª maior",
+        [
+         [
+          0,
+          9
+         ]
+        ]
+       ],
+       [
+        "7.ª menor",
+        [
+         [
+          0,
+          10
+         ]
+        ]
+       ],
+       [
+        "7.ª maior",
+        [
+         [
+          0,
+          11
+         ]
+        ]
+       ],
+       [
+        "oitava",
+        [
+         [
+          0,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que intervalo ouviste?",
+      "n": 12,
+      "pn": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Ao mesmo tempo, sem ordem",
+      "lv": 3,
+      "d": "As duas notas soam juntas: é mais difícil.",
+      "set": [
+       [
+        "3.ª menor",
+        [
+         [
+          0,
+          3
+         ]
+        ]
+       ],
+       [
+        "3.ª maior",
+        [
+         [
+          0,
+          4
+         ]
+        ]
+       ],
+       [
+        "4.ª perfeita",
+        [
+         [
+          0,
+          5
+         ]
+        ]
+       ],
+       [
+        "5.ª perfeita",
+        [
+         [
+          0,
+          7
+         ]
+        ]
+       ],
+       [
+        "6.ª maior",
+        [
+         [
+          0,
+          9
+         ]
+        ]
+       ],
+       [
+        "7.ª menor",
+        [
+         [
+          0,
+          10
+         ]
+        ]
+       ]
+      ],
+      "q": "Que intervalo ouviste?",
+      "n": 10,
+      "harm": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -7854,7 +10992,76 @@
       ]
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Inverter",
+     "b": [
+      {
+       "p": "Dó → Mi é 3.ª maior. Mi → Dó, a subir, é 6.ª menor. Somam sempre <b>9</b>, e maior troca com menor."
+      },
+      {
+       "list": [
+        "2.ª ↔ 7.ª",
+        "3.ª ↔ 6.ª",
+        "4.ª ↔ 5.ª",
+        "trítono ↔ trítono"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "O tamanho na mão",
+     "b": [
+      {
+       "p": "Os teus dedos aprendem os intervalos antes da cabeça. Com 1 e 5 em posição fechada tens uma 5.ª. Um pouco mais aberta, uma 6.ª. Oitava é mão toda aberta. Toca-os de olhos fechados."
+      }
+     ]
+    },
+    {
+     "t": "Depois da oitava",
+     "b": [
+      {
+       "p": "A 9.ª é uma 2.ª mais uma oitava. A 10.ª é uma 3.ª mais uma oitava: na mão esquerda soa cheia e aberta, muito usada em baladas."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Se inverteres uma 6.ª maior, obténs…",
+     "o": [
+      "Uma 2.ª maior",
+      "Uma 3.ª menor",
+      "Uma 4.ª",
+      "Uma 3.ª maior"
+     ],
+     "a": 1,
+     "why": "6 + 3 = 9, e maior passa a menor."
+    },
+    {
+     "q": "Que intervalo há de Mi a Si♭, a subir?",
+     "o": [
+      "Trítono",
+      "5.ª perfeita",
+      "6.ª menor",
+      "4.ª perfeita"
+     ],
+     "a": 0,
+     "why": "Mi, Fá, Fá♯, Sol, Sol♯, Lá, Si♭: 6 meios-tons."
+    },
+    {
+     "q": "Uma 10.ª maior tem quantos meios-tons?",
+     "o": [
+      "12",
+      "15",
+      "14",
+      "16"
+     ],
+     "a": 3,
+     "why": "12 + 4."
+    }
+   ]
   },
   {
    "id": "dinamicas",
@@ -8139,8 +11346,8 @@
      "O mesmo em staccato."
     ],
     "video": [
-     "A diferença clara entre p e f.",
-     "O legato e o staccato."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se o teu teclado não é sensível à força, foca-te no legato e no staccato e explica as dinâmicas no vídeo."
@@ -8373,6 +11580,377 @@
       "hand": "r",
       "bpm": 70,
       "d": "Só largas uma tecla quando carregas na seguinte."
+     },
+     {
+      "k": "notas",
+      "t": "Uma suave, uma forte",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 66,
+      "tempo": 1,
+      "vol": [
+       "p",
+       "f",
+       "p",
+       "f",
+       "p",
+       "f",
+       "p",
+       "f"
+      ],
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Forte e depois eco",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        69,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 80,
+      "tempo": 1,
+      "vol": [
+       "f",
+       "f",
+       "f",
+       "f",
+       "p",
+       "p",
+       "p",
+       "p",
+       "f",
+       "f",
+       "f",
+       "f",
+       "p",
+       "p",
+       "p",
+       "p"
+      ],
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Escala com acento no tempo",
+      "lv": 3,
+      "d": "Forte no clique, suave no “e”.",
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        72,
+        0.5,
+        5
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ]
+      ],
+      "hand": "r",
+      "bpm": 60,
+      "tempo": 1,
+      "vol": [
+       "f",
+       "p",
+       "f",
+       "p",
+       "f",
+       "p",
+       "f",
+       "p",
+       "f",
+       "p",
+       "f",
+       "p",
+       "f",
+       "p"
+      ],
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Melodia forte, fecho suave",
+      "lv": 3,
+      "notes": [
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        67,
+        1,
+        null
+       ],
+       [
+        65,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ],
+       [
+        62,
+        1,
+        null
+       ],
+       [
+        64,
+        1,
+        null
+       ],
+       [
+        62,
+        1.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        60,
+        2,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 88,
+      "tempo": 1,
+      "vol": [
+       "f",
+       "f",
+       "f",
+       "f",
+       "f",
+       "f",
+       "f",
+       "f",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p",
+       "p"
+      ],
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -8682,7 +12260,73 @@
       "label": "ouvir em staccato"
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Melodia à frente, acompanhamento atrás",
+     "b": [
+      {
+       "p": "O truque que mais muda o teu som: a mão da melodia toca <b>mf</b> e a outra <b>p</b>. Treina exagerando: direita forte, esquerda quase a fingir que toca."
+      }
+     ]
+    },
+    {
+     "t": "Mais sinais de articulação",
+     "b": [
+      {
+       "list": [
+        "<b>Acento</b> (>): esta nota mais forte.",
+        "<b>Tenuto</b> (–): dá-lhe a duração toda, com um pouco de peso.",
+        "<b>Fermata</b>: segura a nota mais tempo do que o escrito.",
+        "<b>sfz</b>: forte de repente."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Crescer sem correr",
+     "b": [
+      {
+       "p": "Quase toda a gente acelera quando toca mais forte e abranda quando toca mais suave. Liga o metrónomo e faz um crescendo de quatro compassos <b>sem fugir ao clique</b>."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "O que pede uma fermata?",
+     "o": [
+      "Repetir a nota",
+      "Tocar curto",
+      "Tocar mais forte",
+      "Segurar a nota mais tempo"
+     ],
+     "a": 3,
+     "why": "O tempo “para” por um momento."
+    },
+    {
+     "q": "Qual destas é a ordem certa?",
+     "o": [
+      "pp, p, mf, mp, f, ff",
+      "mp, pp, p, f, mf, ff",
+      "p, pp, mp, mf, f, ff",
+      "pp, p, mp, mf, f, ff"
+     ],
+     "a": 3,
+     "why": "Do muito suave ao muito forte."
+    },
+    {
+     "q": "Numa peça com melodia na direita, a mão esquerda deve soar…",
+     "o": [
+      "Exatamente igual",
+      "Mais forte",
+      "Sempre staccato",
+      "Mais suave do que a direita"
+     ],
+     "a": 3,
+     "why": "A melodia tem de se ouvir por cima."
+    }
+   ]
   },
   {
    "id": "acordes-piano",
@@ -8966,9 +12610,8 @@
      "Diz o nome de cada acorde antes de o tocar."
     ],
     "video": [
-     "Os acordes com a mão direita.",
-     "Os acordes com a mão esquerda.",
-     "As três notas a soarem juntas."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Antes de mudar de acorde, olha para a forma seguinte e prepara a mão no ar."
@@ -9160,6 +12803,370 @@
       ],
       "bpm": 70,
       "beats": 4
+     },
+     {
+      "k": "ouvido",
+      "t": "Maior ou menor?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          4,
+          7
+         ]
+        ]
+       ],
+       [
+        "menor",
+        [
+         [
+          0,
+          3,
+          7
+         ]
+        ]
+       ]
+      ],
+      "q": "Que acorde ouviste?",
+      "n": 8,
+      "harm": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Dois tempos por acorde",
+      "lv": 2,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         67,
+         71,
+         74
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         69,
+         72,
+         76
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         67,
+         71,
+         74
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 72,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Maior e menor à vez",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Cm",
+        "m": [
+         60,
+         63,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Fm",
+        "m": [
+         65,
+         68,
+         72
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         67,
+         71,
+         74
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Gm",
+        "m": [
+         67,
+         70,
+         74
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 72,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Com teclas pretas",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "A",
+        "m": [
+         57,
+         61,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "E",
+        "m": [
+         64,
+         68,
+         71
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "A",
+        "m": [
+         57,
+         61,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "A",
+        "m": [
+         57,
+         61,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 66,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -9349,7 +13356,75 @@
       ]
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Tocar três notas ao mesmo tempo",
+     "b": [
+      {
+       "p": "Prepara a forma no ar, pousa os três dedos nas teclas sem fazer som e só depois deixa cair o peso. Se uma nota chega tarde, é quase sempre o dedo do meio."
+      }
+     ]
+    },
+    {
+     "t": "Ver o desenho",
+     "b": [
+      {
+       "p": "Os acordes de Dó maior tocam-se todos nas brancas. Mas outros têm desenhos próprios:"
+      },
+      {
+       "list": [
+        "D, A e E maiores: branca – <b>preta</b> – branca",
+        "E♭, A♭ e D♭: preta – branca – preta",
+        "Em, Am e Dm: tudo branco"
+       ]
+      }
+     ]
+    },
+    {
+     "t": "A troca mais curta",
+     "b": [
+      {
+       "p": "De C para F não precisas de saltar. Mantém o Dó e muda só os outros dois dedos: Dó–Fá–Lá. É o F na 2.ª inversão. Falamos disso mais à frente."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que notas tem o acorde de Mi maior (E)?",
+     "o": [
+      "Mi, Sol♯ e Si",
+      "Mi, Sol♯ e Dó",
+      "Mi, Lá e Si",
+      "Mi, Sol e Si"
+     ],
+     "a": 0,
+     "why": "4 + 3 meios-tons."
+    },
+    {
+     "q": "Que nota têm em comum C e F?",
+     "o": [
+      "Mi",
+      "Dó",
+      "Fá",
+      "Sol"
+     ],
+     "a": 1,
+     "why": "C = Dó, Mi, Sol. F = Fá, Lá, Dó."
+    },
+    {
+     "q": "Quais destes acordes têm o desenho branca – preta – branca?",
+     "o": [
+      "D, A e E",
+      "C, F e G",
+      "Am, Dm e Em",
+      "D♭, E♭ e A♭"
+     ],
+     "a": 0,
+     "why": "A 3.ª maior cai numa tecla preta."
+    }
+   ]
   },
   {
    "id": "construir-acordes-piano",
@@ -9828,8 +13903,8 @@
      "Dó maior em estado fundamental, 1.ª e 2.ª inversão, a subir."
     ],
     "video": [
-     "Os quatro tipos de tríade a partir de Dó e de Ré.",
-     "C – Csus4 – C e as três posições do acorde de Dó."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se te perderes, toca as teclas uma a uma a contar em voz alta — não há pressa.",
@@ -10055,6 +14130,392 @@
       "beats": 4,
       "inv": 1,
       "d": "As mesmas três notas; muda a que fica em baixo."
+     },
+     {
+      "k": "ouvido",
+      "t": "Os quatro tipos de tríade",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          4,
+          7
+         ]
+        ]
+       ],
+       [
+        "menor",
+        [
+         [
+          0,
+          3,
+          7
+         ]
+        ]
+       ],
+       [
+        "diminuto",
+        [
+         [
+          0,
+          3,
+          6
+         ]
+        ]
+       ],
+       [
+        "aumentado",
+        [
+         [
+          0,
+          4,
+          8
+         ]
+        ]
+       ]
+      ],
+      "q": "Que acorde ouviste?",
+      "n": 8,
+      "harm": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Inversões de F e de G",
+      "lv": 2,
+      "seq": [
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F/A",
+        "m": [
+         57,
+         60,
+         65
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "F/C",
+        "m": [
+         60,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G/B",
+        "m": [
+         59,
+         62,
+         67
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "G/D",
+        "m": [
+         62,
+         67,
+         71
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         67,
+         71,
+         74
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 60,
+      "beats": 4,
+      "inv": 1,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Inversões a tempo",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C/E",
+        "m": [
+         64,
+         67,
+         72
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "C/G",
+        "m": [
+         67,
+         72,
+         76
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Am/C",
+        "m": [
+         60,
+         64,
+         69
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "Am/E",
+        "m": [
+         64,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C/E",
+        "m": [
+         64,
+         67,
+         72
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 72,
+      "beats": 2,
+      "inv": 1,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Tensões que resolvem",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C+",
+        "m": [
+         60,
+         64,
+         68
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C°",
+        "m": [
+         60,
+         63,
+         66
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Csus4",
+        "m": [
+         60,
+         65,
+         67
+        ],
+        "f": [
+         1,
+         4,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 66,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -10277,7 +14738,78 @@
       ]
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Descobrir uma inversão pela forma",
+     "b": [
+      {
+       "p": "Repara nos espaços entre as notas."
+      },
+      {
+       "list": [
+        "3.ª + 3.ª: posição fundamental",
+        "3.ª + <b>4.ª</b>: 1.ª inversão",
+        "<b>4.ª</b> + 3.ª: 2.ª inversão"
+       ]
+      },
+      {
+       "p": "A nota de cima da 4.ª é sempre a fundamental. Assim descobres o nome de qualquer tríade."
+      }
+     ]
+    },
+    {
+     "t": "Acordes abertos",
+     "b": [
+      {
+       "p": "Toca Dó e Sol na esquerda e Mi na direita, uma oitava acima. As mesmas três notas, muito mais espaço. Chama-se <b>posição aberta</b> e é o som das baladas e do cinema."
+      }
+     ]
+    },
+    {
+     "t": "Diminuto e aumentado: portas",
+     "b": [
+      {
+       "p": "O diminuto quer fechar para dentro, o aumentado quer abrir para fora. C – C+ – F: o Sol♯ empurra para o Lá. B° – C: o Si sobe para o Dó."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Sol – Dó – Mi é que acorde e em que posição?",
+     "o": [
+      "Em na 1.ª inversão",
+      "C na 2.ª inversão",
+      "G fundamental",
+      "C na 1.ª inversão"
+     ],
+     "a": 1,
+     "why": "4.ª + 3.ª: a nota de cima da 4.ª, Dó, é a fundamental."
+    },
+    {
+     "q": "Lá – Dó – Fá é…",
+     "o": [
+      "Am fundamental",
+      "Dm na 1.ª inversão",
+      "F na 1.ª inversão",
+      "F na 2.ª inversão"
+     ],
+     "a": 2,
+     "why": "3.ª + 4.ª, com Fá em cima da 4.ª."
+    },
+    {
+     "q": "Quantos acordes aumentados diferentes existem (sem contar inversões)?",
+     "o": [
+      "3",
+      "6",
+      "12",
+      "4"
+     ],
+     "a": 3,
+     "why": "Divide a oitava em 3 partes iguais: 12 ÷ 3 = 4."
+    }
+   ]
   },
   {
    "id": "maos-juntas",
@@ -10826,9 +15358,8 @@
      "A progressão C – G – Am – F duas vezes (baixo + acordes)."
     ],
     "video": [
-     "A Ode com as duas mãos.",
-     "A progressão com as duas mãos.",
-     "As duas mãos visíveis."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Se uma das partes ainda não sair, envia a mais segura e continua a treinar a outra devagar."
@@ -11108,6 +15639,560 @@
       ],
       "bpm": 60,
       "beats": 4
+     },
+     {
+      "k": "acordes",
+      "t": "Baixo e acorde, 2 tempos",
+      "lv": 2,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 66,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Esquerda: fundamental e quinta",
+      "lv": 2,
+      "notes": [
+       [
+        48,
+        1,
+        5
+       ],
+       [
+        55,
+        1,
+        1
+       ],
+       [
+        43,
+        1,
+        5
+       ],
+       [
+        50,
+        1,
+        1
+       ],
+       [
+        45,
+        1,
+        5
+       ],
+       [
+        52,
+        1,
+        1
+       ],
+       [
+        41,
+        1,
+        5
+       ],
+       [
+        48,
+        1,
+        1
+       ],
+       [
+        48,
+        2,
+        5
+       ]
+      ],
+      "hand": "l",
+      "bpm": 80,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Com menores, a 84",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Dm",
+        "m": [
+         62,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Dm",
+        "m": [
+         62,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "E",
+        "m": [
+         52,
+         56,
+         59
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         52
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 84,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Alternar as mãos",
+      "lv": 3,
+      "d": "A nota grave é da esquerda, as outras da direita.",
+      "notes": [
+       [
+        48,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        43,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        45,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        41,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        48,
+        2,
+        null
+       ]
+      ],
+      "bpm": 60,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -11647,7 +16732,75 @@
       "cap": "Por agora a mão direita desloca-se de acorde para acorde. Na última aula vais aprender a evitar estes saltos."
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Coordenação: vertical antes de horizontal",
+     "b": [
+      {
+       "p": "Marca na pauta os sítios em que as mãos tocam <b>juntas</b>. Toca só esses pontos. Depois junta o que está no meio. O cérebro precisa dos pontos de encontro."
+      }
+     ]
+    },
+    {
+     "t": "Três velocidades",
+     "b": [
+      {
+       "list": [
+        "Muito lento, para pensar.",
+        "Médio, para ligar.",
+        "Rápido só em pedaços de dois tempos."
+       ]
+      },
+      {
+       "p": "A música junta-se de dois em dois tempos, não de página em página."
+      }
+     ]
+    },
+    {
+     "t": "Quando uma mão manda na outra",
+     "b": [
+      {
+       "p": "Se a esquerda imita o ritmo da direita, bate o ritmo das duas nas pernas, sem piano. Quando sair nas pernas, sai nas teclas."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "O que deves treinar primeiro quando juntas as mãos?",
+     "o": [
+      "Só a mão direita, sempre",
+      "Os pontos em que tocam ao mesmo tempo",
+      "A peça inteira depressa",
+      "O final"
+     ],
+     "a": 1,
+     "why": "São as âncoras da coordenação."
+    },
+    {
+     "q": "Em C – G – Am – F, que nota do baixo fica mais longe da anterior, se forem todas para o sítio mais próximo?",
+     "o": [
+      "Lá, depois de Sol",
+      "Fá, depois de Lá",
+      "São todas iguais",
+      "Sol, depois de Dó"
+     ],
+     "a": 3,
+     "why": "Dó → Sol desce uma 4.ª. As outras são uma 2.ª e uma 3.ª."
+    },
+    {
+     "q": "A esquerda toca uma mínima e a direita semínimas. Quantas notas da direita há por cada nota da esquerda?",
+     "o": [
+      "2",
+      "4",
+      "1",
+      "3"
+     ],
+     "a": 0,
+     "why": "2 tempos ÷ 1 tempo."
+    }
+   ]
   },
   {
    "id": "escala-de-do",
@@ -11908,9 +17061,8 @@
      "Bónus: mãos juntas (atenção: as passagens acontecem em sítios diferentes)."
     ],
     "video": [
-     "A escala com a mão direita, a subir e a descer.",
-     "A escala com a mão esquerda.",
-     "A dedilhação visível."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Ouve se todas as notas têm o mesmo volume — a nota do polegar costuma sair mais forte."
@@ -12172,6 +17324,496 @@
       ],
       "hand": "l",
       "bpm": 60
+     },
+     {
+      "k": "notas",
+      "t": "Em colcheias, mão direita",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        72,
+        0.5,
+        5
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 69,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Em colcheias, mão esquerda",
+      "lv": 2,
+      "notes": [
+       [
+        48,
+        0.5,
+        5
+       ],
+       [
+        50,
+        0.5,
+        4
+       ],
+       [
+        52,
+        0.5,
+        3
+       ],
+       [
+        53,
+        0.5,
+        2
+       ],
+       [
+        55,
+        0.5,
+        1
+       ],
+       [
+        57,
+        0.5,
+        3
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        57,
+        0.5,
+        3
+       ],
+       [
+        55,
+        0.5,
+        1
+       ],
+       [
+        53,
+        0.5,
+        2
+       ],
+       [
+        52,
+        0.5,
+        3
+       ],
+       [
+        50,
+        0.5,
+        4
+       ],
+       [
+        48,
+        1,
+        5
+       ]
+      ],
+      "hand": "l",
+      "bpm": 63,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Duas oitavas a 80",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        72,
+        0.5,
+        1
+       ],
+       [
+        74,
+        0.5,
+        2
+       ],
+       [
+        76,
+        0.5,
+        3
+       ],
+       [
+        77,
+        0.5,
+        1
+       ],
+       [
+        79,
+        0.5,
+        2
+       ],
+       [
+        81,
+        0.5,
+        3
+       ],
+       [
+        83,
+        0.5,
+        4
+       ],
+       [
+        84,
+        0.5,
+        5
+       ],
+       [
+        83,
+        0.5,
+        4
+       ],
+       [
+        81,
+        0.5,
+        3
+       ],
+       [
+        79,
+        0.5,
+        2
+       ],
+       [
+        77,
+        0.5,
+        1
+       ],
+       [
+        76,
+        0.5,
+        3
+       ],
+       [
+        74,
+        0.5,
+        2
+       ],
+       [
+        72,
+        0.5,
+        1
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 80,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Em terceiras",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        71,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        72,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 72,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Longo e curto",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        1.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        1.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        67,
+        1.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        71,
+        1.5,
+        4
+       ],
+       [
+        72,
+        0.5,
+        5
+       ],
+       [
+        71,
+        1.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        67,
+        1.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        64,
+        1.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        60,
+        2,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 100,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -12501,7 +18143,68 @@
       ]
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "O polegar não salta, desliza",
+     "b": [
+      {
+       "p": "Enquanto o 2 toca, o polegar já vai a caminho por baixo da mão. Se esperares pela última hora, ouve-se um solavanco. O <b>cotovelo não abana</b>: a mão move-se em linha reta."
+      }
+     ]
+    },
+    {
+     "t": "Treinar com ritmos",
+     "b": [
+      {
+       "p": "Toca a escala em longo-curto-longo-curto e depois ao contrário. O cérebro resolve metade das passagens de cada vez. É um dos melhores truques dos pianistas."
+      }
+     ]
+    },
+    {
+     "t": "Duas oitavas",
+     "b": [
+      {
+       "p": "Na direita, a subir: 1 2 3 1 2 3 4 – <b>1</b> 2 3 1 2 3 4 5. O 5 só aparece na última nota. Na esquerda, a subir: 5 4 3 2 1 3 2 1 – 4 3 2 1 3 2 1."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Em duas oitavas de Dó maior com a direita, quantas vezes se usa o dedo 5?",
+     "o": [
+      "1",
+      "Nenhuma",
+      "2",
+      "4"
+     ],
+     "a": 0,
+     "why": "Só na nota mais aguda."
+    },
+    {
+     "q": "Na mão direita, a descer desde o Dó agudo, que dedo passa por cima do polegar no Fá?",
+     "o": [
+      "3",
+      "4",
+      "2",
+      "5"
+     ],
+     "a": 0,
+     "why": "5 4 3 2 1 – 3 2 1."
+    },
+    {
+     "q": "Quantas notas tocas numa escala de duas oitavas, só a subir?",
+     "o": [
+      "15",
+      "14",
+      "13",
+      "16"
+     ],
+     "a": 0,
+     "why": "7 + 7 + 1."
+    }
+   ]
   },
   {
    "id": "escala-menor-piano",
@@ -12871,8 +18574,8 @@
      "Bónus: baixo na mão esquerda (Lá, Ré, Mi, Lá)."
     ],
     "video": [
-     "A escala com cada mão.",
-     "A sequência de acordes."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "No acorde de E, o Sol♯ é uma tecla preta: toca-o com o dedo 3."
@@ -13191,6 +18894,431 @@
       ],
       "bpm": 60,
       "beats": 4
+     },
+     {
+      "k": "notas",
+      "t": "Lá menor em colcheias",
+      "lv": 2,
+      "notes": [
+       [
+        57,
+        0.5,
+        1
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        60,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        5
+       ],
+       [
+        67,
+        0.5,
+        4
+       ],
+       [
+        65,
+        0.5,
+        3
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        60,
+        0.5,
+        3
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        57,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 69,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "A descida andaluza",
+      "lv": 2,
+      "seq": [
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "E",
+        "m": [
+         52,
+         56,
+         59
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         52
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "E",
+        "m": [
+         52,
+         56,
+         59
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         52
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 66,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Duas oitavas",
+      "lv": 3,
+      "notes": [
+       [
+        57,
+        0.5,
+        1
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        60,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        1
+       ],
+       [
+        71,
+        0.5,
+        2
+       ],
+       [
+        72,
+        0.5,
+        3
+       ],
+       [
+        74,
+        0.5,
+        1
+       ],
+       [
+        76,
+        0.5,
+        2
+       ],
+       [
+        77,
+        0.5,
+        3
+       ],
+       [
+        79,
+        0.5,
+        4
+       ],
+       [
+        81,
+        0.5,
+        5
+       ],
+       [
+        79,
+        0.5,
+        4
+       ],
+       [
+        77,
+        0.5,
+        3
+       ],
+       [
+        76,
+        0.5,
+        2
+       ],
+       [
+        74,
+        0.5,
+        1
+       ],
+       [
+        72,
+        0.5,
+        3
+       ],
+       [
+        71,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        4
+       ],
+       [
+        65,
+        0.5,
+        3
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        60,
+        0.5,
+        3
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        57,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 76,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "livre",
+      "t": "Improvisa em Lá menor",
+      "lv": 3,
+      "d": "Acaba as frases em Lá, Dó ou Mi.",
+      "pcs": [
+       "A",
+       "B",
+       "C",
+       "D",
+       "E",
+       "F",
+       "G"
+      ],
+      "root": "A",
+      "secs": 45,
+      "pn": 1,
+      "from": 57,
+      "to": 81
      }
     ],
     "stepFigs": {
@@ -13499,7 +19627,72 @@
       ]
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Relativa e paralela",
+     "b": [
+      {
+       "p": "Lá menor é <b>relativa</b> de Dó maior: mesmas teclas. A <b>paralela</b> de Dó maior é Dó menor: a mesma casa, mas com Mi♭, Lá♭ e Si♭. A relativa muda o chão. A paralela muda as cores."
+      }
+     ]
+    },
+    {
+     "t": "Onde pesa a tristeza",
+     "b": [
+      {
+       "p": "Toca Lá–Si–Dó e para. Esse Dó, a meio-tom do Si, é que diz “menor”. Depois toca Mi–Fá–Mi: o Fá é a segunda nota mais expressiva da escala."
+      }
+     ]
+    },
+    {
+     "t": "Três progressões em menor",
+     "b": [
+      {
+       "list": [
+        "Am – F – C – G: pop",
+        "Am – Dm – E – Am: clássica",
+        "Am – G – F – E: descida andaluza, som de flamenco"
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que notas tem Dó menor natural a menos meio-tom do que Dó maior?",
+     "o": [
+      "Ré, Mi e Lá",
+      "Mi, Lá e Si",
+      "Mi e Si",
+      "Só Mi"
+     ],
+     "a": 1,
+     "why": "Passam a Mi♭, Lá♭ e Si♭."
+    },
+    {
+     "q": "Qual é a relativa menor de Sol maior?",
+     "o": [
+      "Si menor",
+      "Lá menor",
+      "Mi menor",
+      "Sol menor"
+     ],
+     "a": 2,
+     "why": "Desce 3 meios-tons desde Sol."
+    },
+    {
+     "q": "Que progressão tem som de flamenco?",
+     "o": [
+      "Am – G – F – E",
+      "C – F – G – C",
+      "Am – C – G – D",
+      "Dm – G – C"
+     ],
+     "a": 0,
+     "why": "É a cadência andaluza."
+    }
+   ]
   },
   {
    "id": "escalas-menores-piano",
@@ -14067,8 +20260,8 @@
      "E → Am com baixo na mão esquerda."
     ],
     "video": [
-     "As três escalas menores seguidas, a dizer o nome de cada uma antes.",
-     "E → Am, duas vezes."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Na harmónica, o Sol♯ toca-se com o dedo 4: é uma preta, por isso a mão avança um pouco.",
@@ -14412,6 +20605,361 @@
       ],
       "bpm": 60,
       "beats": 4
+     },
+     {
+      "k": "ouvido",
+      "t": "Natural ou harmónica?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "menor natural",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor harmónica",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          11,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Lá menor harmónica em colcheias",
+      "lv": 2,
+      "notes": [
+       [
+        57,
+        0.5,
+        1
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        60,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        3
+       ],
+       [
+        68,
+        0.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        5
+       ],
+       [
+        68,
+        0.5,
+        4
+       ],
+       [
+        65,
+        0.5,
+        3
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        60,
+        0.5,
+        3
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        57,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 63,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "As três menores",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "menor natural",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor harmónica",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor melódica",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Melódica a subir, natural a descer",
+      "lv": 3,
+      "notes": [
+       [
+        57,
+        0.5,
+        1
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        60,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        66,
+        0.5,
+        3
+       ],
+       [
+        68,
+        0.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        5
+       ],
+       [
+        67,
+        0.5,
+        4
+       ],
+       [
+        65,
+        0.5,
+        3
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        60,
+        0.5,
+        3
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        57,
+        2,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 69,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Dó menor harmónica",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        63,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        68,
+        0.5,
+        3
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        72,
+        0.5,
+        5
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        68,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        63,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 66,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -14696,7 +21244,68 @@
       "cap": "O Sol♯ sobe ao Lá: é a sensível a fazer de íman."
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "A sensível decide",
+     "b": [
+      {
+       "p": "A sensível é a nota a meio-tom <b>abaixo</b> da casa. Sem ela, o V é menor (Em) e a música flutua. Com ela, o V é maior (E) e a volta a casa é clara."
+      }
+     ]
+    },
+    {
+     "t": "Porque a melódica desce diferente",
+     "b": [
+      {
+       "p": "A subir, a melódica quer chegar à tónica: usa a 6.ª e a 7.ª subidas. A descer já não precisa de puxar para cima, por isso volta à natural. No jazz usa-se igual nos dois sentidos."
+      }
+     ]
+    },
+    {
+     "t": "Um truque para a harmónica",
+     "b": [
+      {
+       "p": "Pensa numa escala menor e na última nota aproxima-a da casa. Em Mi menor é Ré♯. Em Ré menor é Dó♯. Em Sol menor é Fá♯."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Qual é a sensível de Mi menor harmónica?",
+     "o": [
+      "Dó♯",
+      "Ré♯",
+      "Fá♯",
+      "Ré"
+     ],
+     "a": 1,
+     "why": "Meio-tom abaixo de Mi."
+    },
+    {
+     "q": "Que notas tem Dó menor melódica a subir?",
+     "o": [
+      "Dó, Ré, Mi♭, Fá, Sol, Lá♭, Si",
+      "Dó, Ré, Mi, Fá, Sol, Lá, Si♭",
+      "Dó, Ré, Mi♭, Fá, Sol, Lá, Si",
+      "Dó, Ré, Mi♭, Fá, Sol, Lá♭, Si♭"
+     ],
+     "a": 2,
+     "why": "Só a 3.ª fica menor."
+    },
+    {
+     "q": "Qual é o V7 de Ré menor?",
+     "o": [
+      "G7",
+      "E7",
+      "D7",
+      "A7"
+     ],
+     "a": 3,
+     "why": "Lá, Dó♯, Mi, Sol."
+    }
+   ]
   },
   {
    "id": "circulo-quintas-piano",
@@ -15120,8 +21729,8 @@
      "Bónus: Lá maior (3 ♯) e Si♭ maior (2 ♭)."
     ],
     "video": [
-     "Ré maior e Fá maior, a subir e a descer.",
-     "A volta do círculo de quintas a dizer a armação de cada tonalidade."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Escreve o relógio num papel e cola-o no piano.",
@@ -15441,6 +22050,473 @@
       ],
       "hand": "r",
       "bpm": 60
+     },
+     {
+      "k": "notas",
+      "t": "Mi maior",
+      "lv": 2,
+      "d": "Quatro sustenidos: Fá♯, Dó♯, Sol♯ e Ré♯.",
+      "notes": [
+       [
+        64,
+        0.5,
+        1
+       ],
+       [
+        66,
+        0.5,
+        2
+       ],
+       [
+        68,
+        0.5,
+        3
+       ],
+       [
+        69,
+        0.5,
+        1
+       ],
+       [
+        71,
+        0.5,
+        2
+       ],
+       [
+        73,
+        0.5,
+        3
+       ],
+       [
+        75,
+        0.5,
+        4
+       ],
+       [
+        76,
+        0.5,
+        5
+       ],
+       [
+        75,
+        0.5,
+        4
+       ],
+       [
+        73,
+        0.5,
+        3
+       ],
+       [
+        71,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        1
+       ],
+       [
+        68,
+        0.5,
+        3
+       ],
+       [
+        66,
+        0.5,
+        2
+       ],
+       [
+        64,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 60,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Si♭ maior (só a subir e a descer)",
+      "lv": 2,
+      "notes": [
+       [
+        58,
+        1,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ],
+       [
+        62,
+        1,
+        2
+       ],
+       [
+        63,
+        1,
+        3
+       ],
+       [
+        65,
+        1,
+        1
+       ],
+       [
+        67,
+        1,
+        2
+       ],
+       [
+        69,
+        1,
+        3
+       ],
+       [
+        70,
+        1,
+        4
+       ],
+       [
+        69,
+        1,
+        3
+       ],
+       [
+        67,
+        1,
+        2
+       ],
+       [
+        65,
+        1,
+        1
+       ],
+       [
+        63,
+        1,
+        3
+       ],
+       [
+        62,
+        1,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ],
+       [
+        58,
+        2,
+        2
+       ]
+      ],
+      "hand": "r",
+      "bpm": 72,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Sol, Ré e Lá seguidas",
+      "lv": 3,
+      "notes": [
+       [
+        67,
+        0.5,
+        1
+       ],
+       [
+        69,
+        0.5,
+        2
+       ],
+       [
+        71,
+        0.5,
+        3
+       ],
+       [
+        72,
+        0.5,
+        1
+       ],
+       [
+        74,
+        0.5,
+        2
+       ],
+       [
+        76,
+        0.5,
+        3
+       ],
+       [
+        78,
+        0.5,
+        4
+       ],
+       [
+        79,
+        1,
+        5
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        66,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        1
+       ],
+       [
+        69,
+        0.5,
+        2
+       ],
+       [
+        71,
+        0.5,
+        3
+       ],
+       [
+        73,
+        0.5,
+        4
+       ],
+       [
+        74,
+        1,
+        5
+       ],
+       [
+        57,
+        0.5,
+        1
+       ],
+       [
+        59,
+        0.5,
+        2
+       ],
+       [
+        61,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        1
+       ],
+       [
+        64,
+        0.5,
+        2
+       ],
+       [
+        66,
+        0.5,
+        3
+       ],
+       [
+        68,
+        0.5,
+        4
+       ],
+       [
+        69,
+        1,
+        5
+       ]
+      ],
+      "hand": "r",
+      "bpm": 69,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Andar no círculo",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "B°",
+        "m": [
+         71,
+         74,
+         77
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         47
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Em",
+        "m": [
+         52,
+         55,
+         59
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         52
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Dm",
+        "m": [
+         62,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 72,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -15795,7 +22871,72 @@
       }
      ]
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Dedilhações que mudam",
+     "b": [
+      {
+       "p": "Dó, Sol, Ré, Lá e Mi maiores usam a mesma dedilhação na direita: 1 2 3 1 2 3 4 5. <b>Fá maior</b> é exceção: 1 2 3 4 1 2 3 4, para o polegar não cair no Si♭."
+      }
+     ]
+    },
+    {
+     "t": "Modular para o vizinho",
+     "b": [
+      {
+       "p": "Para ir de Dó a Sol, precisas do Fá♯. O acorde que o traz é o D7. Toca C – Am – D7 – G e ouves a casa a mudar de sítio."
+      }
+     ]
+    },
+    {
+     "t": "Os três grupos",
+     "b": [
+      {
+       "list": [
+        "Zona dos sustenidos: Sol, Ré, Lá, Mi, Si",
+        "Zona dos bemóis: Fá, Si♭, Mi♭, Lá♭",
+        "A fronteira: Fá♯ e Sol♭, seis acidentes cada, o mesmo som"
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quantos bemóis tem Lá♭ maior?",
+     "o": [
+      "2",
+      "5",
+      "4",
+      "3"
+     ],
+     "a": 2,
+     "why": "Si♭, Mi♭, Lá♭ e Ré♭."
+    },
+    {
+     "q": "Qual é a relativa menor de Mi♭ maior?",
+     "o": [
+      "Mi♭ menor",
+      "Fá menor",
+      "Dó menor",
+      "Sol menor"
+     ],
+     "a": 2,
+     "why": "Desce 3 meios-tons."
+    },
+    {
+     "q": "Que acorde anuncia a passagem de Dó para Sol maior?",
+     "o": [
+      "D7",
+      "G7",
+      "Dm",
+      "F"
+     ],
+     "a": 0,
+     "why": "Tem o Fá♯, a nota nova."
+    }
+   ]
   },
   {
    "id": "campo-harmonico-piano",
@@ -16348,8 +23489,8 @@
      "ii – V – I em Dó."
     ],
     "video": [
-     "Os 7 acordes de Dó maior, a dizer o nome e o número.",
-     "I – IV – V – I e ii – V – I."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Diz “casa, passeio, tensão, casa” enquanto tocas I – IV – V – I.",
@@ -16708,6 +23849,612 @@
       ],
       "bpm": 60,
       "beats": 4
+     },
+     {
+      "k": "acordes",
+      "t": "Condução de vozes: I – IV – V – I",
+      "lv": 2,
+      "d": "O dedo que pode ficar, fica.",
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F/C",
+        "m": [
+         60,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G/B",
+        "m": [
+         59,
+         62,
+         67
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F/C",
+        "m": [
+         60,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G/B",
+        "m": [
+         59,
+         62,
+         67
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 63,
+      "beats": 4,
+      "inv": 1,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "I – vi – ii – V",
+      "lv": 2,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Dm",
+        "m": [
+         62,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Dm",
+        "m": [
+         62,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 72,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Em Ré maior",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Bm",
+        "m": [
+         59,
+         62,
+         66
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         47
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "A",
+        "m": [
+         57,
+         61,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "A",
+        "m": [
+         57,
+         61,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 72,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Cadência de engano",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F",
+        "m": [
+         53,
+         57,
+         60
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 88,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -17071,7 +24818,80 @@
       "cap": "Dm – G – C, com inversões na mão direita para os dedos quase não saírem do sítio."
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Trocar acordes da mesma família",
+     "b": [
+      {
+       "list": [
+        "Casa: I, vi, iii",
+        "Passeio: IV, ii",
+        "Tensão: V, vii°"
+       ]
+      },
+      {
+       "p": "Pega em C – F – G – C e experimenta Am – Dm – G – C ou C – Dm – B° – C. A melodia continua a servir."
+      }
+     ]
+    },
+    {
+     "t": "Condução de vozes",
+     "b": [
+      {
+       "p": "Move cada dedo o <b>mínimo</b> possível. C (Dó–Mi–Sol) → F (Dó–Fá–Lá) → G (Si–Ré–Sol) → C. O Dó fica, desce meio-tom e volta. É assim que os corais de Bach soam tão lisos."
+      }
+     ]
+    },
+    {
+     "t": "Cadências: os pontos finais",
+     "b": [
+      {
+       "list": [
+        "V – I: ponto final",
+        "IV – I: ponto final suave (o “ámen”)",
+        "I – V: vírgula",
+        "V – vi: surpresa (cadência de engano)"
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "V – vi chama-se cadência…",
+     "o": [
+      "Plagal",
+      "Suspensa",
+      "Perfeita",
+      "De engano"
+     ],
+     "a": 3,
+     "why": "O ouvido esperava o I."
+    },
+    {
+     "q": "A cadência “ámen” é…",
+     "o": [
+      "I – IV",
+      "V – I",
+      "ii – V",
+      "IV – I"
+     ],
+     "a": 3,
+     "why": "Também se chama plagal."
+    },
+    {
+     "q": "Em Sol maior, qual é o vii°?",
+     "o": [
+      "B°",
+      "C♯°",
+      "E°",
+      "F♯°"
+     ],
+     "a": 3,
+     "why": "O 7.º grau de Sol maior é Fá♯."
+    }
+   ]
   },
   {
    "id": "acordes-setima-piano",
@@ -17585,8 +25405,8 @@
      "Dm7 – G7 – Cmaj7 com baixo na mão esquerda."
     ],
     "video": [
-     "Os cinco tipos de sétima a partir de Dó.",
-     "Dm7 – G7 – Cmaj7, duas vezes."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Toca primeiro a tríade e depois acrescenta a 7.ª: ouves exatamente a cor que ela traz."
@@ -17952,6 +25772,450 @@
       ],
       "bpm": 60,
       "beats": 4
+     },
+     {
+      "k": "ouvido",
+      "t": "maj7, 7 ou m7?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maj7",
+        [
+         [
+          0,
+          4,
+          7,
+          11
+         ]
+        ]
+       ],
+       [
+        "7 (dominante)",
+        [
+         [
+          0,
+          4,
+          7,
+          10
+         ]
+        ]
+       ],
+       [
+        "m7",
+        [
+         [
+          0,
+          3,
+          7,
+          10
+         ]
+        ]
+       ]
+      ],
+      "q": "Que acorde ouviste?",
+      "n": 8,
+      "harm": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "ii – V – I a tempo",
+      "lv": 2,
+      "seq": [
+       {
+        "n": "Dm7",
+        "m": [
+         62,
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G7",
+        "m": [
+         55,
+         59,
+         62,
+         65
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Cmaj7",
+        "m": [
+         60,
+         64,
+         67,
+         71
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Cmaj7",
+        "m": [
+         60,
+         64,
+         67,
+         71
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Dm7",
+        "m": [
+         62,
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G7",
+        "m": [
+         55,
+         59,
+         62,
+         65
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Cmaj7",
+        "m": [
+         60,
+         64,
+         67,
+         71
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 66,
+      "beats": 4,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Em três tons",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "Dm7",
+        "m": [
+         62,
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G7",
+        "m": [
+         55,
+         59,
+         62,
+         65
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Cmaj7",
+        "m": [
+         60,
+         64,
+         67,
+         71
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Am7",
+        "m": [
+         57,
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "D7",
+        "m": [
+         62,
+         66,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Gmaj7",
+        "m": [
+         55,
+         59,
+         62,
+         66
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Gm7",
+        "m": [
+         55,
+         58,
+         62,
+         65
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C7",
+        "m": [
+         60,
+         64,
+         67,
+         70
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "Fmaj7",
+        "m": [
+         53,
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 63,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Em menor, com baixo",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "Bm7♭5",
+        "m": [
+         59,
+         62,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         47
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "E7",
+        "m": [
+         64,
+         68,
+         71,
+         74
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         52
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Am7",
+        "m": [
+         57,
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Dm7",
+        "m": [
+         62,
+         65,
+         69,
+         72
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G7",
+        "m": [
+         55,
+         59,
+         62,
+         65
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Cmaj7",
+        "m": [
+         60,
+         64,
+         67,
+         71
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 60,
+      "beats": 4,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -18289,7 +26553,68 @@
       "cap": "ii7 – V7 – Imaj7: a progressão mais usada no jazz. Com inversões, a mão direita quase não se mexe."
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "A concha: só duas notas",
+     "b": [
+      {
+       "p": "Os pianistas de jazz tocam muitas vezes só a fundamental na esquerda e a <b>3.ª e a 7.ª</b> na direita. A 5.ª sai e nada se perde. Em Dm7 – G7 – Cmaj7 a direita quase não se mexe: Fá–Dó, Fá–Si, Mi–Si."
+      }
+     ]
+    },
+    {
+     "t": "Juntar a nona",
+     "b": [
+      {
+       "p": "Põe mais uma terceira no topo: Dm9, G9, Cmaj9. Para não ficar pesado, tira a fundamental da mão direita, porque a esquerda já a toca."
+      }
+     ]
+    },
+    {
+     "t": "Substituir o trítono",
+     "b": [
+      {
+       "p": "G7 e D♭7 partilham as mesmas duas notas instáveis, Si e Fá. Por isso podes trocar um pelo outro: Dm7 – <b>D♭7</b> – Cmaj7. O baixo desce de meio em meio-tom."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que duas notas formam o trítono de G7?",
+     "o": [
+      "Ré e Fá",
+      "Sol e Ré",
+      "Sol e Fá",
+      "Si e Fá"
+     ],
+     "a": 3,
+     "why": "São a 3.ª e a 7.ª."
+    },
+    {
+     "q": "Que acorde pode substituir G7 pelo trítono?",
+     "o": [
+      "D7",
+      "D♭7",
+      "F7",
+      "A7"
+     ],
+     "a": 1,
+     "why": "Também tem Si (Dó♭) e Fá."
+    },
+    {
+     "q": "ii – V – I em Fá maior é…",
+     "o": [
+      "Dm7 – G7 – Cmaj7",
+      "Gm7 – C7 – Fmaj7",
+      "Am7 – D7 – Gmaj7",
+      "Gm7 – C7 – F7"
+     ],
+     "a": 1,
+     "why": "O ii de Fá é Sol menor."
+    }
+   ]
   },
   {
    "id": "arpejos-piano",
@@ -18935,8 +27260,8 @@
      "Bónus: baixo de Alberti em Dó e em Sol."
     ],
     "video": [
-     "Os arpejos de Dó com cada mão.",
-     "C – G – Am – F com acompanhamento partido."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Deixa o pulso acompanhar o movimento — não o prendas.",
@@ -19288,6 +27613,409 @@
       ],
       "hand": "l",
       "bpm": 60
+     },
+     {
+      "k": "notas",
+      "t": "Am, F e G em arpejo",
+      "lv": 2,
+      "notes": [
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        53,
+        0.5,
+        null
+       ],
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        59,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        59,
+        0.5,
+        null
+       ],
+       [
+        60,
+        2,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 69,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Balada: 1 – 5 – 8 – 10",
+      "lv": 2,
+      "notes": [
+       [
+        48,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        45,
+        0.5,
+        null
+       ],
+       [
+        52,
+        0.5,
+        null
+       ],
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        41,
+        0.5,
+        null
+       ],
+       [
+        48,
+        0.5,
+        null
+       ],
+       [
+        53,
+        0.5,
+        null
+       ],
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        43,
+        0.5,
+        null
+       ],
+       [
+        50,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        59,
+        0.5,
+        null
+       ],
+       [
+        48,
+        2,
+        null
+       ]
+      ],
+      "hand": "l",
+      "bpm": 63,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Dó em três oitavas",
+      "lv": 3,
+      "notes": [
+       [
+        48,
+        0.5,
+        null
+       ],
+       [
+        52,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        76,
+        0.5,
+        null
+       ],
+       [
+        79,
+        0.5,
+        null
+       ],
+       [
+        84,
+        0.5,
+        null
+       ],
+       [
+        79,
+        0.5,
+        null
+       ],
+       [
+        76,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        52,
+        0.5,
+        null
+       ],
+       [
+        48,
+        2,
+        null
+       ]
+      ],
+      "bpm": 80,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Alberti a 100",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        59,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        59,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        60,
+        2,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 100,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -19781,7 +28509,73 @@
       "cap": "Dó – Sol – Mi – Sol (acorde de C) e Si – Sol – Fá – Sol (G7 com o Si em baixo), em colcheias."
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Arpejos com teclas pretas",
+     "b": [
+      {
+       "p": "Em Ré maior (Ré–Fá♯–Lá) usa os mesmos dedos: 1 2 3 1. Em Mi♭ maior começas numa preta: 2 1 2 4. Regra: <b>evita o polegar nas pretas</b>."
+      }
+     ]
+    },
+    {
+     "t": "O pulso faz um círculo",
+     "b": [
+      {
+       "p": "Num arpejo longo a mão desenha um arco pequeno a subir e outro a descer. Se o pulso ficar preso, a passagem do polegar ouve-se."
+      }
+     ]
+    },
+    {
+     "t": "Padrões de acompanhamento",
+     "b": [
+      {
+       "list": [
+        "1 – 5 – 8 – 5: aberto, pop",
+        "1 – 5 – 3 – 5: Alberti, clássico",
+        "1 – 5 – 8 – 10 – 8 – 5: balada, com pedal",
+        "Baixo – acorde – acorde: valsa"
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "No padrão 1 – 5 – 8 em Lá menor, que notas tocas?",
+     "o": [
+      "Lá, Mi e Dó",
+      "Lá, Dó e Mi",
+      "Lá, Mi e Lá",
+      "Lá, Ré e Lá"
+     ],
+     "a": 2,
+     "why": "Fundamental, quinta e oitava."
+    },
+    {
+     "q": "Porque se evita o polegar nas teclas pretas?",
+     "o": [
+      "Faz mais barulho",
+      "É curto e obriga a mão a avançar",
+      "É o dedo mais fraco",
+      "Suja as teclas"
+     ],
+     "a": 1,
+     "why": "A mão perde a posição natural."
+    },
+    {
+     "q": "Quantas notas tem um arpejo de tríade em duas oitavas, só a subir?",
+     "o": [
+      "7",
+      "6",
+      "8",
+      "9"
+     ],
+     "a": 0,
+     "why": "3 + 3 + a nota final."
+    }
+   ]
   },
   {
    "id": "pentatonica-blues-piano",
@@ -20656,8 +29450,8 @@
      "Improvisa na direita com a escala de Dó blues, frases curtas com silêncio entre elas."
     ],
     "video": [
-     "A escala de Dó blues.",
-     "Uma volta de 12 compassos a improvisar (com acompanhamento teu ou gravado)."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Menos é mais: três notas bem tocadas valem mais do que vinte à pressa."
@@ -20841,6 +29635,460 @@
       "to": 77,
       "secs": 45,
       "d": "Frases curtas, com silêncio entre elas. Dó é a casa."
+     },
+     {
+      "k": "notas",
+      "t": "Blues em colcheias",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        63,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        66,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        70,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        70,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        66,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        63,
+        0.5,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 72,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "O boogie em Dó",
+      "lv": 2,
+      "notes": [
+       [
+        48,
+        0.5,
+        null
+       ],
+       [
+        52,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        58,
+        0.5,
+        null
+       ],
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        52,
+        0.5,
+        null
+       ],
+       [
+        48,
+        0.5,
+        null
+       ],
+       [
+        52,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        58,
+        0.5,
+        null
+       ],
+       [
+        57,
+        0.5,
+        null
+       ],
+       [
+        55,
+        0.5,
+        null
+       ],
+       [
+        52,
+        0.5,
+        null
+       ],
+       [
+        48,
+        2,
+        null
+       ]
+      ],
+      "hand": "l",
+      "bpm": 76,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Os 12 compassos com baixo",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "C7",
+        "m": [
+         60,
+         64,
+         67,
+         70
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F7",
+        "m": [
+         53,
+         57,
+         60,
+         63
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C7",
+        "m": [
+         60,
+         64,
+         67,
+         70
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C7",
+        "m": [
+         60,
+         64,
+         67,
+         70
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F7",
+        "m": [
+         53,
+         57,
+         60,
+         63
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F7",
+        "m": [
+         53,
+         57,
+         60,
+         63
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C7",
+        "m": [
+         60,
+         64,
+         67,
+         70
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C7",
+        "m": [
+         60,
+         64,
+         67,
+         70
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G7",
+        "m": [
+         55,
+         59,
+         62,
+         65
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "F7",
+        "m": [
+         53,
+         57,
+         60,
+         63
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         41
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C7",
+        "m": [
+         60,
+         64,
+         67,
+         70
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G7",
+        "m": [
+         55,
+         59,
+         62,
+         65
+        ],
+        "f": [
+         1,
+         2,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 88,
+      "beats": 4,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "livre",
+      "t": "Um minuto de blues",
+      "lv": 3,
+      "d": "Pergunta, silêncio, resposta.",
+      "pcs": [
+       "C",
+       "D#",
+       "F",
+       "F#",
+       "G",
+       "A#"
+      ],
+      "root": "C",
+      "secs": 60,
+      "pn": 1,
+      "from": 60,
+      "to": 84
      }
     ],
     "stepFigs": {
@@ -21367,7 +30615,72 @@
       ]
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Esmagar a blue note",
+     "b": [
+      {
+       "p": "No piano não há bends, por isso os pianistas de blues “esmagam”: tocam Mi♭ e Mi <b>quase juntos</b>, a escorregar da preta para a branca. O dedo desliza de uma para a outra."
+      }
+     ]
+    },
+    {
+     "t": "Padrão de boogie na esquerda",
+     "b": [
+      {
+       "p": "Sobre C7: Dó – Mi – Sol – Lá – Si♭ – Lá – Sol – Mi. Em F7 e G7 é o mesmo desenho, noutro sítio. Treina-o até saíres a falar por cima."
+      }
+     ]
+    },
+    {
+     "t": "Pergunta e resposta",
+     "b": [
+      {
+       "list": [
+        "Dois compassos: uma pergunta que acaba no ar.",
+        "Dois compassos: uma resposta que acaba em Dó.",
+        "Repete a pergunta e muda só a resposta."
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "No blues em Fá, quais são os três acordes?",
+     "o": [
+      "F7, G7 e C7",
+      "F7, A7 e C7",
+      "F7, B♭7 e D7",
+      "F7, B♭7 e C7"
+     ],
+     "a": 3,
+     "why": "I, IV e V de Fá."
+    },
+    {
+     "q": "Que notas tem a escala de blues de Lá?",
+     "o": [
+      "Lá, Dó, Ré, Mi, Fá e Sol",
+      "Lá, Dó♯, Ré, Mi♭, Mi e Sol",
+      "Lá, Dó, Ré, Mi♭, Mi e Sol",
+      "Lá, Si, Dó, Ré, Mi e Sol"
+     ],
+     "a": 2,
+     "why": "Pentatónica menor + ♭5."
+    },
+    {
+     "q": "Como imitas um bend no piano?",
+     "o": [
+      "Usar o pedal",
+      "Tocar mais forte",
+      "Carregar duas vezes na tecla",
+      "Tocar a tecla de baixo a escorregar para a de cima"
+     ],
+     "a": 3,
+     "why": "Por exemplo, de Mi♭ para Mi."
+    }
+   ]
   },
   {
    "id": "modos-piano",
@@ -21808,8 +31121,8 @@
      "Bónus: improvisa em Ré dórico com Ré na mão esquerda."
     ],
     "video": [
-     "Quatro modos nas teclas brancas, com o baixo na esquerda.",
-     "Dó maior e Dó mixolídio, seguidos."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "O segredo é segurar o baixo: sem a casa a soar, o ouvido pensa que estás em Dó maior."
@@ -22061,6 +31374,355 @@
       "to": 77,
       "secs": 45,
       "d": "Só brancas, mas a casa é o Ré: começa e acaba nele."
+     },
+     {
+      "k": "ouvido",
+      "t": "Lídio ou mixolídio?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "lídio",
+        [
+         [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "mixolídio",
+        [
+         [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Dó dórico",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        63,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        70,
+        0.5,
+        4
+       ],
+       [
+        72,
+        0.5,
+        5
+       ],
+       [
+        70,
+        0.5,
+        4
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        63,
+        0.5,
+        3
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        60,
+        1,
+        1
+       ]
+      ],
+      "hand": "r",
+      "bpm": 69,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Quatro modos",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "dórico",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "frígio",
+        [
+         [
+          0,
+          1,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "lídio",
+        [
+         [
+          0,
+          2,
+          4,
+          6,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "mixolídio",
+        [
+         [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          10,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 10,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Dó lídio, maior e mixolídio",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        66,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        72,
+        1,
+        5
+       ],
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        71,
+        0.5,
+        4
+       ],
+       [
+        72,
+        1,
+        5
+       ],
+       [
+        60,
+        0.5,
+        1
+       ],
+       [
+        62,
+        0.5,
+        2
+       ],
+       [
+        64,
+        0.5,
+        3
+       ],
+       [
+        65,
+        0.5,
+        1
+       ],
+       [
+        67,
+        0.5,
+        2
+       ],
+       [
+        69,
+        0.5,
+        3
+       ],
+       [
+        70,
+        0.5,
+        4
+       ],
+       [
+        72,
+        1,
+        5
+       ]
+      ],
+      "hand": "r",
+      "bpm": 76,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "livre",
+      "t": "Um minuto em Fá lídio",
+      "lv": 3,
+      "d": "Mostra bem o Si natural.",
+      "pcs": [
+       "F",
+       "G",
+       "A",
+       "B",
+       "C",
+       "D",
+       "E"
+      ],
+      "root": "F",
+      "secs": 60,
+      "pn": 1,
+      "from": 53,
+      "to": 77
      }
     ],
     "stepFigs": {
@@ -22429,7 +32091,77 @@
       ]
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Uma nota por modo",
+     "b": [
+      {
+       "list": [
+        "Lídio: maior com ♯4",
+        "Mixolídio: maior com ♭7",
+        "Dórico: menor com 6.ª maior",
+        "Frígio: menor com ♭2",
+        "Lócrio: menor com ♭2 e ♭5"
+       ]
+      },
+      {
+       "p": "Decora só a nota diferente."
+      }
+     ]
+    },
+    {
+     "t": "Um baixo que não se mexe",
+     "b": [
+      {
+       "p": "Segura Ré na esquerda e toca só brancas na direita: dórico. Muda o baixo para Mi sem mudar a direita: frígio. Para Fá: lídio. <b>O baixo faz o modo.</b>"
+      }
+     ]
+    },
+    {
+     "t": "Todos a partir de Dó",
+     "b": [
+      {
+       "p": "Tocar os modos com a mesma tónica mostra as cores: Dó lídio (Fá♯), Dó maior, Dó mixolídio (Si♭), Dó dórico (Mi♭, Si♭), Dó eólio, Dó frígio. Vai do mais claro para o mais escuro."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Que notas tem Dó dórico?",
+     "o": [
+      "Dó, Ré♭, Mi♭, Fá, Sol, Lá♭, Si♭",
+      "Dó, Ré, Mi, Fá, Sol, Lá, Si♭",
+      "Dó, Ré, Mi♭, Fá, Sol, Lá, Si♭",
+      "Dó, Ré, Mi♭, Fá, Sol, Lá♭, Si♭"
+     ],
+     "a": 2,
+     "why": "Menor com a 6.ª maior."
+    },
+    {
+     "q": "Sol dórico usa as notas de que escala maior?",
+     "o": [
+      "Fá",
+      "Si♭",
+      "Dó",
+      "Sol"
+     ],
+     "a": 0,
+     "why": "Sol é o 2.º grau de Fá."
+    },
+    {
+     "q": "Com teclas brancas e o baixo em Si, que modo ouves?",
+     "o": [
+      "Frígio",
+      "Eólio",
+      "Mixolídio",
+      "Lócrio"
+     ],
+     "a": 3,
+     "why": "É o mais instável de todos."
+    }
+   ]
   },
   {
    "id": "mapa-escalas-piano",
@@ -22886,8 +32618,8 @@
      "Escolhe três e toca-as também a partir de Sol, só a seguir a receita."
     ],
     "video": [
-     "As sete escalas a partir de Dó, a dizer o nome de cada uma.",
-     "Três delas a partir de Sol."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "Não decores teclas, decora receitas: com elas tocas qualquer escala em qualquer tecla."
@@ -23110,6 +32842,471 @@
       "hand": "r",
       "bpm": 66,
       "d": "Tom, tom, meio, tom, tom, tom, meio."
+     },
+     {
+      "k": "ouvido",
+      "t": "Maior, menor ou blues?",
+      "lv": 2,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor natural",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "blues",
+        [
+         [
+          0,
+          3,
+          5,
+          6,
+          7,
+          10,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 8,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Tons inteiros",
+      "lv": 2,
+      "notes": [
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        66,
+        0.5,
+        null
+       ],
+       [
+        68,
+        0.5,
+        null
+       ],
+       [
+        70,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        70,
+        0.5,
+        null
+       ],
+       [
+        68,
+        0.5,
+        null
+       ],
+       [
+        66,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 72,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "ouvido",
+      "t": "Seis escalas",
+      "lv": 3,
+      "d": "Só para os ouvidos: não precisas do microfone.",
+      "set": [
+       [
+        "maior",
+        [
+         [
+          0,
+          2,
+          4,
+          5,
+          7,
+          9,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "menor harmónica",
+        [
+         [
+          0,
+          2,
+          3,
+          5,
+          7,
+          8,
+          11,
+          12
+         ]
+        ]
+       ],
+       [
+        "pentatónica menor",
+        [
+         [
+          0,
+          3,
+          5,
+          7,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "blues",
+        [
+         [
+          0,
+          3,
+          5,
+          6,
+          7,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "tons inteiros",
+        [
+         [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12
+         ]
+        ]
+       ],
+       [
+        "cromática",
+        [
+         [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+         ]
+        ]
+       ]
+      ],
+      "q": "Que escala ouviste?",
+      "n": 10,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Diminuta: tom, meio-tom",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        63,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        66,
+        0.5,
+        null
+       ],
+       [
+        68,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        71,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        71,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        68,
+        0.5,
+        null
+       ],
+       [
+        66,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        63,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 66,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "notas",
+      "t": "Cromática a 88",
+      "lv": 3,
+      "notes": [
+       [
+        60,
+        0.5,
+        null
+       ],
+       [
+        61,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        63,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        66,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        68,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        70,
+        0.5,
+        null
+       ],
+       [
+        71,
+        0.5,
+        null
+       ],
+       [
+        72,
+        0.5,
+        null
+       ],
+       [
+        71,
+        0.5,
+        null
+       ],
+       [
+        70,
+        0.5,
+        null
+       ],
+       [
+        69,
+        0.5,
+        null
+       ],
+       [
+        68,
+        0.5,
+        null
+       ],
+       [
+        67,
+        0.5,
+        null
+       ],
+       [
+        66,
+        0.5,
+        null
+       ],
+       [
+        65,
+        0.5,
+        null
+       ],
+       [
+        64,
+        0.5,
+        null
+       ],
+       [
+        63,
+        0.5,
+        null
+       ],
+       [
+        62,
+        0.5,
+        null
+       ],
+       [
+        61,
+        0.5,
+        null
+       ],
+       [
+        60,
+        1,
+        null
+       ]
+      ],
+      "hand": "r",
+      "bpm": 88,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -23260,7 +33457,81 @@
       "label": "ouvir Sol maior"
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Famílias, para não decorar 100 escalas",
+     "b": [
+      {
+       "list": [
+        "Maior e os seus sete modos",
+        "Menor harmónica e melódica",
+        "Pentatónicas e blues",
+        "Simétricas: cromática, tons inteiros, diminuta"
+       ]
+      },
+      {
+       "p": "Quatro famílias cobrem quase toda a música que ouves."
+      }
+     ]
+    },
+    {
+     "t": "Simetria",
+     "b": [
+      {
+       "p": "Só existem <b>duas</b> escalas de tons inteiros e <b>três</b> diminutas. Debussy usava a de tons inteiros para o som ficar a flutuar, sem casa."
+      }
+     ]
+    },
+    {
+     "t": "Do acorde à escala",
+     "b": [
+      {
+       "list": [
+        "Cmaj7: Dó maior ou Dó lídio",
+        "C7: mixolídio ou blues",
+        "Cm7: dórico ou eólio",
+        "C°7: diminuta"
+       ]
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Quantas escalas diminutas diferentes existem?",
+     "o": [
+      "12",
+      "4",
+      "3",
+      "2"
+     ],
+     "a": 2,
+     "why": "O desenho repete-se de 3 em 3 meios-tons."
+    },
+    {
+     "q": "Sobre um acorde C7, a escala mais natural é…",
+     "o": [
+      "Dó frígio",
+      "Dó menor harmónica",
+      "Dó mixolídio",
+      "Dó maior"
+     ],
+     "a": 2,
+     "why": "Tem o Mi e o Si♭ do acorde."
+    },
+    {
+     "q": "Que compositor é famoso por usar a escala de tons inteiros?",
+     "o": [
+      "Mozart",
+      "Vivaldi",
+      "Debussy",
+      "Bach"
+     ],
+     "a": 2,
+     "why": "O som “flutua”, sem ponto de chegada."
+    }
+   ]
   },
   {
    "id": "acompanhar",
@@ -23948,8 +34219,8 @@
      "Toca a progressão quatro vezes sem parar — se quiseres, canta uma canção por cima."
     ],
     "video": [
-     "As duas mãos e, se possível, o pé no pedal.",
-     "Quatro voltas da progressão, a tempo."
+     "<b>Um só exercício desta aula</b>, à tua escolha, do início ao fim.",
+     "As teclas e as tuas mãos à vista, e o som bem claro."
     ],
     "tips": [
      "É o teu vídeo de fim de curso — escolhe uma canção de que gostes e acompanha-a!"
@@ -24443,6 +34714,529 @@
       ],
       "bpm": 66,
       "beats": 4
+     },
+     {
+      "k": "acordes",
+      "t": "Em Sol, com baixo",
+      "lv": 2,
+      "seq": [
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Em",
+        "m": [
+         52,
+         55,
+         59
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         52
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Em",
+        "m": [
+         52,
+         55,
+         59
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         52
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         48
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 76,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "acordes",
+      "t": "Inversões perto umas das outras",
+      "lv": 2,
+      "seq": [
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G/B",
+        "m": [
+         59,
+         62,
+         67
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F/C",
+        "m": [
+         60,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "G/B",
+        "m": [
+         59,
+         62,
+         67
+        ],
+        "f": [
+         1,
+         2,
+         5
+        ]
+       },
+       {
+        "n": "Am",
+        "m": [
+         57,
+         60,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "F/C",
+        "m": [
+         60,
+         65,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       },
+       {
+        "n": "C",
+        "m": [
+         60,
+         64,
+         67
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ]
+       }
+      ],
+      "bpm": 69,
+      "beats": 2,
+      "inv": 1,
+      "tempo": 1,
+      "pn": 1
+     },
+     {
+      "k": "ritmo",
+      "t": "Ritmo pop com semicolcheias",
+      "lv": 3,
+      "strum": [
+       "●",
+       "",
+       "",
+       "●",
+       "●",
+       "",
+       "●",
+       ""
+      ],
+      "count": [
+       "1",
+       "ta",
+       "e",
+       "ta",
+       "2",
+       "ta",
+       "e",
+       "ta"
+      ],
+      "bpm": 66,
+      "bars": 8,
+      "per": 4,
+      "pn": 1,
+      "m": 60
+     },
+     {
+      "k": "acordes",
+      "t": "A canção em Ré, a 92",
+      "lv": 3,
+      "seq": [
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "A",
+        "m": [
+         57,
+         61,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Bm",
+        "m": [
+         59,
+         62,
+         66
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         47
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "A",
+        "m": [
+         57,
+         61,
+         64
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         45
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "Bm",
+        "m": [
+         59,
+         62,
+         66
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         47
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "G",
+        "m": [
+         55,
+         59,
+         62
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         43
+        ],
+        "fl": [
+         5
+        ]
+       },
+       {
+        "n": "D",
+        "m": [
+         62,
+         66,
+         69
+        ],
+        "f": [
+         1,
+         3,
+         5
+        ],
+        "l": [
+         50
+        ],
+        "fl": [
+         5
+        ]
+       }
+      ],
+      "bpm": 92,
+      "beats": 2,
+      "tempo": 1,
+      "pn": 1
      }
     ],
     "stepFigs": {
@@ -25035,7 +35829,143 @@
       "label": "metrónomo a 66"
      }
     }
-   }
+   },
+   "deep": [
+    {
+     "t": "Deixar espaço para quem canta",
+     "b": [
+      {
+       "p": "Quando há voz, toca <b>menos</b>. Acordes mais longos durante a letra e pequenos enfeites nas pausas. Não dobres a melodia do cantor."
+      }
+     ]
+    },
+    {
+     "t": "Construir a canção",
+     "b": [
+      {
+       "list": [
+        "Verso 1: acordes de 4 tempos, suaves.",
+        "Verso 2: junta o ritmo.",
+        "Refrão: oitavas na esquerda, acordes mais agudos.",
+        "Ponte: quase nada.",
+        "Refrão final: tudo."
+       ]
+      }
+     ]
+    },
+    {
+     "t": "Tocar de cifra",
+     "b": [
+      {
+       "p": "Numa folha com letra e cifras, segue três passos: baixo na esquerda, inversão mais próxima na direita, ritmo simples. Se uma cifra te assustar, toca só a tríade: C9 passa a C e ninguém se queixa."
+      }
+     ]
+    }
+   ],
+   "hard": [
+    {
+     "q": "Vês “Fmaj9” e não sabes tocar. O que é mais seguro?",
+     "o": [
+      "Tocar Fm",
+      "Tocar F",
+      "Tocar C",
+      "Não tocar nada"
+     ],
+     "a": 1,
+     "why": "A tríade está dentro do acorde."
+    },
+    {
+     "q": "Sol – Dó – Mi, Sol – Si – Ré, Lá – Dó – Mi. Que progressão é?",
+     "o": [
+      "C – G – Am",
+      "C – Em – F",
+      "G – C – Em",
+      "Em – G – Am"
+     ],
+     "a": 0,
+     "why": "O primeiro é C na 2.ª inversão."
+    },
+    {
+     "q": "Quem canta acha a canção 2 meios-tons grave. C – G – Am – F passa a…",
+     "o": [
+      "E – B – C♯m – A",
+      "D – G – Bm – A",
+      "D – A – Bm – G",
+      "B♭ – F – Gm – E♭"
+     ],
+     "a": 2,
+     "why": "Tudo sobe um tom."
+    }
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "t": "Primeiras teclas",
+   "d": "O teclado, a postura e a primeira melodia",
+   "ids": [
+    "o-teclado",
+    "postura-piano",
+    "posicao-de-do"
+   ]
+  },
+  {
+   "t": "Ler e contar",
+   "d": "A pauta, as pausas e os ritmos",
+   "ids": [
+    "ler-pauta",
+    "ritmo-pausas",
+    "primeira-melodia",
+    "ritmo-avancado-piano"
+   ]
+  },
+  {
+   "t": "As duas mãos do teclado",
+   "d": "A clave de fá, as teclas pretas, os intervalos e a expressão",
+   "ids": [
+    "mao-esquerda-piano",
+    "sustenidos-bemois",
+    "intervalos-piano",
+    "dinamicas"
+   ]
+  },
+  {
+   "t": "Acordes",
+   "d": "Construir acordes e juntar as mãos",
+   "ids": [
+    "acordes-piano",
+    "construir-acordes-piano",
+    "maos-juntas"
+   ]
+  },
+  {
+   "t": "Escalas",
+   "d": "A maior, as menores e o círculo de quintas",
+   "ids": [
+    "escala-de-do",
+    "escala-menor-piano",
+    "escalas-menores-piano",
+    "circulo-quintas-piano"
+   ]
+  },
+  {
+   "t": "Harmonia",
+   "d": "Os acordes de cada tom, as sétimas e os arpejos",
+   "ids": [
+    "campo-harmonico-piano",
+    "acordes-setima-piano",
+    "arpejos-piano"
+   ]
+  },
+  {
+   "t": "Tocar a sério",
+   "d": "Blues, modos, todas as escalas e o projeto final",
+   "ids": [
+    "pentatonica-blues-piano",
+    "modos-piano",
+    "mapa-escalas-piano",
+    "acompanhar"
+   ]
   }
  ]
 }

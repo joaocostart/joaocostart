@@ -39,13 +39,74 @@ async function pwOk(rec, pw) {
 const cleanEmail = (v) => String(v || "").trim().toLowerCase().slice(0, 120);
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
+// ---------- treinos por níveis, estrelas e pontos ----------
+// Cada treino (practice.live) tem lv 1 (base, sem o campo), 2 (intermédio) ou 3 (avançado). Conta como passado com 80%.
+// p.train = { índice: [melhor %, melhor bpm] }; p.hard = perguntas de desafio. A linha "_meta" guarda os dias de prática e o treino do dia.
+const PASS = 80, TRAIN_XP = { 1: 5, 2: 10, 3: 20 }, DAILY_XP = 15, META = "_meta";
+const liveOf = (L) => (L.practice && L.practice.live) || [];
+const lvOf = (x) => x.lv || 1;
+const trainOk = (p, i) => !!(p.train && p.train[i] && p.train[i][0] >= PASS);
+const levelDone = (L, p, lv) => { const q = liveOf(L).map((x, i) => [x, i]).filter(([x]) => lvOf(x) === lv); return q.length > 0 && q.every(([, i]) => trainOk(p, i)); };
+// 1 estrela: vídeo enviado; +1: todos os treinos intermédios; +1: todos os avançados e o desafio completo
+const starsOf = (L, p) => (p.video ? 1 : 0) + (levelDone(L, p, 2) ? 1 : 0) + (levelDone(L, p, 3) && p.hard && p.hard.passed ? 1 : 0);
+const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Lisbon" }).format(new Date());
+const dayBefore = (d) => new Date(Date.parse(d + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
+function streakOf(days) { // dias seguidos até hoje (ou até ontem, se hoje ainda não praticou)
+  const set = new Set(days), t = today();
+  let d = set.has(t) ? t : dayBefore(t), n = 0;
+  while (set.has(d)) { n++; d = dayBefore(d); }
+  return n;
+}
+function statsOf(C, prog) {
+  const meta = prog[META] || {}, o = { xp: 0, max: 0, stars: 0, starsMax: 3 * C.lessons.length, trained: [0, 0, 0], trains: [0, 0, 0], hard: 0, hardMax: 0 };
+  for (const L of C.lessons) {
+    const p = prog[L.id] || {}, hn = (L.hard || []).length;
+    o.stars += starsOf(L, p);
+    o.xp += (p.theory ? 10 : 0) + (p.quiz && p.quiz.passed ? 20 : 0) + (p.video ? 30 : 0);
+    o.max += 60 + hn * 10;
+    o.hardMax += hn;
+    const h = p.hard ? Math.min(p.hard.score, hn) : 0;
+    o.hard += h; o.xp += h * 10;
+    liveOf(L).forEach((x, i) => { const v = lvOf(x); o.trains[v - 1]++; o.max += TRAIN_XP[v]; if (trainOk(p, i)) { o.trained[v - 1]++; o.xp += TRAIN_XP[v]; } });
+  }
+  o.dailies = ((meta.daily || {})[C.id] || {}).n || 0;
+  o.xp += o.dailies * DAILY_XP;
+  o.streak = streakOf(meta.days || []); o.best = Math.max(meta.best || 0, o.streak); o.days = (meta.days || []).length;
+  o.today = (meta.days || []).includes(today());
+  return o;
+}
+// regista que hoje houve prática (guarda no máximo 400 dias)
+async function markDay(env, uid, prog, now) {
+  const meta = prog[META] || (prog[META] = {}), t = today();
+  if ((meta.days || []).includes(t)) return;
+  meta.days = [...(meta.days || []), t].slice(-400);
+  meta.best = Math.max(meta.best || 0, streakOf(meta.days));
+  await saveProg(env, uid, META, meta, now);
+}
+// treino do dia: 4 treinos das aulas já abertas (o mais fraco, um para rever, um mais difícil e um de ouvido, se houver)
+function pickDaily(C, prog, seed) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const rnd = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
+  const all = [];
+  C.lessons.forEach((L) => { const p = prog[L.id] || {}; if (p.quiz && p.quiz.passed) liveOf(L).forEach((x, i) => all.push({ id: L.id, i, x, v: lvOf(x), pct: p.train && p.train[i] ? p.train[i][0] : null })); });
+  const out = [], take = (f) => { const q = all.filter((a) => !out.includes(a) && f(a)); if (q.length) out.push(q[Math.floor(rnd() * q.length)]); };
+  take((a) => a.pct != null && a.pct < 95 && a.x.k !== "ouvido");
+  take((a) => a.pct != null && a.pct >= PASS && a.x.k !== "ouvido");
+  take((a) => a.v > 1 && (a.pct == null || a.pct < PASS) && a.x.k !== "ouvido");
+  take((a) => a.x.k === "ouvido");
+  while (out.length < Math.min(4, all.length)) take(() => true);
+  return out.map((a) => [a.id, a.i]);
+}
+
 // o que o browser recebe do progresso (sem o nome do ficheiro no KV)
-function pubProg(p) {
+function pubProg(p, L) {
   if (!p) return {};
   const o = {};
+  if (L) { o.stars = starsOf(L, p); if (p.train) o.train = p.train; if (p.hard) o.hard = { score: p.hard.score, total: p.hard.total, passed: !!p.hard.passed }; }
   if (p.theory) o.theory = p.theory;
   if (p.quiz) o.quiz = { score: p.quiz.score, total: p.quiz.total, passed: !!p.quiz.passed, tries: p.quiz.tries || 0 };
-  if (p.video) o.video = { t: p.video.t, size: p.video.size, type: p.video.type, status: p.video.status, note: p.video.note || "", reviewed: p.video.reviewed || "" };
+  if (p.video) o.video = { t: p.video.t, size: p.video.size, type: p.video.type, status: p.video.status, note: p.video.note || "", ex: p.video.ex || "", reviewed: p.video.reviewed || "" };
   return o;
 }
 // uma aula está aberta se todas as anteriores (do mesmo curso) já têm vídeo enviado;
@@ -69,9 +130,9 @@ function summaryOf(C, prog) { // resumo do progresso de uma pessoa num curso
   const sent = ls.filter((l) => prog[l.id] && prog[l.id].video).length;
   const approved = ls.filter((l) => prog[l.id] && prog[l.id].video && prog[l.id].video.status === "approved").length;
   const started = ls.some((l) => prog[l.id]);
-  return { id: C.id, title: C.title, total: ls.length, sent, approved, open, started, pct: pctOf(C, prog), next: (ls.find((l, i) => i <= open && !(prog[l.id] && prog[l.id].video)) || ls[Math.min(open, ls.length - 1)]).id };
+  return { id: C.id, title: C.title, total: ls.length, sent, approved, open, started, pct: pctOf(C, prog), stars: ls.reduce((a, l) => a + starsOf(l, prog[l.id] || {}), 0), next: (ls.find((l, i) => i <= open && !(prog[l.id] && prog[l.id].video)) || ls[Math.min(open, ls.length - 1)]).id };
 }
-const publicLesson = (l) => ({ ...l, quiz: l.quiz.map(({ q, o, fig }) => (fig ? { q, o, fig } : { q, o })) });
+const publicLesson = (l) => ({ ...l, quiz: l.quiz.map(({ q, o, fig }) => (fig ? { q, o, fig } : { q, o })), hard: (l.hard || []).map(({ q, o }) => ({ q, o })) });
 
 async function progressOf(env, uid) {
   const rows = (await env.DB.prepare("SELECT lesson, data FROM progress WHERE uid=?").bind(uid).all()).results;
@@ -274,18 +335,34 @@ export async function courseRoute(req, env, ctx, url, h) {
     const C = COURSE_BY[url.searchParams.get("c") || "guitarra"];
     if (!C) return text("Curso não encontrado", 404);
     const [uid, u, email] = await student();
-    const out = { id: C.id, title: C.title, summary: C.summary, pass: C.pass, lessons: outline(C), me: null,
+    const out = { id: C.id, title: C.title, summary: C.summary, pass: C.pass, lessons: outline(C), modules: C.modules || [], me: null,
       courses: COURSES.map((x) => ({ id: x.id, title: x.title, summary: x.summary, total: x.lessons.length })) };
     if (uid) {
       const prog = await progressOf(env, uid);
       out.me = { name: u.name, email };
-      out.progress = Object.fromEntries(C.lessons.filter((l) => prog[l.id]).map((l) => [l.id, pubProg(prog[l.id])]));
+      out.progress = Object.fromEntries(C.lessons.filter((l) => prog[l.id]).map((l) => [l.id, pubProg(prog[l.id], l)]));
       out.open = openUpTo(C, prog);
+      out.stats = statsOf(C, prog);
       out.courses = COURSES.map((x) => ({ ...out.courses.find((y) => y.id === x.id), ...summaryOf(x, prog) }));
     }
     return json(out);
   }
-  let mm = p.match(/^\/api\/course\/lesson\/([\w-]+)(?:\/(theory|quiz|video))?$/);
+  if (p === "/api/course/daily" && m === "GET") { // treino do dia: fica igual o dia todo
+    const C = COURSE_BY[url.searchParams.get("c") || "guitarra"];
+    if (!C) return text("Curso não encontrado", 404);
+    const [uid] = await student();
+    if (!uid) return text("Para fazer o curso tens de entrar na tua conta.", 401);
+    const prog = await progressOf(env, uid), meta = prog[META] || (prog[META] = {}), t = today();
+    const dl = (meta.daily ||= {}), cur = (dl[C.id] ||= { n: 0 });
+    const valid = ([id, i]) => LESSON_AT[id] && liveOf(LESSON_AT[id][0].lessons[LESSON_AT[id][1]])[i];
+    if (cur.d !== t || !(cur.items || []).length || !cur.items.every(valid)) {
+      const items = pickDaily(C, prog, uid + C.id + t);
+      if (items.length) { dl[C.id] = { n: cur.n || 0, d: t, items, done: cur.d === t && cur.full ? items.map(() => 1) : [], full: cur.d === t && cur.full }; await saveProg(env, uid, META, meta, nowISO()); }
+    }
+    const D = dl[C.id];
+    return json({ items: (D.d === t ? D.items : []).map(([id, i], k) => { const L = C.lessons[LESSON_AT[id][1]], q = (prog[id] || {}).train; return { lesson: id, title: L.title, i, x: liveOf(L)[i], best: q && q[i] || null, done: !!(D.done || [])[k] }; }), stats: statsOf(C, prog) });
+  }
+  let mm = p.match(/^\/api\/course\/lesson\/([\w-]+)(?:\/(theory|quiz|hard|train|video))?$/);
   if (mm) {
     if (!LESSON_AT[mm[1]]) return text("Aula não encontrada", 404);
     const [C, idx] = LESSON_AT[mm[1]], LESSONS = C.lessons;
@@ -294,16 +371,48 @@ export async function courseRoute(req, env, ctx, url, h) {
     if (!uid) return text("Para fazer o curso tens de entrar na tua conta.", 401);
     const prog = await progressOf(env, uid);
     if (idx > openUpTo(C, prog)) return text("Esta aula abre quando enviares o vídeo da aula anterior.", 403);
-    const cur = prog[L.id] || {}, now = nowISO();
+    let cur = prog[L.id] || {};
+    const now = nowISO();
+    const reply = (extra) => { prog[L.id] = cur; return json({ ...extra, pct: pctOf(C, prog), stats: statsOf(C, prog) }); };
 
     if (!what && m === "GET")
-      return json({ lesson: publicLesson(L), course: { id: C.id, title: C.title }, n: idx + 1, total: LESSONS.length, pass: C.pass, progress: pubProg(cur), pct: pctOf(C, prog),
+      return json({ lesson: publicLesson(L), course: { id: C.id, title: C.title }, n: idx + 1, total: LESSONS.length, pass: C.pass, progress: pubProg(cur, L), pct: pctOf(C, prog), stats: statsOf(C, prog),
         prev: LESSONS[idx - 1] ? { id: LESSONS[idx - 1].id, title: LESSONS[idx - 1].title } : null,
         next: LESSONS[idx + 1] ? { id: LESSONS[idx + 1].id, title: LESSONS[idx + 1].title } : null });
     if (what === "theory" && m === "POST") {
       if (!cur.theory) { cur.theory = now; await saveProg(env, uid, L.id, cur, now); }
-      prog[L.id] = cur;
-      return json({ ...pubProg(cur), pct: pctOf(C, prog) });
+      await markDay(env, uid, prog, now);
+      return reply(pubProg(cur, L));
+    }
+    if (what === "train" && m === "POST") { // resultado de um treino: guarda o melhor
+      if (!(cur.quiz && cur.quiz.passed)) return text("Primeiro tens de passar nas perguntas.", 403);
+      const d = await body(req), i = Number(d.i), pct = Math.round(Number(d.pct)), bpm = Math.round(Number(d.bpm) || 0), X = liveOf(L)[i];
+      if (!X || !Number.isInteger(i) || !(pct >= 0 && pct <= 100) || bpm < 0 || bpm > 300) return text("Resultado inválido", 400);
+      const old = (cur.train || {})[i] || [0, 0];
+      cur.train = { ...cur.train, [i]: [Math.max(old[0], pct), pct >= PASS ? Math.max(old[1] || 0, bpm) : old[1] || 0] };
+      await saveProg(env, uid, L.id, cur, now);
+      await markDay(env, uid, prog, now);
+      const meta = prog[META], D = (meta.daily || {})[C.id];
+      if (pct >= PASS && D && D.d === today()) {
+        const k = D.items.findIndex(([a, b]) => a === L.id && b === i);
+        if (k >= 0 && !(D.done || [])[k]) {
+          D.done = D.items.map((_, j) => (j === k || (D.done || [])[j] ? 1 : 0));
+          if (!D.full && D.done.every(Boolean)) { D.full = 1; D.n = (D.n || 0) + 1; }
+          await saveProg(env, uid, META, meta, now);
+        }
+      }
+      return reply({ progress: pubProg(cur, L), daily: D && D.d === today() ? { done: D.done || [], full: !!D.full } : null });
+    }
+    if (what === "hard" && m === "POST") { // perguntas de desafio (opcionais; valem pontos e a 3.ª estrela)
+      if (!(cur.quiz && cur.quiz.passed)) return text("Primeiro tens de passar nas perguntas da aula.", 403);
+      const ans = (await body(req)).answers, H = L.hard || [];
+      if (!H.length || !Array.isArray(ans) || ans.length !== H.length) return text("Responde a todas as perguntas.", 400);
+      const ok = H.map((q, i) => Number(ans[i]) === q.a), score = ok.filter(Boolean).length, old = cur.hard || {};
+      cur.hard = { score: Math.max(score, old.score || 0), total: H.length, passed: score === H.length || !!old.passed, tries: (old.tries || 0) + 1, t: now };
+      await saveProg(env, uid, L.id, cur, now);
+      await markDay(env, uid, prog, now);
+      // a explicação só aparece nas que acertou
+      return reply({ score, total: H.length, passed: score === H.length, results: H.map((x, i) => (ok[i] ? { ok: true, a: x.a, why: x.why } : { ok: false })), progress: pubProg(cur, L) });
     }
     if (what === "quiz" && m === "POST") {
       if (!cur.theory) return text("Lê primeiro a teoria.", 403);
@@ -316,8 +425,8 @@ export async function courseRoute(req, env, ctx, url, h) {
       await saveProg(env, uid, L.id, cur, now);
       // só depois de passar se mostram as respostas certas e as explicações
       const results = L.quiz.map((x, i) => (passed ? { ok: ok[i], a: x.a, why: x.why } : { ok: ok[i] }));
-      prog[L.id] = cur;
-      return json({ score, total, passed, results, progress: pubProg(cur), pct: pctOf(C, prog) });
+      await markDay(env, uid, prog, now);
+      return reply({ score, total, passed, results, progress: pubProg(cur, L) });
     }
     if (what === "video" && m === "PUT") {
       if (!(cur.quiz && cur.quiz.passed)) return text("Primeiro tens de passar nas perguntas.", 403);
@@ -330,12 +439,15 @@ export async function courseRoute(req, env, ctx, url, h) {
       if (buf.byteLength < 1000) return text("O vídeo está vazio.", 400);
       const key = `curso/${uid}/${L.id}/${rid(8)}.${ext}`;
       await env.MEDIA.put(key, buf, { metadata: { type } });
+      cur = (await progressOf(env, uid))[L.id] || cur; // o envio demora: não apaga treinos feitos entretanto
       if (cur.video && cur.video.key) await env.MEDIA.delete(cur.video.key);
-      cur.video = { key, type, size: buf.byteLength, t: now, status: "pending" };
+      const ex = url.searchParams.get("ex"), X = ex ? liveOf(L)[Number(ex)] : null; // que exercício aparece no vídeo (opcional)
+      cur.video = { key, type, size: buf.byteLength, t: now, status: "pending", ...(X ? { ex: X.t } : {}) };
       await saveProg(env, uid, L.id, cur, now);
       ctx.waitUntil(h.push(env, `Vídeo novo no curso de ${C.id}: ${u.name}`, `Aula ${idx + 1}: ${L.title}`, ["movie_camera"], `${env.SITE}/admin#curso`));
       prog[L.id] = cur;
-      return json({ progress: pubProg(cur), open: openUpTo(C, prog), pct: pctOf(C, prog) });
+      await markDay(env, uid, prog, now);
+      return reply({ progress: pubProg(cur, L), open: openUpTo(C, prog) });
     }
     if (what === "video" && m === "GET") {
       if (!cur.video) return text("Ainda sem vídeo", 404);
@@ -350,9 +462,9 @@ export async function courseRoute(req, env, ctx, url, h) {
   if (!(await h.isAdmin(req, env))) return text("Acesso restrito", 401);
   if (p === "/api/course/admin" && m === "GET") {
     const accs = (await DB.prepare("SELECT a.email, a.uid, u.data FROM accounts a JOIN users u ON u.uid=a.uid").all()).results;
-    const rows = (await DB.prepare("SELECT uid, lesson, t, data FROM progress").all()).results;
+    const rows = (await DB.prepare("SELECT uid, lesson, t, data FROM progress").all()).results.filter((r) => LESSON_AT[r.lesson]);
     const by = {};
-    for (const r of rows) (by[r.uid] ||= {})[r.lesson] = { ...pubProg(JSON.parse(r.data)), t: r.t };
+    for (const r of rows) (by[r.uid] ||= {})[r.lesson] = { ...pubProg(JSON.parse(r.data), LESSON_AT[r.lesson][0].lessons[LESSON_AT[r.lesson][1]]), t: r.t };
     const students = accs.map(({ email, uid, data }) => {
       const u = JSON.parse(data), prog = by[uid] || {};
       const last = Object.values(prog).map((x) => x.t).sort().pop() || "";

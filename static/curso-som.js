@@ -66,6 +66,10 @@ function chordOk(c,pcs,root=pcs[0]){const need=p=>{const d=(p-root+12)%12;return
   return{ok:have.every(Boolean)&&s>.84&&s>=g.s-.045&&out<(pcs.length<3?.3:.45),s,have,guess:g,out}}
 
 // nota nova com outras cordas ainda a soar (dedilhados, arpejos): compara o espetro de antes do ataque com o de agora
+// a nota lo ainda soa e houve um ataque: foi a oitava acima (m) ou outra vez a lo? Na oitava só crescem os harmónicos de m; na repetição crescem também os outros
+function octUp(before,after,sr,lo,m){const n=8192,b=spectrum(before,n),c=spectrum(after,n),df=sr/n,f=440*Math.pow(2,(lo-69)/12),r=Math.round(Math.pow(2,(m-lo)/12)),pk=(S,h)=>{const k=h*f/df;let v=0;for(let i=Math.floor(k*.985-1);i<=Math.ceil(k*1.015+1);i++)v=Math.max(v,S[i]||0);return v};
+  let ub=0,uc=0,ob=0,oc=0;for(let h=1;h<=2*r+1;h++){if(h%r){ob+=pk(b,h);oc+=pk(c,h)}else{ub+=pk(b,h);uc+=pk(c,h)}}
+  octUp.last=[uc/ub,oc/ob];return uc>ub*1.5&&oc<ob*1.1}
 function fresh(before,after,sr,m){const n=8192,a=notesOf(after,sr,n),b=spectrum(before,n),c=spectrum(after,n),df=sr/n,f=440*Math.pow(2,(m-69)/12);
   const lv=(g,h)=>{let v=0;const k=f*h/df;for(let i=Math.floor(k-1.5);i<=Math.ceil(k+1.5);i++)v=Math.max(v,g[i]||0);return v};
   if(a.notes[m]<.3)return false;
@@ -148,6 +152,6 @@ function click(t,acc,ctx=M.ctx,dest=ctx&&ctx.destination,vol=1){if(!ctx)return;l
 // use(id, fn, onstop): recebe cada medição; free(id) desliga (e fecha o microfone quando ninguém o usa)
 function use(id,fn,onstop){M.users.set(id,{fn,onstop})}
 function free(id){M.users.delete(id);if(!M.users.size&&M.on)shut()}
-window.SOM={dsp:{Judge,extra,pitch,fresh,spectrum,notesOf,chroma,chordOk,guess,Onset,midiF,LET},open,shut,use,free,M,now,click,
+window.SOM={dsp:{Judge,extra,pitch,fresh,octUp,spectrum,notesOf,chroma,chordOk,guess,Onset,midiF,LET},open,shut,use,free,M,now,click,
   quiet(s){M.mute=Math.max(M.mute,now()+s)}};  // ignora o som que o próprio site está a tocar
 })();

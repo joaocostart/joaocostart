@@ -43,6 +43,16 @@ CURSOS DE GUITARRA E PIANO (joaocostart.com/curso, /curso/guitarra, /curso/piano
   Nos treinos de ritmo a camara (opcional) ve a direcao da mao, tambem so no browser. O clique do metronomo e
   um tom de 8 kHz e o microfone tem um filtro que o corta: nao usar cliques graves enquanto o microfone ouve.
   O piano usa os mesmos treinos (pn:1, notas em numero MIDI; formato no cimo do curso-vivo.js).
+  Dificuldade: cada treino (practice.live) pode ter lv:2 (intermedio) ou lv:3 (avancado); sem lv = base.
+  tempo:1 = so com metronomo e so conta a velocidade bpm ou mais; eco:1 = ouvir a frase e repetir;
+  k:'ouvido' = treino de ouvido sem microfone. Um treino passa com 80%.
+  IMPORTANTE: o progresso guarda o NUMERO do treino. Acrescenta treinos novos sempre no fim da lista.
+  deep = cartoes "Vai mais fundo" no fim da teoria; hard = perguntas do Desafio (a = resposta, why = porque);
+  modules (no cimo do ficheiro) = modulos e aulas de cada um, usados na barra de percurso.
+  Estrelas: 1 video enviado, 1 todos os intermedios, 1 todos os avancados + desafio certo. Os niveis e o
+  desafio sao opcionais: a aula seguinte abre so com o video, que mostra UM exercicio a escolha.
+  Pontos, dias seguidos e treino do dia (/curso/guitarra/treino): worker/src/curso.js (statsOf, pickDaily);
+  ficam guardados na linha "_meta" do progresso de cada pessoa.
   As notas aparecem sempre com os dois nomes (Do e C): CFIG.dual junta a letra aos textos; nas perguntas
   em que a letra e a resposta, nao junta.
   Ao mudar um destes .js, sobe o numero ?v= em static/index.html (funcao loadCourse).
