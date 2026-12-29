@@ -19,11 +19,10 @@ worker/ (API). A pasta docs/ e gerada (nao vai para o git).
 
 ASPETO DO SITE (static/index.html, no inicio do <style>)
   Ideia: um caderno de cancoes numa mesa de madeira. O ultimo bloco do <style>
-  ("caderno de cancoes") manda no resto: cores em :root, madeira em --grain e --spruce,
+  ("caderno de cancoes") manda no resto: cores em :root, madeira em --grain,
   papel em --fibre, traco a lapis em --traco, tom das fotos em --film.
   Onde se le (obras, teoria, curso, conta) o main e uma folha de papel: html[data-paper].
   Letras: La Belle Aurore (a mao), Cormorant Garamond e EB Garamond. Desenhos: objeto SK.
-  Cordas da pagina inicial: objeto STR (acordes) e stringsOn(); sons em static/guitar.
   Ao mudar um ficheiro .js, aumenta o numero ?v= em loadCourse()/loadTheory().
 
 ENTRAR NO ADMIN (joaocostart.com/admin)
