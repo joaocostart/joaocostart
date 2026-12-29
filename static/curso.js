@@ -30,8 +30,8 @@ const when=t=>t?new Date(t.replace(' ','T')).toLocaleDateString('pt-PT',{day:'nu
 const two=n=>String(n).padStart(2,'0');
 const head=(kick,title='Cursos de guitarra e piano')=>`<div class="sec-head"><span class="mono">${kick}</span><h1 class="disp" style="text-transform:none">${title}</h1><span class="rule"></span></div>`;
 function camOff(){if(!cam)return;clearInterval(cam.tick);try{if(cam.mr&&cam.mr.state!=='inactive'){cam.mr.onstop=null;cam.mr.stop()}}catch(e){}
-  cam.stream.getTracks().forEach(t=>t.stop());cam=null}
-function stop(){timers.forEach(clearTimeout);timers=[];K.stop();window.pianoKit&&pianoKit.stop();window.CFIG&&CFIG.stop();camOff();if(st.url){URL.revokeObjectURL(st.url);st.url=null}}
+  clearInterval(cam.met);cam.stream.getTracks().forEach(t=>t.stop());window.SOM&&SOM.free('cam');cam=null}
+function stop(){timers.forEach(clearTimeout);timers=[];K.stop();window.pianoKit&&pianoKit.stop();window.CFIG&&CFIG.stop();camOff();window.VIVO&&VIVO.stop();if(st.url){URL.revokeObjectURL(st.url);st.url=null}}
 function stateOf(p){p=p||{};if(p.video)return p.video.status||'pending';if(p.theory||p.quiz)return 'doing';return 'new'}
 function needLogin(next){go('/curso/entrar?next='+encodeURIComponent(next||location.pathname))}
 
@@ -162,6 +162,15 @@ const CSS=`
 .cz-status.approved{border-color:var(--teal);background:rgba(62,90,73,.12)}.cz-status.redo{border-color:var(--rose);background:rgba(122,46,39,.1)}
 .cz-status .note{display:block;margin-top:6px;font-style:italic;white-space:pre-line}
 .cz-small{color:var(--dim);font-size:15px}
+.cz-tune{margin:0 0 22px;border:1px solid var(--line);padding:0 16px}.cz-tune summary{cursor:pointer;padding:10px 0;color:var(--gold);font-size:17px}.cz-tune .vv{margin:4px auto 16px}
+.cz-jump{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 30px}.cz-jump a{color:var(--gold);text-decoration:none}#czs1,#czs2,#czs3{scroll-margin-top:70px;margin-bottom:44px}#czs1 h3,#czs3 h3{margin-top:0}
+.cz-panel .cz-ps{list-style:none;padding:0;counter-reset:p}.cz-ps>li{counter-increment:p;position:relative;padding:0 0 10px 52px;margin:0}.cz-ps>li::before{content:counter(p);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-family:var(--disp);font-size:21px}.cz-ps .cf{margin:8px 0 22px}
+.cz-ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin:10px 0 16px}.cz-ways>div{border:1px solid var(--line);background:#f8f1e1;padding:20px;text-align:center}.cz-ways svg{width:64px;color:var(--ink)}.cz-ways b{display:block;font-family:var(--disp);font-size:26px;line-height:1.2}.cz-ways p{font-size:16px;line-height:1.5;color:var(--dim)}
+.cz-cam{position:relative;margin:10px 0}.cz-cam video{margin:0!important}.cz-guide{position:absolute;inset:0;width:100%;height:100%;opacity:.7;pointer-events:none}.cz-gt{position:absolute;left:0;right:0;top:6px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 4px #000}
+.cz-count{position:absolute;inset:0;display:grid;place-items:center;font:700 140px var(--disp);color:#fff;text-shadow:0 4px 20px #000}.cz-count[hidden],.cz-mb[hidden]{display:none}.cz-mb{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:12px}.cz-mb i{width:20px;height:20px;border-radius:50%;border:2px solid #fff}.cz-mb i.on{background:#fff}.cz-mb i.on:first-child{background:#e0503f}
+.cz-hud{display:flex;gap:12px;align-items:center;margin:0 0 14px}.cz-hud .lv{flex:1;max-width:260px;height:10px;background:var(--bg3)}.cz-hud .lv i{display:block;height:100%;width:0;background:var(--teal)}.cz-hud .lv i.hot{background:var(--rose)}.cz-hud .nt{min-width:44px;font-family:var(--disp);font-size:24px;line-height:1}.cz-hud small{color:var(--dim);font-size:15px}
+.cz-met{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:16px}.cz-met [type=number]{width:64px;font:inherit;padding:2px 6px;border:1px solid var(--line);background:#f8f1e1}.cz-met small{color:var(--dim)}
+@media(max-width:640px){.cz-ps>li{padding-left:0}.cz-ps>li>p{padding-left:44px;min-height:34px}.cf-ondas{grid-template-columns:1fr}}
 .cz-file{position:relative;overflow:hidden}.cz-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 @media(max-width:860px){.cz-hero,.cz-auth,.cz-cols{grid-template-columns:1fr}.cz-hero figure{display:none}.cz-how{grid-template-columns:1fr 1fr}
  .cz-row>a,.cz-row>div{grid-template-columns:34px minmax(0,1fr);gap:4px 12px}.cz-row .cz-thumb{display:none}.cz-row .cz-badge{grid-column:2;justify-self:start}
@@ -207,9 +216,9 @@ async function landing(c){
    <div class="cz-how"><div><b>Cria a tua conta</b><span>Com email e password. O teu progresso fica guardado e continuas em qualquer aparelho.</span></div>
     <div><b>Aprende a teoria</b><span>Textos curtos, diagramas e exemplos que podes ouvir.</span></div>
     <div><b>Responde às perguntas</b><span>Perguntas de escolha múltipla, algumas com figuras (que nota é esta?); precisas de ${Math.round(d.pass*5)} certas para avançar.</span></div>
-    <div><b>Grava a prática</b><span>Toca o exercício e grava um vídeo. A aula seguinte abre logo; eu vejo o vídeo e deixo-te comentários.</span></div></div>
-   <h2 class="cz-h2">As ${n} aulas</h2><ol class="cz-list">${d.lessons.map(row).join('')}</ol></div>`;
-  document.title=CN[c];
+    <div><b>${c==='guitarra'?'Treina e grava':'Grava a prática'}</b><span>${c==='guitarra'?'O curso ouve-te pelo microfone e diz logo se está certo. Depois gravas um vídeo.':'Toca o exercício e grava um vídeo.'} A aula seguinte abre logo; eu vejo o vídeo e deixo-te comentários.</span></div></div>
+   ${c==='guitarra'?TUNEBOX:''}<h2 class="cz-h2">As ${n} aulas</h2><ol class="cz-list">${d.lessons.map(row).join('')}</ol></div>`;
+  document.title=CN[c];const tb=m.querySelector('.cz-tune');if(tb&&window.VIVO)VIVO.mount(tb);
 }
 
 /* ---------- escolher o curso ---------- */
@@ -329,14 +338,16 @@ async function lessonPage(c,id){
   st={c,id,d,P,pct:d.pct||0,tab:P.quiz&&P.quiz.passed?'practice':P.theory?'quiz':'theory',answers:[],res:null,blob:null,url:null};
   const l=d.lesson;
   m.innerHTML=head('Música · curso',CN[c])+`<div class="cz">
-   <div class="cz-top mono"><a href="/curso/${c}">← ${CN[c].toLowerCase()}</a><span>Aula ${d.n} de ${d.total} · ${l.minutes} min</span></div>
+   <div class="cz-top mono"><a href="/curso/${c}">← ${CN[c].toLowerCase()}</a><span>Aula ${d.n} de ${d.total} · ${l.minutes} min</span></div>${c==='guitarra'?TUNEBOX:''}
    <h1 class="disp t">${esc(l.title)}</h1><p class="lede">${l.intro}</p>
    <div class="cz-pct"><span class="mono">${CN[c]} · <b id="czpctn">${d.pct||0}%</b> feito</span><div class="cz-bar"><i id="czpct" style="width:${d.pct||0}%"></i></div></div>
    <nav class="cz-steps" id="czsteps"></nav><section class="cz-panel" id="czp"></section>
    <nav class="th-pn mono">${d.prev?`<a href="/curso/${c}/${d.prev.id}">← ${esc(d.prev.title)}</a>`:'<span></span>'}<a href="/curso/${c}">índice do curso</a></nav></div>`;
   document.title=l.title+' · '+CN[c];
+  const tb=m.querySelector('.cz-tune');if(tb&&window.VIVO)VIVO.mount(tb);
   showTab(st.tab,true);
 }
+const TUNEBOX='<details class="cz-tune"><summary>🎤 Afinador</summary><div data-vivo="tuner"></div></details>';
 function steps(){
   if(st.P&&st.P.pct!=null){st.pct=st.P.pct}const pb=$('#czpct');if(pb){pb.style.width=st.pct+'%';$('#czpctn').textContent=st.pct+'%'}
   const P=st.P,q=!!P.theory,pr=!!(P.quiz&&P.quiz.passed);
@@ -346,10 +357,10 @@ function steps(){
 function showTab(t,first){
   const P=st.P;
   if(t==='quiz'&&!P.theory||t==='practice'&&!(P.quiz&&P.quiz.passed))return;
-  K.stop();timers.forEach(clearTimeout);timers=[];if(t!=='practice')camOff();
+  K.stop();timers.forEach(clearTimeout);timers=[];if(t!=='practice')camOff();window.VIVO&&VIVO.stop();
   st.tab=t;steps();
   const p=$('#czp');p.innerHTML=t==='theory'?theoryHTML():t==='quiz'?quizHTML():practiceHTML();
-  window.CFIG&&CFIG.stop();if((t==='theory'||t==='quiz')&&window.CFIG)CFIG.mount(p);
+  window.CFIG&&CFIG.stop();if(window.CFIG)CFIG.mount(p);if(window.VIVO)VIVO.mount(p,{live:st.d.lesson.practice.live,lesson:st.id});
   if(t==='quiz')wireQuiz();if(t==='practice')videoBox();
   if(!first){const s=$('#czsteps');if(s.getBoundingClientRect().top<0)s.scrollIntoView({behavior:'smooth'})}
 }
@@ -376,12 +387,13 @@ function wireQuiz(){const f=$('#czq');
       steps()}
     catch(x){msg.textContent=x.message}
     b.disabled=false}}
-function practiceHTML(){const pr=st.d.lesson.practice;
-  return `<div class="cz-goal"><span class="mono">Objetivo</span><p>${pr.goal}</p></div>
-   <div class="cz-cols"><div><h3>Passo a passo</h3><ol>${pr.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div>
-    <div><h3>O vídeo tem de mostrar</h3><ul class="cz-check">${pr.video.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
-   ${(pr.tips||[]).map(t=>`<p class="cz-tip">${t}</p>`).join('')}
-   <div class="cz-video" id="czv"></div>`}
+function practiceHTML(){const pr=st.d.lesson.practice,sf=pr.stepFigs||{},rich=!!(pr.live||pr.stepFigs);  // stepFigs: figura de cada passo, pelo número (0, 1, …)
+  const goal=`<div class="cz-goal"><span class="mono">Objetivo</span><p>${pr.goal}</p></div>`,tips=(pr.tips||[]).map(t=>`<p class="cz-tip">${t}</p>`).join(''),chk=`<ul class="cz-check">${pr.video.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  if(!rich)return `${goal}<div class="cz-cols"><div><h3>Passo a passo</h3><ol>${pr.steps.map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h3>O vídeo tem de mostrar</h3>${chk}</div></div>${tips}<div class="cz-video" id="czv"></div>`;
+  return `${goal}<nav class="cz-jump mono"><a href="#czs1">1 · Vê como se faz</a>${pr.live?'<a href="#czs2">2 · Treina com o microfone</a>':''}<a href="#czs3">${pr.live?3:2} · Grava o vídeo</a></nav>
+   <section id="czs1"><h3>Vê como se faz</h3><ol class="cz-ps">${pr.steps.map((x,i)=>`<li><p>${x}</p>${sf[i]?[].concat(sf[i]).map(block).join(''):''}</li>`).join('')}</ol>${tips}</section>
+   ${pr.live?'<section id="czs2"><div data-vivo="trainer"></div></section>':''}
+   <section id="czs3"><h3>O vídeo tem de mostrar</h3>${chk}${window.CFIG&&CFIG.F.enquadrar?CFIG.F.enquadrar({}):''}<div class="cz-video" id="czv"></div></section>`}
 
 /* ---------- vídeo: gravar ou escolher, rever e enviar ---------- */
 const MIMES=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
@@ -402,37 +414,49 @@ function videoBox(mode){
       <div class="cz-ctas"><button class="cz-btn" data-go="send" ${st.blob.size>MAXB?'disabled':''}>Enviar vídeo</button><button class="cz-btn ghost" data-go="new">Escolher outro</button></div>
       <div class="cz-up" hidden><i></i></div><p class="cz-msg"></p>`;return}
   const hasCam=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+  const CAM='<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="3" y="9" width="42" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M45 20l15-8v24l-15-8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="7" fill="#7a2e27"/></svg>',
+   FILE='<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M14 3h24l12 12v30H14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 38V20m-8 8l8-8 8 8" fill="none" stroke="#8b6a2f" stroke-width="3"/></svg>';
   box.innerHTML=`<h3>Envia a tua prática</h3>
-    <p>Grava-te a fazer o exercício. ${hasCam?'Podes gravar aqui mesmo, com a câmara do computador ou do telemóvel, ou escolher':'Escolhe'} um vídeo que já tenhas gravado.</p>
-    <div class="cz-ctas">${hasCam?'<button class="cz-btn" data-go="cam">● Gravar com a câmara</button>':''}
-     <label class="cz-btn ghost cz-file">Escolher vídeo<input type="file" accept="video/*" id="czfile"></label>
-     ${v?'<button class="cz-btn ghost" data-go="back">Cancelar</button>':''}</div>
-    <p class="cz-small" style="margin-top:12px">Máximo 25 MB (gravando aqui: até 3 minutos). Do telemóvel, um vídeo de 1 minuto costuma ter 15–40 MB; se passar, grava aqui no site, que já fica mais leve.</p><p class="cz-msg"></p>`;
+    <div class="cz-ways">${hasCam?`<div>${CAM}<b>Gravar aqui</b><p>Usa a câmara do computador ou do telemóvel. Vês o som a ser ouvido, tens contagem e metrónomo visual, e podes rever antes de enviar.</p><button class="cz-btn" data-go="cam">● Abrir a câmara</button></div>`:''}
+     <div>${FILE}<b>Importar um vídeo</b><p>Escolhe um vídeo que já tenhas gravado no telemóvel ou no computador (até 25 MB).</p><label class="cz-btn ghost cz-file">Escolher ficheiro<input type="file" accept="video/*" id="czfile"></label></div></div>
+    ${v?'<div class="cz-ctas"><button class="cz-btn ghost" data-go="back">Cancelar</button></div>':''}
+    <p class="cz-small" style="margin-top:12px">Gravando aqui, até 3 minutos. Um vídeo de 1 minuto feito com a câmara do telemóvel costuma ter 15–40 MB; se passar dos 25, grava aqui no site, que já fica mais leve.</p><p class="cz-msg"></p>`;
   $('#czfile').onchange=e=>{const f=e.target.files[0];if(!f)return;
     if(!typeOf(f)||!/^video\//.test(typeOf(f))){box.querySelector('.cz-msg').textContent='Esse ficheiro não parece ser um vídeo.';return}
     st.blob=f;st.url=URL.createObjectURL(f);videoBox('review')};
 }
-async function startCam(){
-  const box=$('#czv'),msg=()=>box.querySelector('.cz-msg');
+async function startCam(facing){
+  const box=$('#czv'),face=facing||'user';camOff();
   try{
-    const stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:'user'},
+    const stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1280},height:{ideal:720},facingMode:face},
       audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});  // som natural da guitarra
-    cam={stream};
-    box.innerHTML=`<h3>Câmara</h3><video class="mirror" autoplay muted playsinline></video>
-      <div class="cz-ctas"><button class="cz-btn" data-go="rec">● Começar a gravar</button><button class="cz-btn ghost" data-go="cancel">Cancelar</button><span class="cz-rec" hidden>0:00</span></div>
-      <p class="cz-small" style="margin-top:10px">Confirma que se vê a guitarra e as duas mãos. A imagem aparece em espelho só aqui; o vídeo fica normal.</p>`;
+    if(!box||!box.isConnected){stream.getTracks().forEach(t=>t.stop());return}  // entretanto mudou de página
+    cam={stream,face};const cams=(await navigator.mediaDevices.enumerateDevices().catch(()=>[])).filter(x=>x.kind==='videoinput').length;
+    if(!cam||cam.stream!==stream)return;
+    box.innerHTML=`<h3>Câmara</h3><div class="cz-cam"><video class="${face==='user'?'mirror':''}" autoplay muted playsinline></video><svg class="cz-guide" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><rect x="8" y="14" width="144" height="68" rx="4" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2"/></svg><span class="cz-gt">a guitarra e as duas mãos dentro da linha</span><b class="cz-count" hidden></b><div class="cz-mb" hidden><i></i><i></i><i></i><i></i></div></div>
+      <div class="cz-hud"><span>🎤</span><div class="lv"><i></i></div><b class="nt"></b><small class="tp">A ligar o som…</small></div>
+      <div class="cz-ctas"><button class="cz-btn" data-go="rec">● Começar a gravar</button><button class="cz-btn ghost" data-go="cancel">Cancelar</button>${cams>1?'<button class="cz-btn ghost" data-go="flip">Trocar câmara</button>':''}<span class="cz-rec" hidden>0:00</span></div>
+      <label class="cz-met"><input type="checkbox"> metrónomo visual <input type="number" min="40" max="160" value="${(st.d.lesson.practice.live||[]).map(x=>x.bpm).find(Boolean)||60}"> bpm <small>(pisca por cima da imagem; não entra no vídeo)</small></label>
+      <p class="cz-small" style="margin-top:10px">Depois de carregares em gravar tens 3 segundos para te preparares.${face==='user'?' A imagem aparece em espelho só aqui; o vídeo fica normal.':''}</p>`;
     box.querySelector('video').srcObject=stream;
-  }catch(e){const t=msg()||box.appendChild(document.createElement('p'));t.className='cz-msg';
-    t.textContent=e&&e.name==='NotAllowedError'?'Não deste autorização para usar a câmara. Ativa-a nas definições do browser ou escolhe um vídeo.':'Não foi possível abrir a câmara. Escolhe um vídeo já gravado.'}
+    if(window.VIVO)VIVO.camHud(box.querySelector('.cz-hud'),stream);
+    const mb=box.querySelector('.cz-mb'),ck=box.querySelector('.cz-met [type=checkbox]'),bp=box.querySelector('.cz-met [type=number]'),beat=()=>{clearInterval(cam&&cam.met);mb.hidden=!ck.checked;if(!cam||!ck.checked)return;let k=0;
+      cam.met=setInterval(()=>{mb.querySelectorAll('i').forEach((x,j)=>x.classList.toggle('on',j===k%4));k++},60000/Math.max(40,Math.min(160,+bp.value||60)))};
+    ck.onchange=bp.onchange=beat;
+  }catch(e){camOff();videoBox('pick');const t=box.querySelector('.cz-msg');if(!t)return;
+    t.textContent=e&&e.name==='NotAllowedError'?'Não deste autorização para usar a câmara e o microfone. Ativa-os no cadeado ao lado do endereço do site, ou importa um vídeo.':e&&e.name==='NotFoundError'?'Não encontrei câmara ou microfone neste aparelho. Importa um vídeo já gravado.':'Não foi possível abrir a câmara (pode estar a ser usada por outra app). Importa um vídeo já gravado.'}
 }
-function record(){
-  if(!cam)return;const box=$('#czv'),mime=MIMES.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+async function record(){
+  if(!cam||cam.busy)return;const me=cam,box=$('#czv'),b=box.querySelector('[data-go=rec]'),cd=box.querySelector('.cz-count');
+  cam.busy=true;b.disabled=true;const fl=box.querySelector('[data-go=flip]');if(fl)fl.hidden=true;cd.hidden=false;
+  for(let k=3;k;k--){cd.textContent=k;await new Promise(r=>setTimeout(r,1000));if(cam!==me)return}
+  cd.hidden=true;b.disabled=false;const mime=MIMES.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
   const mr=new MediaRecorder(cam.stream,mime?{mimeType:mime,videoBitsPerSecond:900000,audioBitsPerSecond:128000}:{videoBitsPerSecond:900000});
   const chunks=[];let size=0;const t0=Date.now(),lab=box.querySelector('.cz-rec');
   mr.ondataavailable=e=>{if(e.data&&e.data.size){chunks.push(e.data);size+=e.data.size;if(size>MAXB-600000&&mr.state==='recording')mr.stop()}};
   mr.onstop=()=>{const type=(mr.mimeType||mime||'video/webm').split(';')[0];st.blob=new Blob(chunks,{type});camOff();st.url=URL.createObjectURL(st.blob);videoBox('review')};
   cam.mr=mr;mr.start(1000);
-  lab.hidden=false;const b=box.querySelector('[data-go=rec]');b.textContent='■ Parar';b.dataset.go='recstop';box.querySelector('[data-go=cancel]').hidden=true;
+  lab.hidden=false;b.textContent='■ Parar';b.dataset.go='recstop';box.querySelector('[data-go=cancel]').hidden=true;
   cam.tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);lab.textContent=Math.floor(s/60)+':'+two(s%60)+' / 3:00';if(s>=MAXREC&&mr.state==='recording')mr.stop()},250);
 }
 function send(){
@@ -464,13 +488,14 @@ async function act(e){
   else if(g==='practice')showTab('practice');
   else if(g==='new'){st.blob=null;videoBox('pick')}
   else if(g==='back'){videoBox()}
-  else if(g==='cam')startCam();
+  else if(g==='cam'){window.SOM&&SOM.shut();startCam()}
   else if(g==='cancel'){camOff();videoBox(st.P.video?undefined:'pick')}
+  else if(g==='flip')startCam(cam&&cam.face==='user'?'environment':'user');
   else if(g==='rec')record();
   else if(g==='recstop'){if(cam&&cam.mr&&cam.mr.state==='recording')cam.mr.stop()}
   else if(g==='send')send();
   else if(g==='mine')showMine();
-  else if(cz==='logout'){try{await fetch(API+'/api/me/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok()})})}catch(x){}saveAcct(null);landing()}
+  else if(cz==='logout'){try{await fetch(API+'/api/me/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok()})})}catch(x){}saveAcct(null);coursePage()}
 }
 m.addEventListener('click',onClick);m.addEventListener('click',act);
 

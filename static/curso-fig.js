@@ -511,6 +511,55 @@ ANIM.dedilhado=(el,sound,p,done)=>{const cells=el.querySelectorAll('.cf-cnt>g'),
     pk.innerHTML=dot(90+i*50,36+(s-1)*24,RH[x],x==='B'?GOLD:ROSE,12,'cf-pop');
     const f=cd.f[6-s];if(sound&&f!=null)K.play([midiOf(s,f)],{vol:x==='B'?1:.8})},{reps:sound?2:1,loop:!sound,done})};
 
+/* ======================= FIGURAS DA PRÁTICA ======================= */
+const serif='font-family="EB Garamond,serif"';
+/* --- acorde tocado corda a corda --- */
+F['corda-a-corda']=b=>figure(`<div class="cf-prog">${b.chords.map(n=>`<div class="cf-pc" data-c="${esc(n)}"><b>${esc(CH[n].n||n)}</b>${chordSVG(n)}</div>`).join('')}</div>`,
+  {cap:b.cap||'Uma corda de cada vez, da mais grave para a mais aguda. Se alguma sair abafada, ajusta esse dedo antes de continuar.',anim:'cac',p:{chords:b.chords},play:true,label:'ouvir corda a corda'});
+ANIM.cac=(el,sound,p,done)=>{const G=chordGeo(),q=[];p.chords.forEach((n,c)=>CH[n].f.forEach((f,i)=>{if(f!=null)q.push([c,i,f])}));const cs=el.querySelectorAll('.cf-pc'),ls=[...cs].map(c=>{const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('stroke',ROSE);l.setAttribute('stroke-width',5);l.setAttribute('opacity',0);l.setAttribute('y1',G.top);l.setAttribute('y2',G.top+4*G.fh);const s=c.querySelector('svg');[...s.querySelectorAll('.cf-cacl')].forEach(x=>x.remove());l.setAttribute('class','cf-cacl');s.appendChild(l);return l});
+  return steps(q.length,520,k=>{const [c,i,f]=q[k];cs.forEach((x,j)=>x.classList.toggle('on',j===c));ls.forEach((l,j)=>{l.setAttribute('opacity',j===c?.7:0);l.setAttribute('x1',G.xs(i));l.setAttribute('x2',G.xs(i))});if(sound)K.play([TUNING[i]+f])},{reps:1,loop:!sound,done})};
+
+/* --- como é uma onda: grave/agudo, forte/fraco, limpo/abafado --- */
+F.onda=b=>{const W=250,H=92,path=(fn)=>{let d='';for(let x=0;x<=W;x+=2)d+=(x?'L':'M')+x+' '+(H/2-fn(x/W)*H*.44).toFixed(1);return d};
+  const sn=(k,a)=>u=>a*(Math.sin(2*Math.PI*k*u)+.3*Math.sin(4*Math.PI*k*u+.6))/1.2,all=[
+   ['Som grave','poucas ondas, largas: a corda vibra devagar',sn(3,1),40],['Som agudo','muitas ondas, apertadas: a corda vibra depressa',sn(12,1),64],
+   ['Forte','ondas altas: a corda vibra com mais amplitude',sn(6,1),52],['Fraco','ondas baixas: a mesma nota, com menos força',sn(6,.3),52],
+   ['Nota limpa','a onda repete-se sempre igual e apaga-se devagar',u=>sn(9,1)(u)*Math.exp(-u*.9),57],['Nota abafada','morre logo: o dedo está fraco ou longe do traste',u=>sn(9,1)(u)*Math.exp(-u*11),57]];
+  return figure(`<div class="cf-ondas">${all.map(([n,d,f,m],i)=>`<button type="button" data-onda="${m}" data-v="${i===3?.25:1}" data-mute="${i===5?1:''}"><b>${n}</b><svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="${LINE}"/><path d="${path(f)}" fill="none" stroke="${[TEAL,ROSE,GOLD][i>>1]}" stroke-width="2.6" stroke-linejoin="round"/></svg><small>${d}</small></button>`).join('')}</div>`,{cap:b.cap||'O som é a corda a empurrar o ar. Carrega em cada desenho para ouvires a diferença.'})};
+document.addEventListener('click',e=>{const o=e.target.closest('[data-onda]');if(!o)return;K.stop();K.play([+o.dataset.onda],{vol:+o.dataset.v});if(o.dataset.mute)setTimeout(()=>K.stop(),110)});
+
+/* --- como te enquadrares no vídeo --- */
+F.enquadrar=b=>{const person=(x,y,k,cut)=>`<g transform="translate(${x} ${y}) scale(${k})"><circle cx="0" cy="-78" r="22" fill="url(#cfSkin)" stroke="#9a6a4a" stroke-width="2"/><path d="M-44 60 Q-50 -40 0 -50 Q50 -40 44 60Z" fill="#3e5a49"/>
+    <g transform="rotate(-14)"><rect x="-128" y="-6" width="110" height="12" fill="#3a2618"/><rect x="-150" y="-9" width="24" height="18" rx="3" fill="#5a3b24"/><ellipse cx="6" cy="4" rx="30" ry="26" fill="#c98d45" stroke="#5a3416" stroke-width="2"/><ellipse cx="46" cy="8" rx="38" ry="34" fill="#c98d45" stroke="#5a3416" stroke-width="2"/><circle cx="16" cy="3" r="10" fill="#1b120b"/></g>
+    <path d="M40 -20 Q66 0 30 8" fill="none" stroke="#3e5a49" stroke-width="16" stroke-linecap="round"/><circle cx="26" cy="6" r="10" fill="url(#cfSkin)"/><path d="M-38 -20 Q-74 4 -84 22" fill="none" stroke="#3e5a49" stroke-width="16" stroke-linecap="round"/><circle cx="-86" cy="20" r="10" fill="url(#cfSkin)"/></g>`;
+  const box=(x,w,h,ok,txt,inner,id)=>`<g transform="translate(${x} ${20+(170-h)/2})"><clipPath id="cfq${id}"><rect width="${w}" height="${h}" rx="6"/></clipPath><g clip-path="url(#cfq${id})"><rect width="${w}" height="${h}" fill="#e8dcc2"/>${inner}</g><rect width="${w}" height="${h}" rx="6" fill="none" stroke="${ok?TEAL:ROSE}" stroke-width="4"/></g>`+txt.map((l,i)=>t(x+w/2,220+i*22,l,`font-size="${i?15:18}" text-anchor="middle" fill="${i?DIM:ok?TEAL:ROSE}" font-weight="${i?400:700}" ${serif}`)).join('');
+  return figure(`<svg viewBox="0 0 860 260" role="img" aria-label="Como te enquadrares no vídeo">${box(20,300,170,true,['✓ na horizontal','as duas mãos e o braço todo à vista'],person(165,118,.95),1)}${box(400,110,170,false,['✗ na vertical','o braço fica cortado'],person(60,110,.95),2)}${box(590,250,150,false,['✗ demasiado perto','não se vê a mão esquerda'],person(60,100,2.1),3)}</svg>`,{cap:b.cap||'Pousa o telemóvel ou o computador à altura da guitarra, a um metro e meio, com a luz à tua frente e não atrás de ti.',min:560})};
+
+/* --- capotraste: a mesma forma, outro som --- */
+F.capo=b=>{const cp=b.capos||[0,2,5],c0=cp.find(Boolean)||0,sq=b.seq||['G','C','D','G'],B=board({from:1,to:8,fw:70}),g=B.g+`<g class="cf-capo" style="transition:transform .6s cubic-bezier(.5,0,.3,1),opacity .3s;opacity:${c0?1:0};transform:translateX(${(c0-1)*70}px)"><rect x="${B.x0+B.fw*.5-9}" y="${B.top-20}" width="22" height="${5*B.gap+40}" rx="9" fill="#26211d" stroke="#d8d8d8" stroke-width="2"/>${t(B.x0+B.fw*.5+2,B.top-28,'capo',`font-size="15" text-anchor="middle" fill="${INK}" font-weight="700" ${serif}`)}</g>`;
+  return figure(`<div class="cf-scroll"><svg viewBox="0 -24 ${B.W} ${B.H+24}" role="img" aria-label="Capotraste no braço">${g}</svg></div><div class="cf-capot"><div><small>tocas a forma de</small><b class="a">${sq[0]}</b></div><i>→</i><div><small>soa</small><b class="z">${LET[(LET.indexOf(sq[0])+c0)%12]} (capo ${c0})</b></div></div>`,
+    {cap:b.cap||'Cada casa que o capotraste avança sobe tudo meio-tom. As formas da mão são sempre as mesmas.',anim:'capo',p:{seq:sq,capos:cp},play:true,label:cp.length>1?'ouvir as versões':'ouvir com o capo'})};
+ANIM.capo=(el,sound,p,done)=>{const c=el.querySelector('.cf-capo'),a=el.querySelector('.a'),z=el.querySelector('.z'),n=p.seq.length;
+  return steps(n*p.capos.length,1300,k=>{const cp=p.capos[Math.floor(k/n)],nm=p.seq[k%n],r=LET.indexOf(nm.match(/^[A-G]#?/)[0]);c.style.opacity=cp?1:0;if(cp)c.style.transform=`translateX(${(cp-1)*70}px)`;a.textContent=nm;z.textContent=LET[(r+cp)%12]+nm.replace(/^[A-G]#?/,'')+(cp?` (capo ${cp})`:' (sem capo)');
+    if(sound)K.play(K.midisOf(CH[nm].f).map(m=>m+cp),{gap:.02})},{reps:1,loop:!sound,done})};
+
+/* --- palm mute --- */
+F.palmmute=b=>{const pane=(x,ok,ti,sub)=>`<g transform="translate(${x} 0)"><rect x="0" y="16" width="380" height="170" rx="8" fill="#c98d45"/><circle cx="70" cy="101" r="62" fill="#1b120b"/><rect x="262" y="34" width="30" height="134" rx="6" fill="#3b2416"/>${[1,2,3,4,5,6].map(s=>`<rect x="0" y="${52+(6-s)*20-strW(s)/2}" width="278" height="${strW(s)}" fill="${strC(s)}"/>`).join('')}
+    <g transform="translate(${ok?250:150} 74)"><ellipse rx="34" ry="52" fill="url(#cfSkin)" stroke="#9a6a4a" stroke-width="2" transform="rotate(12)"/><path d="M-16 -30 Q-70 -44 -84 -18" fill="none" stroke="#d9a27c" stroke-width="20" stroke-linecap="round"/><path d="M-96 -20 l22 -6 l-6 22z" fill="${ROSE}"/></g>
+    ${t(190,214,(ok?'✓ ':'✗ ')+ti,`font-size="19" text-anchor="middle" font-weight="700" fill="${ok?TEAL:ROSE}" ${serif}`)}${t(190,238,sub,`font-size="15.5" text-anchor="middle" fill="${DIM}" ${serif}`)}</g>`;
+  return figure(`<svg viewBox="0 0 820 250" role="img" aria-label="Posição da mão no palm mute">${pane(10,true,'palma encostada ao cavalete','som curto e grave: “tchug tchug”')}${pane(430,false,'palma longe do cavalete','abafa demais: a nota desaparece')}</svg>`,{cap:b.cap||'No palm mute, o lado da palma pousa ao de leve nas cordas, mesmo junto ao cavalete.',min:560})};
+
+/* --- círculo de quintas (carrega para ouvir) --- */
+F.circulo=b=>{const M=['C','G','D','A','E','B','F#','D♭','A♭','E♭','B♭','F'],m=['Am','Em','Bm','F#m','C#m','G#m','D#m','B♭m','Fm','Cm','Gm','Dm'],sg=['0','1♯','2♯','3♯','4♯','5♯','6♯','5♭','4♭','3♭','2♭','1♭'],on=b.on||0;let g='';
+  const P=(r,a)=>[230+r*Math.sin(a),230-r*Math.cos(a)],st=Math.PI/6;
+  M.forEach((n,i)=>{const a=(i-.5)*st,z=(i+.5)*st,arc=(R,r,c,cls)=>{const [x1,y1]=P(R,a),[x2,y2]=P(R,z),[x3,y3]=P(r,z),[x4,y4]=P(r,a);return `<path class="${cls}" d="M${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 0 0 ${x4} ${y4}Z" fill="${c}" stroke="#c2b08c" stroke-width="1.5"/>`};
+    const [tx,ty]=P(182,i*st),[ux,uy]=P(122,i*st),[vx,vy]=P(82,i*st);
+    g+=`<g class="cf-ck" data-i="${i}" data-ck="${i}" style="cursor:pointer">${arc(214,150,'#f7efdc','o')}${arc(150,96,'#efe2c4','n')}${t(tx,ty+9,n,`font-size="28" text-anchor="middle" font-weight="700" font-family="Cormorant Garamond,serif"`)}${t(ux,uy+6,m[i],`font-size="17" text-anchor="middle" ${serif}`)}${t(vx,vy+5,sg[i],`font-size="13" text-anchor="middle" ${serif}`)}</g>`});
+  return figure(`<svg class="cf-circ" viewBox="0 0 460 460" role="img" aria-label="Círculo de quintas">${g}<text class="cf-ckt" x="230" y="236" text-anchor="middle" font-size="19" font-style="italic" ${serif}></text></svg>`,{cap:b.cap||'Por fora os acordes maiores, por dentro as relativas menores, ao centro os sustenidos ou bemóis. Uma tonalidade e as vizinhas dos dois lados dão os seis acordes que combinam com ela. Carrega numa hora do relógio.',anim:'circulo',p:{on},play:true,label:'ouvir as quintas'})};
+const ckOn=(el,i)=>{el.querySelectorAll('.cf-ck').forEach((c,j)=>{c.classList.toggle('on',j===i);c.classList.toggle('nb',j===(i+1)%12||j===(i+11)%12)});el.querySelector('.cf-ckt').textContent='em '+NOTE[(i*7)%12].replace('#','♯')};
+ANIM.circulo=(el,sound,p,done)=>steps(12,sound?900:1500,i=>{ckOn(el,(p.on+i)%12);if(sound){const r=(p.on+i)*7%12,b=48+r-(r>7?12:0);K.play([b,b+7,b+12,b+16])}},{reps:1,loop:!sound,done});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-ck]');if(!c)return;const el=c.closest('.cf'),i=+c.dataset.ck;stopEl(el);ckOn(el,i);const r=i*7%12,b=48+r-(r>7?12:0);K.play([b,b+7,b+12,b+16],{gap:.02})});
+
 /* ======================= PIANO ======================= */
 const PK=()=>window.pianoKit;
 const BLK=[1,3,6,8,10],isB=m=>BLK.includes(((m%12)+12)%12);
@@ -751,6 +800,9 @@ function cover(id,big){const f=COV[id];if(!f)return '';return `<svg class="cf-co
 
 /* ---------- estilo ---------- */
 const CSS=`
+.cf-ondas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.cf-ondas button{background:#f8f1e1;border:1px solid var(--line);padding:10px 14px;cursor:pointer;font:inherit;color:inherit;text-align:center}.cf-ondas button:hover{border-color:var(--gold)}.cf-ondas b{font-family:var(--disp);font-size:22px}.cf-ondas small{display:block;color:var(--dim);font-size:14.5px;line-height:1.4}
+.cf-capot{display:flex;gap:22px;justify-content:center;align-items:center;margin-top:8px;text-align:center}.cf-capot small{display:block;color:var(--dim);font-size:14px}.cf-capot b{font-family:var(--disp);font-size:32px;min-height:1.3em;display:block}.cf-capot i{color:var(--gold);font-size:26px;font-style:normal}
+.cf .cf-circ{max-width:430px;margin:0 auto}.cf-ck path{transition:fill .25s}.cf-ck text{fill:${INK}}.cf-ck.nb path{fill:#ecd9ac}.cf-ck.on path{fill:${GOLD}}.cf-ck.on text{fill:#fff}
 .pk.w{fill:#fbf7ee;stroke:#c9bb9c;transition:fill .12s}.pk.b{fill:#1d1712;stroke:#000;transition:fill .12s}
 .pk.w.on{fill:#f1d28f}.pk.b.on{fill:#a07a35}.pk.w.on-r{fill:#efc2ba}.pk.b.on-r{fill:#7a2e27}.pk.w.on-l{fill:#bcd6c4}.pk.b.on-l{fill:#3e5a49}
 .cf-inv line,.cf-inv ellipse{stroke:#f3ead8}.cf-inv ellipse{fill:#f3ead8}.cf-inv text{fill:#f3ead8}.cf-inv path{stroke:#f3ead8}
@@ -825,5 +877,5 @@ const CSS=`
 let styled=false;function style(){if(!styled){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);styled=true}
   if(!document.getElementById('cfDefs')){const d=document.createElement('div');d.id='cfDefs';d.innerHTML=DEFS;document.body.appendChild(d)}}
 
-window.CFIG={F,mount(root){style();mount(root)},stop:stopAll,cover,guitar:F.guitarraV,piano:grand,chordCard,CH,style};
+window.CFIG={board,dot,chordSVG,midiOf,F,mount(root){style();mount(root)},stop:stopAll,cover,guitar:F.guitarraV,piano:grand,chordCard,CH,style};
 })();
