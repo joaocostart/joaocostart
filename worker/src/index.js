@@ -324,6 +324,42 @@ async function mediaList(env, k, f) { // listas de ficheiros novos/apagados (gua
   await kvSet(env, k, f(l));
 }
 
+// Ficheiros até 95 MB: a KV só aceita 25 MB por valor, por isso os grandes ficam em partes de MEDIA_PART
+// ("nome", "nome.p1", "nome.p2"…). A 1.ª é a última a chegar e diz quantas são: sem ela o ficheiro não existe.
+const MEDIA_PART = 20 * 1024 * 1024, MEDIA_MAX = 95 * 1024 * 1024;
+const partKey = (name, i) => (i ? `${name}.p${i}` : name);
+async function serveMedia(req, env, name) {
+  const { value, metadata } = await env.MEDIA.getWithMetadata(name, "stream");
+  if (!value) return text("Não encontrado", 404);
+  const h = { "Content-Type": MIME[name.split(".").pop()] || "application/octet-stream", "Cache-Control": "public, max-age=31536000, immutable" };
+  const range = (req.headers.get("Range") || "").match(/^bytes=(\d*)-(\d*)$/), parts = (metadata && metadata.parts) || 1;
+  if (parts === 1 && !range) return new Response(value, { headers: h });
+  const one = parts === 1 ? await new Response(value).arrayBuffer() : (await value.cancel(), null);
+  const size = one ? one.byteLength : metadata.size;
+  let from = 0, to = size - 1;
+  if (range && (range[1] || range[2])) {
+    if (range[1]) { from = +range[1]; if (range[2]) to = Math.min(to, +range[2]); } else from = Math.max(0, size - +range[2]);
+    if (from > to) return new Response(null, { status: 416, headers: { ...h, "Content-Range": `bytes */${size}` } });
+    h["Content-Range"] = `bytes ${from}-${to}/${size}`;
+  }
+  h["Accept-Ranges"] = "bytes";
+  const status = h["Content-Range"] ? 206 : 200;
+  if (one) return new Response(one.slice(from, to + 1), { status, headers: h });
+  const { readable, writable } = new FixedLengthStream(to - from + 1); // se faltar uma parte, o pedido falha em vez de vir cortado
+  (async () => {
+    const w = writable.getWriter();
+    try {
+      for (let i = Math.floor(from / MEDIA_PART); i * MEDIA_PART <= to; i++) {
+        const b = await env.MEDIA.get(partKey(name, i), "arrayBuffer"), o = i * MEDIA_PART;
+        if (!b) throw new Error("falta uma parte");
+        await w.write(new Uint8Array(b, Math.max(0, from - o), Math.min(b.byteLength, to + 1 - o) - Math.max(0, from - o)));
+      }
+      await w.close();
+    } catch (e) { await w.abort(e).catch(() => {}); }
+  })();
+  return new Response(readable, { status, headers: h });
+}
+
 function cors(req, env, res) {
   const o = req.headers.get("Origin");
   const ok = (env.SITE_ORIGINS || "").split(",").map((s) => s.trim()).includes(o);
@@ -366,9 +402,7 @@ async function route(req, env, ctx, url) {
     return v ? rawJson(v.v) : text("Ainda sem conteúdo", 404);
   }
   if ((mm = p.match(/^\/api\/media\/([\w.]+)$/)) && m === "GET" && MEDIA_NAME.test(mm[1])) {
-    const o = await env.MEDIA.get(mm[1], "stream");
-    if (!o) return text("Não encontrado", 404);
-    return new Response(o, { headers: { "Content-Type": MIME[mm[1].split(".").pop()] || "application/octet-stream", "Cache-Control": "public, max-age=31536000, immutable" } });
+    return serveMedia(req, env, mm[1]);
   }
   if (p === "/api/export" && m === "GET") { // o GitHub Actions vem buscar isto de 5 em 5 minutos
     const g = async (k) => (await DB.prepare("SELECT v FROM kv WHERE k=?").bind(k).first())?.v || "null";
@@ -539,12 +573,24 @@ async function route(req, env, ctx, url) {
   if ((mm = p.match(/^\/api\/media\/([\w.]+)$/)) && MEDIA_NAME.test(mm[1]) && (m === "PUT" || m === "DELETE")) {
     const name = mm[1], t = nowISO();
     if (m === "PUT") {
-      if (+(req.headers.get("Content-Length") || 0) > 25 * 1024 * 1024) return text("Ficheiro demasiado grande (máximo 25 MB). Comprime o vídeo.", 413);
-      await env.MEDIA.put(name, req.body);
+      const len = +(req.headers.get("Content-Length") || 0), q = url.searchParams;
+      const parts = +(q.get("parts") || 1), part = +(q.get("part") || 0), size = +(q.get("size") || 0);
+      if (parts === 1) {
+        if (len > 25 * 1024 * 1024) return text("Ficheiro demasiado grande.", 413);
+        await env.MEDIA.put(name, req.body);
+      } else {
+        if (!Number.isInteger(part) || part < 0 || part >= parts || !(size > 0 && size <= MEDIA_MAX) || parts !== Math.ceil(size / MEDIA_PART)) return text("Ficheiro demasiado grande (máximo 95 MB).", 413);
+        const buf = await req.arrayBuffer();
+        if (buf.byteLength !== Math.min(MEDIA_PART, size - part * MEDIA_PART)) return text("O envio ficou incompleto. Tenta outra vez.", 400);
+        await env.MEDIA.put(partKey(name, part), buf, part ? {} : { metadata: { parts, size } });
+        if (part) return empty();
+      }
       await mediaList(env, "media:new", (l) => l.filter((x) => x.name !== name).concat([{ name, t }]));
       await mediaList(env, "media:deleted", (l) => l.filter((x) => x.name !== name));
     } else {
-      await env.MEDIA.delete(name);
+      const { value, metadata } = await env.MEDIA.getWithMetadata(name, "stream");
+      if (value) await value.cancel();
+      for (let i = ((metadata && metadata.parts) || 1) - 1; i >= 0; i--) await env.MEDIA.delete(partKey(name, i));
       await mediaList(env, "media:new", (l) => l.filter((x) => x.name !== name));
       await mediaList(env, "media:deleted", (l) => l.filter((x) => x.name !== name).concat([{ name, t }]));
     }
@@ -588,8 +634,9 @@ async function route(req, env, ctx, url) {
     return empty();
   }
   if (p === "/api/visits/raw" && m === "GET") { // em bruto; as contas fazem-se no admin
-    await DB.prepare("DELETE FROM visits WHERE t<?").bind(ago(KEEP_DAYS * 86400)).run();
-    const rows = (await DB.prepare("SELECT data FROM visits ORDER BY t").all()).results.map((r) => r.data).join(",");
+    const since = (url.searchParams.get("since") || "").slice(0, 19); // atualização em direto: só as últimas
+    if (!since) await DB.prepare("DELETE FROM visits WHERE t<?").bind(ago(KEEP_DAYS * 86400)).run();
+    const rows = (await DB.prepare("SELECT data FROM visits WHERE t>=? ORDER BY t").bind(since).all()).results.map((r) => r.data).join(",");
     const ip = ipOf(req), labels = await kvGet(env, "labels", {});
     return rawJson(`{"rows":[${rows}],"labels":${JSON.stringify(labels)},"you":${JSON.stringify({ ip, label: labels[`ip:${ip}`] || {} })}}`);
   }

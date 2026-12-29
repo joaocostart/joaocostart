@@ -24,12 +24,12 @@
     document.documentElement.style.overflow = "hidden";
     const d = document.createElement("div");
     d.id = "adm-login";
-    d.style.cssText = "position:fixed;inset:0;z-index:99999;background:#0f1112;color:#e8e6e1;font:16px system-ui,sans-serif;display:flex;align-items:center;justify-content:center";
+    d.style.cssText = "position:fixed;inset:0;z-index:99999;background:#2a1b13;color:#f1e6cf;font:18px EB Garamond,Georgia,serif;display:flex;align-items:center;justify-content:center";
     const inp = "width:100%;padding:10px;margin-top:4px;box-sizing:border-box";
     const pwField = (name, label) => `<label>${label}<input name=${name} type=password required minlength=${setup ? 8 : 1} autocomplete=${setup ? "new-password" : "current-password"} style="${inp}"></label>`;
     d.innerHTML = `<form style="width:min(380px,90vw);display:grid;gap:12px">
-      <h2 style="margin:0 0 4px;font:600 22px Georgia,serif">${setup ? "Criar o acesso ao admin" : "Entrar no admin"}</h2>
-      <p style="margin:0;color:#c66">${msg || ""}</p>
+      <h2 style="margin:0 0 4px;font:400 34px La Belle Aurore,cursive">${setup ? "Criar o acesso ao admin" : "Entrar no admin"}</h2>
+      <p style="margin:0;color:#e8a08a">${msg || ""}</p>
       <label>Utilizador<input name=user required autocomplete=username autocapitalize=none style="${inp}"></label>
       ${pwField("pw", setup ? "Password (mínimo 8 caracteres)" : "Password")}
       <button style="padding:10px;font-size:16px">${setup ? "Criar e entrar" : "Entrar"}</button></form>`;
@@ -62,12 +62,6 @@
     if (m) el.src = `${API}/api/media/${m[1]}`;
   }, true);
   if (!creds()) { document.addEventListener("DOMContentLoaded", () => askLogin()); }
-  document.addEventListener("DOMContentLoaded", () => {
-    const a = document.createElement("p");
-    a.style.cssText = "text-align:center;margin:40px 0;opacity:.6";
-    a.innerHTML = '<a href="#" onclick="event.preventDefault();admLogout()">sair</a>';
-    document.body.appendChild(a);
-  });
 
   // ---------- conteúdo guardado no Worker (o GitHub Actions copia-o para o site de 5 em 5 min) ----------
   const auth = () => ({ Authorization: basic(creds()) });
@@ -81,14 +75,28 @@
   const dump = (o) => JSON.stringify(o, null, 1);
 
   // envia um ficheiro com indicação de progresso (para "A enviar 37%")
-  function putMedia(name, blob, onProgress) {
+  const PART = 20 * 1024 * 1024, MAX = 95 * 1024 * 1024; // iguais aos do Worker (MEDIA_PART, MEDIA_MAX)
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function putMedia(name, blob, onProgress) { // os grandes vão em partes; a 1.ª segue no fim e fecha o ficheiro
+    const n = Math.max(1, Math.ceil(blob.size / PART));
+    let done = 0;
+    for (let k = 1; k <= n; k++) {
+      const i = k % n, b = n === 1 ? blob : blob.slice(i * PART, (i + 1) * PART);
+      for (let go = 1; ; go++) {
+        try { await putPart(name + (n > 1 ? `?part=${i}&parts=${n}&size=${blob.size}` : ""), b, onProgress && ((l) => onProgress(done + l, blob.size))); break; }
+        catch (e) { if (go === 4 || !e.retry) throw e; await sleep(go * 2000); } // falhou a rede: tenta de novo só esta parte
+      }
+      done += b.size;
+    }
+  }
+  function putPart(name, blob, onProgress) {
     return new Promise((ok, bad) => {
       const x = new XMLHttpRequest.__real();
       x.open("PUT", `${API}/api/media/${name}`);
       x.setRequestHeader("Authorization", basic(creds()));
       if (onProgress) x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded, e.total);
-      x.onload = () => (x.status < 300 ? ok() : bad(new Error(x.responseText || "Erro " + x.status)));
-      x.onerror = () => bad(new Error("Erro de ligação ao servidor"));
+      x.onload = () => (x.status < 300 ? ok() : bad(Object.assign(new Error(x.responseText || "Erro " + x.status), { retry: x.status >= 500 })));
+      x.onerror = () => bad(Object.assign(new Error("Erro de ligação ao servidor"), { retry: true }));
       x.send(blob);
     });
   }
@@ -96,7 +104,7 @@
   async function commit(files, message, onProgress) {
     const entries = Object.entries(files);
     const blobs = entries.filter(([, v]) => v instanceof Blob);
-    for (const [, b] of blobs) if (b.size > 25 * 1024 * 1024) throw new Error(`"${b.name || "ficheiro"}" tem ${Math.round(b.size / 1048576)} MB — o máximo é 25 MB. Comprime o vídeo/áudio.`);
+    for (const [, b] of blobs) if (b.size > MAX) throw new Error(`"${b.name || "ficheiro"}" tem ${Math.round(b.size / 1048576)} MB — o máximo é 95 MB. Comprime o vídeo/áudio.`);
     const total = blobs.reduce((n, [, b]) => n + b.size, 0) || 1;
     let done = 0;
     for (const [path, v] of blobs) { // 1.º os ficheiros
@@ -330,11 +338,26 @@
     }
     return st;
   }
-  const isMe = (r, labels) => !!((labels[`vid:${r.vid}`] || {}).me || (labels[`ip:${r.ip}`] || {}).me);
+  const isMe = (r, labels) => !!((labels[`vid:${r.vid}`] || {}).me || (labels[`ip:${r.ip}`] || {}).me || (r.ip4 && (labels[`ip:${r.ip4}`] || {}).me));
+  // centros de dados: quase sempre robôs que fingem ser um browser (fica de fora quem passa por Akamai/Cloudflare/Fastly: é o iCloud Private Relay)
+  const HOSTING = /amazon|\baws\b|google (llc|cloud)|microsoft|digitalocean|\bovh|hetzner|linode|oracle|contabo|vultr|choopa|alibaba|tencent|huawei cloud|leaseweb|scaleway|datacamp|m247|facebook|meta platforms|censys|palo alto|hostinger|ionos|bytedance|apple bot/i;
+  // junta as visitas da mesma pessoa (mesmo nome em vários aparelhos, ou o mesmo browser)
+  function peopleOf(ss) {
+    const by = new Map();
+    for (const s of ss) { // da mais recente para a mais antiga
+      const pid = s.me ? "eu" : s.named ? "n:" + s.who.toLowerCase() : s.key;
+      let p = by.get(pid);
+      if (!p) by.set(pid, (p = { pid, who: s.me ? "Tu" : s.who, me: s.me, named: s.named, last: s.end, sessions: [], secs: 0, mins: 0, bot: true }));
+      p.sessions.push(s); p.first = s.start; if (s.end > p.last) p.last = s.end;
+      p.secs += s.eng ? s.eng.secs : 0; p.mins += (T(s.end) - T(s.start)) / 60;
+      if (s.named || s.me || (s.eng && s.eng.secs > 3) || !HOSTING.test(s.isp)) p.bot = false;
+    }
+    return [...by.values()].sort((a, b) => (a.last < b.last ? 1 : -1));
+  }
   function sessionsOf(rows, labels, items, posts) {
     const titles = { opinioes: Object.fromEntries(posts.map((p) => [p.id, p.title])) };
     items.forEach((i) => ((titles[i.section] ||= {})[i.id] = i.title));
-    const pname = (path) => { const [a, b] = path.replace(/^\/+|\/+$/g, "").split("/"); return !a ? "início" : b ? `${a}: ${(titles[a] || {})[b] || b}` : a; };
+    const pname = (path) => { const [a, b] = path.replace(/^\/+|\/+$/g, "").split("/"); const n = { musica: "Música", opinioes: "Opiniões" }[a] || a.charAt(0).toUpperCase() + a.slice(1); return !a ? "Início" : b ? `${n}: ${(titles[a] || {})[b] || b}` : n; };
     const vs = visitorStats(rows), tagOf = {};
     rows.forEach((r) => { if (r.vid && r.tag) tagOf[r.vid] = r.tag; });
     const out = [], open = {};
@@ -363,26 +386,35 @@
     return out;
   }
   const most = (arr, n) => { const c = {}; arr.forEach((x) => (c[x] = (c[x] || 0) + 1)); return Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, n); };
-  async function visits(hide) {
-    const r = await worker("/api/visits/raw");
+  let raw = null; // depois da 1.ª vez só pede as últimas 2 horas
+  async function rawVisits() {
+    const since = raw ? lisbon(new Date(Date.now() - 72e5)) : "";
+    const r = await worker("/api/visits/raw" + (since ? "?since=" + since : ""));
     if (!r.ok) return r;
-    const [{ rows, labels, you }, items, posts] = await Promise.all([r.json(), readJSON("data/items.json", []), readJSON("data/posts.json", [])]);
-    const sessAll = sessionsOf(rows, labels, items, posts);
-    const kept = hide ? rows.filter((r) => !isMe(r, labels)) : rows;
-    const now = Date.now(), vs = visitorStats(kept);
-    const summary = (days) => { const since = lisbon(new Date(now - days * 864e5)); const rs = kept.filter((r) => r.t >= since); return { views: rs.length, people: new Set(rs.map((r) => r.ip + "|" + r.dev)).size }; };
-    const days = {}; kept.forEach((r) => (days[r.t.slice(0, 10)] = (days[r.t.slice(0, 10)] || 0) + 1));
+    const d = await r.json();
+    raw = { ...d, rows: raw ? raw.rows.filter((x) => x.t < since).concat(d.rows.filter((x) => x.t >= since)) : d.rows };
+    return null;
+  }
+  async function visits(hide) {
+    const bad = await rawVisits();
+    if (bad) return bad;
+    const { rows, labels, you } = raw;
+    const [items, posts] = await Promise.all([readJSON("data/items.json", []), readJSON("data/posts.json", [])]);
+    const all = sessionsOf(rows, labels, items, posts).reverse(), people = peopleOf(all);
+    const real = people.filter((p) => !p.bot && !(hide && p.me)), ok = new Set(real.flatMap((p) => p.sessions.map((s) => s.key)));
+    const kept = rows.filter((r) => ok.has(r.vid || `${r.ip}|${r.dev}`)), now = Date.now();
+    const back = (days) => lisbon(new Date(now - days * 864e5));
+    const summary = (days) => { const t = back(days), ps = real.filter((p) => p.last >= t); return { views: kept.filter((r) => r.t >= t).length, people: ps.length, fresh: ps.filter((p) => p.first >= t).length }; };
+    const days = {}; real.forEach((p) => new Set(p.sessions.map((s) => s.start.slice(0, 10))).forEach((d) => (days[d] = (days[d] || 0) + 1)));
+    const by = (f, n) => most(real.map((p) => f(p.sessions[0])).filter(Boolean), n);
     return R({
+      now: lisbon(new Date(now)), online: real.filter((p) => p.last >= lisbon(new Date(now - 3e5))).length,
       today: summary(1), week: summary(7), month: summary(30),
+      people: people.filter((p) => !(hide && p.me)),
       pages: most(kept.map((r) => r.path).filter(Boolean), 10),
-      refs: most(kept.filter((r) => r.ref).map((r) => r.ref.replace(/^https?:\/\/(www\.)?([^/]+).*/, "$2")), 10),
-      devices: most(kept.map((r) => r.dev).filter(Boolean), 8),
-      countries: most(kept.filter((r) => r.geo).map((r) => r.geo.split(", ").pop()), 10),
-      cities: most(kept.map((r) => r.geo).filter(Boolean), 10),
-      daily: Array.from({ length: 30 }, (_, k) => { const d = lisbon(new Date(now - (29 - k) * 864e5)).slice(0, 10); return [d, days[d] || 0]; }),
-      recent: [...kept].sort((a, b) => (a.t < b.t ? 1 : -1)).slice(0, 200).map((r) => ({ ...r, vn: (vs[r.vid] || {}).n, who: r.who || (vs[r.vid] || {}).who || "" })),
-      visitors: Object.values(vs).sort((a, b) => (a.last < b.last ? 1 : -1)).slice(0, 100),
-      sessions: sessAll.reverse().filter((x) => !(hide && x.me)).slice(0, 300),
+      refs: most(real.flatMap((p) => p.sessions.map((s) => s.source)), 10),
+      devices: by((s) => s.dev, 8), countries: by((s) => s.geo.split(", ").pop(), 10), cities: by((s) => s.geo, 10),
+      daily: Array.from({ length: 30 }, (_, k) => { const d = back(29 - k).slice(0, 10); return [d, days[d] || 0]; }),
       you, labels,
     });
   }

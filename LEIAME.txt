@@ -87,3 +87,10 @@ VIDEOS
 DNS (Cloudflare): joaocostart.com -> 4 registos A do GitHub (185.199.108-111.153),
 www -> CNAME joaocostart.github.io, todos "DNS only". O api.joaocostart.com e criado
 automaticamente pelo Worker.
+
+ADMIN: GRAVADOR E VISITAS
+  Gravar podcast: 48 kHz, 192 kbps, m4a, sem filtros de chamada (static/admin.html, Recorder).
+  A gravacao vai ficando guardada no browser; se a pagina fechar, recupera-se em Conteudo.
+  Ficheiros ate 95 MB (cerca de 65 min): vao em partes de 20 MB (MEDIA_PART no Worker, PART no
+  admin-shim.js, tem de ser iguais). Visitas agrupadas por pessoa em peopleOf (admin-shim.js);
+  HOSTING decide o que conta como robo.
