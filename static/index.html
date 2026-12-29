@@ -703,7 +703,7 @@ async function route(keep){keep=keep===true;const mine=++route.n;menu(false);liv
 let theoryP=null;  // página de teoria: o script só é carregado quando se abre
 let courseP=null;  // curso: precisa do teoria.js (diagramas e som) e do curso.js
 function loadCourse(){const add=u=>new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=()=>{courseP=null;ko()};document.head.appendChild(sc)});
-  return courseP||(courseP=loadTheory().then(()=>add('/s/curso-fig.js?v=9')).then(()=>add('/s/curso-som.js?v=3')).then(()=>add('/s/curso-vivo.js?v=7')).then(()=>add('/s/curso.js?v=15')))}
+  return courseP||(courseP=loadTheory().then(()=>add('/s/curso-fig.js?v=10')).then(()=>add('/s/curso-som.js?v=3')).then(()=>add('/s/curso-vivo.js?v=7')).then(()=>add('/s/curso.js?v=16')))}
 function loadTheory(){return theoryP||(theoryP=new Promise((ok,ko)=>{const sc=document.createElement('script');sc.src='/s/teoria.js?v=21';sc.onload=ok;sc.onerror=()=>{theoryP=null;ko()};document.head.appendChild(sc)}))}
 
 function footer(site){  // rodapé minimalista: © · secções · privacidade · redes

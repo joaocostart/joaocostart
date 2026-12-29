@@ -182,7 +182,7 @@ function guitar(labels=true){
       +lab(860,85,900,40,'Corpo')+lab(560,176,520,40,'Cordas')}
   return g}
 F.anatomia=b=>figure(`<svg viewBox="0 0 980 360" role="img" aria-label="Partes da guitarra">${guitar(true)}</svg>`,{cap:b.cap||'As partes da guitarra. As casas contam-se a partir da pestana: casa 1, casa 2, …',min:620});
-F.guitarraV=()=>`<svg viewBox="0 0 380 980" role="img" aria-label="Guitarra"><g transform="translate(380 0) rotate(90)">${guitar(false)}</g></svg>`;
+F.guitarraV=()=>`<svg viewBox="0 0 380 980" width="380" height="980" role="img" aria-label="Guitarra"><g transform="translate(380 0) rotate(90)">${guitar(false)}</g></svg>`;
 
 /* --- as seis cordas (carrega para ouvir) --- */
 F.cordas=b=>{let g='';const y=s=>30+(6-s)*44;

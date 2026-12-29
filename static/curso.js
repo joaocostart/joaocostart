@@ -47,15 +47,15 @@ const CSS=`
 .cz-hero figure{position:relative}.cz-gtr{display:flex;justify-content:center;padding:18px 0;background:radial-gradient(ellipse at 50% 45%,#eaddc2,transparent 70%)}.cz-gtr svg{height:min(560px,70vh);width:auto;filter:drop-shadow(0 18px 24px rgba(74,28,12,.3))}
 .cz-gtr.pn svg{height:auto;width:100%;max-height:420px}
 .cz-picks{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.cz-pick{display:grid;grid-template-rows:260px auto;border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .3s,transform .4s var(--ease);background:var(--bg2,transparent)}
+.cz-pick{display:grid;grid-template-rows:300px auto;border:1px solid var(--line);text-decoration:none;color:inherit;transition:border-color .3s,transform .4s var(--ease);background:var(--bg2,transparent)}
 .cz-pick:hover{border-color:var(--gold);transform:translateY(-3px)}
-.cz-pick figure{margin:0;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at 50% 50%,#eaddc2,transparent 72%);overflow:hidden}
-.cz-pick figure svg{max-height:224px;max-width:100%;width:auto;height:auto;filter:drop-shadow(0 12px 16px rgba(74,28,12,.28))}
+.cz-pick figure{margin:0;overflow:hidden;background:#3a281d}
+.cz-pick img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.45) contrast(.96);transition:transform 1.2s var(--ease)}.cz-pick:hover img{transform:scale(1.04)}
 .cz-pick>div{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px}.cz-pick .mono{color:var(--gold);font-size:16px;letter-spacing:0}
 .cz-pick h2{font-family:var(--disp);font-weight:500;font-style:italic;font-size:34px;margin:0}.cz-pick p{margin:0;color:var(--dim);line-height:1.55}
 .cz-pick small{color:var(--dim)}.cz-pick .cz-btn{align-self:flex-start;margin-top:10px}
 .pf-cr+.pf-cr{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}.pf-cr h3{margin:0;font-family:var(--disp);font-style:italic;font-weight:500;font-size:24px}
-@media(max-width:760px){.cz-picks{grid-template-columns:1fr}.cz-pick{grid-template-rows:200px auto}.cz-pick figure svg{max-height:170px}}
+@media(max-width:760px){.cz-picks{grid-template-columns:1fr}.cz-pick{grid-template-rows:240px auto}}
 .cz-pct{margin:4px 0 22px}.cz-pct .mono{font-size:16px;letter-spacing:0;color:var(--dim)}.cz-pct b{color:var(--gold)}.cz-pct .cz-bar{margin:8px 0 0}
 .cz-qfig{margin:10px 0 14px;max-width:460px}.cz-qfig .cf{margin:0;padding:12px 14px}.cz-qfig .cf-staff{max-width:260px!important;min-width:0!important;width:260px!important}
 .cz-btn{display:inline-block;background:var(--ink);color:var(--bg);border:1px solid var(--ink);padding:13px 24px;cursor:pointer;font:700 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
@@ -267,7 +267,7 @@ async function landing(c){
 async function chooser(){
   const H=head('Música · aprende comigo','Cursos de guitarra e piano');
   const cardC=(c,x)=>{const n=x&&x.total,pct=x&&x.started?(x.pct||0):0;
-    return `<a class="cz-pick" href="/curso/${c}"><figure>${heroFig(c)}</figure><div><span class="mono">${c==='piano'?'Teclas':'Cordas'}</span><h2>${CN[c]}</h2>
+    return `<a class="cz-pick" href="/curso/${c}"><figure><img src="/s/teoria/${c==='piano'?'teclas':'cordas-dedilhadas'}.jpg" width="800" height="600" alt="${c==='piano'?'Pessoa a tocar piano':'Pessoa a tocar guitarra'}"></figure><div><span class="mono">${c==='piano'?'Teclas':'Cordas'}</span><h2>${CN[c]}</h2>
       <p>${CBLURB[c]}</p>${x&&x.started?`<div class="cz-bar"><i style="width:${pct}%"></i></div><small><b>${pct}%</b> do curso · ${x.sent} de ${n} aulas feitas</small>`:''}
       <span class="cz-btn">${x&&x.started?'Continuar':'Ver o curso'} →</span></div></a>`};
   m.innerHTML=H+`<div class="cz"><div class="cz-picks">${cardC('guitarra')}${cardC('piano')}</div></div>`;
