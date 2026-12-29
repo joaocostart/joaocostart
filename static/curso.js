@@ -74,7 +74,7 @@ const CSS=`
 .cz-h2{font-family:var(--disp);font-weight:500;font-style:italic;font-size:34px;margin:0 0 18px}
 .cz-list{list-style:none;padding:0;border-top:1px solid var(--line)}
 .cz-row>a,.cz-row>div{display:grid;grid-template-columns:44px 84px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background .25s}
-.cz-row>a:hover{background:rgba(23,96,92,.07)}
+.cz-row>a:hover{background:rgba(166,63,18,.07)}
 .cz-row .n{font:500 15px var(--sans);letter-spacing:.14em;color:var(--gold)}
 .cz-row .cz-thumb{display:block;width:84px;height:62px;overflow:hidden;outline:1px solid var(--line);background:linear-gradient(180deg,#4a3222,#2c1c11)}.cz-row .cz-thumb svg{width:100%;height:100%}
 .cz-row b{display:block;font-family:var(--disp);font-size:24px;font-weight:500;line-height:1.2}
@@ -114,7 +114,7 @@ const CSS=`
 .cz-fig{margin:18px 0 26px}.cz-fig img{width:100%;max-height:380px;object-fit:cover;filter:sepia(.28) saturate(1.3) contrast(.97) brightness(1.03);outline:1px solid var(--line)}
 .cz-fig figcaption{color:var(--dim);font-size:15px;font-style:italic;margin-top:6px}
 .cz-ban{position:relative;margin:0 0 30px;height:220px;background:linear-gradient(180deg,#4a3222,#3a2618 50%,#2c1c11);overflow:hidden;outline:1px solid var(--line);outline-offset:4px}.cz-ban svg{width:100%;height:100%}.cz-ban span{position:absolute;left:18px;bottom:14px;color:#fff1d3;font:italic 600 30px var(--disp);text-shadow:0 2px 8px rgba(0,0,0,.5)}
-.cz-tip{border-left:3px solid var(--gold);background:rgba(23,96,92,.08);padding:10px 16px;font-style:italic}
+.cz-tip{border-left:3px solid var(--gold);background:rgba(166,63,18,.08);padding:10px 16px;font-style:italic}
 .cz-tip::before{content:"Dica · ";font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-style:normal}
 .cz-notes,.cz-act{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
 .cz-chords{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin:10px 0 22px}
@@ -140,7 +140,7 @@ const CSS=`
 .cz-q{border:1px solid var(--line);padding:16px 20px 12px;margin:0 0 16px;background:rgba(255,241,211,.5)}
 .cz-q legend{font-family:var(--disp);font-size:23px;font-weight:500;padding:0 6px;line-height:1.3}
 .cz-q label{display:flex;gap:12px;align-items:flex-start;padding:6px 8px;cursor:pointer;line-height:1.5}
-.cz-q label:hover{background:rgba(23,96,92,.08)}
+.cz-q label:hover{background:rgba(166,63,18,.08)}
 .cz-q input{margin-top:7px;accent-color:var(--gold)}
 .cz-q.ok{border-color:var(--teal)}.cz-q.bad{border-color:var(--rose)}
 .cz-q label.right{background:rgba(74,100,26,.14)}
@@ -176,7 +176,7 @@ const CSS=`
 .cz-rec::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--rose);animation:czb 1s infinite}
 @keyframes czb{50%{opacity:.2}}
 .cz-up{height:8px;background:var(--bg3);margin:12px 0}.cz-up i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
-.cz-status{padding:12px 16px;margin-bottom:14px;border-left:3px solid var(--gold);background:rgba(23,96,92,.08)}
+.cz-status{padding:12px 16px;margin-bottom:14px;border-left:3px solid var(--gold);background:rgba(166,63,18,.08)}
 .cz-status.approved{border-color:var(--teal);background:rgba(74,100,26,.12)}.cz-status.redo{border-color:var(--rose);background:rgba(163,34,47,.1)}
 .cz-status .note{display:block;margin-top:6px;font-style:italic;white-space:pre-line}
 .cz-small{color:var(--dim);font-size:15px}
@@ -193,7 +193,7 @@ const CSS=`
 @media(max-width:860px){.cz-hero,.cz-auth,.cz-cols{grid-template-columns:1fr}.cz-hero figure{display:none}.cz-how{grid-template-columns:1fr 1fr}
  .cz-row>a,.cz-row>div{grid-template-columns:34px minmax(0,1fr);gap:4px 12px}.cz-row .cz-thumb{display:none}.cz-row .cz-end{grid-column:2;flex-direction:row;align-items:center;justify-self:start;gap:12px}
  .cz-steps button{font-size:14px;letter-spacing:.08em;padding:12px 4px}}
-.cz h1.t,.cz-h2{font-weight:600}.cz-btn{border-radius:999px}.cz-pick:last-child{--gold:#8a2342}.cz-ban{border-bottom:12px solid #e0991d}
+.cz h1.t,.cz-h2{font-weight:600}.cz-btn{border-radius:999px}
 `;
 let styled=false;
 function style(){K.css();window.CFIG&&CFIG.style();if(!styled){const s=document.createElement('style');s.textContent=CSS;document.head.appendChild(s);styled=true}}
@@ -523,7 +523,7 @@ function videoBox(mode){
       <div class="cz-up" hidden><i></i></div><p class="cz-msg"></p>`;return}
   const hasCam=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
   const CAM='<svg viewBox="0 0 64 48" aria-hidden="true"><rect x="3" y="9" width="42" height="30" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M45 20l15-8v24l-15-8z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="24" r="7" fill="#a3222f"/></svg>',
-   FILE='<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M14 3h24l12 12v30H14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 38V20m-8 8l8-8 8 8" fill="none" stroke="#17605c" stroke-width="3"/></svg>';
+   FILE='<svg viewBox="0 0 64 48" aria-hidden="true"><path d="M14 3h24l12 12v30H14z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M32 38V20m-8 8l8-8 8 8" fill="none" stroke="#8a5106" stroke-width="3"/></svg>';
   box.innerHTML=`<h3>Envia a tua prática</h3>
     <div class="cz-ways">${hasCam?`<div>${CAM}<b>Gravar aqui</b><p>Usa a câmara do computador ou do telemóvel. Vês o som a ser ouvido, tens contagem e metrónomo visual, e podes rever antes de enviar.</p><button class="cz-btn" data-go="cam">● Abrir a câmara</button></div>`:''}
      <div>${FILE}<b>Importar um vídeo</b><p>Escolhe um vídeo que já tenhas gravado no telemóvel ou no computador (até 25 MB).</p><label class="cz-btn ghost cz-file">Escolher ficheiro<input type="file" accept="video/*" id="czfile"></label></div></div>

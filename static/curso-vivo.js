@@ -100,7 +100,7 @@ async function seeToggle(el){const b=$$(el,'[data-vv=see]'),off=()=>{b.textConte
 function bars(cv,f){const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth*dpr|0,h=cv.clientHeight*dpr|0;if(!w)return;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
   const g=cv.getContext('2d'),mag=D.spectrum(f.buf,8192),df=f.sr/8192,n=64;g.clearRect(0,0,w,h);
   for(let i=0;i<n;i++){const a=70*Math.pow(2400/70,i/n),b=70*Math.pow(2400/70,(i+1)/n);let v=0;for(let j=Math.floor(a/df);j<=Math.ceil(b/df);j++)v=Math.max(v,mag[j]);
-    const y=Math.max(0,Math.min(1,(20*Math.log10(v+1e-7)+75)/60))*h;g.fillStyle=f.f&&f.f>=a*.98&&f.f<=b*1.02?'#a3222f':'#17605c';g.fillRect(i*w/n+dpr,h-y,w/n-2*dpr,y)}}
+    const y=Math.max(0,Math.min(1,(20*Math.log10(v+1e-7)+75)/60))*h;g.fillStyle=f.f&&f.f>=a*.98&&f.f<=b*1.02?'#a3222f':'#8a5106';g.fillRect(i*w/n+dpr,h-y,w/n-2*dpr,y)}}
 F['som-vivo']=b=>`<div data-vivo="see"${b&&b.pn?' data-pn="1"':''}></div>`;
 
 /* ---------- braço ---------- */
@@ -343,7 +343,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&T&&T.run){
 
 const CSS=`
 .vv{margin:20px 0 30px;padding:22px;background:linear-gradient(170deg,#fcf0d6,#f3d9a4);border:1px solid var(--line);box-shadow:0 6px 18px rgba(74,28,12,.08);font-size:18px;line-height:1.55}
-.vv.live{border-color:var(--gold);box-shadow:0 0 0 3px rgba(23,96,92,.18),0 6px 18px rgba(74,28,12,.08)}
+.vv.live{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,63,18,.18),0 6px 18px rgba(74,28,12,.08)}
 .vv [hidden]{display:none!important}.vv svg{display:block;width:100%;height:auto}
 .vv .vv-h h3{margin:2px 0 4px!important}.vv-h .mono{color:var(--gold);font-size:14px}.vv-h p{color:var(--dim);font-size:16.5px;margin:0 0 14px}
 .vv-small{color:var(--dim);font-size:14.5px!important;line-height:1.45;margin:10px 0 0!important}

@@ -18,9 +18,8 @@ translate.py, geo.py, webpush.py, static/ (site e admin), data/ (conteudos),
 worker/ (API). A pasta docs/ e gerada (nao vai para o git).
 
 ASPETO DO SITE (static/index.html, no inicio do <style>)
-  As cores estao em :root. Cada seccao tem a sua (--c-musica, --c-escrita, --c-podcast,
-  --c-opinioes, --c-teoria, --c-curso); --gold e sempre a cor da seccao aberta.
-  Estilo anos 70/80: riscas em --stripes, tom das fotos em --film.
+  As cores estao em :root: --c-musica (laranja queimado, usado em todas as seccoes),
+  --wood (molduras), --bg (papel), --ink (texto). Tom das fotos em --film.
   Letras: Caprasimo (nome e titulos), Cormorant Garamond e EB Garamond (textos).
   Cordas da pagina inicial: objeto STR (acordes) e stringsOn(); sons em static/guitar.
   Ao mudar um ficheiro .js, aumenta o numero ?v= em loadCourse()/loadTheory().

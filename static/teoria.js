@@ -566,7 +566,7 @@ const CSS=`
 .fc i{position:relative;z-index:1;display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 3px;border-radius:11px;font:500 11px/1 var(--sans);font-style:normal;color:transparent;transition:.15s}
 .fc.nat i{color:#fbeed3}.fc:not(.nat) i{color:rgba(251,238,211,.4)}
 .gfb:has(.on) .fc i{color:transparent}
-.fc.on i{background:#fbeed3;color:#3a1a12!important}.fc.rt i{background:#59611a;color:#fff1d3!important}
+.fc.on i{background:#fbeed3;color:#3a1a12!important}.fc.rt i{background:#8a5106;color:#fff1d3!important}
 .fc:hover i,.fc.hit i{background:#fff1d3;color:#3a1a12!important;transform:scale(1.12)}
 .tbl{border-collapse:collapse;width:100%;max-width:720px;margin:12px 0 18px;font-size:17px}
 .tbl th{font:500 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--gold);text-align:left;padding:8px 10px;border-bottom:1px solid var(--gold)}
@@ -654,9 +654,9 @@ const CSS=`
 .gtl button:hover i{background:var(--gold);transform:scale(1.35)}.gtl button:hover span{color:var(--gold)}
 /* onde cada instrumento se enquadra */
 .layers{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px;max-width:760px}
-.ly{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:center;padding:12px 16px;border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(89,97,26,.16),rgba(89,97,26,.02))}
+.ly{display:grid;grid-template-columns:170px 1fr;gap:6px 18px;align-items:center;padding:12px 16px;border-left:4px solid var(--gold);background:linear-gradient(90deg,rgba(166,63,18,.16),rgba(166,63,18,.02))}
 .ly b{font-family:var(--disp);font-style:italic;font-size:19px}
-.ly.mid{border-color:#59611a;margin-left:4%}.ly.lo{border-color:var(--rose);margin-left:8%;background:linear-gradient(90deg,rgba(163,34,47,.14),rgba(163,34,47,.02))}
+.ly.mid{border-color:#8a5106;margin-left:4%}.ly.lo{border-color:var(--rose);margin-left:8%;background:linear-gradient(90deg,rgba(163,34,47,.14),rgba(163,34,47,.02))}
 .ly.rh{border-color:var(--teal);background:linear-gradient(90deg,rgba(74,100,26,.15),rgba(74,100,26,.02))}
 @media(max-width:640px){.ly{grid-template-columns:1fr}.ly.mid,.ly.lo{margin-left:0}.th-ban{aspect-ratio:2/1}}
 @media(max-width:900px){

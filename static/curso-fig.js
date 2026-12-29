@@ -4,7 +4,7 @@
    Carregado antes do curso.js; usa o som do teoria.js (window.guitarKit). */
 (function(){
 const K=window.guitarKit;
-const INK='#3a1a12',GOLD='#17605c',ROSE='#a3222f',TEAL='#4a641a',PAPER='#fff1d3',DIM='#74493a',LINE='#d9ab6c';
+const INK='#3a1a12',GOLD='#8a5106',ROSE='#a3222f',TEAL='#4a641a',PAPER='#fff1d3',DIM='#74493a',LINE='#d9ab6c';
 const TUNING=[40,45,50,55,59,64];                 // 6.ª … 1.ª corda (MIDI)
 const NOTE=['Dó','Dó#','Ré','Ré#','Mi','Fá','Fá#','Sol','Sol#','Lá','Lá#','Si'];
 const LET=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -437,7 +437,7 @@ ANIM.braco=(el,sound,p,done)=>{const ds=el.querySelectorAll('.cf-bn'),n=ds.lengt
 
 /* --- as 5 formas da pentatónica de Lá menor no braço inteiro --- */
 const PSH=[
- {n:1,c:'#17605c',fr:[[6,[5,8]],[5,[5,7]],[4,[5,7]],[3,[5,7]],[2,[5,8]],[1,[5,8]]]},
+ {n:1,c:'#8a5106',fr:[[6,[5,8]],[5,[5,7]],[4,[5,7]],[3,[5,7]],[2,[5,8]],[1,[5,8]]]},
  {n:2,c:'#4a641a',fr:[[6,[8,10]],[5,[7,10]],[4,[7,10]],[3,[7,9]],[2,[8,10]],[1,[8,10]]]},
  {n:3,c:'#a3222f',fr:[[6,[10,12]],[5,[10,12]],[4,[10,12]],[3,[9,12]],[2,[10,13]],[1,[10,12]]]},
  {n:4,c:'#35577a',fr:[[6,[12,15]],[5,[12,15]],[4,[12,14]],[3,[12,14]],[2,[13,15]],[1,[12,15]]]},
@@ -745,8 +745,8 @@ function grand(){  // piano de cauda visto de cima: caixa, tampo harmónico, cor
   for(let i=0;i<16;i++){const x=64+i*15.5;g+=`<line x1="${x}" y1="500" x2="${x*0.55+40}" y2="${82+i*13}" stroke="#f3e7c9" stroke-width="${i<5?1.6:1.1}" opacity=".85"/>`}
   g+=`<path d="M86 468 C150 420 200 400 296 404" fill="none" stroke="#6b3f18" stroke-width="5" stroke-linecap="round"/>`;  // ponte
   g+=`<path d="M74 120 C66 200 70 300 110 380" fill="none" stroke="#6b3f18" stroke-width="4" stroke-linecap="round" opacity=".8"/>`;
-  g+=`<path d="M50 548 L314 548 L314 492 C250 480 140 478 50 492 Z" fill="#c9a24a" stroke="#17605c" stroke-width="2"/>`;  // harpa (ferro dourado)
-  for(let i=0;i<9;i++)g+=`<circle cx="${76+i*28}" cy="514" r="7" fill="#17605c" opacity=".75"/>`;
+  g+=`<path d="M50 548 L314 548 L314 492 C250 480 140 478 50 492 Z" fill="#c9a24a" stroke="#8a5106" stroke-width="2"/>`;  // harpa (ferro dourado)
+  for(let i=0;i<9;i++)g+=`<circle cx="${76+i*28}" cy="514" r="7" fill="#8a5106" opacity=".75"/>`;
   g+=`<rect x="92" y="528" width="180" height="14" rx="3" fill="#0c0906"/>`;  // estante
   g+=`<rect x="30" y="560" width="300" height="46" fill="#0c0906"/>`;
   for(let i=0;i<20;i++)g+=`<rect x="${36+i*14.4}" y="566" width="13" height="36" rx="1.5" fill="#fcf0d6"/>`;
@@ -845,7 +845,7 @@ const CSS=`
 .cf figcaption{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--dim);font-size:16px;line-height:1.5;font-style:italic}
 .cf figcaption .pl{font-style:normal;flex:none}.cf .pl svg,.cf-play svg{width:15px!important;height:15px!important;display:inline-block!important}
 .cf .cf-head{font:600 15px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
-.cf.cf-on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(23,96,92,.18),0 6px 18px rgba(74,28,12,.08)}
+.cf.cf-on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(166,63,18,.18),0 6px 18px rgba(74,28,12,.08)}
 .cf .vib{animation:cfvib .09s linear 10}
 @keyframes cfvib{0%{transform:translateY(0)}25%{transform:translateY(-1.6px)}75%{transform:translateY(1.6px)}100%{transform:translateY(0)}}
 .cf-pk,.cf-pk2{transition:transform .32s ease-in-out}
@@ -887,12 +887,12 @@ const CSS=`
 .cf-g.on{background:var(--ink);transform:translateY(-4px)}.cf-g.on i,.cf-g.on b,.cf-g.on small{color:#fff1d3}
 .cf-struct{display:flex;gap:4px}.cf-struct>div{padding:14px 12px;color:#fff1d3;min-width:0}.cf-struct b{display:block;font-family:var(--disp);font-size:22px;font-style:italic;font-weight:600}
 .cf-struct span{display:block;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;opacity:.85}.cf-struct small{display:block;font-size:14px;opacity:.85}
-.cf-struct .s0{background:#17605c}.cf-struct .s1{background:#4a641a}.cf-struct .s2{background:#a3222f}.cf-struct .s3{background:#3a1a12}
+.cf-struct .s0{background:#8a5106}.cf-struct .s1{background:#4a641a}.cf-struct .s2{background:#a3222f}.cf-struct .s3{background:#3a1a12}
 .cf-blues{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:640px}
 .cf-bar{position:relative;border:1px solid var(--line);background:#fcf0d6;padding:8px 10px 10px;transition:background .2s}
 .cf-bar small{position:absolute;top:4px;left:8px;font:600 11px var(--sans);color:var(--dim)}.cf-bar b{display:block;text-align:center;font-family:var(--disp);font-size:28px;font-weight:600;margin:6px 0 6px}
 .cf-bar i{display:inline-block;width:calc(25% - 4px);height:5px;margin:0 2px;background:#f9e6bf}.cf-bar i.on{background:var(--gold)}
-.cf-bar.on{background:#fcf0d6;border-color:var(--gold);box-shadow:0 0 0 2px rgba(23,96,92,.25)}
+.cf-bar.on{background:#fcf0d6;border-color:var(--gold);box-shadow:0 0 0 2px rgba(166,63,18,.25)}
 .cf .r1,.cf .r2{opacity:.45;transition:opacity .3s}.cf .r1.act,.cf .r2.act{opacity:1}.cf-sn circle{transition:transform .15s}.cf-sn.on circle{fill:${ROSE}}
 .cf-cover{display:block;width:100%;height:100%}
 @media(max-width:700px){.cf{padding:12px;margin:16px -4px 24px}.cf-pairs{grid-template-columns:1fr}.cf-graus{grid-template-columns:repeat(4,1fr)}.cf-struct{flex-direction:column}.cf-struct>div{flex:none!important}.cf-chords{grid-template-columns:1fr 1fr}}
