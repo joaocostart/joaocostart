@@ -119,6 +119,8 @@ async function open(stream){
     .then(s=>start(s,false)).catch(e=>{throw e&&e.name==='NotAllowedError'?new Error('Não deste autorização para usar o microfone. Carrega no cadeado ao lado do endereço do site, permite o microfone e tenta outra vez.')
       :e&&e.name==='NotFoundError'?new Error('Não encontrei nenhum microfone neste aparelho.'):new Error('Não foi possível abrir o microfone. Fecha outras apps que o estejam a usar e tenta outra vez.')}).finally(()=>opening=null)}
 async function start(stream,ext){
+  // o piano desce ao Dó2 (65 Hz); na guitarra esse limite inventava um Dó2 quando o acorde de Dó ficava a soar
+  M.fmin=/\/piano(\/|$)/.test(location.pathname)?62:70;
   const C=window.AudioContext||window.webkitAudioContext;M.ctx=M.ctx||new C();if(M.ctx.state!=='running')await M.ctx.resume().catch(()=>{});
   M.stream=stream;M.ext=ext;src=M.ctx.createMediaStreamSource(stream);an=M.ctx.createAnalyser();an.fftSize=32768;
   // corta os agudos acima da guitarra: é aí que vive o clique do metrónomo, por isso o microfone não o ouve
@@ -131,7 +133,7 @@ function shut(){if(!M.on)return;M.on=false;cancelAnimationFrame(raf);try{src.dis
   const u=[...M.users.values()];M.users.clear();u.forEach(x=>x.onstop&&x.onstop())}
 let lastT=0;
 function loop(){if(!M.on)return;raf=requestAnimationFrame(loop);const t=now();if(t-lastT<.014)return;lastT=t;
-  an.getFloatTimeDomainData(buf);const sr=M.ctx.sampleRate,p=pitch(buf,sr),o=ons.push(buf,t),muted=t<M.mute;
+  an.getFloatTimeDomainData(buf);const sr=M.ctx.sampleRate,p=pitch(buf,sr,{fmin:M.fmin}),o=ons.push(buf,t),muted=t<M.mute;
   // mediana dos últimos valores: tira os saltos do ataque
   let midi=null;if(!muted&&p.rms>.0025&&p.clarity>.86&&p.f){recent.push(midiF(p.f));if(recent.length>5)recent.shift();midi=recent.slice().sort((a,b)=>a-b)[recent.length>>1]}else recent=[];
   M.frame={t,rms:p.rms,f:midi==null?0:440*Math.pow(2,(midi-69)/12),midi,note:midi==null?null:Math.round(midi),cents:midi==null?0:Math.round((midi-Math.round(midi))*100),clarity:p.clarity,onset:o.hit&&!muted,flux:o.flux,e:o.e,muted,buf,sr};

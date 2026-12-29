@@ -216,7 +216,7 @@ async function landing(c){
    <div class="cz-how"><div><b>Cria a tua conta</b><span>Com email e password. O teu progresso fica guardado e continuas em qualquer aparelho.</span></div>
     <div><b>Aprende a teoria</b><span>Textos curtos, diagramas e exemplos que podes ouvir.</span></div>
     <div><b>Responde às perguntas</b><span>Perguntas de escolha múltipla, algumas com figuras (que nota é esta?); precisas de ${Math.round(d.pass*5)} certas para avançar.</span></div>
-    <div><b>${c==='guitarra'?'Treina e grava':'Grava a prática'}</b><span>${c==='guitarra'?'O curso ouve-te pelo microfone e diz logo se está certo. Depois gravas um vídeo.':'Toca o exercício e grava um vídeo.'} A aula seguinte abre logo; eu vejo o vídeo e deixo-te comentários.</span></div></div>
+    <div><b>Treina e grava</b><span>O curso ouve-te pelo microfone e diz logo se está certo. Depois gravas um vídeo. A aula seguinte abre logo; eu vejo o vídeo e deixo-te comentários.</span></div></div>
    ${c==='guitarra'?TUNEBOX:''}<h2 class="cz-h2">As ${n} aulas</h2><ol class="cz-list">${d.lessons.map(row).join('')}</ol></div>`;
   document.title=CN[c];const tb=m.querySelector('.cz-tune');if(tb&&window.VIVO)VIVO.mount(tb);
 }
@@ -341,9 +341,11 @@ async function lessonPage(c,id){
    <div class="cz-top mono"><a href="/curso/${c}">← ${CN[c].toLowerCase()}</a><span>Aula ${d.n} de ${d.total} · ${l.minutes} min</span></div>${c==='guitarra'?TUNEBOX:''}
    <h1 class="disp t">${esc(l.title)}</h1><p class="lede">${l.intro}</p>
    <div class="cz-pct"><span class="mono">${CN[c]} · <b id="czpctn">${d.pct||0}%</b> feito</span><div class="cz-bar"><i id="czpct" style="width:${d.pct||0}%"></i></div></div>
+   <p class="cz-small">As notas têm dois nomes e aqui vês sempre os dois: Dó é o mesmo que C, Ré é D, Mi é E, Fá é F, Sol é G, Lá é A e Si é B.</p>
    <nav class="cz-steps" id="czsteps"></nav><section class="cz-panel" id="czp"></section>
    <nav class="th-pn mono">${d.prev?`<a href="/curso/${c}/${d.prev.id}">← ${esc(d.prev.title)}</a>`:'<span></span>'}<a href="/curso/${c}">índice do curso</a></nav></div>`;
   document.title=l.title+' · '+CN[c];
+  if(window.CFIG)CFIG.dual(m.querySelector('.lede'));
   const tb=m.querySelector('.cz-tune');if(tb&&window.VIVO)VIVO.mount(tb);
   showTab(st.tab,true);
 }
@@ -361,6 +363,8 @@ function showTab(t,first){
   st.tab=t;steps();
   const p=$('#czp');p.innerHTML=t==='theory'?theoryHTML():t==='quiz'?quizHTML():practiceHTML();
   window.CFIG&&CFIG.stop();if(window.CFIG)CFIG.mount(p);if(window.VIVO)VIVO.mount(p,{live:st.d.lesson.practice.live,lesson:st.id});
+  // os dois nomes de cada nota (nas perguntas, só quando a letra não é a resposta)
+  if(window.CFIG){if(t!=='quiz')CFIG.dual(p);else p.querySelectorAll('.cz-q').forEach(f=>{if(!/(^|[^\wÀ-ÿ])[A-G]([♯♭#m7]|maj|sus|°|\+)*(?![\wÀ-ÿ])|letra|cifra/.test(f.textContent))CFIG.dual(f)})}
   if(t==='quiz')wireQuiz();if(t==='practice')videoBox();
   if(!first){const s=$('#czsteps');if(s.getBoundingClientRect().top<0)s.scrollIntoView({behavior:'smooth'})}
 }
@@ -393,7 +397,7 @@ function practiceHTML(){const pr=st.d.lesson.practice,sf=pr.stepFigs||{},rich=!!
   return `${goal}<nav class="cz-jump mono"><a href="#czs1">1 · Vê como se faz</a>${pr.live?'<a href="#czs2">2 · Treina com o microfone</a>':''}<a href="#czs3">${pr.live?3:2} · Grava o vídeo</a></nav>
    <section id="czs1"><h3>Vê como se faz</h3><ol class="cz-ps">${pr.steps.map((x,i)=>`<li><p>${x}</p>${sf[i]?[].concat(sf[i]).map(block).join(''):''}</li>`).join('')}</ol>${tips}</section>
    ${pr.live?'<section id="czs2"><div data-vivo="trainer"></div></section>':''}
-   <section id="czs3"><h3>O vídeo tem de mostrar</h3>${chk}${window.CFIG&&CFIG.F.enquadrar?CFIG.F.enquadrar({}):''}<div class="cz-video" id="czv"></div></section>`}
+   <section id="czs3"><h3>O vídeo tem de mostrar</h3>${chk}${window.CFIG&&CFIG.F.enquadrar?CFIG.F.enquadrar({pn:st.c==='piano'}):''}<div class="cz-video" id="czv"></div></section>`}
 
 /* ---------- vídeo: gravar ou escolher, rever e enviar ---------- */
 const MIMES=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
@@ -433,7 +437,7 @@ async function startCam(facing){
     if(!box||!box.isConnected){stream.getTracks().forEach(t=>t.stop());return}  // entretanto mudou de página
     cam={stream,face};const cams=(await navigator.mediaDevices.enumerateDevices().catch(()=>[])).filter(x=>x.kind==='videoinput').length;
     if(!cam||cam.stream!==stream)return;
-    box.innerHTML=`<h3>Câmara</h3><div class="cz-cam"><video class="${face==='user'?'mirror':''}" autoplay muted playsinline></video><svg class="cz-guide" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><rect x="8" y="14" width="144" height="68" rx="4" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2"/></svg><span class="cz-gt">a guitarra e as duas mãos dentro da linha</span><b class="cz-count" hidden></b><div class="cz-mb" hidden><i></i><i></i><i></i><i></i></div></div>
+    box.innerHTML=`<h3>Câmara</h3><div class="cz-cam"><video class="${face==='user'?'mirror':''}" autoplay muted playsinline></video><svg class="cz-guide" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true"><rect x="8" y="14" width="144" height="68" rx="4" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="3 2"/></svg><span class="cz-gt">${st.c==='piano'?'as teclas':'a guitarra'} e as duas mãos dentro da linha</span><b class="cz-count" hidden></b><div class="cz-mb" hidden><i></i><i></i><i></i><i></i></div></div>
       <div class="cz-hud"><span>🎤</span><div class="lv"><i></i></div><b class="nt"></b><small class="tp">A ligar o som…</small></div>
       <div class="cz-ctas"><button class="cz-btn" data-go="rec">● Começar a gravar</button><button class="cz-btn ghost" data-go="cancel">Cancelar</button>${cams>1?'<button class="cz-btn ghost" data-go="flip">Trocar câmara</button>':''}<span class="cz-rec" hidden>0:00</span></div>
       <label class="cz-met"><input type="checkbox"> metrónomo visual <input type="number" min="40" max="160" value="${(st.d.lesson.practice.live||[]).map(x=>x.bpm).find(Boolean)||60}"> bpm <small>(pisca por cima da imagem; não entra no vídeo)</small></label>
