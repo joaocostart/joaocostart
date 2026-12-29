@@ -17,6 +17,13 @@ Ficheiros: app.py (so para gerar o site e testar no computador), build_static.py
 translate.py, geo.py, webpush.py, static/ (site e admin), data/ (conteudos),
 worker/ (API). A pasta docs/ e gerada (nao vai para o git).
 
+ASPETO DO SITE (static/index.html, no inicio do <style>)
+  As cores estao em :root. Cada seccao tem a sua (--c-musica, --c-escrita, --c-podcast,
+  --c-opinioes, --c-teoria, --c-curso); --gold e sempre a cor da seccao aberta.
+  Letras: Bricolage Grotesque (titulos e botoes) e Newsreader (textos).
+  Cordas da pagina inicial: objeto STR (acordes) e stringsOn(); sons em static/guitar.
+  Ao mudar um ficheiro .js, aumenta o numero ?v= em loadCourse()/loadTheory().
+
 ENTRAR NO ADMIN (joaocostart.com/admin)
   Na 1.a vez pede para criares o utilizador e a password. Depois, entras com os dois.
   Se a esqueceres: no painel da Cloudflare -> Storage & databases -> D1 -> site -> Console:
