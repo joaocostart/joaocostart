@@ -161,6 +161,8 @@ const CSS=`
 .cz-dd{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin:20px 0 24px}.cz-dd p{margin:0}.cz-dots{display:flex;gap:8px}.cz-dots i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--gold);font-style:normal}.cz-dots .on{background:var(--teal);border-color:var(--teal);color:#f3ead8}
 #cztoast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);opacity:0;pointer-events:none;z-index:60;background:var(--ink);color:#f3ead8;padding:11px 22px;font-size:17px;max-width:88vw;text-align:center;transition:opacity .25s,transform .25s}#cztoast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:860px){.cz-stats{grid-template-columns:1fr 1fr 1fr}.cz-stats .rk{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.cz-stats>div{padding:13px 12px}.cz-stats b{font-size:25px}.cz-route a{flex-basis:128px}}
+/* confirmar email */
+.cz-code{max-width:520px;margin:0 auto}.cz-code input[name=code]{font-size:30px;letter-spacing:.3em;text-align:center}.cz-code .lede b{overflow-wrap:anywhere}.cz-code .cz-ctas{margin-top:14px}
 /* prática */
 .cz-goal{border:1px solid var(--gold);outline:1px solid var(--line);outline-offset:4px;padding:18px 22px;margin:0 0 30px}
 .cz-goal .mono{color:var(--gold)}.cz-goal p{font-family:var(--disp);font-size:25px;font-style:italic;line-height:1.35;margin:6px 0 0}
@@ -281,10 +283,26 @@ async function chooser(){
 }
 
 /* ---------- entrar / criar conta ---------- */
+// pede o código enviado por email; o pedido fica nesta janela, para sobreviver a um recarregar da página
+const PK_='czpend';
+function pend(v){try{if(v===undefined)return JSON.parse(sessionStorage.getItem(PK_)||'null');v?sessionStorage.setItem(PK_,JSON.stringify(v)):sessionStorage.removeItem(PK_)}catch(e){return null}}
+function codePage(P,done,back){pend(P);
+  m.innerHTML=head('Confirma o teu email')+`<div class="cz"><div class="cz-code"><p class="lede">Enviei um código de 6 números para <b>${esc(P.confirm)}</b>.</p>
+   <form class="cform" id="czcf"><label>Código<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="9" required placeholder="000000"></label><div class="row"><button>Confirmar</button></div><p class="cz-msg" aria-live="polite"></p></form>
+   <p class="cz-small">Não chegou? Vê no spam ou nas promoções. O código dura 30 minutos.</p><div class="cz-ctas"><button class="cz-btn ghost" type="button" id="czre">Enviar outro código</button><button class="cz-btn ghost" type="button" id="czbk">Mudar o email</button></div></div></div>`;
+  const f=$('#czcf'),msg=f.querySelector('.cz-msg'),b=f.querySelector('button'),say=(t,ok)=>{msg.className='cz-msg'+(ok?' good':'');msg.textContent=t},leave=()=>{pend(null);back()};
+  const fail=x=>{if(x.status===410){leave();return}say(x.message)};
+  f.onsubmit=async e=>{e.preventDefault();if(b.disabled)return;const c=f.code.value.replace(/\D/g,'');if(c.length!==6){say('O código tem 6 números.');return}
+    b.disabled=true;say('');try{const r=await call('/api/auth/confirm',{method:'POST',body:{ticket:P.ticket,code:c}});pend(null);done(r);return}catch(x){fail(x)}b.disabled=false};
+  f.code.oninput=()=>{if(f.code.value.replace(/\D/g,'').length===6)f.requestSubmit()};
+  $('#czre').onclick=async e=>{const q=e.target;q.disabled=true;say('');try{await call('/api/auth/resend',{method:'POST',body:{ticket:P.ticket}});say('Enviei outro código. O anterior já não serve.',true)}catch(x){fail(x)}q.disabled=false};
+  $('#czbk').onclick=leave;f.code.focus();document.title='Confirma o teu email';scrollTo(0,0)}
 function authPage(){
   const next=new URLSearchParams(location.search).get('next')||'/curso';
   const safeNext=/^\/(curso(\/[\w-]+){0,2}|conta)$/.test(next)?next:'/curso';
   if(isStudent()){go(safeNext);return}
+  const done=a=>{saveAcct({uid:a.uid,token:a.token,name:a.name,ig:a.ig,picture:a.picture,email:a.email,course:true});go(safeNext)};
+  const wait=pend();if(wait&&wait.ticket&&!wait.change){codePage(wait,done,authPage);return}
   const pre=acct&&acct.token?acct:{};
   m.innerHTML=head('Conta do curso')+`<div class="cz"><div class="cz-auth">
    <div><h2>Criar conta</h2><p class="s">${pre.name?'Já te registaste para comentar — junta um email e uma password e fica tudo na mesma conta.':'Grátis. Só precisas de um email e de uma password.'}</p>
@@ -302,9 +320,8 @@ function authPage(){
      <div class="row"><button>Entrar</button></div><p class="cz-msg"></p></form>
     <p class="cz-small">Esqueceste-te da password? Fala comigo pelas redes sociais (no fundo da página) e envio-te uma password temporária.</p></div>
   </div><p class="note"><a class="back" href="/curso">← voltar ao curso</a></p></div>`;
-  const done=a=>{saveAcct({uid:a.uid,token:a.token,name:a.name,ig:a.ig,picture:a.picture,email:a.email,course:true});go(safeNext)};
   const wire=(id,path,payload)=>{const f=$(id);f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button'),msg=f.querySelector('.cz-msg');
-    b.disabled=true;msg.textContent='';try{done(await call(path,{method:'POST',body:payload(f)}))}catch(x){msg.textContent=x.message}b.disabled=false}};
+    b.disabled=true;msg.textContent='';try{const r=await call(path,{method:'POST',body:payload(f)});if(r.confirm){codePage(r,done,authPage);return}done(r)}catch(x){msg.textContent=x.message}b.disabled=false}};
   wire('#czsu','/api/auth/signup',f=>({name:f.name.value,email:f.email.value,password:f.password.value,accept:f.accept.checked,website:f.website.value,token:tok()}));
   wire('#czli','/api/auth/login',f=>({email:f.email.value,password:f.password.value}));
   if(location.hash==='#entrar')$('#czli').email.focus();
@@ -668,9 +685,9 @@ async function saveForm(f,p){
   b.disabled=true;msg.className='cz-msg';msg.textContent='';
   try{
     if(k==='dados'){const r=await call('/api/profile',{method:'POST',body:{name:v('name'),ig:v('ig')}});saveAcct({...acct,...r});msg.textContent='Guardado ✓'}
-    if(k==='email'){const r=await call('/api/profile/email',{method:'POST',body:{email:v('email'),password:v('password')}});saveAcct({...acct,email:r.email});f.password.value='';msg.textContent='Email mudado ✓'}
+    if(k==='email'){const r=await call('/api/profile/email',{method:'POST',body:{email:v('email'),password:v('password')}});if(r.confirm){codePage({...r,change:1},q=>{saveAcct({...acct,email:q.email});accountPage()},accountPage);return}saveAcct({...acct,email:r.email});f.password.value='';msg.textContent='Email mudado ✓'}
     if(k==='pw'){const r=await call('/api/profile/password',{method:'POST',body:p.course?{old:v('old'),password:v('password')}:{email:v('email'),password:v('password')}});
-      f.reset();if(!p.course){saveAcct({...acct,email:r.email,course:true});return accountPage()}msg.textContent='Password mudada ✓'}
+      if(r&&r.confirm){codePage(r,q=>{saveAcct({uid:q.uid,token:q.token,name:q.name,ig:q.ig,picture:q.picture,email:q.email,course:true});accountPage()},accountPage);return}f.reset();if(!p.course){saveAcct({...acct,email:r.email,course:true});return accountPage()}msg.textContent='Password mudada ✓'}
     if(k==='del'){await call('/api/profile/delete',{method:'POST',body:{password:v('password'),comments:f.comments.checked}});saveAcct(null);go('/');return}
     msg.className='cz-msg good';if(k==='dados')accountPage()}
   catch(x){msg.className='cz-msg';msg.textContent=x.message}

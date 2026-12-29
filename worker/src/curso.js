@@ -23,8 +23,35 @@ export async function courseTables(env) {
   await env.DB.batch([
     env.DB.prepare("CREATE TABLE IF NOT EXISTS accounts (email TEXT PRIMARY KEY, uid TEXT NOT NULL UNIQUE, data TEXT NOT NULL)"),
     env.DB.prepare("CREATE TABLE IF NOT EXISTS progress (uid TEXT NOT NULL, lesson TEXT NOT NULL, t TEXT, data TEXT NOT NULL, PRIMARY KEY (uid, lesson))"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS pending (h TEXT PRIMARY KEY, email TEXT NOT NULL, created INTEGER NOT NULL, code TEXT NOT NULL, exp INTEGER NOT NULL, sent INTEGER NOT NULL, tries INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL)"),
+    env.DB.prepare("CREATE TABLE IF NOT EXISTS mails (t INTEGER NOT NULL, email TEXT, ip TEXT)"),
   ]);
   ready = true;
+}
+
+// ---------- confirmação do email ----------
+// Só fica ligada quando o segredo RESEND_KEY existe (npx wrangler secret put RESEND_KEY); sem ele, as contas abrem logo.
+// Enquanto não confirma, a pessoa está em "pending" (não há conta nem sessão). Quem confirma precisa do código do email E do bilhete dado ao browser.
+const mailOn = (env) => !!env.RESEND_KEY;
+const DAY = 864e5, CODE_MIN = 30, MAX_TRIES = 5;
+const newCode = () => { let n; do n = crypto.getRandomValues(new Uint32Array(1))[0]; while (n >= 4294000000); return String(n % 1000000).padStart(6, "0"); };
+const escH = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+async function sendCode(env, email, name, code, ip) { // devolve uma mensagem de erro, ou null
+  const now = Date.now();
+  await env.DB.prepare("DELETE FROM mails WHERE t<?").bind(now - DAY).run();
+  const n = await env.DB.prepare("SELECT COUNT(*) a, COALESCE(SUM(email=?),0) e, COALESCE(SUM(ip=?),0) i FROM mails").bind(email, ip).first();
+  if (n.e >= 6 || n.i >= 15) return ["Já enviei muitos códigos hoje. Tenta amanhã.", 429];
+  if (n.a >= 95) return ["Hoje já não consigo enviar mais emails. Tenta amanhã.", 429]; // o plano grátis do Resend tem 100 por dia
+  await env.DB.prepare("INSERT INTO mails(t,email,ip) VALUES(?,?,?)").bind(now, email, ip).run();
+  const txt = `Olá ${name},\n\nO teu código para confirmar o email é: ${code}\n\nEscreve-o na página do curso. É válido durante ${CODE_MIN} minutos.\n\nSe não foste tu, ignora este email: sem o código, nada acontece.\n\nJoão Costa\n${env.SITE}`;
+  const html = `<div style="background:#ebe1cb;padding:32px 16px;font-family:Georgia,serif;color:#2b2018"><div style="max-width:460px;margin:auto;background:#f8f1e1;border:1px solid #cdb98f;padding:30px"><p style="margin:0 0 14px;font-size:17px">Olá ${escH(name)},</p><p style="margin:0 0 18px;font-size:17px">O teu código para confirmar o email é:</p><p style="margin:0 0 18px;font-size:36px;letter-spacing:8px;font-weight:bold;color:#7a2e27">${code}</p><p style="margin:0 0 14px;font-size:16px">Escreve-o na página do curso. É válido durante ${CODE_MIN} minutos.</p><p style="margin:0;font-size:14px;color:#7b6a50">Se não foste tu, ignora este email: sem o código, nada acontece.</p></div></div>`;
+  try {
+    const r = await fetch(env.MAIL_URL || "https://api.resend.com/emails", { method: "POST", headers: { Authorization: "Bearer " + env.RESEND_KEY, "Content-Type": "application/json", "User-Agent": "site-api" },
+      body: JSON.stringify({ from: env.MAIL_FROM, to: [email], subject: `${code} é o teu código de confirmação`, text: txt, html }) });
+    if (r.ok) return null;
+    console.log("email falhou", r.status, (await r.text()).slice(0, 300));
+  } catch (e) { console.log("email falhou", String(e)); }
+  return ["Não consegui enviar o email. Confirma o endereço e tenta outra vez.", 502];
 }
 
 async function derive(pw, salt, iter) {
@@ -150,7 +177,7 @@ export async function deleteCourseUser(env, uid) {
   const u = await env.DB.prepare("SELECT json_extract(data,'$.picture') pic FROM users WHERE uid=?").bind(uid).first();
   const av = u && String(u.pic || "").match(/\/api\/avatar\/([\w.-]+)$/);
   if (av) await env.MEDIA.delete("avatar/" + av[1]);
-  await env.DB.batch([env.DB.prepare("DELETE FROM accounts WHERE uid=?").bind(uid), env.DB.prepare("DELETE FROM progress WHERE uid=?").bind(uid)]);
+  await env.DB.batch([env.DB.prepare("DELETE FROM pending WHERE email IN (SELECT email FROM accounts WHERE uid=?)").bind(uid), env.DB.prepare("DELETE FROM mails WHERE email IN (SELECT email FROM accounts WHERE uid=?)").bind(uid), env.DB.prepare("DELETE FROM accounts WHERE uid=?").bind(uid), env.DB.prepare("DELETE FROM progress WHERE uid=?").bind(uid)]);
 }
 export async function hasAccount(env, uid) {
   await courseTables(env);
@@ -178,7 +205,72 @@ export async function courseRoute(req, env, ctx, url, h) {
     return json({ uid, token, name: u.name, ig: u.ig || "", picture: u.picture || "", email, course: true });
   }
 
+  // cria a conta (logo, ou depois de o email ser confirmado). Devolve {uid,u} ou {err,code}
+  async function createAccount({ uid, name, email, pw }) {
+    if (await DB.prepare("SELECT 1 FROM accounts WHERE email=?").bind(email).first()) return { err: "Já existe uma conta com este email. Entra com a tua password.", code: 409 };
+    const now = nowISO(), ip = h.ipOf(req);
+    // quem já se registou para comentar (só com o nome) fica com a mesma conta
+    const r = uid && await DB.prepare("SELECT data FROM users WHERE uid=? AND uid NOT IN (SELECT uid FROM accounts)").bind(uid).first();
+    let u;
+    if (r) {
+      u = { ...JSON.parse(r.data), name, email, provider: "email" };
+      await DB.prepare("UPDATE users SET data=? WHERE uid=?").bind(JSON.stringify(u), uid).run();
+    } else {
+      uid = rid(4);
+      u = { name, ig: "", email, created: now, provider: "email", ip, geo: h.geoOf(req) };
+      await DB.prepare("INSERT INTO users(uid,created,ip,data) VALUES(?,?,?,?)").bind(uid, now, ip, JSON.stringify(u)).run();
+    }
+    await DB.prepare("INSERT INTO accounts(email,uid,data) VALUES(?,?,?)").bind(email, uid, JSON.stringify({ ...pw, created: now })).run();
+    ctx.waitUntil((async () => {
+      if ((await h.notifyCfg(env)).comments) await h.push(env, `Novo aluno no curso: ${name}`, email, ["guitar"], `${env.SITE}/admin#curso`);
+    })());
+    return { uid, u };
+  }
+  // guarda o pedido, envia o código e devolve {confirm: email, ticket}
+  async function askCode(email, data) {
+    const now = Date.now(), code = newCode(), ticket = h.tokenUrlsafe(24), th = await h.sha256(ticket);
+    await DB.prepare("DELETE FROM pending WHERE created<?").bind(now - 2 * DAY).run();
+    const bad = await sendCode(env, email, data.name, code, h.ipOf(req));
+    if (bad) return text(...bad);
+    await DB.prepare("INSERT INTO pending(h,email,created,code,exp,sent,data) VALUES(?,?,?,?,?,?,?)")
+      .bind(th, email, now, await h.sha256(ticket + code), now + CODE_MIN * 6e4, now, JSON.stringify(data)).run();
+    return json({ confirm: email, ticket });
+  }
+
   // ---------- contas ----------
+  if (p === "/api/auth/confirm" && m === "POST") {
+    const d = await body(req), ticket = String(d.ticket || ""), th = await h.sha256(ticket), now = Date.now();
+    // conta a tentativa antes de comparar: pedidos ao mesmo tempo não ganham tentativas
+    const r = await DB.prepare("UPDATE pending SET tries=tries+1 WHERE h=? RETURNING *").bind(th).first();
+    if (!r || r.created < now - 2 * DAY) return text("Este pedido já não é válido. Começa outra vez.", 410);
+    if (r.exp < now) return text("O código expirou. Pede um novo.", 400);
+    if (r.tries > MAX_TRIES) return text("Demasiadas tentativas. Pede um código novo.", 429);
+    if ((await h.sha256(ticket + String(d.code || "").replace(/\D/g, ""))) !== r.code) return text("O código não está certo. Confirma no email.", 400);
+    const used = await DB.prepare("DELETE FROM pending WHERE h=? RETURNING h").bind(th).first(); // cada código só serve uma vez
+    if (!used) return text("Este pedido já não é válido. Começa outra vez.", 410);
+    const q = JSON.parse(r.data);
+    if (q.change) { // mudança de email de uma conta que já existe
+      if (await DB.prepare("SELECT 1 FROM accounts WHERE email=?").bind(r.email).first()) return text("Já existe uma conta com esse email.", 409);
+      const [uid] = await student();
+      if (uid !== q.change) return text("Entra outra vez.", 401);
+      await DB.batch([DB.prepare("UPDATE accounts SET email=? WHERE uid=?").bind(r.email, uid), DB.prepare("UPDATE users SET data=json_set(data,'$.email',?) WHERE uid=?").bind(r.email, uid)]);
+      return json({ email: r.email });
+    }
+    const a = await createAccount({ uid: q.uid, name: q.name, email: r.email, pw: q.pw });
+    if (a.err) return text(a.err, a.code);
+    await DB.prepare("DELETE FROM pending WHERE email=?").bind(r.email).run();
+    return session(a.uid, a.u, r.email);
+  }
+  if (p === "/api/auth/resend" && m === "POST") {
+    const d = await body(req), ticket = String(d.ticket || ""), th = await h.sha256(ticket), now = Date.now();
+    const r = await DB.prepare("SELECT * FROM pending WHERE h=?").bind(th).first();
+    if (!r || r.created < now - 2 * DAY) return text("Este pedido já não é válido. Começa outra vez.", 410);
+    if (now - r.sent < 45e3) return text("Acabei de enviar um código. Espera um minuto e vê também o spam.", 429);
+    const code = newCode(), bad = await sendCode(env, r.email, JSON.parse(r.data).name, code, h.ipOf(req));
+    if (bad) return text(...bad);
+    await DB.prepare("UPDATE pending SET code=?, exp=?, sent=?, tries=0 WHERE h=?").bind(await h.sha256(ticket + code), now + CODE_MIN * 6e4, now, th).run();
+    return empty();
+  }
   if (p === "/api/auth/signup" && m === "POST") {
     const d = await body(req);
     if (d.website) return empty();
@@ -191,25 +283,13 @@ export async function courseRoute(req, env, ctx, url, h) {
     if (!d.accept) return text("Tens de aceitar a nota de privacidade", 400);
     if (await DB.prepare("SELECT 1 FROM accounts WHERE email=?").bind(email).first())
       return text("Já existe uma conta com este email. Entra com a tua password.", 409);
-    const ip = h.ipOf(req), now = nowISO();
-    // quem já se registou para comentar (só com o nome) fica com a mesma conta
-    let [uid, u] = await h.userFromToken(env, d.token);
-    if (uid && await DB.prepare("SELECT 1 FROM accounts WHERE uid=?").bind(uid).first()) [uid, u] = [null, null];
-    if (!uid) {
-      if ((await DB.prepare("SELECT COUNT(*) n FROM users WHERE ip=? AND created>?").bind(ip, ago(86400)).first()).n >= 5)
-        return text("Demasiados registos a partir desta rede. Tenta amanhã.", 429);
-      uid = rid(4);
-      u = { name, ig: "", email, created: now, provider: "email", ip, geo: h.geoOf(req) };
-      await DB.prepare("INSERT INTO users(uid,created,ip,data) VALUES(?,?,?,?)").bind(uid, now, ip, JSON.stringify(u)).run();
-    } else {
-      u = { ...u, name, email, provider: "email" };
-      await DB.prepare("UPDATE users SET data=? WHERE uid=?").bind(JSON.stringify(u), uid).run();
-    }
-    await DB.prepare("INSERT INTO accounts(email,uid,data) VALUES(?,?,?)").bind(email, uid, JSON.stringify({ ...(await newPw(pw)), created: now })).run();
-    ctx.waitUntil((async () => {
-      if ((await h.notifyCfg(env)).comments) await h.push(env, `Novo aluno no curso: ${name}`, email, ["guitar"], `${env.SITE}/admin#curso`);
-    })());
-    return session(uid, u, email);
+    const [uid] = await h.userFromToken(env, d.token);
+    if (!uid && (await DB.prepare("SELECT COUNT(*) n FROM users WHERE ip=? AND created>?").bind(h.ipOf(req), ago(86400)).first()).n >= 5)
+      return text("Demasiados registos a partir desta rede. Tenta amanhã.", 429);
+    const nu = { uid: uid || "", name, pw: await newPw(pw) };
+    if (mailOn(env)) return askCode(email, nu);
+    const a = await createAccount({ ...nu, email });
+    return a.err ? text(a.err, a.code) : session(a.uid, a.u, email);
   }
   if (p === "/api/auth/login" && m === "POST") {
     const d = await body(req);
@@ -218,6 +298,12 @@ export async function courseRoute(req, env, ctx, url, h) {
     if (fails.length >= 10) return text("Demasiadas tentativas. Espera 15 minutos.", 429);
     const email = cleanEmail(d.email);
     const acc = await DB.prepare("SELECT uid, data FROM accounts WHERE email=?").bind(email).first();
+    if (!acc && mailOn(env)) { // registou-se mas ainda não confirmou o email: envia outro código
+      for (const r of (await DB.prepare("SELECT data FROM pending WHERE email=? AND created>? ORDER BY created DESC LIMIT 3").bind(email, Date.now() - 2 * DAY).all()).results) {
+        const q = JSON.parse(r.data);
+        if (q.pw && await pwOk(q.pw, String(d.password || ""))) return askCode(email, q);
+      }
+    }
     if (!acc || !(await pwOk(JSON.parse(acc.data), String(d.password || "")))) {
       await h.kvSet(env, fk, fails.concat([now]));
       return text("Email ou password errados.", 401);
@@ -277,6 +363,7 @@ export async function courseRoute(req, env, ctx, url, h) {
       if (!(await needPw(d.password))) return text("A password está errada.", 403);
       if (email !== accRow.email) {
         if (await DB.prepare("SELECT 1 FROM accounts WHERE email=?").bind(email).first()) return text("Já existe uma conta com esse email.", 409);
+        if (mailOn(env)) return askCode(email, { change: uid, name: u.name });
         await DB.batch([DB.prepare("UPDATE accounts SET email=? WHERE uid=?").bind(email, uid),
           DB.prepare("UPDATE users SET data=json_set(data,'$.email',?) WHERE uid=?").bind(email, uid)]);
       }
@@ -293,6 +380,7 @@ export async function courseRoute(req, env, ctx, url, h) {
       const email = cleanEmail(d.email);
       if (!EMAIL.test(email)) return text("Escreve o teu email", 400);
       if (await DB.prepare("SELECT 1 FROM accounts WHERE email=?").bind(email).first()) return text("Já existe uma conta com esse email.", 409);
+      if (mailOn(env)) return askCode(email, { uid, name: u.name, pw: await newPw(pw) });
       await DB.prepare("INSERT INTO accounts(email,uid,data) VALUES(?,?,?)").bind(email, uid, JSON.stringify({ ...(await newPw(pw)), created: nowISO() })).run();
       await saveUser({ ...u, email, provider: "email" });
       return json({ email, course: true });

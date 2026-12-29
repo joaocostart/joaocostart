@@ -9,6 +9,8 @@ workers_dev = false
 [vars]
 SITE = "https://joaocostart.com"
 SITE_ORIGINS = "https://joaocostart.com,https://www.joaocostart.com"
+MAIL_FROM = "João Costa <curso@joaocostart.com>"
+# segredo RESEND_KEY (npx wrangler secret put RESEND_KEY): liga a confirmação do email nas contas novas
 
 # comentários, visitas, utilizadores, configurações e o conteúdo (introdução, escritas, posts)
 [[d1_databases]]

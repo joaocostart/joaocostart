@@ -86,7 +86,7 @@ PRIVACY_PT = [
     "guardado no próprio browser, para distinguir visitas novas de repetidas.",
     "Para comentar fazes um registo simples (nome e, se quiseres, o teu @instagram), guardado neste browser. O nome, o @instagram "
     "e os comentários ficam públicos; as tuas visitas neste browser passam a estar associadas ao teu registo (visível só para mim).",
-    "Para fazer os cursos de guitarra e de piano crias uma conta com nome, email e password (a password é guardada cifrada, nunca em texto). "
+    "Para fazer os cursos de guitarra e de piano crias uma conta com nome, email e password (a password é guardada cifrada, nunca em texto). Para confirmares que o email é teu, posso enviar-te um código através do serviço Resend, que recebe o teu nome e email só para isso. "
     "Guardo o teu progresso nas aulas, os resultados dos treinos, os dias em que praticas e os vídeos da parte prática, que só eu vejo e que são apagados se apagares a conta. "
     "O afinador e os treinos em tempo real usam o microfone só com a tua autorização: o som é analisado no teu browser, sem ser gravado nem enviado. "
     "Nos treinos de ritmo, a câmara (opcional) é usada da mesma forma, para ver a direção da mão.",

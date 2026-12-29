@@ -11,3 +11,6 @@ CREATE INDEX IF NOT EXISTS tokens_uid ON tokens(uid);
 -- curso de guitarra (o Worker também as cria sozinho na 1.ª utilização)
 CREATE TABLE IF NOT EXISTS accounts (email TEXT PRIMARY KEY, uid TEXT NOT NULL UNIQUE, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS progress (uid TEXT NOT NULL, lesson TEXT NOT NULL, t TEXT, data TEXT NOT NULL, PRIMARY KEY (uid, lesson));
+-- contas à espera da confirmação do email, e emails enviados nas últimas 24 h (limites)
+CREATE TABLE IF NOT EXISTS pending (h TEXT PRIMARY KEY, email TEXT NOT NULL, created INTEGER NOT NULL, code TEXT NOT NULL, exp INTEGER NOT NULL, sent INTEGER NOT NULL, tries INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS mails (t INTEGER NOT NULL, email TEXT, ip TEXT);
