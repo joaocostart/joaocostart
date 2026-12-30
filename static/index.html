@@ -304,17 +304,6 @@ main.enter{animation:pin .6s var(--ease) backwards}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---------- curso de guitarra (destaque na página inicial e na música) ---------- */
-.cpromo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:0;text-decoration:none;color:inherit;background:linear-gradient(160deg,#f3e9d5,#dccaa6);outline:1px solid var(--line);outline-offset:5px;box-shadow:0 14px 30px rgba(74,28,12,.22);margin:0 0 70px;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
-.cpromo:hover{transform:translateY(-3px);box-shadow:0 22px 40px rgba(74,28,12,.3)}
-.cpromo figure{position:relative;min-height:260px}.cpromo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.4) saturate(.78) contrast(.95) brightness(1.02);transition:transform 1.4s var(--ease),filter .6s}
-.cpromo:hover img{transform:scale(1.05);filter:sepia(.4) saturate(.78) contrast(.95) brightness(1.02)}
-.cpromo>div{padding:34px 38px;display:flex;flex-direction:column;justify-content:center;gap:10px}
-.cpromo .mono{color:var(--gold)}
-.cpromo h2{font-family:var(--disp);font-weight:500;font-style:italic;font-size:clamp(30px,3.4vw,44px);line-height:1.08}
-.cpromo p{color:var(--dim);font-size:18px;line-height:1.6}
-.cpromo ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink);font-size:16px}.cpromo ol li::before{content:"✦ ";color:var(--gold);font-size:11px}
-.cpromo .more{align-self:flex-start;margin-top:8px}
-@media(max-width:820px){.cpromo{grid-template-columns:1fr}.cpromo figure{min-height:180px}.cpromo>div{padding:24px 22px}}
 
 /* ---------- mosaico de temas (teoria) ---------- */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
@@ -392,8 +381,8 @@ html[data-deep] .sec-head h1{font-size:clamp(30px,3.6vw,44px)}html[data-deep] .s
 .media .frame::before{display:none}.portrait img{position:absolute;inset:0;display:block}footer::after{display:none}
 .art .page{background:#fdf1d8;color:var(--ink);font-size:14.5px}.art .page b{color:var(--ink);font-size:22px;font-weight:600}
 .art::before,.art::after{display:none}
-.portrait img,.art>img,.art>video,.cpromo img,.tile img{filter:var(--film)}
-.card:hover .art>img,.card:hover .art>video,.feature:hover .art>img{filter:none}.cpromo:hover img,.tile:hover img{filter:saturate(1.15)}
+.portrait img,.art>img,.art>video,.tile img{filter:var(--film)}
+.card:hover .art>img,.card:hover .art>video,.feature:hover .art>img{filter:none}.tile:hover img{filter:saturate(1.15)}
 .cap h3{font-size:24px;font-weight:600}.cap .mono{font-size:13px}.cap p{font-size:17px}
 .feature h2,.post h1{font-weight:600}.feature p{font-size:20px}
 .badge{font-size:13px;letter-spacing:.06em}
@@ -405,7 +394,6 @@ html[data-deep] .sec-head h1{font-size:clamp(30px,3.6vw,44px)}html[data-deep] .s
 .cform .fld .mono{font-size:13.5px}.cform button{background:var(--gold);color:#fff4dc;border-radius:999px;letter-spacing:.08em;font-size:15px;min-height:46px}.cform button:hover{background:var(--ink);border-color:var(--ink)}
 .cform input,.cform textarea{border-bottom-color:#8f7559}.cform input::placeholder,.cform textarea::placeholder{color:#855e48}
 /* curso e temas */
-.cpromo{--gold:var(--sun);background:var(--wood);color:#fff4dc;outline:0;border-radius:0}.cpromo p,.cpromo ol{color:#fbe8c4}.cpromo h2{font-weight:600}.cpromo .more{color:#fff4dc}
 .tile{outline:0;background:var(--ink)}
 .tile::after{background:linear-gradient(180deg,transparent 25%,rgba(44,16,8,.9))}.tile .mono{font-size:14px}.tile small{font-size:16.5px;color:#eaddc2}.tile b{font-weight:600}
 /* rodapé */
@@ -478,7 +466,6 @@ html[data-deep] .sec-head h1{font-size:clamp(38px,4.4vw,56px)}
 .intro .line:first-child{font-family:var(--hand);font-style:normal;font-weight:400;font-size:clamp(36px,4.1vw,58px);line-height:1.22;margin-bottom:12px}
 .intro .line+.line{font-size:21px;line-height:1.55;color:var(--dim)}
 .btn,#mb,.cform button{border-radius:3px}.btn{background:none;color:var(--ink);border:1px solid var(--gold);font-style:italic}.btn:hover{background:var(--gold);color:#2b1f17}
-.cpromo{background:var(--fibre),#e4d5b6;color:#33241b;--gold:#7d4a2b;rotate:-.4deg;box-shadow:0 18px 34px rgba(8,4,1,.45)}.cpromo p,.cpromo ol{color:#5d4737}.cpromo h2{font-family:var(--hand);font-style:normal;font-weight:400;font-size:clamp(36px,4vw,54px);line-height:1.15}.cpromo .more{color:#33241b;font-size:21px}
 .more{font-size:20px}.feature .mono{color:var(--gold)}
 .tile{border:9px solid #efe5d0;border-bottom-width:9px;box-shadow:0 14px 28px rgba(8,4,1,.45)}.tile:nth-child(odd){rotate:-.7deg}.tile:nth-child(even){rotate:.6deg}
 .soon b{font-family:var(--hand);font-style:normal;font-weight:400;font-size:46px}
@@ -741,19 +728,12 @@ const SK={musica:'M60 114c-23 0-31-14-29-29 1-9 9-12 9-20s-6-10-5-19c2-12 12-16 
  opinioes:'M12 62a46 46 0 1 0 92 0a46 46 0 1 0-92 0|M26 62a32 32 0 1 0 64 0M34 62a24 24 0 0 1 48 0|M45 62a13 13 0 1 0 26 0a13 13 0 1 0-26 0|M56 62a2 2 0 1 0 4 0a2 2 0 1 0-4 0|M112 14c2 26-4 40-26 54l-5-3|M107 10h10v9h-10z'};
 const sketch=k=>SK[k]?`<svg class="sketch" viewBox="0 0 120 120" aria-hidden="true">${SK[k].split('|').map((d,i)=>`<path pathLength="1" style="animation-delay:${i*.12}s" d="${d}"/>`).join('')}</svg>`:'';
 const ROMAN=['I','II','III','IV'];
-// montra da teoria na página inicial: [tema, imagem, título PT, descrição PT, título EN, descrição EN]
-function coursePromo(){const en=L==='en';
-  return `<a class="cpromo rv" href="/curso"><figure><img loading="lazy" src="/s/teoria/i-guitarra.jpg" alt=""></figure><div><span class="mono">${en?'Guitar & piano courses · in Portuguese':'Cursos de guitarra e piano'}</span>`
-   +`<h2>${en?'Learn guitar or piano with me, step by step':'Aprende guitarra ou piano comigo, passo a passo'}</h2>`
-   +`<p>${en?'56 lessons that listen while you play and tell you right away if it is correct. Three levels of difficulty, and I comment on your videos myself.':'56 aulas que ouvem o que tocas e dizem logo se está certo. Três níveis de dificuldade, e sou eu que comento os teus vídeos.'}</p>`
-   +`<ol><li>${en?'31 guitar lessons':'31 aulas de guitarra'}</li><li>${en?'25 piano lessons':'25 aulas de piano'}</li><li>${en?'Free':'Grátis'}</li></ol>`
-   +`<span class="more mono">${en?'start the course':'começar o curso'} →</span></div></a>`}
 function head(k){return `<div class="sec-head">${sketch(k)}<h1 class="disp">${T[L][k]}</h1><span class="rule"></span><p>${T[L].desc[k]}</p></div>`}
 
 function listPage(d,k){
   const es=k==='opinioes'?d.posts.map(p=>entry('p',p)):d.items.filter(i=>i.section===k).map(i=>entry('i',i));
-  m.innerHTML=head(k)+(k==='musica'?coursePromo():'')+(es.length?`<div class="grid salon">${es.map((e,n)=>card(e,(e.d?sdate(e.d):'')+cmc(e))).join('')}</div>`
-    :`<div class="soon"><b>${T[L].soon}</b><span>${T[L].soonTxt}</span><a class="btn" href="/opinioes">${L==='en'?'Read my opinions meanwhile':'Entretanto, lê as opiniões'}</a></div>`)}
+  m.innerHTML=head(k)+(es.length?`<div class="grid salon">${es.map((e,n)=>card(e,(e.d?sdate(e.d):'')+cmc(e))).join('')}</div>`
+    :`<div class="soon"><b>${T[L].soon}</b><span>${k==='musica'?(L==='en'?'I am working on my own songs. They will show up here.':'Estou a fazer as minhas músicas. Vão aparecer aqui.'):T[L].soonTxt}</span><a class="btn" href="/opinioes">${L==='en'?'Read my opinions meanwhile':'Entretanto, lê as opiniões'}</a></div>`)}
 
 function prevNext(list,idx,mk){  // ligações anterior / seguinte (+ setas do teclado)
   const p=list[idx-1],n=list[idx+1];
