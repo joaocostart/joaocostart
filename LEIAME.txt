@@ -94,3 +94,7 @@ ADMIN: GRAVADOR E VISITAS
   Ficheiros ate 95 MB (cerca de 65 min): vao em partes de 20 MB (MEDIA_PART no Worker, PART no
   admin-shim.js, tem de ser iguais). Visitas agrupadas por pessoa em peopleOf (admin-shim.js);
   HOSTING decide o que conta como robo.
+
+CAPAS E LINKS
+  A capa (campo cover) sai sozinha do video, da imagem dentro do mp3/m4a/flac ou do link
+  (static/admin.html: artOf, openVideo, Cover). As obras tambem aceitam link (url, embed, link_title).

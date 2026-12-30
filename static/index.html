@@ -490,6 +490,8 @@ body{font-variant-numeric:lining-nums}
 .hero{min-height:0;grid-template-columns:auto minmax(0,1fr);gap:7vw;padding:6px 0 60px}.hero .portrait{width:min(290px,30vw)}
 .hero+.side{margin:16px 0 32px}.hero~.grid .card.rv{opacity:1;transform:none}
 .ensino{margin-top:84px;text-align:center;font-size:21px;color:var(--dim)}.ensino a{color:var(--gold);text-underline-offset:5px}
+/* leitor com capa */
+.tape.cv{display:grid;grid-template-columns:clamp(110px,22vw,190px) minmax(0,1fr);gap:24px;align-items:center}.tape.cv img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border:7px solid #f3ead7;box-shadow:0 8px 20px rgba(20,10,4,.4);rotate:-1.5deg}
 /* folha de papel: onde se lê, comenta e estuda */
 html[data-paper] main{--bg:#ebdfc6;--bg2:#dfd0b1;--bg3:#cfbc98;--mat:#f1e7d2;--ink:#33241b;--dim:#604b3b;--line:#bba27c;--c-musica:#7d4a2b;--gold:#7d4a2b;--rose:#8f3230;--teal:#556233;--sun:#b98d4a;
  color:var(--ink);background:var(--fibre),radial-gradient(ellipse at 40% 0,#f3ead7,transparent 70%),var(--paper);box-shadow:0 2px 3px rgba(0,0,0,.5),0 26px 60px rgba(8,4,1,.55);padding:46px clamp(20px,5vw,72px) 80px;margin:34px auto 70px;flex:1 0 auto}
@@ -658,8 +660,9 @@ const ICON={
 
 /* ---- obras ---- */
 const itxt=i=>en(i,'text');
-const itemArt=i=>i.kind==='image'?`<img loading="lazy" src="${src(i)}" alt="">`:i.kind==='video'?`<video src="${src(i)}#t=0.5" preload="metadata" muted playsinline></video>`
-  :i.kind==='text'?`<div class="page p${[...i.id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%6}"><b>${esc(ti(i))}</b>${esc(itxt(i).split('\n').slice(0,9).join('\n'))}</div>`:'<span>♪</span>';
+const itemArt=i=>i.cover&&i.kind!=='image'?`<img loading="lazy" src="/media/${esc(i.cover)}" alt="">`:i.kind==='image'?`<img loading="lazy" src="${src(i)}" alt="">`:i.kind==='video'?`<video src="${src(i)}#t=0.5" preload="metadata" muted playsinline></video>`
+  :i.kind==='text'||i.kind==='audio'?`<div class="page p${[...i.id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)%6}"><b>${esc(ti(i))}</b>${esc(itxt(i).split('\n').slice(0,9).join('\n'))}</div>`:'<span>♪</span>';
+const isVid=o=>o.kind==='video'||(o.embed||{}).kind==='video'||(o.media_type==='video'&&!!o.file);
 const postArt=p=>p.cover?`<img loading="lazy" src="/media/${p.cover}" alt="">`:p.media_type==='image'?`<img loading="lazy" src="/media/${p.file}" alt="">`
   :p.file?`<video src="/media/${p.file}#t=0.5" preload="metadata" muted playsinline></video>`:`<span>${p.audio?'🎙':p.url?'↗':'❝'}</span>`;
 const framed=(art,badge)=>`<div class="frame"><div class="art">${art}${badge?`<i class="badge">${badge}</i>`:''}</div><i class="glare"></i></div>`;
@@ -667,7 +670,7 @@ const framed=(art,badge)=>`<div class="frame"><div class="art">${art}${badge?`<i
 const entry=(t,o)=>({t,o,d:o.date||''});
 const href=e=>e.t==='p'?`/opinioes/${e.o.id}`:`/${e.o.section}/${e.o.id}`;
 const artOf=e=>e.t==='p'?postArt(e.o):itemArt(e.o);
-const badgeOf=e=>e.o.audio?(e.t==='p'?'🎙 ':'♪ ')+T[L].audio:'';
+const badgeOf=e=>isVid(e.o)?'▶ '+(L==='en'?'video':'vídeo'):e.o.audio||e.o.kind==='audio'?(e.t==='p'?'🎙 ':'♪ ')+T[L].audio:'';
 const cmc=e=>e.o.comments?' · '+T[L].cmn(e.o.comments):'';
 const metaOf=e=>(e.t==='p'?T[L].opinioes:T[L][e.o.section])+(e.d?' · '+sdate(e.d):'')+cmc(e);
 const flat=(t,sep=' ')=>(t||'').split(/\n+/).map(x=>x.trim()).filter(Boolean).join(sep);
@@ -759,15 +762,22 @@ function prevNext(list,idx,mk){  // ligações anterior / seguinte (+ setas do t
 
 function notFound(){m.innerHTML=`<div class="soon"><b>${T[L].notfound}</b><span><a class="back" href="/">← ${esc(cache.site.name||'')}</a></span></div>`}
 
-const tape=(f,label)=>`<div class="tape"><div class="mono"><span class="eq"><i></i><i></i><i></i></span>${label}</div><audio src="/media/${esc(f)}" controls preload="metadata" onplay="this.parentNode.classList.add('playing')" onpause="this.parentNode.classList.remove('playing')"></audio></div>`;
+// leitor de som; com capa, aparece ao lado (e no ecrã bloqueado do telemóvel)
+const tape=(f,label,cover)=>`<div class="tape${cover?' cv':''}">${cover?`<img src="/media/${esc(cover)}" alt="">`:''}<div><div class="mono"><span class="eq"><i></i><i></i><i></i></span>${label}</div><audio src="/media/${esc(f)}" controls preload="metadata"></audio></div></div>`;
+const frameOf=o=>o.embed?`<iframe class="${esc(o.embed.kind)}" src="${esc(o.embed.src)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`:'';
+const linkOf=o=>!o.url?'':o.embed?`<a class="srclink mono" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${T[L].openon} ${esc(host(o.url).replace('youtu.be','youtube').replace(/\.(com|pt|net|org)$/,''))} ↗</a>`
+  :`<a class="lk" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${o.cover?`<img src="/media/${esc(o.cover)}" alt="">`:''}<span><b>${esc(en(o,'link_title')||host(o.url))}</b><small>${o.link_title?esc(host(o.url))+' · ':''}${T[L].read} ↗</small></span></a>`;
+const videoOf=o=>`<video src="${src(o)}" ${o.cover?`poster="/media/${esc(o.cover)}" `:''}controls playsinline preload="metadata"></video>`;
+for(const [ev,on] of [['play',1],['pause',0],['ended',0]])document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest('.tape');if(t)t.classList.toggle('playing',!!on);
+  if(on&&t&&'mediaSession' in navigator&&window.MediaMetadata){const im=t.querySelector('img'),h=document.querySelector('.post h1');try{navigator.mediaSession.metadata=new MediaMetadata({title:h?h.textContent:'',artist:cache.site.name||'',artwork:im?[{src:im.src}]:[]})}catch(x){}}},true);
 function itemPage(d,k,id){
   const list=d.items.filter(i=>i.section===k),idx=list.findIndex(i=>i.id===id),i=list[idx];
   if(!i)return notFound();
   const media=i.kind==='text'?'':i.kind==='image'?`<div class="frame"><img src="${src(i)}" alt="${esc(ti(i))}"></div>`
-    :i.kind==='video'?`<video src="${src(i)}" controls playsinline preload="metadata"></video>`
-    :`<div class="tape"><div class="mono"><span class="eq"><i></i><i></i><i></i></span>${esc(ti(i))}</div><audio src="${src(i)}" controls preload="metadata" onplay="this.parentNode.classList.add('playing')" onpause="this.parentNode.classList.remove('playing')"></audio></div>`;
+    :i.kind==='video'?videoOf(i):tape(i.file,esc(ti(i)),i.cover);
+  const media2=media+frameOf(i)+linkOf(i),cv=i.audio&&i.kind==='text'&&!i.url?i.cover:'';
   m.innerHTML=`<article class="post"><a class="back mono" href="/${k}">← ${T[L][k]}</a><span class="date mono">${i.date?fdate(i.date):'Nº '+num(idx+1)}</span><h1 class="disp">${esc(ti(i))}</h1><span class="rule"></span>`
-    +(media?`<div class="media">${media}</div>`:'')+(i.audio?tape(i.audio,'♪ '+esc(ti(i))):'')+(itxt(i)?(media?`<details class="readtxt"><summary class="mono">${T[L].readtxt}</summary><div class="poem">${esc(itxt(i))}</div></details>`:`<div class="poem">${esc(itxt(i))}</div>`):'')+shareBar(i)+commentsSection(k+'/'+i.id)+prevNext(list,idx,x=>`/${k}/${x.id}`)+'</article>';
+    +(media2?`<div class="media">${media2}</div>`:'')+(i.audio?tape(i.audio,'♪ '+esc(ti(i)),cv):'')+(itxt(i)?(i.kind==='image'?`<details class="readtxt"><summary class="mono">${T[L].readtxt}</summary><div class="poem">${esc(itxt(i))}</div></details>`:`<div class="poem">${esc(itxt(i))}</div>`):'')+shareBar(i)+commentsSection(k+'/'+i.id)+prevNext(list,idx,x=>`/${k}/${x.id}`)+'</article>';
   document.title=ti(i);loadComments(k+'/'+i.id)}
 
 function postPage(d,id){
@@ -775,13 +785,11 @@ function postPage(d,id){
   if(!p)return notFound();
   let media='';
   if(p.media_type==='image')media=`<div class="frame"><img src="/media/${p.file}" alt="${esc(ti(p))}"></div>`;
-  else if(p.file)media=`<video src="/media/${p.file}" controls playsinline preload="metadata"></video>`;
-  if(p.embed)media+=`<iframe class="${esc(p.embed.kind)}" src="${esc(p.embed.src)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-  if(p.media_type==='link'&&p.url&&p.embed)media+=`<a class="srclink mono" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${T[L].openon} ${esc(host(p.url).replace(/\.(com|pt|net|org)$/,''))} ↗</a>`;
-  else if(p.media_type==='link'&&p.url)media+=`<a class="lk" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${!p.embed&&p.cover?`<img src="/media/${p.cover}" alt="">`:''}<span><b>${esc(en(p,'link_title')||host(p.url))}</b><small>${p.link_title?esc(host(p.url))+' · ':''}${T[L].read} ↗</small></span></a>`;
+  else if(p.file)media=videoOf(p);
+  media+=frameOf(p);if(p.media_type==='link')media+=linkOf(p);
   m.innerHTML=`<article class="post"><a class="back mono" href="/opinioes">← ${T[L].opinioes}</a><span class="date mono">${fdate(p.date)}</span><h1 class="disp">${esc(ti(p))}</h1><span class="rule"></span>`
     +(media?`<div class="media">${media}</div>`:'')
-    +(p.music?tape(p.music,'♪ '+esc(ti(p))):'')
+    +(p.music?tape(p.music,'♪ '+esc(ti(p)),p.media_type==='none'?p.cover:''):'')
     +(p.audio?tape(p.audio,T[L].listen):'')+shareBar(p)
     +(ptx(p)?`<div class="txt">${ptx(p).trim().split(/\n\s*\n/).map(par=>`<p>${esc(par).replace(/\n/g,'<br>')}</p>`).join('')}</div>`:'')
     +commentsSection('opinioes/'+p.id)

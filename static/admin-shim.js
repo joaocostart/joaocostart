@@ -125,7 +125,7 @@
   const newName = (ext) => crypto.randomUUID().replace(/-/g, "") + "." + ext;
   const id8 = () => crypto.randomUUID().replace(/-/g, "").slice(0, 8);
   const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon" }).format(new Date());
-  const extOf = (f) => (f && f.name && f.name.includes(".") ? f.name.split(".").pop().toLowerCase() : "");
+  const extOf = (f) => (f && f.name && f.name.includes(".") ? f.name.split(".").pop().toLowerCase().replace(/^(mov|qt)$/, "mp4") : ""); // os .mov do iPhone são mp4 com outro nome
   const isFile = (f) => f instanceof File && f.name && f.size >= 0;
 
   // ---------- Worker ----------
@@ -171,7 +171,10 @@
   async function saveItem(fd, iid, prog) {
     const g = (k) => String(fd.get(k) || "");
     const sec = g("section"), txt = sec === "escrita"; // escritas: só texto
-    const f = txt ? null : fd.get("file"), au = txt ? null : fd.get("audio");
+    const f = txt ? null : fd.get("file"), au = txt ? null : fd.get("audio"), cv = txt ? null : fd.get("cover");
+    const url = txt ? "" : g("media_url").trim().slice(0, 2000), hasCv = isFile(cv) && cv.size > 0;
+    if (url && !/^https?:\/\//i.test(url)) return err("O link tem de começar por http:// ou https://");
+    if (hasCv && KINDS[extOf(cv)] !== "image") return err("A capa tem de ser jpg, png, webp ou gif");
     const ext = isFile(f) ? extOf(f) : "", aext = isFile(au) ? extOf(au) : "";
     if (txt && !g("text").trim()) return err("Escreve o texto da escrita");
     if (aext && !AUDIO_EXT.has(aext)) return err("O áudio tem de ser mp3, m4a, ogg, wav, aac, opus ou flac");
@@ -180,9 +183,9 @@
     const files = {};
     const fields = { section: sec, title: g("title").trim().slice(0, 120), title_en: g("title_en").trim().slice(0, 120),
       text: g("text").trim().slice(0, 20000), text_en: g("text_en").trim().slice(0, 20000) };
-    let item;
+    let item, old = {};
     if (!iid) {
-      if (!ext && !fields.text && !aext) return err("Escolhe a secção e um ficheiro (imagem, vídeo, áudio) ou escreve o texto");
+      if (!ext && !fields.text && !aext && !url) return err("Escolhe um ficheiro (imagem, vídeo, áudio), cola um link ou escreve o texto");
       if (!fields.title) return err("Escreve um título");
       const name = ext ? newName(ext) : "", aname = aext ? newName(aext) : "";
       if (name) files[UP(name)] = f;
@@ -192,13 +195,19 @@
     } else {
       item = items.find((i) => i.id === iid);
       if (!item) return err("Item não encontrado", 404);
+      old = { ...item };
       Object.assign(item, fields);
       if (txt) { for (const k of ["file", "audio"]) if (item[k]) { files[UP(item[k])] = null; item[k] = ""; } item.kind = "text"; }
       if (aext) { if (item.audio) files[UP(item.audio)] = null; item.audio = newName(aext); files[UP(item.audio)] = au; }
       else if (g("remove_audio") === "1" && item.audio) { files[UP(item.audio)] = null; item.audio = ""; }
-      if (g("remove_file") === "1" && (item.text || item.audio) && !ext && item.file) { files[UP(item.file)] = null; item.file = ""; item.kind = "text"; }
+      if (g("remove_file") === "1" && (item.text || item.audio || url) && !ext && item.file) { files[UP(item.file)] = null; item.file = ""; item.kind = "text"; }
       if (ext) { if (item.file) files[UP(item.file)] = null; item.file = newName(ext); item.kind = KINDS[ext]; files[UP(item.file)] = f; }
     }
+    // capa: a que veio do vídeo/áudio (ou escolhida no admin); senão a do link
+    if (fd.get("remove_cover") === "1" || txt || (!hasCv && ((old.url && url !== old.url) || (old.kind === "video" && item.kind !== "video")))) delete item.cover;
+    if (url) await applyLink(item, old, url, hasCv, files); else for (const k of ["url", "embed", "link_title"]) delete item[k];
+    if (hasCv) { item.cover = newName(extOf(cv)); files[UP(item.cover)] = cv; }
+    if (old.cover && old.cover !== item.cover) files[UP(old.cover)] = null;
     files["data/items.json"] = dump(items);
     await commit(files, `Admin: ${iid ? "edita" : "publica"} "${item.title}"`, prog);
     return R(item);
@@ -207,7 +216,7 @@
     const items = await readJSON("data/items.json", []);
     const gone = items.filter((i) => i.id === iid);
     const files = { "data/items.json": dump(items.filter((i) => i.id !== iid)) };
-    for (const i of gone) for (const k of ["file", "audio"]) if (i[k]) files[UP(i[k])] = null;
+    for (const i of gone) for (const k of ["file", "audio", "cover"]) if (i[k]) files[UP(i[k])] = null;
     await commit(files, "Admin: apaga item");
     for (const i of gone) await worker(`/api/comments?page=${encodeURIComponent(`${i.section}/${i.id}`)}`, { method: "DELETE" });
     return R(null, 204);
@@ -233,6 +242,18 @@
       files[UP(name)] = b;
       return name;
     } catch { return null; }
+  }
+  // junta a uma obra ou opinião o leitor (YouTube, Spotify…), o título e a imagem do link
+  async function applyLink(o, old, url, hasCover, files) {
+    o.url = url;
+    if (url === old.url) { for (const k of ["embed", "link_title"]) if (old[k]) o[k] = old[k]; return; }
+    delete o.embed; delete o.link_title;
+    const emb = embedFor(url);
+    if (emb) o.embed = { kind: emb.kind, src: emb.src };
+    const meta = emb && emb.thumb ? {} : await (await worker("/api/meta?url=" + encodeURIComponent(url))).json().catch(() => ({}));
+    if (meta.title) o.link_title = meta.title.slice(0, 300);
+    const thumb = (emb || {}).thumb || meta.image;
+    if (thumb && !hasCover) o.cover = (await downloadImage(thumb, files)) || (emb && emb.thumb2 && (await downloadImage(emb.thumb2, files))) || o.cover;
   }
   async function getPosts() {
     const [posts, n] = await Promise.all([readJSON("data/posts.json", []), counts()]);
@@ -267,16 +288,7 @@
     }
     if (fd.get("remove_cover") !== "1" && old.cover) post.cover = old.cover;
     if (["video", "link"].includes(mtype) && url) {
-      post.url = url;
-      if (url === old.url) { for (const k of ["embed", "link_title"]) if (old[k]) post[k] = old[k]; }
-      else {
-        const emb = embedFor(url);
-        if (emb) post.embed = { kind: emb.kind, src: emb.src };
-        const meta = emb && emb.thumb ? {} : await (await worker("/api/meta?url=" + encodeURIComponent(url))).json().catch(() => ({}));
-        if (meta.title) post.link_title = meta.title.slice(0, 300);
-        const thumb = (emb || {}).thumb || meta.image;
-        if (thumb && !cover) post.cover = (await downloadImage(thumb, files)) || (emb && emb.thumb2 && (await downloadImage(emb.thumb2, files))) || post.cover;
-      }
+      await applyLink(post, old, url, !!cover, files);
     } else if (["none", "image"].includes(mtype) && !cover && post.cover && old.url) delete post.cover;
     if (cover) post.cover = store(cover);
     if (!post.cover) delete post.cover;

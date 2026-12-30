@@ -187,7 +187,8 @@ def ssr(path):
         image = o["file"]
         body += f'<img src="/media/{_e(o["file"])}" alt="{_e(o["title"])}">'
     elif o.get("file") and kind == "video":
-        body += f'<video src="/media/{_e(o["file"])}" controls preload="metadata"></video>'
+        poster = f' poster="/media/{_e(o["cover"])}"' if o.get("cover") else ""
+        body += f'<video src="/media/{_e(o["file"])}"{poster} controls preload="metadata"></video>'
     elif o.get("file") and kind == "audio":
         body += f'<audio src="/media/{_e(o["file"])}" controls preload="metadata"></audio>'
     for k in ("music", "audio"):

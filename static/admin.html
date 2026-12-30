@@ -67,7 +67,11 @@ table{width:100%;border-collapse:collapse;font-size:16.5px}td,th{padding:8px;bor
 .rec .stage{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.rec .big{width:76px;height:76px;border-radius:50%;padding:0;background:#b8391f;border:4px solid var(--ink);flex:none;display:grid;place-items:center}.rec .big::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--ink)}.rec.on .big::before{border-radius:4px}
 .rec .big:hover{filter:brightness(1.12)}.rec canvas{display:block;width:100%;height:62px;margin:16px 0 6px;border-radius:6px;background:var(--bg)}.rec .hint{min-height:1.5em;margin:0;color:var(--dim)}.rec .hint.bad{color:#f0a184}
 .rec select{max-width:360px}.rec .opts{margin-top:14px}
+/* capa */
+.cover{display:flex;gap:18px;align-items:center;margin-top:6px}.cover .ph{width:150px;aspect-ratio:4/3;flex:none;border-radius:8px;background:var(--side) center/cover;border:1px solid var(--line);display:grid;place-items:center;color:var(--dim);font-size:15px;text-align:center;padding:8px;line-height:1.3}.cover .ph.on{color:transparent}.cover>div:last-child{flex:1;min-width:0}.cover input[type=range]{padding:0;accent-color:var(--gold)}.cover p{margin:0 0 8px;line-height:1.35}
 /* curso */
+.pbar{height:7px;border-radius:4px;background:var(--side);overflow:hidden;margin-top:5px}.pbar i{display:block;height:100%;background:var(--gold)}.pp .d>div+div{margin-top:8px}
+.les{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.35}.les>span:first-child{flex:1;min-width:0}.les small{text-align:right}
 .cu-rev{background:var(--box);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}.cu-rev video{display:block;width:100%;max-height:60vh;background:#000;border-radius:8px;margin:8px 0}.cu-rev .vid{margin:10px 0}.cu-rev .b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.cu-rev textarea{min-height:64px}
 .cu-rev button.ok{background:var(--gold);color:var(--on);border-color:var(--gold);font-weight:600}.cu-rev button.no{border-color:var(--red);color:var(--red)}
 .cu-st{font-size:14.5px;padding:1px 9px;border-radius:10px;background:var(--box2);margin-left:8px}.cu-st.pending{background:#6b4a17}.cu-st.approved{background:#47532d}.cu-st.redo{background:#6d2f1d}
@@ -108,12 +112,14 @@ table{width:100%;border-collapse:collapse;font-size:16.5px}td,th{padding:8px;bor
 <p id=i_editing hidden><small>O ficheiro atual mantém-se se não escolheres outro.</small></p>
 <div class=row2><label class=f>Secção<select id=sec onchange=secMode()><option value=musica>Música</option><option value=escrita>Escrita</option><option value=podcast>Podcast</option></select></label>
 <label class=f>Título<input id=title></label></div>
-<div class=f id=i_audiobox><span id=i_audiolbl>Áudio</span> <small>(grava aqui ou escolhe um ficheiro, até 95 MB)</small><div id=i_rec class=rec></div>
-<label class=f style="margin:14px 0 0"><small>Ou escolhe um ficheiro de áudio</small><input id=i_audio type=file accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus"></label></div>
-<div id=i_curaudio class=f hidden><small>Áudio atual (mantém-se se não puseres outro)</small><audio id=i_curplay controls preload=none></audio><label class=chk><input type=checkbox id=i_rmaudio> Remover o áudio</label></div>
-<label class=f><span id=i_textlbl>Texto</span> <small id=i_texthint></small><textarea id=itext rows=8></textarea></label>
-<label class=f id=i_filebox>Imagem ou vídeo <small>(opcional)</small><input id=file type=file></label>
+<div id=i_media><label class=f id=i_filebox>Vídeo ou imagem <small>(opcional, até 95 MB)</small><input id=file type=file accept="video/*,image/*,.mp4,.mov,.m4v,.webm" onchange="mediaPicked(this,'msg',covI)"></label>
 <label id=i_rmfile hidden class=chk><input type=checkbox id=i_rm> Remover o ficheiro atual</label>
+<label class=f>Link <small>(opcional: YouTube, Vimeo, Spotify… Usa-o para vídeos grandes)</small><input id=i_url type=url placeholder="https://…" oninput="covI.link(this.value)"></label></div>
+<div class=f id=i_audiobox><span id=i_audiolbl>Áudio</span> <small>(grava aqui ou escolhe um ficheiro, até 95 MB)</small><div id=i_rec class=rec></div>
+<label class=f style="margin:14px 0 0"><small>Ou escolhe um ficheiro de áudio</small><input id=i_audio type=file onchange="covI.audio(this.files[0])" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus"></label></div>
+<div id=i_curaudio class=f hidden><small>Áudio atual (mantém-se se não puseres outro)</small><audio id=i_curplay controls preload=none></audio><label class=chk><input type=checkbox id=i_rmaudio> Remover o áudio</label></div>
+<div class=f id=i_covbox>Capa<div id=i_cov class=cover></div></div>
+<label class=f><span id=i_textlbl>Texto</span> <small id=i_texthint></small><textarea id=itext rows=8></textarea></label>
 <details><summary>Corrigir a tradução em inglês</summary><small>O inglês é automático. Só preenchas para o corrigir.</small><label class=f style="margin-top:10px">Título em inglês<input id=title_en></label><label class=f>Texto em inglês<textarea id=itext_en rows=4></textarea></label></details>
 <div class=row><button id=i_btn class=primary onclick=upload()>Publicar</button><button id=i_cancel onclick=closeItem()>Cancelar</button><span id=msg class=msg role=status></span></div>
 </div>
@@ -123,11 +129,11 @@ table{width:100%;border-collapse:collapse;font-size:16.5px}td,th{padding:8px;bor
 <label class=f>Título <small>(por exemplo, o nome da música ou do artista)</small><input id=p_title></label>
 <label class=f>A tua opinião<textarea id=p_text rows=8></textarea></label>
 <label class=f>Imagem, vídeo ou link<select id=p_type onchange=ptype()><option value=none>Nada</option><option value=image>Imagem</option><option value=video>Vídeo</option><option value=link>Link (notícia, Spotify, YouTube…)</option></select></label>
-<div id=p_filebox hidden><label class=f>Ficheiro <small id=p_curfile hidden>(já tem um; só escolhe outro para o substituir)</small><input id=p_file type=file></label></div>
-<div id=p_urlbox hidden><label class=f>Link<input id=p_url placeholder="https://…"><small id=p_urlhint></small></label></div>
-<div id=p_coverbox hidden><label class=f>Imagem de capa <small>(opcional; sem ela, uso a do link)</small><input id=p_cover type=file accept="image/*"></label><label id=p_remcover hidden class=chk><input type=checkbox id=p_rmcover> Remover a imagem atual</label></div>
-<label class=f>Música para ouvir <small>(opcional)</small><input id=p_music type=file accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus"></label>
+<div id=p_filebox hidden><label class=f>Ficheiro <small id=p_curfile hidden>(já tem um; só escolhe outro para o substituir)</small><input id=p_file type=file onchange="mediaPicked(this,'pmsg',covP)"></label></div>
+<div id=p_urlbox hidden><label class=f>Link<input id=p_url placeholder="https://…" oninput="covP.link(this.value)"><small id=p_urlhint></small></label></div>
+<label class=f>Música para ouvir <small>(opcional)</small><input id=p_music type=file onchange="covP.audio(this.files[0])" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus"></label>
 <div id=p_curmusic class=f hidden><small>Música atual (mantém-se se não escolheres outra)</small><audio id=p_curmusicplay controls preload=none></audio><label class=chk><input type=checkbox id=p_rmmusic> Remover a música</label></div>
+<div class=f id=p_covbox>Capa<div id=p_cov class=cover></div></div>
 <details id=p_recbox><summary>Dizer a opinião em áudio</summary><div id=p_rec class=rec></div>
 <label class=f style="margin:14px 0 0"><small>Ou escolhe um ficheiro de áudio</small><input id=p_audio type=file accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus"></label>
 <div id=p_curaudio class=f hidden><small>Áudio atual (mantém-se se não puseres outro)</small><audio id=p_curplay controls></audio><label class=chk><input type=checkbox id=p_rmaudio> Remover o áudio</label></div></details>
@@ -166,12 +172,11 @@ table{width:100%;border-collapse:collapse;font-size:16.5px}td,th{padding:8px;bor
 
 <section class=tab data-tab=curso>
 <h2>Curso</h2>
-<h3>Vídeos por rever</h3>
-<div id=cu_pending></div>
-<h3 style="margin-top:34px">Alunos</h3>
-<p><small>T: leu a teoria. P: passou nas perguntas. ⏳: vídeo por rever. ✓: aprovado. ↺: para refazer. Carrega numa aula com vídeo para a abrir.</small></p>
-<div class=scrollx><table class=vt><thead id=cu_head></thead><tbody id=cu_list></tbody></table></div>
-<div id=cu_one style="margin-top:16px"></div>
+<div class=tiles><div><b id=cu_n>–</b><small>pessoas inscritas</small></div><div><b id=cu_new>–</b><small>novas esta semana</small></div><div><b id=cu_act>–</b><small>praticaram esta semana</small></div><div><b id=cu_wait>–</b><small>por confirmar o email</small></div></div>
+<div id=cu_pbox><h3>Vídeos por rever</h3><div id=cu_pending></div></div>
+<h3 style="margin-top:34px">Pessoas inscritas</h3>
+<div class=row style="margin-bottom:8px"><div class=chips id=cu_chips style="margin:0"></div><input id=cu_q type=search placeholder="Procurar nome ou email" aria-label="Procurar nas pessoas inscritas" oninput=renderStudents()></div>
+<ul id=cu_list class="list ppl"></ul>
 </section>
 
 <section class=tab data-tab=definicoes>
@@ -220,7 +225,7 @@ async function refresh(){
   $('ph_cur').hidden=!d.photo;if(d.photo)$('ph_cur').src='/media/'+d.photo;
   items=Object.fromEntries(is.map(i=>[i.id,i]));posts=Object.fromEntries(ps.map(p=>[p.id,p]));renderContent()}
 function renderContent(){
-  const all=[...Object.values(posts).map(o=>({o,s:'opinioes',c:o.cover||(o.media_type==='image'?o.file:''),g:'❝'})),...Object.values(items).map(o=>({o,s:o.section,c:o.kind==='image'?o.file:'',g:o.kind==='video'?'▶':o.audio||o.kind==='audio'?'♪':'¶'}))].sort((a,b)=>(b.o.date||'').localeCompare(a.o.date||''));
+  const all=[...Object.values(posts).map(o=>({o,s:'opinioes',c:o.cover||(o.media_type==='image'?o.file:''),g:'❝'})),...Object.values(items).map(o=>({o,s:o.section,c:o.kind==='image'?o.file:o.cover||'',g:o.kind==='video'?'▶':o.audio||o.kind==='audio'?'♪':'¶'}))].sort((a,b)=>(b.o.date||'').localeCompare(a.o.date||''));
   const n=k=>k?all.filter(x=>x.s===k).length:all.length,q=$('k_q').value.trim().toLowerCase();
   $('k_chips').innerHTML=[['','Tudo'],['musica','Música'],['escrita','Escrita'],['podcast','Podcast'],['opinioes','Opiniões']].map(([k,t])=>`<button class="${k===kSec?'on':''}" aria-pressed=${k===kSec} onclick="kSec='${k}';renderContent()">${t} ${n(k)}</button>`).join('');
   const l=all.filter(x=>(!kSec||x.s===kSec)&&(!q||x.o.title.toLowerCase().includes(q)));
@@ -239,53 +244,109 @@ function closePost(){if(!recBusy()&&leave(recP)){recP.clear();cancelPost()}}
 function editPost(id){if(recBusy()||!leave(recP))return;recP.clear();const p=posts[id];cancelPost();editP=id;
   for(const k of ['title','title_en','text','text_en'])$('p_'+k).value=p[k]||'';
   $('p_url').value=p.url||'';$('p_type').value=p.media_type;ptype();
-  $('p_curfile').hidden=!p.file;$('p_remcover').hidden=!p.cover;$('p_recbox').open=!!p.audio;
+  covP.clear(p.cover,p.url);oldCover(covP,p,p.media_type==='video'&&p.file,p.media_type==='none'&&p.music);$('p_curfile').hidden=!p.file;$('p_recbox').open=!!p.audio;
   if(p.audio){$('p_curaudio').hidden=false;$('p_curplay').src='/media/'+p.audio}
   if(p.music){$('p_curmusic').hidden=false;$('p_curmusicplay').src='/media/'+p.music}
   $('p_head').textContent=p.title;$('p_btn').textContent='Guardar alterações';$('pmsg').textContent='';openForm('post')}
 function cancelPost(keepOpen){editP=null;if(!keepOpen)$('form_post').hidden=true;
-  for(const k of ['title','title_en','text','text_en','url','file','cover','music','audio'])$('p_'+k).value='';
-  $('p_type').value='none';ptype();$('p_curfile').hidden=$('p_remcover').hidden=$('p_curaudio').hidden=$('p_curmusic').hidden=true;
-  $('p_rmcover').checked=$('p_rmaudio').checked=$('p_rmmusic').checked=false;$('p_curplay').removeAttribute('src');$('p_curmusicplay').removeAttribute('src');
+  for(const k of ['title','title_en','text','text_en','url','file','music','audio'])$('p_'+k).value='';covP.clear();
+  $('p_type').value='none';ptype();$('p_curfile').hidden=$('p_curaudio').hidden=$('p_curmusic').hidden=true;
+  $('p_rmaudio').checked=$('p_rmmusic').checked=false;$('p_curplay').removeAttribute('src');$('p_curmusicplay').removeAttribute('src');
   $('p_head').textContent='Nova opinião';$('p_btn').textContent='Publicar opinião';$('pmsg').textContent=''}
 function ptype(){const t=$('p_type').value;
-  $('p_filebox').hidden=!(t==='image'||t==='video');$('p_urlbox').hidden=!(t==='video'||t==='link');$('p_coverbox').hidden=!(t==='video'||t==='link');
+  $('p_filebox').hidden=!(t==='image'||t==='video');$('p_urlbox').hidden=!(t==='video'||t==='link');$('p_covbox').hidden=t==='image';
   $('p_file').accept=t==='image'?'image/*':'video/*';
   $('p_urlhint').textContent=t==='video'?'Escolhe um ficheiro ou cola um link do YouTube ou Vimeo.':'YouTube e Spotify aparecem com leitor.'}
 function editItem(id){if(recBusy()||!leave(recI))return;recI.clear();const i=items[id];cancelItem();editI=id;
   $('sec').value=i.section;$('title').value=i.title;$('title_en').value=i.title_en||'';$('itext').value=i.text||'';$('itext_en').value=i.text_en||'';
-  $('i_rmfile').hidden=!i.file;$('i_curaudio').hidden=!i.audio;if(i.audio)$('i_curplay').src='/media/'+i.audio;
+  $('i_url').value=i.url||'';covI.clear(i.cover,i.url);oldCover(covI,i,i.kind==='video'&&i.file,i.audio||(i.kind==='audio'&&i.file));$('i_rmfile').hidden=!i.file;$('i_curaudio').hidden=!i.audio;if(i.audio)$('i_curplay').src='/media/'+i.audio;
   $('i_head').textContent=i.title;$('i_editing').hidden=!i.file;$('i_btn').textContent='Guardar alterações';openForm('item')}
-function cancelItem(keepOpen){editI=null;if(!keepOpen)$('form_item').hidden=true;for(const k of ['file','title','title_en','itext','itext_en','i_audio'])$(k).value='';
+function cancelItem(keepOpen){editI=null;if(!keepOpen)$('form_item').hidden=true;for(const k of ['file','title','title_en','itext','itext_en','i_audio','i_url'])$(k).value='';covI.clear();
   $('i_rm').checked=$('i_rmaudio').checked=false;$('i_rmfile').hidden=$('i_curaudio').hidden=$('i_editing').hidden=true;$('i_curplay').removeAttribute('src');
   $('i_head').textContent='Nova obra';$('i_btn').textContent='Publicar';$('msg').textContent='';secMode()}
 // Escrita = só texto (sem imagem nem áudio)
-function secMode(){const s=$('sec').value,t=s==='escrita',pod=s==='podcast';for(const k of ['i_filebox','i_audiobox','i_rmfile','i_curaudio'])$(k).style.display=t?'none':'';if(t){$('file').value='';$('i_audio').value=''}
+function secMode(){const s=$('sec').value,t=s==='escrita',pod=s==='podcast';for(const k of ['i_media','i_audiobox','i_covbox','i_curaudio'])$(k).style.display=t?'none':'';if(t){$('file').value='';$('i_audio').value='';$('i_url').value='';covI.clear()}
   if(!editI)$('i_head').textContent=pod?'Novo episódio':'Nova obra';$('i_audiolbl').textContent=pod?'Episódio':'Áudio';$('i_textlbl').textContent=pod?'Descrição':'Texto';$('i_texthint').textContent=t?'':pod?'(do que falas neste episódio)':'(a letra ou uma descrição, opcional)'}
 function sendForm(url,method,fd,out,btn,done){const x=new XMLHttpRequest();x.open(method,url);btn.disabled=true;$(out).textContent='A guardar…';
   x.upload.onprogress=e=>$(out).textContent='A enviar '+Math.round(e.loaded/e.total*100)+'%';
   const end=()=>{btn.disabled=false};
   x.onload=()=>{end();if(x.status<300)done();else $(out).textContent=x.responseText+' O que escreveste e gravaste continua aqui.'};
   x.onerror=()=>{end();$(out).textContent='Falhou a ligação. O que escreveste e gravaste continua aqui; tenta outra vez.'};x.send(fd)}
-function upload(){if(recBusy())return;
+async function upload(){if(recBusy())return;$('i_btn').disabled=true;await covI.busy().catch(()=>{});$('i_btn').disabled=false;
   const esc_=$('sec').value==='escrita',f=esc_?null:$('file').files[0],au=esc_?null:recI.file()||$('i_audio').files[0];
   if(!$('title').value.trim()){$('msg').textContent='Falta o título.';$('title').focus();return}
-  if(!f&&!au&&!editI&&!$('itext').value.trim()){$('msg').textContent='Grava ou escolhe um áudio, escolhe uma imagem ou vídeo, ou escreve o texto.';return}
+  if(!f&&!au&&!editI&&!$('itext').value.trim()&&!$('i_url').value.trim()){$('msg').textContent='Grava ou escolhe um áudio, escolhe um vídeo ou imagem, cola um link ou escreve o texto.';return}
   if(esc_&&recI.blob){$('msg').textContent='A Escrita só leva texto. Muda a secção para publicares a gravação.';return}
   const fd=new FormData();fd.append('section',$('sec').value);fd.append('title',$('title').value);fd.append('title_en',$('title_en').value);fd.append('text',$('itext').value);fd.append('text_en',$('itext_en').value);
-  if($('i_rm').checked)fd.append('remove_file','1');if(f)fd.append('file',f);if(au)fd.append('audio',au);if($('i_rmaudio').checked)fd.append('remove_audio','1');
+  if($('i_rm').checked)fd.append('remove_file','1');if(f)fd.append('file',f);if(!esc_){fd.append('media_url',$('i_url').value.trim());const cv=covI.file();if(cv)fd.append('cover',cv);if(covI.removed())fd.append('remove_cover','1')}if(au)fd.append('audio',au);if($('i_rmaudio').checked)fd.append('remove_audio','1');
   const ed=editI;sendForm(ed?'/api/items/'+ed:'/api/items',ed?'PUT':'POST',fd,'msg',$('i_btn'),()=>{recI.clear();cancelItem();refresh();toast(ed?'Alterações guardadas':'Publicado')})}
-function publishPost(){if(recBusy())return;const fd=new FormData(),t=$('p_type').value,au=recP.file()||$('p_audio').files[0];
+async function publishPost(){if(recBusy())return;$('p_btn').disabled=true;await covP.busy().catch(()=>{});$('p_btn').disabled=false;const fd=new FormData(),t=$('p_type').value,au=recP.file()||$('p_audio').files[0];
   for(const k of ['title','title_en','text','text_en','url'])fd.append(k==='url'?'media_url':k,$('p_'+k).value);fd.append('media_type',t);
-  for(const k of ['cover','audio','music'])if($('p_rm'+k).checked)fd.append('remove_'+k,'1');
+  if(covP.removed())fd.append('remove_cover','1');for(const k of ['audio','music'])if($('p_rm'+k).checked)fd.append('remove_'+k,'1');
   if($('p_music').files[0])fd.append('music',$('p_music').files[0]);
   if($('p_file').files[0]&&(t==='image'||t==='video'))fd.append('media_file',$('p_file').files[0]);
-  if($('p_cover').files[0]&&(t==='video'||t==='link'))fd.append('cover',$('p_cover').files[0]);if(au)fd.append('audio',au);
+  const cv=covP.file();if(cv&&t!=='image')fd.append('cover',cv);if(au)fd.append('audio',au);
   const ed=editP;sendForm(ed?'/api/posts/'+ed:'/api/posts',ed?'PUT':'POST',fd,'pmsg',$('p_btn'),()=>{recP.clear();cancelPost();refresh();toast(ed?'Alterações guardadas':'Opinião publicada')})}
 async function gone(r){if(!r.ok)toast(await r.text());refresh()}
 async function delItem(id){if(confirm('Apagar "'+items[id].title+'"? Os comentários também desaparecem.')){if(editI===id)cancelItem();gone(await fetch('/api/items/'+id,{method:'DELETE'}))}}
 async function delPost(id){if(confirm('Apagar "'+posts[id].title+'"? Os comentários também desaparecem.')){if(editP===id)cancelPost();gone(await fetch('/api/posts/'+id,{method:'DELETE'}))}}
 function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>e.className='',2600)}
+
+/* ---- capas ----
+   Tira a capa do próprio ficheiro: um momento do vídeo, ou a imagem que vem dentro do mp3, m4a ou flac. */
+const jpeg=(im,w,hh)=>new Promise(ok=>{const k=Math.min(1,1280/Math.max(w,hh)),c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(hh*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(ok,'image/jpeg',.86)});
+async function artOf(f){try{
+  const b=new Uint8Array(await f.slice(0,16).arrayBuffer()),s=(u,i,n)=>String.fromCharCode(...u.subarray(i,i+n)),be=(u,i)=>((u[i]<<24)|(u[i+1]<<16)|(u[i+2]<<8)|u[i+3])>>>0,syn=(u,i)=>(u[i]<<21)|(u[i+1]<<14)|(u[i+2]<<7)|u[i+3];
+  const pic=u=>{const t=u[0]===0xff&&u[1]===0xd8?'image/jpeg':u[0]===0x89&&u[1]===0x50?'image/png':s(u,0,4)==='RIFF'?'image/webp':s(u,0,3)==='GIF'?'image/gif':'';return t?new Blob([u],{type:t}):null};
+  if(s(b,0,3)==='ID3'){const v=b[3];let u=new Uint8Array(await f.slice(10,10+syn(b,6)).arrayBuffer());
+    const uns=x=>{const o=new Uint8Array(x.length);let n=0;for(let i=0;i<x.length;i++){o[n++]=x[i];if(x[i]===0xff&&x[i+1]===0)i++}return o.subarray(0,n)};
+    if(b[5]&128&&v<4)u=uns(u);let i=b[5]&64?(v===4?syn(u,0):be(u,0)+4):0,best=null;
+    while(i+(v===2?6:10)<u.length&&u[i]){const id=s(u,i,v===2?3:4),n=v===2?(u[i+3]<<16)|(u[i+4]<<8)|u[i+5]:v===4?syn(u,i+4):be(u,i+4),h=v===2?6:10;if(n<=0)break;
+      if(id==='APIC'||id==='PIC'){let d=u.subarray(i+h,i+h+n);if(v===4&&u[i+9]&1)d=d.subarray(4);if(v===4&&u[i+9]&2)d=uns(d);const e=d[0];let p=1;if(v===2)p=4;else{while(d[p])p++;p++}const type=d[p++];
+        if(e===1||e===2){while(p<d.length&&(d[p]||d[p+1]))p+=2;p+=2}else{while(d[p])p++;p++}const r=pic(d.slice(p));if(r&&(type===3||!best))best=r}
+      i+=h+n}
+    return best}
+  if(s(b,0,4)==='fLaC'){let p=4;for(;;){const h=new Uint8Array(await f.slice(p,p+4).arrayBuffer());if(h.length<4)return null;const n=(h[1]<<16)|(h[2]<<8)|h[3];if((h[0]&127)===6){const u=new Uint8Array(await f.slice(p+4,p+4+n).arrayBuffer());let i=4;i+=4+be(u,i);i+=4+be(u,i);i+=16;return pic(u.slice(i+4,i+4+be(u,i)))}if(h[0]&128)return null;p+=4+n}}
+  if(s(b,4,4)==='ftyp'){const find=async(from,to,path)=>{let p=from;while(p+8<=to){const h=new Uint8Array(await f.slice(p,p+16).arrayBuffer());let n=be(h,0),hd=8;if(n===1){n=be(h,8)*4294967296+be(h,12);hd=16}if(n===0)n=to-p;if(n<hd)return null;
+      if(s(h,4,4)===path[0]){const a=p+hd+(path[0]==='meta'?4:0);return path.length===1?[a,p+n]:find(a,p+n,path.slice(1))}p+=n}return null};
+    const r=await find(0,f.size,['moov','udta','meta','ilst','covr','data']);return r&&pic(new Uint8Array(await f.slice(r[0]+8,r[1]).arrayBuffer()))}
+}catch(e){console.warn(e)}return null}
+/* um vídeo pronto a tirar imagens; escolhe sozinho um momento com luz e contraste */
+async function openVideo(f){const v=document.createElement('video'),u=URL.createObjectURL(f);v.muted=true;v.playsInline=true;v.preload='auto';v.src=u;
+  const wait=(ev,ms)=>new Promise((ok,ko)=>{const t=setTimeout(()=>ko(new Error('demorou')),ms);v.addEventListener(ev,()=>{clearTimeout(t);ok()},{once:true});v.addEventListener('error',()=>{clearTimeout(t);ko(new Error('formato'))},{once:true})});
+  try{await wait('loadeddata',15000)}catch(e){URL.revokeObjectURL(u);throw e}
+  if(!v.videoWidth){URL.revokeObjectURL(u);throw new Error('formato')}
+  if(!isFinite(v.duration)){const w=wait('seeked',8000);v.currentTime=1e7;await w.catch(()=>{})}
+  const D=isFinite(v.duration)?v.duration:v.currentTime;
+  const at=async t=>{const w=wait('seeked',8000);v.currentTime=Math.min(Math.max(.01,t),Math.max(.01,D-.05));await w.catch(()=>{})};
+  const score=()=>{const c=document.createElement('canvas');c.width=48;c.height=27;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(v,0,0,48,27);const d=g.getImageData(0,0,48,27).data;let n=0,a=0,q=0;for(let i=0;i<d.length;i+=4){const l=(d[i]*3+d[i+1]*6+d[i+2])/10;n++;a+=l;q+=l*l}a/=n;return Math.sqrt(Math.max(0,q/n-a*a))-Math.abs(a-120)*.25};
+  return {D,at,shot:()=>jpeg(v,v.videoWidth,v.videoHeight),close:()=>URL.revokeObjectURL(u),best:async()=>{let b=-1e9,bt=0;for(const k of [.08,.2,.35,.5,.65,.8]){await at(D*k);const x=score();if(x>b){b=x;bt=D*k}}await at(bt);return bt}}}
+function Cover(box){
+  box.innerHTML='<div class=ph></div><div><p role=status></p><label class=mv hidden><small>Escolhe o momento do vídeo</small><input type=range min=0 max=1000></label><div class=row><button type=button class=pick>Escolher imagem</button><button type=button class="link del no">Sem capa</button></div><input type=file accept="image/*" hidden></div>';
+  const q=s=>box.querySelector(s),ph=q('.ph'),mv=q('.mv'),rg=q('.mv input'),inp=q('input[type=file]');let own=null,vid=null,aud=null,link='',link0='',cur='',none=false,V=null,run=0,url='',seq=Promise.resolve();
+  const yt=()=>(link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/)||[])[1];
+  const blob=()=>own||vid||(link?null:aud);
+  const same=()=>!!cur&&link===link0,draw=t=>{if(url)URL.revokeObjectURL(url);url='';const b=blob(),src=none?'':b?(url=URL.createObjectURL(b)):same()?'/media/'+cur:yt()?`https://img.youtube.com/vi/${yt()}/hqdefault.jpg`:cur?'/media/'+cur:'';
+    ph.style.backgroundImage=src?`url("${src}")`:'';ph.classList.toggle('on',!!src);ph.textContent=src?'':'Sem capa';mv.hidden=!V||!!own||none;q('.no').hidden=!src;
+    q('p').textContent=t||(none?'Fica sem capa.':own?'A imagem que escolheste.':vid?'Tirada do vídeo.':same()&&link?'A capa atual.':link?'Vem do link quando publicares.':aud?'Veio dentro do ficheiro de áudio.':cur?'A capa atual.':'Põe um vídeo, um áudio ou um link e a capa aparece sozinha. Se o áudio não trouxer imagem, podes escolher uma.')};
+  const dropV=()=>{if(V)V.close();V=null;vid=null};
+  const api={busy:()=>seq,blob,
+    clear(c,l){run++;dropV();own=aud=null;link=link0=l||'';none=false;cur=c||'';inp.value='';draw()},
+    file:()=>{const b=none?null:blob();return b?new File([b],'capa.'+({'image/png':'png','image/webp':'webp','image/gif':'gif'}[b.type]||'jpg'),{type:b.type||'image/jpeg'}):null},
+    removed:()=>none,
+    link(v){link=/^https?:\/\/./i.test(v.trim())?v.trim():'';if(link)none=false;draw()},
+    video(f){const me=++run;dropV();none=false;if(!f){draw();return seq}draw('A tirar a capa do vídeo…');return seq=(async()=>{try{const x=await openVideo(f);if(me!==run){x.close();return}V=x;const t=await x.best();const b=await x.shot();if(me!==run)return;rg.value=t/x.D*1000;vid=b;draw()}
+      catch(e){if(me===run)draw('Não consegui tirar a capa deste vídeo. Escolhe uma imagem.');throw e}})(),seq.catch(()=>{}),seq},
+    audio(f){aud=null;draw();if(!f)return seq;const me=run;return seq=artOf(f).then(b=>{if(me===run){aud=b;if(b)none=false;draw()}})}};
+  let tm=0;rg.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{const x=V;seq=(async()=>{if(!x)return;await x.at(x.D*rg.value/1000);const b=await x.shot();if(V===x){vid=b;draw()}})()},120)};
+  q('.pick').onclick=()=>inp.click();inp.onchange=()=>{if(inp.files[0]){own=inp.files[0];none=false;draw()}};
+  q('.no').onclick=()=>{none=true;draw()};draw();return api}
+const covI=Cover($('i_cov')),covP=Cover($('p_cov'));
+function mediaPicked(el,out,cov){const f=el.files[0];$(out).textContent='';if(f&&/^image\//.test(f.type)){cov.video(null);return}
+  if(f&&f.size>95*1048576){$(out).textContent='Este vídeo tem '+Math.round(f.size/1048576)+' MB e o máximo é 95. Põe-no no YouTube e cola aqui o link.';el.value='';cov.video(null);return}
+  cov.video(f).catch(e=>{if(f&&e.message==='formato')$(out).textContent='Este browser não consegue abrir o vídeo, por isso quem visita o site também pode não conseguir. O mais seguro é mp4 (H.264) ou um link do YouTube.'})}
+// obra antiga sem capa: tira-a do ficheiro que já lá está
+async function oldCover(cov,o,vid,aud){if(o.cover||o.url||!(vid||aud))return;try{const r=await fetch('/media/'+(vid||aud));if(!r.ok)return;const b=await r.blob();if((cov===covI?editI:editP)===o.id)await (vid?cov.video(b):cov.audio(b))}catch(e){}}
 
 /* ---- gravador ----
    Som direto do microfone (sem os filtros de chamada, que estragam a voz), 48 kHz, 192 kbps, em m4a: toca em todos
@@ -408,7 +469,7 @@ function openProfile(pid){const p=_v.people.find(x=>x.pid===pid);if(!p)return;co
   const box=$('prof');box.hidden=false;box.onclick=e=>{if(e.target===box||e.target.closest('.close'))box.hidden=true;else if(e.target.closest('[data-n]'))setName(pid);else if(e.target.closest('[data-eu]'))setName(pid,true)};$('pn').onkeydown=e=>{if(e.key==='Enter')setName(pid)};box.querySelector('.close').focus()}
 addEventListener('keydown',e=>{if(e.key==='Escape')$('prof').hidden=true});
 // em direto: visitas e comentários atualizam-se sozinhos enquanto a página está à vista
-let beat=0;setInterval(()=>{if(document.visibilityState==='visible'&&_v&&Date.now()-vAt>25e3){loadVisits().catch(()=>{});if(++beat%4===0&&!document.querySelector('#clist textarea'))loadComments().catch(()=>{})}},3e4);
+let beat=0;setInterval(()=>{if(document.visibilityState==='visible'&&_v&&Date.now()-vAt>25e3){loadVisits().catch(()=>{});if(++beat%4===0&&!document.querySelector('#clist textarea'))loadComments().catch(()=>{});if(beat%4===0&&![...document.querySelectorAll('#cu_pending textarea')].some(t=>t.value)&&!document.querySelector('#cu_pending video'))loadCourse().catch(()=>{})}},3e4);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&_v&&Date.now()-vAt>25e3)loadVisits().catch(()=>{})});
 let links=[];
 async function loadLinks(){const r=await fetch('/api/links');if(!r.ok)return;links=await r.json();
@@ -483,15 +544,29 @@ function renderCourse(){if(!cu)return;
   const pend=[];cu.students.forEach(s=>cu.lessons.forEach(l=>{const v=(s.progress[l.id]||{}).video;if(v&&v.status==='pending')pend.push([v.t,s,l.id])}));
   pend.sort((a,b)=>a[0].localeCompare(b[0]));$('t_cu').textContent=pend.length||'';$('r_cu').textContent=pend.length;$('r_cu_s').textContent=(pend.length===1?'vídeo':'vídeos')+' do curso por rever';
   $('cu_pending').innerHTML=pend.length?pend.map(([,s,l])=>cuCard(s,l)).join(''):'<p><small>Nenhum vídeo à espera.</small></p>';
-  const cs=cu.courses||[{id:'guitarra',lessons:cu.lessons.map(l=>l.id)}],bd=i=>i&&cu.lessons[i-1].course!==cu.lessons[i].course?' style="border-left:2px solid #d3a457"':'';
-  $('cu_head').innerHTML=`<tr><th colspan=2></th>${cs.map(c=>`<th colspan=${c.lessons.length} style="text-align:center;border-left:2px solid #d3a457">${CU_N[c.id]||c.id}</th>`).join('')}<th colspan=3></th></tr>
-   <tr><th>Nome</th><th>Email</th>${cu.lessons.map((l,i)=>`<th title="${escA(l.title)}"${bd(i)||' style="text-align:center"'}>${cs.find(c=>c.id===l.course)?cs.find(c=>c.id===l.course).lessons.indexOf(l.id)+1:i+1}</th>`).join('')}<th>Registo</th><th>Última atividade</th><th></th></tr>`;
-  const cell=(s,l,i)=>{const p=s.progress[l.id]||{},v=p.video;const t=v?{pending:'⏳',approved:'✓',redo:'↺'}[v.status]:p.quiz&&p.quiz.passed?'P':p.theory?'T':'·';
-    return `<td class="cu${v?' v':''}"${bd(i)} title="${escA(l.title)}${p.quiz?' · perguntas '+p.quiz.score+'/'+p.quiz.total+' ('+p.quiz.tries+' tentativas)':''}${p.stars?' · '+p.stars+' de 3 estrelas':''}"${v?` onclick="cuOpen('${escA(s.uid)}','${escA(l.id)}')"`:''}>${t}</td>`};
-  $('cu_list').innerHTML=cu.students.length?cu.students.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.email)}</td>${cu.lessons.map((l,i)=>cell(s,l,i)).join('')}<td class=n>${cuFmt(s.created)}</td><td class=n>${cuFmt(s.last)}</td>
-    <td><button onclick="cuPw('${escA(s.uid)}')" title="Criar uma password temporária">Nova password</button></td></tr>`).join('')
-    :`<tr><td colspan=${cu.lessons.length+5}><small>Ainda ninguém se inscreveu. O curso está em /curso.</small></td></tr>`}
-function cuOpen(uid,lid){const s=cu.students.find(x=>x.uid===uid);$('cu_one').innerHTML=cuCard(s,lid);$('cu_one').scrollIntoView({behavior:'smooth',block:'center'})}
+  $('cu_pbox').hidden=!cu.students.length;$('cu_n').textContent=cu.students.length;$('cu_new').textContent=cu.students.filter(s=>wk(s.created)).length;$('cu_act').textContent=cu.students.filter(s=>wk(s.last)).length;$('cu_wait').textContent=(cu.waiting||[]).length;renderStudents()}
+const wk=t=>!!t&&Date.now()-dt(t)<7*864e5,quando=t=>{const d=Math.round((new Date().setHours(12,0,0,0)-new Date(dt(t)).setHours(12,0,0,0))/864e5);return d<=0?'hoje':d===1?'ontem':d<7?'há '+d+' dias':dia(t)};
+let cuF='';
+const cuDone=(s,c)=>{const P=c.lessons.map(l=>s.progress[l]||{});return {n:c.lessons.length,sent:P.filter(p=>p.video).length,ok:P.filter(p=>p.video&&p.video.status==='approved').length,on:P.some(p=>p.theory||p.quiz||p.video||p.train)}};
+function renderStudents(){if(!cu)return;const q=$('cu_q').value.trim().toLowerCase(),W=(cu.waiting||[]).map(w=>({...w,w:1,created:new Date(w.created).toLocaleString('sv').replace(' ','T'),progress:{},last:''})),
+   F={'':['Todas',[...W,...cu.students]],on:['A praticar',cu.students.filter(s=>wk(s.last))],off:['Ainda não começaram',cu.students.filter(s=>!s.last)],w:['Por confirmar',W]};
+  $('cu_chips').innerHTML=Object.entries(F).map(([k,[t,l]])=>`<button class="${k===cuF?'on':''}" aria-pressed=${k===cuF} onclick="cuF='${k}';renderStudents()">${t} ${l.length}</button>`).join('');
+  const l=F[cuF][1].filter(s=>!q||(s.name+' '+s.email).toLowerCase().includes(q));
+  $('cu_list').innerHTML=l.map(s=>{const pv=Object.values(s.progress).filter(p=>p.video&&p.video.status==='pending').length,
+     bars=cu.courses.map(c=>[c,cuDone(s,c)]).filter(([,d])=>d.on).map(([c,d])=>`<div>${CU_N[c.id]}: ${d.sent} de ${d.n} aulas<div class=pbar><i style="width:${d.sent/d.n*100}%"></i></div></div>`).join('');
+    const inn=`<span class="av ${s.w?'':'n'}" aria-hidden=true>${esc([...(s.name||'?')][0].toUpperCase())}</span><span><b>${esc(s.name||'Sem nome')}</b>${s.w?'<span class=tag>por confirmar</span>':pv?`<span class="tag new">${plural(pv,'vídeo','vídeos')} por rever</span>`:wk(s.created)?'<span class="tag new">novo</span>':''}<small>${esc(s.email)}</small></span><span class=d>${s.w?'<small>Inscreveu-se, mas ainda não escreveu o código que recebeu no email.</small>':bars||'<small>Ainda não começou nenhuma aula.</small>'}</span><span class=w><small>${s.last?'praticou '+quando(s.last):'inscrição '+quando(s.created)}</small></span>`;
+    return `<li>${s.w?`<div class=pp style="cursor:default">${inn}</div>`:`<button class=pp data-s="${esc(s.uid)}">${inn}</button>`}</li>`}).join('')||`<li style="padding:14px 0"><small>${q?'Ninguém corresponde a essa procura.':'Ainda ninguém aqui.'}</small></li>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)openStudent(b.dataset.s)});
+function openStudent(uid){const s=cu.students.find(x=>x.uid===uid);if(!s)return;const box=$('prof'),st=p=>p.video?'vídeo '+CU_ST[p.video.status]:p.quiz&&p.quiz.passed?'passou nas perguntas':p.quiz?'tentou as perguntas':p.theory?'leu a teoria':'começou';
+  const cs=cu.courses.map(c=>[c,cuDone(s,c)]).filter(([,d])=>d.on);
+  box.innerHTML=`<div class=pbox role=dialog aria-modal=true aria-label="${esc(s.name)}"><button class=close aria-label="Fechar">×</button><h3 class=n>${esc(s.name)}</h3>
+   <div class=facts><div><b>Email</b><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></div><div><b>Inscrição</b>${dia(s.created)}, ${s.created.slice(11,16)}</div><div><b>Última atividade</b>${s.last?quando(s.last)+', '+s.last.slice(11,16):'ainda nenhuma'}</div>${s.geo?`<div><b>Onde</b>${esc(s.geo)}</div>`:''}</div>
+   ${cs.map(([c,d])=>`<h3 style="margin-top:26px">${CU_N[c.id]}</h3><small>${d.sent} de ${d.n} aulas feitas, ${plural(d.ok,'aprovada','aprovadas')}</small><div class=pbar style="margin-bottom:8px"><i style="width:${d.sent/d.n*100}%"></i></div>${c.lessons.map((id,i)=>{const p=s.progress[id];if(!p)return '';const L=cu.lessons.find(l=>l.id===id);
+      return `<div class=les><span>${i+1}. ${esc(L.title)}</span><small>${[st(p),p.quiz&&p.quiz.score+'/'+p.quiz.total+' nas perguntas',p.stars&&plural(p.stars,'estrela','estrelas')].filter(Boolean).join(', ')}</small>${p.video?`<button class=link data-v="${esc(id)}">Abrir</button>`:''}</div>`}).join('')}`).join('')||'<p>Ainda não começou nenhuma aula.</p>'}
+   <div class=row style="margin-top:28px"><button data-pw>Criar password nova</button><button class="link del" data-x>Apagar conta</button></div></div>`;
+  box.hidden=false;box.querySelector('.close').focus();
+  box.onclick=async e=>{const t=e.target,v=t.closest('[data-v]');if(t===box||t.closest('.close'))box.hidden=true;else if(v){v.closest('.les').insertAdjacentHTML('afterend',cuCard(s,v.dataset.v));v.remove()}else if(t.closest('[data-pw]'))cuPw(uid);
+    else if(t.closest('[data-x]')&&confirm('Apagar a conta de '+s.name+'? Perde o progresso e os vídeos. Não dá para voltar atrás.')){const r=await fetch('/api/users/'+encodeURIComponent(uid),{method:'DELETE'});if(!r.ok){toast(await r.text());return}box.hidden=true;toast('Conta apagada');loadCourse();loadUsers()}}}
 async function cuVideo(uid,lid,b){b.disabled=true;b.textContent='A carregar…';
   const r=await fetch(`/api/course/admin/video?uid=${encodeURIComponent(uid)}&lesson=${encodeURIComponent(lid)}`);
   if(!r.ok){b.textContent='erro: '+await r.text();return}
@@ -499,7 +574,7 @@ async function cuVideo(uid,lid,b){b.disabled=true;b.textContent='A carregar…';
 async function cuReview(uid,lid,status,b){const box=b.closest('.cu-rev'),note=box.querySelector('textarea').value;
   if(status==='redo'&&!note.trim()&&!confirm('Pedir para refazer sem deixar comentário?'))return;
   b.disabled=true;const r=await fetch('/api/course/admin/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid,lesson:lid,status,note})});
-  if(!r.ok){alert(await r.text());b.disabled=false;return}toast(status==='approved'?'Aprovado':'Pedido para refazer');$('cu_one').innerHTML='';loadCourse()}
+  if(!r.ok){alert(await r.text());b.disabled=false;return}toast(status==='approved'?'Aprovado':'Pedido para refazer');$('prof').hidden=true;loadCourse()}
 async function cuPw(uid){const name=cu.students.find(s=>s.uid===uid).name;if(!confirm('Criar uma password temporária para '+name+'? A password antiga deixa de funcionar e a pessoa sai de todos os aparelhos.'))return;
   const r=await fetch('/api/course/admin/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid})});
   if(!r.ok){alert(await r.text());return}const d=await r.json();

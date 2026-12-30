@@ -556,11 +556,18 @@ export async function courseRoute(req, env, ctx, url, h) {
     const students = accs.map(({ email, uid, data }) => {
       const u = JSON.parse(data), prog = by[uid] || {};
       const last = Object.values(prog).map((x) => x.t).sort().pop() || "";
-      return { uid, email, name: u.name, created: u.created, geo: u.geo || "", last, progress: prog };
+      return { uid, email, name: u.name, created: u.created, geo: u.geo || "", picture: u.picture || "", last, progress: prog };
     }).sort((a, b) => (b.last || b.created).localeCompare(a.last || a.created));
+    // quem se inscreveu mas ainda não escreveu o código do email (guarda-se 2 dias); cada pessoa uma só vez
+    const seen = new Set(students.map((s) => s.email)), waiting = [];
+    for (const r of (await DB.prepare("SELECT email, created, data FROM pending WHERE created>? ORDER BY created DESC").bind(Date.now() - 2 * DAY).all()).results) {
+      const q = JSON.parse(r.data);
+      if (q.change || seen.has(r.email)) continue;
+      seen.add(r.email); waiting.push({ email: r.email, name: q.name || "", created: r.created });
+    }
     // lessons: todas as aulas (com o curso de cada uma); courses: os cursos, pela ordem
     return json({ lessons: COURSES.flatMap((C) => outline(C).map((l) => ({ ...l, course: C.id }))),
-      courses: COURSES.map((C) => ({ id: C.id, title: C.title, lessons: C.lessons.map((l) => l.id) })), students });
+      courses: COURSES.map((C) => ({ id: C.id, title: C.title, lessons: C.lessons.map((l) => l.id) })), students, waiting });
   }
   if (p === "/api/course/admin/video" && m === "GET") {
     const r = await DB.prepare("SELECT data FROM progress WHERE uid=? AND lesson=?").bind(url.searchParams.get("uid") || "", url.searchParams.get("lesson") || "").first();
