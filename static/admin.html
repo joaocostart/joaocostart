@@ -98,25 +98,25 @@ table{width:100%;border-collapse:collapse;font-size:16.5px}td,th{padding:8px;bor
 <div class=foot><a href="/" target=_blank>Ver o site</a><a href="#" onclick="event.preventDefault();window.admLogout&&admLogout()">Sair</a></div></div>
 <main>
 <section class=tab data-tab=resumo>
-<div class=headrow><h2>Olá!</h2><div class=quick><button class=primary onclick=recPodcast()><i class=dot></i>Gravar podcast</button><button onclick="openForm('item')">Nova obra</button><button onclick="openForm('post')">Nova opinião</button></div></div>
+<div class=headrow><h2>Olá!</h2><div class=quick><button class=primary onclick=recPodcast()><i class=dot></i>Gravar podcast</button><button onclick="newItem('musica')">Nova música</button><button onclick="newItem('escrita')">Novo texto</button><button onclick="openForm('post')">Nova opinião</button></div></div>
 <div class=tiles><a href="#visitas"><b id=r_now class=live>–</b><small>no site agora</small></a><a href="#visitas"><b id=r_today>–</b><small>pessoas nas últimas 24 horas</small></a><a href="#comentarios"><b id=r_cm>–</b><small id=r_cm_s>comentários por responder</small></a><a href="#curso"><b id=r_cu>–</b><small id=r_cu_s>vídeos do curso por rever</small></a></div>
 <div class=cols><div class=panel><h3>Quem passou por cá</h3><ul id=r_people class=list><li><small>A carregar…</small></li></ul><p style="margin:12px 0 0"><a href="#visitas">Ver todas as visitas</a></p></div>
 <div class=panel><h3>Últimos comentários</h3><div id=r_comments><small>A carregar…</small></div><p style="margin:12px 0 0"><a href="#comentarios">Ver todos os comentários</a></p></div></div>
 </section>
 
 <section class=tab data-tab=publicar>
-<div class=headrow><h2>Conteúdo</h2><div class=quick><button class=primary onclick=recPodcast()><i class=dot></i>Gravar podcast</button><button onclick="openForm('item')">Nova obra</button><button onclick="openForm('post')">Nova opinião</button></div></div>
+<div class=headrow><h2>Conteúdo</h2><div class=quick><button class=primary onclick=recPodcast()><i class=dot></i>Gravar podcast</button><button onclick="newItem('musica')">Nova música</button><button onclick="newItem('escrita')">Novo texto</button><button onclick="openForm('post')">Nova opinião</button></div></div>
 <div id=rec_saved class=panel hidden></div>
 <div id=form_item class=panel hidden>
 <div class=panelhead><h3 id=i_head>Nova obra</h3><button class=close onclick=closeItem() aria-label="Fechar">×</button></div>
 <p id=i_editing hidden><small>O ficheiro atual mantém-se se não escolheres outro.</small></p>
 <div class=row2><label class=f>Secção<select id=sec onchange=secMode()><option value=musica>Música</option><option value=escrita>Escrita</option><option value=podcast>Podcast</option></select></label>
 <label class=f>Título<input id=title></label></div>
-<div id=i_media><label class=f id=i_filebox>Vídeo ou imagem <small>(opcional, até 95 MB)</small><input id=file type=file accept="video/*,image/*,.mp4,.mov,.m4v,.webm" onchange="mediaPicked(this,'msg',covI)"></label>
+<div id=i_media><label class=f id=i_filebox><span id=i_filelbl>Ficheiro</span> <small id=i_filehint></small><input id=file type=file accept="audio/*,video/*,image/*,.mp3,.wav,.m4a,.flac,.ogg,.aac,.opus,.mp4,.mov,.m4v,.webm" onchange="mediaPicked(this,'msg',covI)"></label>
 <label id=i_rmfile hidden class=chk><input type=checkbox id=i_rm> Remover o ficheiro atual</label>
 <label class=f>Link <small>(opcional: YouTube, Vimeo, Spotify… Usa-o para vídeos grandes)</small><input id=i_url type=url placeholder="https://…" oninput="covI.link(this.value)"></label></div>
-<div class=f id=i_audiobox><span id=i_audiolbl>Áudio</span> <small>(grava aqui ou escolhe um ficheiro, até 95 MB)</small><div id=i_rec class=rec></div>
-<label class=f style="margin:14px 0 0"><small>Ou escolhe um ficheiro de áudio</small><input id=i_audio type=file onchange="covI.audio(this.files[0])" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus"></label></div>
+<details class=f id=i_audiobox><summary id=i_audiolbl>Gravar</summary><div id=i_rec class=rec></div>
+<label class=f style="margin:14px 0 0"><small>Ou escolhe um ficheiro de áudio</small><input id=i_audio type=file onchange="covI.audio(this.files[0])" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.opus"></label></details>
 <div id=i_curaudio class=f hidden><small>Áudio atual (mantém-se se não puseres outro)</small><audio id=i_curplay controls preload=none></audio><label class=chk><input type=checkbox id=i_rmaudio> Remover o áudio</label></div>
 <div class=f id=i_covbox>Capa<div id=i_cov class=cover></div></div>
 <label class=f><span id=i_textlbl>Texto</span> <small id=i_texthint></small><textarea id=itext rows=8></textarea></label>
@@ -235,8 +235,11 @@ function renderContent(){
 function openForm(which,sec){showTab('publicar');const it=which==='item';
   if(it){if(!editI)cancelItem(true);if(sec)$('sec').value=sec;secMode()}else if(!editP)cancelPost(true);
   $('form_item').hidden=!it;$('form_post').hidden=it;const f=$(it?'form_item':'form_post');scrollTo({top:f.getBoundingClientRect().top+scrollY-20});$(it?'title':'p_title').focus({preventScroll:true})}
+// obra nova, sem misturar com a que estava a ser editada
+function newItem(sec){if(recBusy()||!leave(recI))return;recI.clear();cancelItem(true);openForm('item',sec)}
+const isAudio=f=>!!f&&(/^audio\//.test(f.type)||/\.(mp3|m4a|wav|flac|ogg|aac|opus)$/i.test(f.name));
 const recBusy=()=>{const r=[recI,recP].find(r=>r.active());if(r)toast('Pára primeiro a gravação');return !!r};
-function recPodcast(){if(recBusy())return;if(!leave(recI,'podcast'))return;openForm('item','podcast');recI.start()}
+function recPodcast(){if(recBusy())return;if(!leave(recI))return;if(editI)cancelItem(true);$('i_audiobox').open=true;openForm('item','podcast');recI.start()}
 /* sair do formulário com uma gravação feita: pergunta antes */
 function leave(r){return !r.blob||confirm('Tens uma gravação por publicar. Queres deitá-la fora?')}
 function closeItem(){if(!recBusy()&&leave(recI)){recI.clear();cancelItem()}}
@@ -266,14 +269,14 @@ function cancelItem(keepOpen){editI=null;if(!keepOpen)$('form_item').hidden=true
   $('i_head').textContent='Nova obra';$('i_btn').textContent='Publicar';$('msg').textContent='';secMode()}
 // Escrita = só texto (sem imagem nem áudio)
 function secMode(){const s=$('sec').value,t=s==='escrita',pod=s==='podcast';for(const k of ['i_media','i_audiobox','i_covbox','i_curaudio'])$(k).style.display=t?'none':'';if(t){$('file').value='';$('i_audio').value='';$('i_url').value='';covI.clear()}
-  if(!editI)$('i_head').textContent=pod?'Novo episódio':'Nova obra';$('i_audiolbl').textContent=pod?'Episódio':'Áudio';$('i_textlbl').textContent=pod?'Descrição':'Texto';$('i_texthint').textContent=t?'':pod?'(do que falas neste episódio)':'(a letra ou uma descrição, opcional)'}
+  if(!editI)$('i_head').textContent=pod?'Novo episódio':t?'Novo texto':'Nova música';$('i_audiolbl').textContent=pod?'Gravar o episódio':'Gravar aqui ou juntar um áudio';$('i_audiobox').open=pod||!!recI.blob;$('i_filelbl').textContent=pod?'Ou escolhe o ficheiro do episódio':'A tua música';$('i_filehint').textContent=pod?'(áudio ou vídeo, até 95 MB)':'(áudio ou vídeo, até 95 MB; o título e a capa preenchem-se sozinhos)';$('i_textlbl').textContent=pod?'Descrição':'Texto';$('i_texthint').textContent=t?'':pod?'(do que falas neste episódio)':'(a letra ou uma descrição, opcional)'}
 function sendForm(url,method,fd,out,btn,done){const x=new XMLHttpRequest();x.open(method,url);btn.disabled=true;$(out).textContent='A guardar…';
   x.upload.onprogress=e=>$(out).textContent='A enviar '+Math.round(e.loaded/e.total*100)+'%';
   const end=()=>{btn.disabled=false};
   x.onload=()=>{end();if(x.status<300)done();else $(out).textContent=x.responseText+' O que escreveste e gravaste continua aqui.'};
   x.onerror=()=>{end();$(out).textContent='Falhou a ligação. O que escreveste e gravaste continua aqui; tenta outra vez.'};x.send(fd)}
 async function upload(){if(recBusy())return;$('i_btn').disabled=true;await covI.busy().catch(()=>{});$('i_btn').disabled=false;
-  const esc_=$('sec').value==='escrita',f=esc_?null:$('file').files[0],au=esc_?null:recI.file()||$('i_audio').files[0];
+  const esc_=$('sec').value==='escrita',f0=esc_?null:$('file').files[0],f=isAudio(f0)?null:f0,au=esc_?null:recI.file()||$('i_audio').files[0]||(f0&&!f?f0:null);
   if(!$('title').value.trim()){$('msg').textContent='Falta o título.';$('title').focus();return}
   if(!f&&!au&&!editI&&!$('itext').value.trim()&&!$('i_url').value.trim()){$('msg').textContent='Grava ou escolhe um áudio, escolhe um vídeo ou imagem, cola um link ou escreve o texto.';return}
   if(esc_&&recI.blob){$('msg').textContent='A Escrita só leva texto. Muda a secção para publicares a gravação.';return}
@@ -342,8 +345,9 @@ function Cover(box){
   q('.pick').onclick=()=>inp.click();inp.onchange=()=>{if(inp.files[0]){own=inp.files[0];none=false;draw()}};
   q('.no').onclick=()=>{none=true;draw()};draw();return api}
 const covI=Cover($('i_cov')),covP=Cover($('p_cov'));
-function mediaPicked(el,out,cov){const f=el.files[0];$(out).textContent='';if(f&&/^image\//.test(f.type)){cov.video(null);return}
-  if(f&&f.size>95*1048576){$(out).textContent='Este vídeo tem '+Math.round(f.size/1048576)+' MB e o máximo é 95. Põe-no no YouTube e cola aqui o link.';el.value='';cov.video(null);return}
+function mediaPicked(el,out,cov){const f=el.files[0];$(out).textContent='';if(f&&el.id==='file'&&!$('title').value.trim())$('title').value=f.name.replace(/\.[^.]+$/,'').replace(/_+/g,' ').trim().slice(0,120);if(f&&/^image\//.test(f.type)){cov.video(null);return}
+  if(f&&f.size>95*1048576){$(out).textContent='Este ficheiro tem '+Math.round(f.size/1048576)+' MB e o máximo é 95. '+(isAudio(f)?'Exporta a música em mp3 ou m4a.':'Põe o vídeo no YouTube e cola aqui o link.');el.value='';cov.video(null);return}
+  if(isAudio(f)){cov.video(null);cov.audio(f);return}cov.audio(null);
   cov.video(f).catch(e=>{if(f&&e.message==='formato')$(out).textContent='Este browser não consegue abrir o vídeo, por isso quem visita o site também pode não conseguir. O mais seguro é mp4 (H.264) ou um link do YouTube.'})}
 // obra antiga sem capa: tira-a do ficheiro que já lá está
 async function oldCover(cov,o,vid,aud){if(o.cover||o.url||!(vid||aud))return;try{const r=await fetch('/media/'+(vid||aud));if(!r.ok)return;const b=await r.blob();if((cov===covI?editI:editP)===o.id)await (vid?cov.video(b):cov.audio(b))}catch(e){}}
